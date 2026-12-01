@@ -41,9 +41,12 @@ PLACE = r"""() => {
 
 def open_results(page, lang):
     page.goto(f"{BASE}/?lang={lang}#explore", wait_until="domcontentloaded", timeout=120000)
-    page.wait_for_timeout(2000)
-    page.evaluate("""() => { const s = document.querySelector('select:has(option[value="evidence"])');
-      s.value = 'evidence'; s.dispatchEvent(new Event('change', { bubbles: true })); }""")
+    view = page.locator('select:has(option[value="evidence"])')
+    view.wait_for(state="attached", timeout=45000)
+    view.evaluate("""select => {
+      select.value = 'evidence';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }""")
     page.wait_for_selector(".evidence-pane .paged-flow[data-pages]", state="attached", timeout=30000)
     page.wait_for_timeout(1200)
 

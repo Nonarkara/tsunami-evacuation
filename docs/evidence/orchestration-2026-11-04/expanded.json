@@ -96,7 +96,7 @@
     "readingPages": [
       {
         "label": "Rehearsal controls and guide",
-        "pages": "8"
+        "pages": "9"
       },
       {
         "label": "DDPM evacuation maps",
@@ -105,7 +105,7 @@
     ],
     "pages": [
       {
-        "pages": "8",
+        "pages": "9",
         "rect": {
           "w": 374,
           "h": 176
@@ -252,7 +252,7 @@
     "readingPages": [
       {
         "label": "Rehearsal controls and guide",
-        "pages": "8"
+        "pages": "9"
       },
       {
         "label": "แผนที่อพยพ ปภ.",
@@ -261,7 +261,7 @@
     ],
     "pages": [
       {
-        "pages": "8",
+        "pages": "9",
         "rect": {
           "w": 374,
           "h": 176
