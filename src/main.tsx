@@ -459,6 +459,13 @@ function App() {
                       </button>
                     </li>)}
                   </ol>
+
+                </div>
+
+                {/* Compare packages directly above the selected package details. */}
+                <div className="split-col-right">
+                  <button type="button" className="tour-button" aria-pressed={touring} onClick={() => { if (touring) setTouring(false); else { setStep(0); setTouring(true); } }}>{touring ? <>❚❚ {t('Pause','หยุด')}</> : <>▶ {t('Play the five measures','เล่นทีละมาตรการ')}</>}</button>
+                  <InterventionComparison step={step} condition={condition} onSelect={i => { setTouring(false); setStep(i); }} height={compactResults ? 96 : 160} />
                   {/* Active Package Inspector Card */}
                   <div className="active-package-card">
                     <div className="active-pkg-header">
@@ -492,13 +499,6 @@ function App() {
                       </div>
                     </dl>
                   </div>
-
-                </div>
-
-                {/* Compare packages directly above the selected package details. */}
-                <div className="split-col-right">
-                  <button type="button" className="tour-button" aria-pressed={touring} onClick={() => { if (touring) setTouring(false); else { setStep(0); setTouring(true); } }}>{touring ? <>❚❚ {t('Pause','หยุด')}</> : <>▶ {t('Play the five measures','เล่นทีละมาตรการ')}</>}</button>
-                  <InterventionComparison step={step} condition={condition} onSelect={i => { setTouring(false); setStep(i); }} height={compactResults ? 96 : innerWidth >= 1024 ? Math.max(160, innerHeight - 340) : 160} />
                 </div>
               </div>
 

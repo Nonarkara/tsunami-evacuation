@@ -11,7 +11,7 @@ clock together — one clock drives the walker and the illustrative surface.
 This script drives the real Escape exercise in Chromium and writes one JSON
 receipt per run:
 
-    docs/evidence/escape-sync-2026-11-17/report.json
+    output/escape-sync.json
 
 Each record carries the served bundle hashes, so `check-served-bytes` logic
 applies: a receipt describes exactly one release.
@@ -26,15 +26,15 @@ Checks per viewport (390x844, 1024x768, 1440x900):
   6. zero console errors and page errors for the whole session
 
 Usage:
-  python3 scripts/audit-escape-sync.py [origin]     # default: the live domain
+  python3 scripts/audit-escape-sync.py --origin https://tsunami.nonarkara.org
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
-import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -42,7 +42,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-EVIDENCE = ROOT / "docs" / "evidence" / "escape-sync-2026-11-17"
+DEFAULT_ORIGIN = "https://tsunami.nonarkara.org"
 
 VIEWPORTS = [(390, 844), (1024, 768), (1440, 900)]
 
@@ -251,7 +251,9 @@ def check_viewport(browser, origin: str, width: int, height: int) -> dict:
         except Exception:
             failures.append("readout did not appear after Start")
 
-    if not failures:
+    playback_checked = not failures
+    seek_checked = False
+    if playback_checked:
         # Warm-up: the first frames after Start are the eye-camera re-alignment
         # and the heaviest renders of the session; the anti-teleport guard
         # (src/playback.ts) refuses those >250 ms gaps, so the clock starts
@@ -272,8 +274,10 @@ def check_viewport(browser, origin: str, width: int, height: int) -> dict:
         r1, r2 = parse_clock(a1["readout"]), parse_clock(a2["readout"])
         if e2 is None or e2 <= e1:
             failures.append(f"exercise clock did not advance: {e1} -> {e2}")
-        if w2 is None or w2 <= w1:
+        if w1 is None or w2 is None or w2 <= w1:
             failures.append(f"water clock did not advance: {w1} -> {w2}")
+        if any(value is None for value in (e1, e2, w1, w2)) or max(abs(e1 - w1), abs(e2 - w2)) > 0.5:
+            failures.append("exercise and water clocks diverged")
         if r1 is None or r2 is None or r2 >= r1:
             failures.append(f"time-to-endpoint readout did not decrease: {r1} -> {r2}")
 
@@ -292,6 +296,7 @@ def check_viewport(browser, origin: str, width: int, height: int) -> dict:
         paused_seconds = p2["exercise"]
         paused_readout = parse_clock(p2["readout"])
         if paused_seconds is not None and paused_readout is not None:
+            seek_checked = True
             finish = paused_seconds + paused_readout
             set_scrubber(page, 30)
             page.wait_for_timeout(400)
@@ -322,12 +327,12 @@ def check_viewport(browser, origin: str, width: int, height: int) -> dict:
         "state": state,
         "checks": {
             "readoutHiddenBeforeStart": "time-to-endpoint readout visible before Start" not in failures,
-            "clocksAdvanceTogether": not any("did not advance" in f for f in failures),
-            "readoutDecreases": not any("readout did not decrease" in f for f in failures),
-            "pauseFreezesClocks": not any("pause did not freeze" in f for f in failures),
-            "seekFollowsAndReadoutExact": not any("seek" in f or "readout after seek" in f for f in failures),
-            "readoutClampsAtEndpoint": not any("clamp" in f for f in failures),
-            "arrivalShowsUnapprovedEndpoint": not any("review" in f or "unapproved" in f for f in failures),
+            "clocksAdvanceTogether": playback_checked and not any("did not advance" in f or "diverged" in f for f in failures),
+            "readoutDecreases": playback_checked and not any("readout did not decrease" in f for f in failures),
+            "pauseFreezesClocks": playback_checked and not any("pause did not freeze" in f for f in failures),
+            "seekFollowsAndReadoutExact": seek_checked and not any("seek" in f or "readout after seek" in f for f in failures),
+            "readoutClampsAtEndpoint": seek_checked and not any("clamp" in f for f in failures),
+            "arrivalShowsUnapprovedEndpoint": seek_checked and not any("review" in f or "unapproved" in f for f in failures),
         },
         "failures": failures,
         "consoleErrors": console_errors,
@@ -339,9 +344,14 @@ def check_viewport(browser, origin: str, width: int, height: int) -> dict:
 
 
 def main() -> int:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    origin = (args[0] if args else "https://tsunami.nonarkara.org").rstrip("/")
-    headless = "--headless" in sys.argv
+    parser = argparse.ArgumentParser(description="Verify the Escape exercise clock against a served build.")
+    parser.add_argument("legacy_origin", nargs="?")
+    parser.add_argument("--origin")
+    parser.add_argument("--out", type=Path, default=ROOT / "output" / "escape-sync.json")
+    parser.add_argument("--headless", action="store_true")
+    args = parser.parse_args()
+    origin = (args.origin or args.legacy_origin or DEFAULT_ORIGIN).rstrip("/")
+    headless = args.headless
 
     records = []
     all_failures = []
@@ -363,7 +373,7 @@ def main() -> int:
             print(f"  {width}x{height} failures={record['failures']}", flush=True)
         browser.close()
 
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     try:
         bundles = served_bundles(origin)
     except Exception as exc:
@@ -376,7 +386,7 @@ def main() -> int:
         "checks": records,
         "bytes": bundles,
     }
-    (EVIDENCE / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     print(json.dumps({"origin": origin, "viewports": len(records),
                       "status": "ESCAPE_SYNC_FAIL" if all_failures else "ESCAPE_SYNC_PASS",

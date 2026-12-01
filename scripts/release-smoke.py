@@ -157,6 +157,7 @@ def check_entry(browser, origin, tab, assets):
     page.locator(f'main[data-page="{tab}"]').wait_for()
     if tab in ("prepare", "drill"):
         form = page.locator("#plan-form" if tab == "prepare" else "#drill-form")
+        form.first.wait_for(state="attached", timeout=30000)
         expect(form).to_have_count(1)
         for other in {"prepare", "drill", "research"} - {tab}:
             target = {"prepare": "#plan-form", "drill": "#drill-form", "research": ".research-dossier"}[other]
@@ -165,7 +166,7 @@ def check_entry(browser, origin, tab, assets):
         field.fill("Scope smoke test", force=True)
         entry_scripts = scripts.copy()
         page.locator('.masthead-nav button[aria-label^="Research /"]').click()
-        expect(page.locator(".research-dossier")).to_be_attached()
+        page.locator(".research-dossier").wait_for(state="attached", timeout=30000)
         nav = "Plan" if tab == "prepare" else "Drill"
         page.goto(f"{origin}/?lang=th&text=large#{tab}")
         expect(page.locator("main")).to_have_attribute("data-page", tab)
@@ -228,8 +229,12 @@ def main():
                 print(f"Checking Escape {lang} {size[0]}×{size[1]}", flush=True)
                 cases.append(smoke(page, origin, lang, *size, args.falsify, large=large))
                 page.close()
-            cases.extend(check_entry(browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
             browser.close()
+            reading_browser = playwright.chromium.launch()
+            try:
+                cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
+            finally:
+                reading_browser.close()
         receipt = capture["live_assets"](origin)
         known = {entry["path"] for entry in receipt["receipts"]}
         for path in sorted(assets - known):

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { PaceRuler } from './charts';
+import { ReadingDialog } from './ReadingDialog';
+import type { ManualLanguage } from './manual-content';
 import { walkingMinutes, blankPlan, validatePlan, checklist, type Plan } from './research';
 import { checklistThai } from './research-ledger';
 
@@ -12,7 +14,9 @@ function download(name: string, content: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function Prepare({language}:{language:string}) {
+const planStorageKey = "soonami-plan-v1";
+
+export function Prepare({language}:{language:ManualLanguage}) {
   const t = (en: string, th: string) => language === 'th' ? th : en;
   const [plan, setPlan] = useState<Plan>(structuredClone(blankPlan)),
     [message, setMessage] = useState(""),
@@ -27,7 +31,7 @@ export function Prepare({language}:{language:string}) {
 
   function save() {
     try {
-      localStorage.setItem("soonami-plan-v1", JSON.stringify(plan));
+      localStorage.setItem(planStorageKey, JSON.stringify(plan));
       setMessage(t("Saved on this device. Use Load saved plan when you return.","บันทึกในอุปกรณ์นี้แล้ว เมื่อกลับมาให้เลือกโหลดแผนที่บันทึกไว้"));
     } catch {
       setMessage(t("Device storage unavailable. Download or print your plan instead.","พื้นที่จัดเก็บไม่พร้อม ให้ดาวน์โหลดหรือพิมพ์แผนแทน"));
@@ -36,7 +40,7 @@ export function Prepare({language}:{language:string}) {
 
   function load() {
     try {
-      const raw = localStorage.getItem("soonami-plan-v1");
+      const raw = localStorage.getItem(planStorageKey);
       if (!raw) {
         setMessage(t("No saved plan on this device.","ไม่มีแผนที่บันทึกในอุปกรณ์นี้"));
         return;
@@ -47,6 +51,16 @@ export function Prepare({language}:{language:string}) {
       setMessage(t("Saved plan loaded.","โหลดแผนที่บันทึกแล้ว"));
     } catch {
       setMessage(t("Could not load a valid plan. Current entries have been kept.","โหลดแผนที่ถูกต้องไม่ได้ ระบบเก็บข้อมูลที่กรอกอยู่ไว้"));
+    }
+  }
+
+  function removeSavedPlan() {
+    if (!window.confirm(t("Remove the saved plan from this device? Your open draft stays available.","ลบแผนที่บันทึกไว้จากอุปกรณ์นี้หรือไม่ แบบร่างที่เปิดอยู่จะยังอยู่"))) return;
+    try {
+      localStorage.removeItem(planStorageKey);
+      setMessage(t("Saved copy removed. Your open draft is still here.","ลบแผนที่บันทึกไว้แล้ว แบบร่างที่เปิดอยู่ยังอยู่"));
+    } catch {
+      setMessage(t("Could not remove the saved plan.","ลบแผนที่บันทึกไว้ไม่ได้"));
     }
   }
 
@@ -105,48 +119,24 @@ export function Prepare({language}:{language:string}) {
             />
             <span className="print-value">{plan.assistance || t("Not entered","ยังไม่ได้กรอก")}</span>
           </label>
-
-          <div className="calc-block">
-            <span className="label">{t("Walking time","ประมาณเวลาเดิน")}</span>
-            <div className="calc-inputs">
-              <label>
-                {t("Meters","ระยะทาง (เมตร)")}
-                <input
-                  type="number"
-                  min="50"
-                  max="10000"
-                  step="50"
-                  value={distance}
-                  onChange={(e) => setDistance(e.target.value)}
-                />
-              </label>
-              <label>
-                {t("Speed","ความเร็ว")}
-                <select
-                  value={speed}
-                  onChange={(e) => setSpeed(e.target.value)}
-                >
-                  <option value="1.0">1.0 m/s</option>
-                  <option value="0.8">0.8 m/s</option>
-                  <option value="0.5">{t("0.5 m/s · assistance example","0.5 ม./วิ · ตัวอย่างกรณีมีผู้ช่วย")}</option>
-                </select>
-              </label>
-            </div>
-            <div className="calc-result" aria-live="polite">
-              {minutes !== null ? (
-                <span>
-                  {t("Estimated walking time:","ประมาณเวลาเดิน:")} <strong>~{minutes} {t("minutes","นาที")}</strong>
-                </span>
-              ) : (
-                <span className="error">{t("Enter valid positive numbers","กรอกค่าตัวเลขบวกที่ถูกต้อง")}</span>
-              )}
-            </div>
-            {minutes !== null && <PaceRuler
-              unitLabel={t('Pace m/s → minutes (rounded up)','จังหวะ ม./วิ → นาที (ปัดขึ้น)')}
-              ariaLabel={t(`Walking time for ${distance} m: ${[0.5, 0.8, 1.0].map(v => `${v} m/s ${walkingMinutes(Number(distance), v)} min`).join(', ')}`,`เวลาเดินสำหรับระยะ ${distance} เมตร: ${[0.5,0.8,1.0].map(v=>`${v} ม./วิ ${walkingMinutes(Number(distance),v)} นาที`).join(', ')}`)}
-              marks={[0.5, 0.8, 1.0].map(v => ({ label: `${v} → ${walkingMinutes(Number(distance), v)}′`, minutes: walkingMinutes(Number(distance), v)!, kind: Number(speed) === v ? 'own' : 'walk' }))} />}
-          </div>
         </div>
+
+        <div className="plan-actions">
+          <button className="primary" onClick={save}>
+            {t("Save to browser","บันทึกในเบราว์เซอร์")}
+          </button>
+          <button onClick={load}>{t('Load saved plan','โหลดแผนที่บันทึกไว้')}</button>
+          <button onClick={() => download("soonami-evacuation-plan.json", JSON.stringify(plan, null, 2), "application/json")}>
+            {t("Export JSON","ส่งออก JSON")}
+          </button>
+          <button onClick={() => window.print()}>{t('Print plan','พิมพ์แผน')}</button>
+        </div>
+
+        {message && (
+          <div className="form-message" role="status">
+            {message}
+          </div>
+        )}
 
         <fieldset className="checklist-block">
           <legend>{t("Readiness checklist","รายการเตรียมพร้อม")} <span className="check-count">{plan.checked.filter(Boolean).length}/{checklist.length}{plan.checked.every(Boolean) ? ' ✓' : ''}</span></legend>
@@ -167,40 +157,66 @@ export function Prepare({language}:{language:string}) {
           ))}
         </fieldset>
 
-        <div className="plan-actions">
-          <button className="primary" onClick={save}>
-            {t("Save to browser","บันทึกในเบราว์เซอร์")}
-          </button>
-          <button onClick={load}>{t('Load saved plan','โหลดแผนที่บันทึกไว้')}</button>
-          <button onClick={() => download("soonami-evacuation-plan.json", JSON.stringify(plan, null, 2), "application/json")}>
-            {t("Export JSON","ส่งออก JSON")}
-          </button>
-          <button onClick={() => window.print()}>{t('Print plan','พิมพ์แผน')}</button>
-        </div>
-
-        {message && (
-          <div className="form-message" role="status">
-            {message}
-          </div>
-        )}
       </section>
 
       <aside className="plan-aside">
-        <h3>{t('Four local checks','สิ่งที่ต้องยืนยันในพื้นที่ 4 ข้อ')}</h3>
-        <ul className="axioms-list">
-          <li>
-            <strong>{t('1. Plan for congestion:','1. วางแผนรับความแออัด:')}</strong> {t('Confirm an accessible departure plan and designated routes with local emergency managers.','ยืนยันแผนการออกเดินทางและเส้นทางที่กำหนดกับผู้จัดการฉุกเฉินในพื้นที่')}
-          </li>
-          <li>
-            <strong>{t('2. Confirm refuge access:','2. ยืนยันการเข้าถึงที่หลบภัย:')}</strong> {t('Confirm an authority-designated vertical refuge and access before a drill.','ยืนยันอาคารสูงที่ใช้หลบภัยและการเข้าถึงก่อนซ้อม')}
-          </li>
-          <li>
-            <strong>{t('3. Rehearse and review:','3. ซ้อมและทบทวน:')}</strong> {t('Rehearse staircases and exit gates before a real event.','ซ้อมขึ้นบันไดและออกประตูก่อนเหตุการณ์จริง')}
-          </li>
-          <li>
-            <strong>{t('4. Help dependents first:','4. ช่วยผู้ต้องพึ่งพิงก่อน:')}</strong> {t('Assign specific buddies for elderly, children, and visitors.','มอบหมายผู้ช่วยเฉพาะคนสำหรับผู้สูงอายุ เด็ก และนักท่องเที่ยว')}
-          </li>
-        </ul>
+        <button type="button" className="inline-action" onClick={removeSavedPlan}>{t("Remove saved plan from this device","ลบแผนที่บันทึกไว้ออกจากอุปกรณ์นี้")}</button>
+        <div className="calc-block">
+          <span className="label">{t("Walking time","ประมาณเวลาเดิน")}</span>
+          <div className="calc-inputs">
+            <label>
+              {t("Meters","ระยะทาง (เมตร)")}
+              <input
+                type="number"
+                min="50"
+                max="10000"
+                step="50"
+                value={distance}
+                onChange={(e) => setDistance(e.target.value)}
+              />
+            </label>
+            <label>
+              {t("Speed","ความเร็ว")}
+              <select
+                value={speed}
+                onChange={(e) => setSpeed(e.target.value)}
+              >
+                <option value="1.0">1.0 m/s</option>
+                <option value="0.8">0.8 m/s</option>
+                <option value="0.5">{t("0.5 m/s · assistance example","0.5 ม./วิ · ตัวอย่างกรณีมีผู้ช่วย")}</option>
+              </select>
+            </label>
+          </div>
+          <div className="calc-result" aria-live="polite">
+            {minutes !== null ? (
+              <span>
+                {t("Estimated walking time:","ประมาณเวลาเดิน:")} <strong>~{minutes} {t("minutes","นาที")}</strong>
+              </span>
+            ) : (
+              <span className="error">{t("Enter valid positive numbers","กรอกค่าตัวเลขบวกที่ถูกต้อง")}</span>
+            )}
+          </div>
+          {minutes !== null && <PaceRuler
+            unitLabel={t('Pace m/s → minutes (rounded up)','จังหวะ ม./วิ → นาที (ปัดขึ้น)')}
+            ariaLabel={t(`Walking time for ${distance} m: ${[0.5, 0.8, 1.0].map(v => `${v} m/s ${walkingMinutes(Number(distance), v)} min`).join(', ')}`,`เวลาเดินสำหรับระยะ ${distance} เมตร: ${[0.5,0.8,1.0].map(v=>`${v} ม./วิ ${walkingMinutes(Number(distance),v)} นาที`).join(', ')}`)}
+            marks={[0.5, 0.8, 1.0].map(v => ({ label: `${v} → ${walkingMinutes(Number(distance), v)}′`, minutes: walkingMinutes(Number(distance), v)!, kind: Number(speed) === v ? 'own' : 'walk' }))} />}
+        </div>
+        <ReadingDialog language={language} title={t('Four local checks','สิ่งที่ต้องยืนยันในพื้นที่ 4 ข้อ')}>
+          <ul className="axioms-list">
+            <li>
+              <strong>{t('1. Plan for congestion:','1. วางแผนรับความแออัด:')}</strong> {t('Confirm an accessible departure plan and designated routes with local emergency managers.','ยืนยันแผนการออกเดินทางและเส้นทางที่กำหนดกับผู้จัดการฉุกเฉินในพื้นที่')}
+            </li>
+            <li>
+              <strong>{t('2. Confirm refuge access:','2. ยืนยันการเข้าถึงที่หลบภัย:')}</strong> {t('Confirm an authority-designated vertical refuge and access before a drill.','ยืนยันอาคารสูงที่ใช้หลบภัยและการเข้าถึงก่อนซ้อม')}
+            </li>
+            <li>
+              <strong>{t('3. Rehearse and review:','3. ซ้อมและทบทวน:')}</strong> {t('Rehearse staircases and exit gates before a real event.','ซ้อมขึ้นบันไดและออกประตูก่อนเหตุการณ์จริง')}
+            </li>
+            <li>
+              <strong>{t('4. Help dependents first:','4. ช่วยผู้ต้องพึ่งพิงก่อน:')}</strong> {t('Assign specific buddies for elderly, children, and visitors.','มอบหมายผู้ช่วยเฉพาะคนสำหรับผู้สูงอายุ เด็ก และนักท่องเที่ยว')}
+            </li>
+          </ul>
+        </ReadingDialog>
       </aside>
     </div>
   );

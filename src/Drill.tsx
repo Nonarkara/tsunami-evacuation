@@ -5,12 +5,19 @@ import { EvacuationGuide } from './EvacuationGuide';
 import { StackBar } from './charts';
 import type { ManualLanguage } from './manual-content';
 
+const drillStorageKey = 'soonami-drills-v1';
+
+function readArchive() {
+  const raw = localStorage.getItem(drillStorageKey);
+  return raw ? parseDrillArchive(JSON.parse(raw)) : { records: [], invalid: 0 };
+}
+
 export function Drill({language}:{language:ManualLanguage}) {
   const t=(en:string,th:string)=>language==='th'?th:en;
   const [draft,setDraft]=useState({participants:'',reached:'',assisted:'',minutes:''});
   const [route,setRoute]=useState(''),[review,setReview]=useState(''),[message,setMessage]=useState('');
   const [archive,setArchive]=useState(()=>{
-    try {const raw=localStorage.getItem('soonami-drills-v1');return raw?parseDrillArchive(JSON.parse(raw)):{records:[],invalid:0};}
+    try {return readArchive();}
     catch{return{records:[],invalid:1};}
   });
   const counts={participants:Number(draft.participants),reached:Number(draft.reached),assisted:Number(draft.assisted),minutes:Number(draft.minutes)};
@@ -24,9 +31,44 @@ export function Drill({language}:{language:ManualLanguage}) {
   }
   function save(){
     if(!valid||archive.invalid)return;
-    const records=[record(),...archive.records];
-    try{localStorage.setItem('soonami-drills-v1',JSON.stringify(records));setArchive({records,invalid:0});setMessage(t('Saved on this device.','บันทึกในอุปกรณ์นี้แล้ว'));}
-    catch{setMessage(t('Storage unavailable. Export the current record instead; your entries remain.','พื้นที่จัดเก็บไม่พร้อม ส่งออกบันทึกปัจจุบันแทน ข้อมูลที่กรอกยังอยู่'));}
+    try {
+      const latest = readArchive();
+      if (latest.invalid) {
+        setArchive(latest);
+        return;
+      }
+      const records = [record(), ...latest.records];
+      localStorage.setItem(drillStorageKey, JSON.stringify(records));
+      setArchive({records, invalid:0});
+      setMessage(t('Saved on this device.','บันทึกในอุปกรณ์นี้แล้ว'));
+    } catch {
+      setMessage(t('Storage unavailable. Export the current record instead; your entries remain.','พื้นที่จัดเก็บไม่พร้อม ส่งออกบันทึกปัจจุบันแทน ข้อมูลที่กรอกยังอยู่'));
+    }
+  }
+
+  function removeSavedRecord(saved: DrillRecord) {
+    if (!window.confirm(t('Remove this saved drill record from this device?','ลบบันทึกการซ้อมรายการนี้ออกจากอุปกรณ์หรือไม่'))) return;
+    try {
+      const latest = readArchive();
+      if (latest.invalid) {
+        setArchive(latest);
+        return;
+      }
+      const serialized = JSON.stringify(saved);
+      const index = latest.records.findIndex(item => JSON.stringify(item) === serialized);
+      if (index < 0) {
+        setArchive(latest);
+        setMessage(t('This record is already absent.','ไม่มีบันทึกรายการนี้แล้ว'));
+        return;
+      }
+      const records = latest.records.filter((_, i) => i !== index);
+      if (records.length) localStorage.setItem(drillStorageKey, JSON.stringify(records));
+      else localStorage.removeItem(drillStorageKey);
+      setArchive({records, invalid:0});
+      setMessage(t('Saved record removed.','ลบบันทึกรายการนี้แล้ว'));
+    } catch {
+      setMessage(t('Could not remove the saved record.','ลบบันทึกรายการนี้ไม่ได้'));
+    }
   }
   return <article className="drill-workspace" lang={language}>
     <header className="task-heading"><span className="eyebrow">{t('Practice / record / improve','ซ้อม / บันทึก / ปรับปรุง')}</span><h1>{t('Review an evacuation drill','ทบทวนการซ้อมอพยพ')}</h1><p>{t('Record what happened on a locally agreed route. Reconcile people before comparing times.','บันทึกสิ่งที่เกิดขึ้นบนเส้นทางที่ตกลงในพื้นที่ ตรวจนับคนให้ครบก่อนเปรียบเทียบเวลา')}</p></header>
@@ -46,7 +88,7 @@ export function Drill({language}:{language:ManualLanguage}) {
         <p className="field-note">{t('On this device only. No participant names are needed.','เก็บในอุปกรณ์นี้เท่านั้น ไม่ต้องระบุชื่อผู้เข้าร่วม')}</p>
         {message&&<p role="status">{message}</p>}
         {archive.invalid>0&&<p className="error" role="alert">{t('Some stored records cannot be read. Original storage is preserved; export the current record instead of overwriting it.','บางบันทึกเดิมอ่านไม่ได้ ระบบเก็บข้อมูลเดิมไว้ ส่งออกบันทึกนี้แทนการเขียนทับ')}</p>}
-        <details className="drill-history"><summary>{t('Saved records','บันทึกที่เก็บไว้')} ({archive.records.length})</summary>{archive.records.length===0?<p>{t('No saved drill records.','ยังไม่มีบันทึกการซ้อม')}</p>:<><button onClick={()=>exportRecords(archive.records)}>{t('Export saved records','ส่งออกบันทึกที่เก็บไว้')}</button><ol>{archive.records.map((d,i)=><li key={i}><strong>{d.reached}/{d.participants}</strong> {t('counted','คนที่นับได้')} · {d.assisted} {t('assisted','คนที่ได้รับความช่วยเหลือ')} · {d.minutes} {t('min','นาที')}{d.recordedAt&&<time dateTime={d.recordedAt}> · {t('recorded','บันทึกเมื่อ')} {d.recordedAt.slice(0,10)}</time>}{d.route&&<p>{d.route}</p>}{d.review&&<p>{d.review}</p>}</li>)}</ol></>}</details>
+        <details className="drill-history"><summary>{t('Saved records','บันทึกที่เก็บไว้')} ({archive.records.length})</summary>{archive.records.length===0?<p>{t('No saved drill records.','ยังไม่มีบันทึกการซ้อม')}</p>:<><button onClick={()=>exportRecords(archive.records)}>{t('Export saved records','ส่งออกบันทึกที่เก็บไว้')}</button><ol>{archive.records.map((d,i)=><li key={i}><strong>{d.reached}/{d.participants}</strong> {t('counted','คนที่นับได้')} · {d.assisted} {t('assisted','คนที่ได้รับความช่วยเหลือ')} · {d.minutes} {t('min','นาที')}{d.recordedAt&&<time dateTime={d.recordedAt}> · {t('recorded','บันทึกเมื่อ')} {d.recordedAt.slice(0,10)}</time>}{d.route&&<p>{d.route}</p>}{d.review&&<p>{d.review}</p>}{!archive.invalid&&<button type="button" className="inline-action" onClick={()=>removeSavedRecord(d)}>{t("Remove record","ลบบันทึก")}</button>}</li>)}</ol></>}</details>
       </section>
       <aside className="drill-guide"><EvacuationGuide language={language}/></aside>
     </div>
