@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/jost/400.css";
 import "@fontsource/jost/500.css";
@@ -67,14 +67,33 @@ const MEASURE_ACTIONS = [
 /** Thai headings built the same way as scenarios[].label (measure, then its study code). */
 const PACKAGE_TITLES_TH = ['กรณีฐานของงานวิจัย (รถติด)', 'เพิ่มความต้องการเดินเท้าเป็น 50% (PD50)', 'เพิ่มอาคารแนวดิ่งที่เสนอ 14 แห่ง (VS14)', 'เพิ่มความต้องการอพยพแนวดิ่งเป็น 50% (VE50)', 'มาตรการครบชุด: ป้าย 135 จุด (SG135)'];
 
+function tabFromHash(): Tab {
+  const hash = location.hash.slice(1);
+  if (hash.startsWith("ddpm-")) return "ddpm";
+  if (hash.startsWith("research-") || hash.startsWith("source-R") || hash === "satellite") return "research";
+  switch (hash) {
+    case "prepare":
+    case "drill":
+    case "research":
+    case "ddpm":
+      return hash;
+    default:
+      return "explore";
+  }
+}
+
 function App() {
-  const [tab, setTab] = useState<Tab>(() => {
-    const hash = location.hash.slice(1);
-    const t = hash.startsWith("ddpm-") ? "ddpm" : hash.startsWith("research-") || hash.startsWith("source-R") || hash === "satellite" ? "research" : hash;
-    return ["explore", "prepare", "drill", "research", "ddpm"].includes(t)
-      ? (t as Tab)
-      : "explore";
-  });
+  const [tab, setTab] = useState(tabFromHash);
+  const [visitedTabs, setVisitedTabs] = useState(() => new Set<Tab>([tab]));
+  const showTab = useCallback((nextTab: Tab) => {
+    setVisitedTabs(visited => visited.has(nextTab) ? visited : new Set([...visited, nextTab]));
+    setTab(nextTab);
+  }, []);
+  useEffect(() => {
+    const onHashChange = () => showTab(tabFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [showTab]);
 
   const [regionIdx, setRegionIdx] = useState(0);
   const [selectedPlace, setSelectedPlace] = useState(2);
@@ -113,7 +132,7 @@ function App() {
   function navigate(to: Tab | "satellite") {
     // Sensor catalogue now lives in Research › Sources.
     const t: Tab = to === "satellite" ? "research" : to;
-    setTab(t);
+    showTab(t);
     history.replaceState(null, "", to === "satellite" ? "#research-sources" : `#${t}`);
     window.scrollTo({ top: 0 });
     requestAnimationFrame(()=>document.getElementById('main')?.focus({preventScroll:true}));
@@ -488,24 +507,13 @@ function App() {
           </div>
         ) : null}
 
-        {/* Tab: My Plan */}
-        <div hidden={tab !== "prepare"}>
-          <PagedFlow label="Personal plan"><Prepare language={language} /></PagedFlow>
-        </div>
-
-        {/* Tab: Run a Drill */}
-        <div hidden={tab !== "drill"}>
-          <PagedFlow label="Drill record and walkthrough"><Drill language={language} /></PagedFlow>
-        </div>
-
-        {/* Tab: Research Section with Diagrams */}
-        <div hidden={tab !== "research"}>
-          <PagedFlow label="Research">
-            <Suspense fallback={<p role="status">Loading research…</p>}>
+        {visitedTabs.has("research") && <div hidden={tab !== "research"}>
+          <PagedFlow label={t("Research", "งานวิจัย")}>
+            <Suspense fallback={<p role="status">{t("Loading research…", "กำลังโหลดงานวิจัย…")}</p>}>
               <ResearchSection onDdpm={()=>navigate("ddpm")} onExplore={() => navigate("explore")} onLanguageChange={setLanguage} />
             </Suspense>
           </PagedFlow>
-        </div>
+        </div>}
 
         {/* Tab: DDPM tsunami-risk evidence (provenance-first demonstrator) */}
         <div hidden={tab !== "ddpm"}>
@@ -513,22 +521,22 @@ function App() {
         </div>
 
         {/* Tab: My Plan */}
-        <div hidden={tab !== "prepare"}>
-          <PagedFlow label="My Plan">
-            <Suspense fallback={<p role="status">Loading plan…</p>}>
+        {visitedTabs.has("prepare") && <div hidden={tab !== "prepare"}>
+          <PagedFlow label={t("Personal plan", "แผนส่วนบุคคล")}>
+            <Suspense fallback={<p role="status">{t("Loading plan…", "กำลังโหลดแผน…")}</p>}>
               <Prepare language={language} />
             </Suspense>
           </PagedFlow>
-        </div>
+        </div>}
 
         {/* Tab: Run a Drill */}
-        <div hidden={tab !== "drill"}>
-          <PagedFlow label="Drill record and walkthrough">
-            <Suspense fallback={<p role="status">Loading drill…</p>}>
+        {visitedTabs.has("drill") && <div hidden={tab !== "drill"}>
+          <PagedFlow label={t("Drill record and walkthrough", "บันทึกและขั้นตอนการซ้อม")}>
+            <Suspense fallback={<p role="status">{t("Loading drill…", "กำลังโหลดแบบฝึกซ้อม…")}</p>}>
               <Drill language={language} />
             </Suspense>
           </PagedFlow>
-        </div>
+        </div>}
       </main>
 
       <SourceFooter language={language} onResearch={()=>navigate("research")} />
