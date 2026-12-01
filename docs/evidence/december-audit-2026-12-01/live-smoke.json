@@ -1,0 +1,185 @@
+{
+  "commit": "0a56137b67916585adbf823df9931e308381b2cf",
+  "origin": "https://tsunami.nonarkara.org",
+  "capturedAt": "2026-12-01T09:11:08+00:00",
+  "receipts": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1341,
+      "sha256": "fc9249f162e03ef3da193b9c00d4ee516622fff6293d708b55717d69d90ba0e0"
+    },
+    {
+      "path": "/assets/index-CpAPh9NJ.js",
+      "status": 200,
+      "bytes": 366900,
+      "sha256": "b4a3998c7976940b829c814072168ed972ed6accec46f3431ea82d46612a0c4f"
+    },
+    {
+      "path": "/assets/index-CRBvXYig.css",
+      "status": 200,
+      "bytes": 144365,
+      "sha256": "6cbaed989e58b633541ccf54da5af1199a220ab2f41178a949b1b4f5dc623a3e"
+    },
+    {
+      "path": "/data/rehearsal-routes.json",
+      "status": 200,
+      "bytes": 23939,
+      "sha256": "03479dc0157e99306b94c8cc43e337a51f95c9d6326a7493fba226ba3d45fa23"
+    },
+    {
+      "path": "/data/terrain.json",
+      "status": 200,
+      "bytes": 102814,
+      "sha256": "0b38b6bb5de512feb264b4912687eb137fce8e2a260ff9827bffb847b0ab1e69"
+    },
+    {
+      "path": "/data/hazard-replay.schema.json",
+      "status": 200,
+      "bytes": 4339,
+      "sha256": "d0fc43bfa9b1a23f87b855a393c32b17dcbcb8f6345e3e677355206bc4d0998b"
+    },
+    {
+      "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
+      "status": 200,
+      "bytes": 106170,
+      "sha256": "c8007d092db9cd0ac1aa5ba806c4a88d6934e95bb2ec27cd8a9a59c48644a247"
+    },
+    {
+      "path": "/assets/Drill-zKIHLZ4q.js",
+      "sha256": "70b7bf891c1d0ca3ba6a23c3d350fd76c2139adef27eca7bb067627f388ea63c",
+      "bytes": 9761
+    },
+    {
+      "path": "/assets/EvacuationGuide-BHl3ZtJr.js",
+      "sha256": "c230edab29254ac73f7d610156f946d7845e4693c569f3e9f2836986c55afbcf",
+      "bytes": 5865
+    },
+    {
+      "path": "/assets/Prepare-BZaCqMcE.js",
+      "sha256": "d437f10f547970d5b28db38b446c560cf030ce11ade2c1d15ff319ad5be75225",
+      "bytes": 10845
+    },
+    {
+      "path": "/assets/ResearchSection-B0jjJu6G.js",
+      "sha256": "0c96103c82e4b20de9937bd7212b9ee30d8206158ca3c58e8788b6ead7c2b2ff",
+      "bytes": 39723
+    },
+    {
+      "path": "/assets/TerrainRehearsal-C7tP4GwP.css",
+      "sha256": "245a2198a49ca18c380e4e97f4ebd9a74bd844f3e912e573b9dcc8444782b2fc",
+      "bytes": 87111
+    },
+    {
+      "path": "/assets/TerrainRehearsal-nEdGnhcC.js",
+      "sha256": "3ef419701e7748a07885e84066137e62c778284d1f4577a3bb9ba941e663c18a",
+      "bytes": 1382298
+    },
+    {
+      "path": "/assets/maplibre-gl-worker-B-FFqHT7.js",
+      "sha256": "15fb4c326818fbff870d02833e568b8c2340073093bc0ba18a835b8ff98c8aa7",
+      "bytes": 517422
+    }
+  ],
+  "cases": [
+    {
+      "view": "escape",
+      "camera": "walk",
+      "language": "th",
+      "viewport": [
+        390,
+        844
+      ],
+      "textSize": "standard",
+      "beforeStart": {
+        "mapTop": 42,
+        "mapHeight": 506.390625,
+        "captionHeight": 49,
+        "captionContentHeight": 49,
+        "estimateHeight": 18.1875
+      },
+      "afterStart": {
+        "mapTop": 42,
+        "mapHeight": 506.390625,
+        "captionHeight": 49,
+        "captionContentHeight": 49,
+        "estimateHeight": 18.1875
+      }
+    },
+    {
+      "view": "escape",
+      "camera": "walk",
+      "language": "th",
+      "viewport": [
+        390,
+        600
+      ],
+      "textSize": "large",
+      "beforeStart": {
+        "mapTop": 42,
+        "mapHeight": 262,
+        "captionHeight": 48,
+        "captionContentHeight": 49,
+        "estimateHeight": 22.75
+      },
+      "afterStart": {
+        "mapTop": 42,
+        "mapHeight": 262,
+        "captionHeight": 48,
+        "captionContentHeight": 49,
+        "estimateHeight": 22.75
+      }
+    },
+    {
+      "view": "escape",
+      "camera": "walk",
+      "language": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "textSize": "standard",
+      "beforeStart": {
+        "mapTop": 44,
+        "mapHeight": 786,
+        "captionHeight": 30,
+        "captionContentHeight": 31,
+        "estimateHeight": 18.1875
+      },
+      "afterStart": {
+        "mapTop": 44,
+        "mapHeight": 786,
+        "captionHeight": 30,
+        "captionContentHeight": 31,
+        "estimateHeight": 18.1875
+      }
+    },
+    {
+      "view": "prepare",
+      "language": "th",
+      "viewport": [
+        667,
+        375
+      ],
+      "gzipJsBytes": 115924
+    },
+    {
+      "view": "drill",
+      "language": "th",
+      "viewport": [
+        667,
+        375
+      ],
+      "gzipJsBytes": 118197
+    },
+    {
+      "view": "research",
+      "language": "th",
+      "viewport": [
+        667,
+        375
+      ],
+      "gzipJsBytes": 123976
+    }
+  ]
+}

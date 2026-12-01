@@ -44,7 +44,9 @@ for (const row of dialogs) {
   assert.equal(row.focus.label, row.lang === 'th' ? 'ข้อมูลและไฟล์ต้นทาง' : 'Data & sources');
 }
 const pages = read('thai-landscape-pages.json');
-assert.equal(pages.length, 3);
+assert.ok(pages.length >= 2, "Thai landscape needs a second page for the package ladder");
+assert.ok(pages.every((row, index) => row.page === index + 1 && Number(row.pages) === pages.length),
+  "Thai landscape evidence must include every page through the measured last page");
 assert.ok(fits(pages[1].ladder, pages[1].window), "Thai landscape: the package ladder sits whole on page 2");
 assert.ok(pages.every(row => row.button.x === pages[0].button.x));
 console.log('PASS 16 Results cases, 6 data dialogs and Thai landscape pagination.');

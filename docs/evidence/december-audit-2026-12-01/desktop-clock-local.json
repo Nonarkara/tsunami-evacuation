@@ -1,0 +1,1 @@
+{"viewport": [1440, 900], "state": "ready", "checks": {"readoutHiddenBeforeStart": true, "clocksAdvanceTogether": true, "readoutDecreases": true, "pauseFreezesClocks": true, "seekFollowsAndReadoutExact": true, "readoutClampsAtEndpoint": true, "arrivalShowsUnapprovedEndpoint": true}, "failures": [], "consoleErrors": []}

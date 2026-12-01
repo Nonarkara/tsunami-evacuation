@@ -75,7 +75,6 @@ DIALOG_VIEWPORTS = [(1440, 900), (1024, 768), (390, 844)]
 # and short enough that a genuinely broken page still fails.
 SCREENSHOT_TIMEOUT_MS = 90_000
 THAI_LANDSCAPE = (667, 375)
-THAI_PAGES = 3
 
 # One measurement pass, in the page. Every box is the rendered rectangle, not a
 # declared size: a hidden element reports zeroes, which is how the reader can
@@ -250,6 +249,27 @@ def measure(page) -> dict:
     return row
 
 
+def measure_thai_landscape_pages(page, screenshots=None):
+    first = measure(page)
+    total = int(first["pages"])
+    pages = []
+    pager = page.locator(".evidence-pane .page-turner")
+    next_page = pager.locator("button:last-of-type")
+    for number in range(1, total + 1):
+        row = first if number == 1 else measure(page)
+        if pager.locator("[aria-live=polite]").inner_text() != f"{number} / {total}":
+            raise RuntimeError(f"Thai landscape pager did not reach page {number} of {total}")
+        pages.append({**row, "lang": "th", "page": number})
+        if screenshots:
+            page.screenshot(path=str(screenshots / f"results-th-landscape-page-{number}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
+        if number < total:
+            next_page.click()
+            page.wait_for_timeout(700)
+    if not next_page.is_disabled():
+        raise RuntimeError("Thai landscape capture did not reach the last page")
+    return pages
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--origin", help="live origin to measure and record bytes from")
@@ -318,18 +338,7 @@ def main() -> int:
                         print("FAIL  could not open the Results pane for the Thai landscape pages", flush=True)
                         browser.close()
                         return 1
-                    for index in range(THAI_PAGES):
-                        row = measure(page)
-                        row["lang"] = language
-                        row["page"] = index + 1
-                        pages.append(row)
-                        if args.screenshots:
-                            page.screenshot(path=str(out / f"results-th-landscape-page-{index + 1}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
-                        nxt = page.query_selector(".evidence-pane .page-turner button:last-of-type")
-                        if nxt is None or nxt.is_disabled():
-                            break
-                        nxt.click()
-                        page.wait_for_timeout(700)
+                    pages = measure_thai_landscape_pages(page, out if args.screenshots else None)
                     print(f"ok    thai landscape pages={len(pages)}", flush=True)
             browser.close()
     except Exception as error:

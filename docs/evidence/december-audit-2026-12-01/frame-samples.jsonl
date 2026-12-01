@@ -1,0 +1,4 @@
+{"build": "phase2", "mode": "escape", "people": 5000, "rate": 30, "readyMs": 5546, "runs": [{"p95Ms": 9.2, "frames": 385, "longFrames": 0, "wallSeconds": 3.201, "exerciseSeconds": 95.745}]}
+{"build": "current", "mode": "escape", "people": 5000, "rate": 30, "readyMs": 27164, "runs": [{"p95Ms": 9.2, "frames": 385, "longFrames": 0, "wallSeconds": 3.204, "exerciseSeconds": 95.751}]}
+{"build": "current", "mode": "escape", "people": 1500, "rate": 1, "readyMs": 32193, "runs": [{"p95Ms": 9.1, "frames": 386, "longFrames": 0, "wallSeconds": 3.206, "exerciseSeconds": 3.175}]}
+{"build": "phase2", "mode": "escape", "people": 1500, "rate": 1, "readyMs": 3113, "runs": [{"p95Ms": 9.1, "frames": 385, "longFrames": 0, "wallSeconds": 3.201, "exerciseSeconds": 3.208}]}

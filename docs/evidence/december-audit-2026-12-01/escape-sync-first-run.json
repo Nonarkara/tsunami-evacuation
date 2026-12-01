@@ -1,0 +1,86 @@
+{
+  "origin": "https://tsunami.nonarkara.org",
+  "capturedAt": "2026-12-01T09:35:27+00:00",
+  "render": "headed-gpu",
+  "checks": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "state": "ready",
+      "checks": {
+        "readoutHiddenBeforeStart": true,
+        "clocksAdvanceTogether": true,
+        "readoutDecreases": true,
+        "pauseFreezesClocks": true,
+        "seekFollowsAndReadoutExact": true,
+        "readoutClampsAtEndpoint": true,
+        "arrivalShowsUnapprovedEndpoint": true
+      },
+      "failures": [],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "state": "loading",
+      "checks": {
+        "readoutHiddenBeforeStart": true,
+        "clocksAdvanceTogether": false,
+        "readoutDecreases": false,
+        "pauseFreezesClocks": false,
+        "seekFollowsAndReadoutExact": false,
+        "readoutClampsAtEndpoint": false,
+        "arrivalShowsUnapprovedEndpoint": false
+      },
+      "failures": [
+        "terrain never reached ready"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "loading",
+      "checks": {
+        "readoutHiddenBeforeStart": true,
+        "clocksAdvanceTogether": false,
+        "readoutDecreases": false,
+        "pauseFreezesClocks": false,
+        "seekFollowsAndReadoutExact": false,
+        "readoutClampsAtEndpoint": false,
+        "arrivalShowsUnapprovedEndpoint": false
+      },
+      "failures": [
+        "terrain never reached ready",
+        "3 console/page error(s)"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED",
+        "Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED",
+        "Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED"
+      ]
+    }
+  ],
+  "bytes": [
+    {
+      "path": "/",
+      "sha256": "fc9249f162e03ef3da193b9c00d4ee516622fff6293d708b55717d69d90ba0e0"
+    },
+    {
+      "path": "/assets/index-CRBvXYig.css",
+      "bytes": 144365,
+      "sha256": "6cbaed989e58b633541ccf54da5af1199a220ab2f41178a949b1b4f5dc623a3e"
+    },
+    {
+      "path": "/assets/index-CpAPh9NJ.js",
+      "bytes": 366900,
+      "sha256": "b4a3998c7976940b829c814072168ed972ed6accec46f3431ea82d46612a0c4f"
+    }
+  ]
+}

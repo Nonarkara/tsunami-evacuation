@@ -1,0 +1,824 @@
+[
+  {
+    "lang": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "prepare",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "← Previous / ก่อน\n1 / 2\nNext / ถัดไป →",
+    "firstHeading": "แผนอพยพของฉัน"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "drill",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\nSections / หัวข้อ\n1 / บันทึกจำนวนที่สังเกตจริง\nบันทึกที่เก็บไว้ (0)\nเดินตามแผน แล้วทบทวน\nหากเป็นคำเตือนจริง\n1 / 2\n→",
+    "firstHeading": "ทบทวนการซ้อมอพยพ"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "research",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\nSections / หัวข้อ\n01 / ผลลัพธ์ของฉากทัศน์ที่รายงาน\nสิ่งที่การเปรียบเทียบในงานวิจัยสนับสนุน\nอ่านนิยามมาตรการและการจัดหมวดผลลัพธ์\n02 / แบบจำลองสองชุด วัตถุประสงค์ต่างกัน\nแบบจำลอง Unity ABMS ในบทความ [R1]\nแบบฝึกคิวบนโครงข่ายในเบราว์เซอร์\nSoonami ต่อยอดและยกระดับงานวิจัยอย่างไร\nความไม่แน่นอน การรันซ้ำ และการตีความ\n03 / บัญชีหลักฐานและข้อมูล\nเซนเซอร์และภาพ · ยังไม่เชื่อมต่อ\n04 / แผนตรวจสอบ · ข้อเสนอที่ยังไม่เสร็จสิ้น\nทำซ้ำแบบจำลองต้นฉบับ\nทดสอบภัยกับเหตุการณ์ในอดีต\nสำรวจเส้นทางและอาคารที่เสนอ\nทดสอบพฤติกรรมและภาษาในพื้นที่\nทดสอบภาวะวิกฤตและเผยแพร่กรณีที่ล้มเหลว\n05 / ทำซ้ำ ตรวจสอบ และอ้างอิง\nบันทึกการทำซ้ำและคำถามสำหรับผู้วิจัย\nคำศัพท์ไทย / อังกฤษ\n1 / 9\n→",
+    "firstHeading": "หลักฐาน วิธีวิจัย และข้อจำกัด"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "ddpm",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\nSections / หัวข้อ\nปภ. · ผลตรวจ CSV ทั้งไฟล์\nข้อมูลที่พบในไฟล์ทั้งหมด\nวิธีอ่านข้อมูล\nแหล่งข้อมูลและหลักฐานการตรวจ\nพื้นที่ครอบคลุม · จำนวนระเบียน\n1 / 3\n→",
+    "firstHeading": "ปภ. · ผลตรวจ CSV ทั้งไฟล์"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "results",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "← Previous / ก่อน\n1 / 2\nNext / ถัดไป →",
+    "firstHeading": "แบบจำลองเขาหลักที่รายงาน"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "explore",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": [
+      8,
+      42,
+      374,
+      506
+    ],
+    "state": "loading",
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\n1 / 9\n→",
+    "firstHeading": null
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "prepare",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "แผนอพยพของฉัน"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "drill",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "ทบทวนการซ้อมอพยพ"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "research",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": "← Previous / ก่อน\nSections / หัวข้อ\n01 / ผลลัพธ์ของฉากทัศน์ที่รายงาน\nสิ่งที่การเปรียบเทียบในงานวิจัยสนับสนุน\nอ่านนิยามมาตรการและการจัดหมวดผลลัพธ์\n02 / แบบจำลองสองชุด วัตถุประสงค์ต่างกัน\nแบบจำลอง Unity ABMS ในบทความ [R1]\nแบบฝึกคิวบนโครงข่ายในเบราว์เซอร์\nSoonami ต่อยอดและยกระดับงานวิจัยอย่างไร\nความไม่แน่นอน การรันซ้ำ และการตีความ\n03 / บัญชีหลักฐานและข้อมูล\nเซนเซอร์และภาพ · ยังไม่เชื่อมต่อ\n04 / แผนตรวจสอบ · ข้อเสนอที่ยังไม่เสร็จสิ้น\nทำซ้ำแบบจำลองต้นฉบับ\nทดสอบภัยกับเหตุการณ์ในอดีต\nสำรวจเส้นทางและอาคารที่เสนอ\nทดสอบพฤติกรรมและภาษาในพื้นที่\nทดสอบภาวะวิกฤตและเผยแพร่กรณีที่ล้มเหลว\n05 / ทำซ้ำ ตรวจสอบ และอ้างอิง\nบันทึกการทำซ้ำและคำถามสำหรับผู้วิจัย\nคำศัพท์ไทย / อังกฤษ\n1 / 5\nNext / ถัดไป →",
+    "firstHeading": "หลักฐาน วิธีวิจัย และข้อจำกัด"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "ddpm",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "ปภ. · ผลตรวจ CSV ทั้งไฟล์"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "results",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "แบบจำลองเขาหลักที่รายงาน"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "explore",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": [
+      12,
+      44,
+      720,
+      654
+    ],
+    "state": "loading",
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": "←\n1 / 2\n→",
+    "firstHeading": null
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "prepare",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "แผนอพยพของฉัน"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "drill",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "ทบทวนการซ้อมอพยพ"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "research",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": "← Previous / ก่อน\nSections / หัวข้อ\n01 / ผลลัพธ์ของฉากทัศน์ที่รายงาน\nสิ่งที่การเปรียบเทียบในงานวิจัยสนับสนุน\nอ่านนิยามมาตรการและการจัดหมวดผลลัพธ์\n02 / แบบจำลองสองชุด วัตถุประสงค์ต่างกัน\nแบบจำลอง Unity ABMS ในบทความ [R1]\nแบบฝึกคิวบนโครงข่ายในเบราว์เซอร์\nSoonami ต่อยอดและยกระดับงานวิจัยอย่างไร\nความไม่แน่นอน การรันซ้ำ และการตีความ\n03 / บัญชีหลักฐานและข้อมูล\nเซนเซอร์และภาพ · ยังไม่เชื่อมต่อ\n04 / แผนตรวจสอบ · ข้อเสนอที่ยังไม่เสร็จสิ้น\nทำซ้ำแบบจำลองต้นฉบับ\nทดสอบภัยกับเหตุการณ์ในอดีต\nสำรวจเส้นทางและอาคารที่เสนอ\nทดสอบพฤติกรรมและภาษาในพื้นที่\nทดสอบภาวะวิกฤตและเผยแพร่กรณีที่ล้มเหลว\n05 / ทำซ้ำ ตรวจสอบ และอ้างอิง\nบันทึกการทำซ้ำและคำถามสำหรับผู้วิจัย\nคำศัพท์ไทย / อังกฤษ\n1 / 4\nNext / ถัดไป →",
+    "firstHeading": "หลักฐาน วิธีวิจัย และข้อจำกัด"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "ddpm",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "ปภ. · ผลตรวจ CSV ทั้งไฟล์"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "results",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "แบบจำลองเขาหลักที่รายงาน"
+  },
+  {
+    "lang": "th",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "explore",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": [
+      12,
+      44,
+      1000,
+      786
+    ],
+    "state": "loading",
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": "←\n1 / 2\n→",
+    "firstHeading": null
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "prepare",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "← Previous / ก่อน\n1 / 2\nNext / ถัดไป →",
+    "firstHeading": "My evacuation plan"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "drill",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\nSections / หัวข้อ\n1 / Record observed counts\nSaved records (0)\nWalk the plan, then review it\nIf warnings are real\n1 / 2\n→",
+    "firstHeading": "Review an evacuation drill"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "research",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\nSections / หัวข้อ\n01 / Reported scenario results\nWhat the reported comparisons support\nRead package definitions and outcome accounting\n02 / Two models, different purposes\nPublished Unity ABMS [R1]\nBrowser point-queue rehearsal\nHow Soonami builds on the research\nUncertainty, repeatability and interpretation\n03 / Evidence & data ledger\nSensors & imagery · not connected\n04 / Validation agenda · proposed, not completed\nReproduce the source model\nHindcast the physical hazard\nSurvey routes and candidate refuges\nTest behavior and language in the field\nStress-test and publish the failures\n05 / Reproduce, inspect & cite\nReplication record and author questions\nThai / English terminology\n1 / 9\n→",
+    "firstHeading": "Evidence, methods & limits"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "ddpm",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\nSections / หัวข้อ\nDDPM · full CSV inspection\nWhat the full file contains\nHow to interpret it\nSource and inspection receipt\nProvince coverage · record counts\n1 / 3\n→",
+    "firstHeading": "DDPM · full CSV inspection"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "results",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "← Previous / ก่อน\n1 / 2\nNext / ถัดไป →",
+    "firstHeading": "Published Khao Lak model"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      390,
+      844
+    ],
+    "surface": "explore",
+    "header": [
+      0,
+      0,
+      390,
+      36
+    ],
+    "map": [
+      8,
+      42,
+      374,
+      506
+    ],
+    "state": "loading",
+    "scroll": [
+      390,
+      844
+    ],
+    "pager": "←\n1 / 9\n→",
+    "firstHeading": null
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "prepare",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "My evacuation plan"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "drill",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "Review an evacuation drill"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "research",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": "← Previous / ก่อน\nSections / หัวข้อ\n01 / Reported scenario results\nWhat the reported comparisons support\nRead package definitions and outcome accounting\n02 / Two models, different purposes\nPublished Unity ABMS [R1]\nBrowser point-queue rehearsal\nHow Soonami builds on the research\nUncertainty, repeatability and interpretation\n03 / Evidence & data ledger\nSensors & imagery · not connected\n04 / Validation agenda · proposed, not completed\nReproduce the source model\nHindcast the physical hazard\nSurvey routes and candidate refuges\nTest behavior and language in the field\nStress-test and publish the failures\n05 / Reproduce, inspect & cite\nReplication record and author questions\nThai / English terminology\n1 / 5\nNext / ถัดไป →",
+    "firstHeading": "Evidence, methods & limits"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "ddpm",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "DDPM · full CSV inspection"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "results",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": null,
+    "firstHeading": "Published Khao Lak model"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1024,
+      768
+    ],
+    "surface": "explore",
+    "header": [
+      0,
+      0,
+      1024,
+      36
+    ],
+    "map": [
+      12,
+      44,
+      720,
+      654
+    ],
+    "state": "loading",
+    "scroll": [
+      1024,
+      768
+    ],
+    "pager": "←\n1 / 2\n→",
+    "firstHeading": null
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "prepare",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "My evacuation plan"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "drill",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "Review an evacuation drill"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "research",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": "← Previous / ก่อน\nSections / หัวข้อ\n01 / Reported scenario results\nWhat the reported comparisons support\nRead package definitions and outcome accounting\n02 / Two models, different purposes\nPublished Unity ABMS [R1]\nBrowser point-queue rehearsal\nHow Soonami builds on the research\nUncertainty, repeatability and interpretation\n03 / Evidence & data ledger\nSensors & imagery · not connected\n04 / Validation agenda · proposed, not completed\nReproduce the source model\nHindcast the physical hazard\nSurvey routes and candidate refuges\nTest behavior and language in the field\nStress-test and publish the failures\n05 / Reproduce, inspect & cite\nReplication record and author questions\nThai / English terminology\n1 / 4\nNext / ถัดไป →",
+    "firstHeading": "Evidence, methods & limits"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "ddpm",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "DDPM · full CSV inspection"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "results",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": null,
+    "state": null,
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": null,
+    "firstHeading": "Published Khao Lak model"
+  },
+  {
+    "lang": "en",
+    "viewport": [
+      1440,
+      900
+    ],
+    "surface": "explore",
+    "header": [
+      0,
+      0,
+      1440,
+      36
+    ],
+    "map": [
+      12,
+      44,
+      1000,
+      786
+    ],
+    "state": "loading",
+    "scroll": [
+      1440,
+      900
+    ],
+    "pager": "←\n1 / 2\n→",
+    "firstHeading": null
+  }
+]

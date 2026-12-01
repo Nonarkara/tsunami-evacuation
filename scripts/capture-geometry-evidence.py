@@ -717,6 +717,7 @@ def main() -> int:
         write_json(ORCH / "expanded.json", expanded)
     if ONLY in (None, "resume"):
         write_json(RESUME / "geometry.json", resume_geometry)
+    if ONLY in (None, "resume-tasks"):
         write_json(RESUME / "task-visibility.json", task_visibility)
     if ONLY in (None, "resume-expanded"):
         write_json(RESUME / "expanded.json", resume_expanded)
