@@ -9,6 +9,11 @@ import type { GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import terrainWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 maplibregl.setWorkerUrl(terrainWorker);
+// MapLibre shares 16 image slots across all sources. A slow imagery server held all 16,
+// so the elevation tiles were not even requested and terrain startup stalled for 20-30 s.
+// With more slots the browser's own per-host queue applies, so slow imagery no longer
+// blocks the elevation host.
+maplibregl.setMaxParallelImageRequests(32);
 import { ReplayWaterLayer } from './ReplayWaterLayer';
 import { runPlaybackFrames } from './playback';
 import { useTerrainWater } from './useTerrainWater';
@@ -251,7 +256,10 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       else if (sourceErrors >= 4) setFailure('tiles');
     });
     m.on('sourcedata', e => { if (e.sourceId === 'dem' && e.isSourceLoaded) setTerrainLoaded(true); });
-    m.on('load', () => {
+    // 'style.load', not 'load': 'load' waits for every imagery tile, so one slow photo
+    // server held the controls back for 20+ s. Overlays need the style only; the walking
+    // view still waits for ground height (eyeViewReady), and tile errors still surface.
+    m.once('style.load', () => {
       didLoad = true; window.clearTimeout(loadTimeout); setFailure(null);
       for (const id of ['routes', 'people', 'water', 'ends', 'pinch', 'arrows', 'buildings','ddpm-villages','roof-ridges','choke-points']) m.addSource(id, { type: 'geojson', data: empty });
       // Relief shading from the same DEM tiles: without it the cel ground is a blank sheet,
