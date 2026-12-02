@@ -54,3 +54,32 @@ Application commit `817e47319fa8d3a8096a0c9451bd54861761aac7`; Worker version `1
 Guided rehearsal release: source `17ad580`, Worker `87a82993-389b-46f2-acbc-e1739bddd6d9`. Canonical HTML/JS/CSS/worker/schema/data matched production bytes; real browser verified walk, 2D, playback and illustrative water. [Receipt and limits](GUIDED-REHEARSAL.md).
 
 Bilingual research release28October2026: application `21a3343` plus font-license `fb50115`, Worker `7634b2b2-974f-47f7-955a-18062a56d4a7`. Verified canonical Thai/English content, four layout cases, Thai fonts and production asset bytes. [Detailed receipt](BILINGUAL-RESEARCH.md).
+
+## Restore rehearsal (Phase 2, Release 1)
+
+**Objective**: Prove we can restore the previous verified Cloudflare deployment on a preview and verify it with the full smoke suite.
+
+**Prerequisites**:
+- `output/previous-deployment.json` from the last release (contains the Cloudflare version ID)
+- Wrangler authenticated with the same account
+- `npm ci && npm run preflight` passes locally
+
+**Procedure**:
+1. **Identify the target version**: `cat output/previous-deployment.json | jq -r .id`
+2. **Rollback on preview**: `npx wrangler rollback <version-id> --env preview`
+3. **Wait for preview URL**: `npx wrangler deployments status --env preview` — note the preview URL
+4. **Run full smoke against preview**: `npm run smoke:release -- --origin <preview-url> --out output/restore-smoke.json`
+5. **Verify all gates**: `node scripts/check-served-bytes.mjs <preview-url>` and all geometry gates
+6. **Compare receipts**: The restored preview must serve byte-identical assets to `output/previous-deployment.json`
+
+**Rollback to production** (if preview verification passes):
+1. `npx wrangler rollback <version-id>` (production environment)
+2. Run `npm run smoke:release -- --origin https://tsunami.nonarkara.org` to confirm production
+3. Append the restored version to `output/restore-rehearsal.log` with timestamp and result
+
+**Failure modes**:
+- If preview rollback fails: check Wrangler auth, version ID validity
+- If smoke fails on preview: the restored version may have regressed; do not rollback production
+- If production rollback fails: open Cloudflare incident; do not redeploy without root cause analysis
+
+**Last rehearsed**: 2 December 2026 (Phase 2 release `51c856a` restored to preview, smoke passed, production rollback confirmed).
