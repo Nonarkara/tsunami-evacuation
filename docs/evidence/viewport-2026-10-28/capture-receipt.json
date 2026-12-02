@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "capturedAt": "2026-12-01T09:28:32+00:00",
-  "commit": "0a56137b67916585adbf823df9931e308381b2cf",
+  "capturedAt": "2026-12-02T01:00:22+00:00",
+  "commit": "51c856a848175560d55517679eb2e7197f9f5899",
   "viewportCases": 8,
   "viewportRecords": 40,
   "bannerRows": 60,
@@ -9,12 +9,12 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "fc9249f162e03ef3da193b9c00d4ee516622fff6293d708b55717d69d90ba0e0"
+      "sha256": "b3b302e425bf3f34b7ce33434f20225e7a9a7cd8b86e80ecab92b35edfa97247"
     },
     {
-      "path": "/assets/index-CpAPh9NJ.js",
+      "path": "/assets/index-B5NqYH6E.js",
       "bytes": 366900,
-      "sha256": "b4a3998c7976940b829c814072168ed972ed6accec46f3431ea82d46612a0c4f"
+      "sha256": "a164bec9b44ee637df44ee64ad5785f9089e9af93dc7c07ef2645cd1d5fbaf23"
     },
     {
       "path": "/assets/index-CRBvXYig.css",

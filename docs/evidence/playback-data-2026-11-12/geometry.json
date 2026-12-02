@@ -64,14 +64,7 @@
       "right": 338.65625,
       "bottom": 89.1875
     },
-    "map": {
-      "x": 0,
-      "y": 0,
-      "w": 0,
-      "h": 0,
-      "right": 0,
-      "bottom": 0
-    },
+    "map": null,
     "dialog": null,
     "files": null,
     "pages": "1",
@@ -157,14 +150,7 @@
       "right": 338.65625,
       "bottom": 73.796875
     },
-    "map": {
-      "x": 0,
-      "y": 0,
-      "w": 0,
-      "h": 0,
-      "right": 0,
-      "bottom": 0
-    },
+    "map": null,
     "dialog": null,
     "files": null,
     "pages": "1",
