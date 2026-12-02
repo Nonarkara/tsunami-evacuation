@@ -243,20 +243,22 @@ def open_results(page, base: str, language: str) -> bool:
     return page.is_visible(".evidence-pane .outcome-summary")
 
 
-def measure(page) -> dict:
+def measure(page, language: str, width: int, height: int) -> dict:
     row = page.evaluate(MEASURE)
     row["expected"] = row["viewport"]
+    row["viewport"] = [width, height]
+    row["lang"] = language
     return row
 
 
-def measure_thai_landscape_pages(page, screenshots=None):
-    first = measure(page)
+def measure_thai_landscape_pages(page, language: str, width: int, height: int, screenshots=None):
+    first = measure(page, language, width, height)
     total = int(first["pages"])
     pages = []
     pager = page.locator(".evidence-pane .page-turner")
     next_page = pager.locator("button:last-of-type")
     for number in range(1, total + 1):
-        row = first if number == 1 else measure(page)
+        row = first if number == 1 else measure(page, language, width, height)
         if pager.locator("[aria-live=polite]").inner_text() != f"{number} / {total}":
             raise RuntimeError(f"Thai landscape pager did not reach page {number} of {total}")
         pages.append({**row, "lang": "th", "page": number})
@@ -304,9 +306,8 @@ def main() -> int:
                         print(f"FAIL  could not open the Results pane at {width}x{height} ({language})", flush=True)
                         browser.close()
                         return 1
-                    row = measure(page)
+                    row = measure(page, language, width, height)
                     row["case"] = "results-en" if language == "en" else "results-th"
-                    row["lang"] = language
                     geometry.append(row)
                     if args.screenshots:
                         page.screenshot(path=str(out / f"results-{language}-{width}x{height}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
@@ -321,9 +322,8 @@ def main() -> int:
                     page.click(".evidence-pane .technical-data-trigger")
                     page.wait_for_selector("dialog[open]", timeout=15000)
                     page.wait_for_timeout(700)
-                    row = measure(page)
+                    row = measure(page, language, width, height)
                     row["case"] = "data-en" if language == "en" else "data-th"
-                    row["lang"] = language
                     dialogs.append(row)
                     if args.screenshots:
                         page.screenshot(path=str(out / f"data-{language}-{width}x{height}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
@@ -338,7 +338,7 @@ def main() -> int:
                         print("FAIL  could not open the Results pane for the Thai landscape pages", flush=True)
                         browser.close()
                         return 1
-                    pages = measure_thai_landscape_pages(page, out if args.screenshots else None)
+                    pages = measure_thai_landscape_pages(page, language, width, height, out if args.screenshots else None)
                     print(f"ok    thai landscape pages={len(pages)}", flush=True)
             browser.close()
     except Exception as error:

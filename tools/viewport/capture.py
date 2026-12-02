@@ -228,7 +228,7 @@ def git_commit() -> str:
         return "unknown"
 
 
-def write_receipt(origin: str) -> dict:
+def write_receipt(origin: str, viewport_sizes: list[tuple[int, int]] | None = None) -> dict:
     """Write the byte receipt that ties the measurements to one release."""
     cases = sorted(VIEWPORT_DIR.glob("case-*.json"))
     records = sum(len(json.loads(case.read_text(encoding="utf-8"))) for case in cases)
@@ -245,6 +245,7 @@ def write_receipt(origin: str) -> dict:
         "viewportRecords": records,
         "bannerRows": rows,
         "bytes": bytes_records,
+        "viewportSizes": viewport_sizes or [],
     }
     (VIEWPORT_DIR / "capture-receipt.json").write_text(
         json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
@@ -427,12 +428,18 @@ def main() -> int:
                 surface["terrainState"] = surface["terrainState"] or state or None
                 record = page.evaluate(measure_script())
                 record["route"] = route
+                record["width"] = width
+                record["height"] = height
+                record["viewport"] = [width, height]
                 record.update(surface)
 
                 banner = page.evaluate(BANNER_MEASURE)
                 banner["surface"] = surface["surface"]
                 banner["navCurrent"] = surface["navCurrent"]
                 banner["terrainState"] = surface["terrainState"]
+                banner["width"] = width
+                banner["height"] = height
+                banner["viewport"] = [width, height]
                 if route == "model":
                     flat = page.evaluate(FLAT_BAND_MEASURE)
                     banner["flatMapTop"] = flat.get("mapTop")
@@ -460,7 +467,7 @@ def main() -> int:
     if only:
         return 0
     try:
-        receipt = write_receipt(origin)
+        receipt = write_receipt(origin, sizes if not only else None)
     except Exception as exc:
         print(f"byte receipt failed: {exc}", flush=True)
         return 1
