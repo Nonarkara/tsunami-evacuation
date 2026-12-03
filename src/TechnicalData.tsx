@@ -27,6 +27,7 @@ export function ResearchDownloads({ language }: { language: ResearchLanguage }) 
 
 export function TechnicalFiles({ language }: { language: ResearchLanguage }) {
   const thai = language === 'th';
+  const base = typeof location !== 'undefined' ? location.origin : '';
   return <div className="technical-files">
     <section id="tech-reported-results">
       <h3>{thai ? 'ผลจากบทความเขาหลัก' : 'Reported Khao Lak results'}</h3>
@@ -59,6 +60,15 @@ export function TechnicalFiles({ language }: { language: ResearchLanguage }) {
       <h3>{thai ? 'แหล่งข้อมูล' : 'Sources & provenance'}</h3>
       <p className="field-note">{thai ? 'OSM network · Mapzen DEM · Esri imagery · DDPM village inventory' : 'OSM network · Mapzen DEM · Esri imagery · DDPM village inventory'}</p>
     </section>
+    <nav className="technical-nav" aria-label={thai ? 'นำทางส่วนข้อมูล' : 'Technical sections'}>
+      <a href={`${base}/#research-results`}>{thai ? 'ผลการศึกษา' : 'Research results'}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`${base}/#research-methods`}>{thai ? 'วิธีวิจัย' : 'Methods'}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`${base}/#research-validation`}>{thai ? 'แผนตรวจสอบ' : 'Validation agenda'}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`${base}/#research-reproduce`}>{thai ? 'ทำซ้ำและอ้างอิง' : 'Reproduce & cite'}</a>
+    </nav>
   </div>;
 }
 

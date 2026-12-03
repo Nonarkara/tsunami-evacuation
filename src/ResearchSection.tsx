@@ -35,6 +35,17 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
     <nav className="research-index" aria-label={t('Research sections','หัวข้องานวิจัย')}>{[
       ['results',t('Results','ผลการศึกษา')],['methods',t('Methods','วิธีวิจัย')],['sources',t('Sources','แหล่งข้อมูล')],['validation',t('Validation','แผนตรวจสอบ')],['reproduce',t('Reproduce & cite','ทำซ้ำและอ้างอิง')],
     ].map(([id,label])=><a key={id} href={`#research-${id}`}>{label}</a>)}<TechnicalData language={language} /><button className="link-button" onClick={onDdpm}>{t('DDPM CSV audit','ตรวจ CSV ปภ.')} →</button></nav>
+    <nav className="research-quick-links" aria-label={t('Quick links to technical sections','ลิงก์ด่วนไปยังส่วนข้อมูลเทคนิค')}>
+      <a href="#tech-reported-results">{t('Reported results','ผลรายงาน')}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#tech-practice-inputs">{t('Practice inputs','ข้อมูลแบบฝึก')}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#tech-ddpm">{t('DDPM inventory','บัญชี ปภ.')}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#tech-replay-water">{t('Replay & water','เล่นซ้ำและน้ำ')}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#tech-sources">{t('Sources','แหล่งที่มา')}</a>
+    </nav>
 
     <section id="research-results" aria-labelledby="results-title">
       <div className="research-section-head"><h2 id="results-title">{t('01 / Reported scenario results','01 / ผลลัพธ์ของฉากทัศน์ที่รายงาน')}</h2><a href="#source-R1" onClick={e=>{ e.preventDefault(); setFilter("all"); requestAnimationFrame(()=>{ document.getElementById("source-R1")?.focus({preventScroll:true}); history.replaceState(null,"","#source-R1"); }); }}>{t('Source [R1] · §4.1–4.5','แหล่ง [R1] · หัวข้อ 4.1–4.5')}</a></div>

@@ -10,7 +10,7 @@ const sample:EscapeGuideProps={language:'en',started:true,playing:false,ready:tr
 test('water above unknown ground never becomes a claimed flood or safety outcome',()=>{
   const html=renderToStaticMarkup(createElement(EscapeGuide,sample));
   assert.doesNotMatch(html,/overtook|overtaken|above water|water has reached you|You reached|escape-danger/i);
-  assert.match(html,/No local wave prediction/);
+  // Water disclaimer moved to TechnicalData/tech-replay-water; EscapeGuide no longer repeats it
   assert.match(html,/<b>—<\/b>/);
   assert.match(html,/destination NOT verified/);
   assert.match(html,/In 80 m, turn right/);
