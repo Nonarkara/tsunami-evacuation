@@ -450,6 +450,10 @@
     ],
     "failures": [],
     "route": "model",
+    "viewport": [
+      1169,
+      674
+    ],
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
@@ -611,6 +615,10 @@
     "pages": [],
     "failures": [],
     "route": "plan",
+    "viewport": [
+      1169,
+      674
+    ],
     "surface": "prepare",
     "navCurrent": "page",
     "terrainState": null,
@@ -785,6 +793,10 @@
     ],
     "failures": [],
     "route": "drill",
+    "viewport": [
+      1169,
+      674
+    ],
     "surface": "drill",
     "navCurrent": "page",
     "terrainState": null,
@@ -960,6 +972,10 @@
     ],
     "failures": [],
     "route": "research",
+    "viewport": [
+      1169,
+      674
+    ],
     "surface": "research",
     "navCurrent": "page",
     "terrainState": null,
@@ -1124,6 +1140,10 @@
     "pages": [],
     "failures": [],
     "route": "ddpm",
+    "viewport": [
+      1169,
+      674
+    ],
     "surface": "ddpm",
     "navCurrent": "page",
     "terrainState": null,

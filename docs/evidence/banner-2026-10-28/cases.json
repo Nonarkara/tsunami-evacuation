@@ -222,6 +222,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      320,
+      700
+    ],
     "flatMapTop": 42,
     "flatBands": []
   },
@@ -385,7 +389,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      320,
+      700
+    ]
   },
   {
     "page": "drill",
@@ -547,7 +555,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      320,
+      700
+    ]
   },
   {
     "page": "research",
@@ -709,7 +721,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      320,
+      700
+    ]
   },
   {
     "page": "ddpm",
@@ -871,7 +887,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      320,
+      700
+    ]
   },
   {
     "page": "explore",
@@ -1096,6 +1116,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      390,
+      600
+    ],
     "flatMapTop": 42,
     "flatBands": []
   },
@@ -1259,7 +1283,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      600
+    ]
   },
   {
     "page": "drill",
@@ -1421,7 +1449,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      600
+    ]
   },
   {
     "page": "research",
@@ -1583,7 +1615,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      600
+    ]
   },
   {
     "page": "ddpm",
@@ -1745,7 +1781,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      600
+    ]
   },
   {
     "page": "explore",
@@ -1970,6 +2010,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      390,
+      844
+    ],
     "flatMapTop": 42,
     "flatBands": []
   },
@@ -2133,7 +2177,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      844
+    ]
   },
   {
     "page": "drill",
@@ -2295,7 +2343,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      844
+    ]
   },
   {
     "page": "research",
@@ -2457,7 +2509,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      844
+    ]
   },
   {
     "page": "ddpm",
@@ -2619,7 +2675,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      390,
+      844
+    ]
   },
   {
     "page": "explore",
@@ -2844,6 +2904,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      667,
+      375
+    ],
     "flatMapTop": 42,
     "flatBands": []
   },
@@ -3007,7 +3071,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      667,
+      375
+    ]
   },
   {
     "page": "drill",
@@ -3169,7 +3237,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      667,
+      375
+    ]
   },
   {
     "page": "research",
@@ -3331,7 +3403,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      667,
+      375
+    ]
   },
   {
     "page": "ddpm",
@@ -3493,7 +3569,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      667,
+      375
+    ]
   },
   {
     "page": "explore",
@@ -3746,6 +3826,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      760,
+      768
+    ],
     "flatMapTop": 42,
     "flatBands": []
   },
@@ -3909,7 +3993,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      760,
+      768
+    ]
   },
   {
     "page": "drill",
@@ -4071,7 +4159,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      760,
+      768
+    ]
   },
   {
     "page": "research",
@@ -4233,7 +4325,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      760,
+      768
+    ]
   },
   {
     "page": "ddpm",
@@ -4395,7 +4491,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      760,
+      768
+    ]
   },
   {
     "page": "explore",
@@ -4662,6 +4762,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      761,
+      768
+    ],
     "flatMapTop": 44,
     "flatBands": []
   },
@@ -4826,7 +4930,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      761,
+      768
+    ]
   },
   {
     "page": "drill",
@@ -4989,7 +5097,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      761,
+      768
+    ]
   },
   {
     "page": "research",
@@ -5165,7 +5277,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      761,
+      768
+    ]
   },
   {
     "page": "ddpm",
@@ -5341,7 +5457,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      761,
+      768
+    ]
   },
   {
     "page": "explore",
@@ -5608,6 +5728,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      1024,
+      768
+    ],
     "flatMapTop": 44,
     "flatBands": []
   },
@@ -5772,7 +5896,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1024,
+      768
+    ]
   },
   {
     "page": "drill",
@@ -5935,7 +6063,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1024,
+      768
+    ]
   },
   {
     "page": "research",
@@ -6111,7 +6243,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1024,
+      768
+    ]
   },
   {
     "page": "ddpm",
@@ -6274,7 +6410,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1024,
+      768
+    ]
   },
   {
     "page": "explore",
@@ -6541,6 +6681,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      1099,
+      768
+    ],
     "flatMapTop": 44,
     "flatBands": []
   },
@@ -6705,7 +6849,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1099,
+      768
+    ]
   },
   {
     "page": "drill",
@@ -6868,7 +7016,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1099,
+      768
+    ]
   },
   {
     "page": "research",
@@ -7044,7 +7196,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1099,
+      768
+    ]
   },
   {
     "page": "ddpm",
@@ -7207,7 +7363,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1099,
+      768
+    ]
   },
   {
     "page": "explore",
@@ -7642,6 +7802,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      1100,
+      768
+    ],
     "flatMapTop": 44,
     "flatBands": []
   },
@@ -7806,7 +7970,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1100,
+      768
+    ]
   },
   {
     "page": "drill",
@@ -7969,7 +8137,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1100,
+      768
+    ]
   },
   {
     "page": "research",
@@ -8145,7 +8317,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1100,
+      768
+    ]
   },
   {
     "page": "ddpm",
@@ -8308,7 +8484,11 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1100,
+      768
+    ]
   },
   {
     "page": "explore",
@@ -8743,6 +8923,10 @@
     "surface": "explore",
     "navCurrent": "page",
     "terrainState": "ready",
+    "viewport": [
+      1169,
+      674
+    ],
     "flatMapTop": 44,
     "flatBands": []
   },
@@ -8907,7 +9091,11 @@
     ],
     "surface": "prepare",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1169,
+      674
+    ]
   },
   {
     "page": "drill",
@@ -9083,7 +9271,11 @@
     ],
     "surface": "drill",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1169,
+      674
+    ]
   },
   {
     "page": "research",
@@ -9259,7 +9451,11 @@
     ],
     "surface": "research",
     "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1169,
+      674
+    ]
   },
   {
     "page": "ddpm",
@@ -9422,2208 +9618,10 @@
     ],
     "surface": "ddpm",
     "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "explore",
-    "width": 1280,
-    "height": 720,
-    "doc": [
-      1280,
-      720
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 36,
-      "top": 0,
-      "right": 1280,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1280,
-      "height": 656,
-      "top": 36,
-      "right": 1280,
-      "bottom": 692,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 211.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 238.296875,
-          "bottom": 32,
-          "left": 211.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 239.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 266.296875,
-          "bottom": 32,
-          "left": 239.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 267.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 294.296875,
-          "bottom": 32,
-          "left": 267.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 295.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 322.296875,
-          "bottom": 32,
-          "left": 295.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 323.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 350.296875,
-          "bottom": 32,
-          "left": 323.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 351.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 378.296875,
-          "bottom": 32,
-          "left": 351.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Model view / มุมมอง",
-        "rect": {
-          "x": 382.296875,
-          "y": 3,
-          "width": 80.828125,
-          "height": 28,
-          "top": 3,
-          "right": 463.125,
-          "bottom": 31,
-          "left": 382.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Select coastal area",
-        "rect": {
-          "x": 469.125,
-          "y": 3,
-          "width": 131.5,
-          "height": 28,
-          "top": 3,
-          "right": 600.625,
-          "bottom": 31,
-          "left": 469.125
-        },
-        "clear": true
-      },
-      {
-        "name": "Rehearsal",
-        "rect": {
-          "x": 606.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 632.625,
-          "bottom": 31,
-          "left": 606.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Water level",
-        "rect": {
-          "x": 633.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 659.625,
-          "bottom": 31,
-          "left": 633.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Escape / ฝึกอพยพ",
-        "rect": {
-          "x": 660.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 686.625,
-          "bottom": 31,
-          "left": 660.625
-        },
-        "clear": true
-      },
-      {
-        "name": "3D terrain",
-        "rect": {
-          "x": 697.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 723.625,
-          "bottom": 31,
-          "left": 697.625
-        },
-        "clear": true
-      },
-      {
-        "name": "2D map",
-        "rect": {
-          "x": 724.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 750.625,
-          "bottom": 31,
-          "left": 724.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Fly-by",
-        "rect": {
-          "x": 751.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 777.625,
-          "bottom": 31,
-          "left": 751.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Walk-through",
-        "rect": {
-          "x": 778.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 804.625,
-          "bottom": 31,
-          "left": 778.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Overview",
-        "rect": {
-          "x": 805.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 831.625,
-          "bottom": 31,
-          "left": 805.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Queue",
-        "rect": {
-          "x": 832.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 858.625,
-          "bottom": 31,
-          "left": 832.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Compare departures",
-        "rect": {
-          "x": 865.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 891.625,
-          "bottom": 31,
-          "left": 865.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Scene task / งาน",
-        "rect": {
-          "x": 897.625,
-          "y": 3,
-          "width": 91.59375,
-          "height": 28,
-          "top": 3,
-          "right": 989.21875,
-          "bottom": 31,
-          "left": 897.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Data & sources",
-        "rect": {
-          "x": 995.21875,
-          "y": 0.90625,
-          "width": 26,
-          "height": 28,
-          "top": 0.90625,
-          "right": 1021.21875,
-          "bottom": 28.90625,
-          "left": 995.21875
-        },
-        "clear": true
-      },
-      {
-        "name": "Sources, assumptions, settings & coverage",
-        "rect": {
-          "x": 1021.21875,
-          "y": 0.90625,
-          "width": 26,
-          "height": 28,
-          "top": 0.90625,
-          "right": 1047.21875,
-          "bottom": 28.90625,
-          "left": 1021.21875
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1228.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1274,
-          "bottom": 31,
-          "left": 1228.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": {
-      "x": 12,
-      "y": 44,
-      "width": 840,
-      "height": 606,
-      "top": 44,
-      "right": 852,
-      "bottom": 650,
-      "left": 12
-    },
-    "regions": [
-      {
-        "name": "terrain-stage",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 840,
-          "height": 606,
-          "top": 44,
-          "right": 852,
-          "bottom": 650,
-          "left": 12
-        }
-      },
-      {
-        "name": "terrain-caption",
-        "rect": {
-          "x": 12,
-          "y": 654,
-          "width": 840,
-          "height": 30,
-          "top": 654,
-          "right": 852,
-          "bottom": 684,
-          "left": 12
-        }
-      },
-      {
-        "name": "terrain-operations",
-        "rect": {
-          "x": 868,
-          "y": 44,
-          "width": 400,
-          "height": 640,
-          "top": 44,
-          "right": 1268,
-          "bottom": 684,
-          "left": 868
-        }
-      },
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 868,
-          "y": 44,
-          "width": 400,
-          "height": 600,
-          "top": 44,
-          "right": 1268,
-          "bottom": 644,
-          "left": 868
-        }
-      },
-      {
-        "name": "page-turner",
-        "rect": {
-          "x": 868,
-          "y": 652,
-          "width": 400,
-          "height": 32,
-          "top": 652,
-          "right": 1268,
-          "bottom": 684,
-          "left": 868
-        }
-      }
-    ],
-    "surface": "explore",
-    "navCurrent": "page",
-    "terrainState": "ready",
-    "flatMapTop": 44,
-    "flatBands": []
-  },
-  {
-    "page": "prepare",
-    "width": 1280,
-    "height": 720,
-    "doc": [
-      1280,
-      720
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 36,
-      "top": 0,
-      "right": 1280,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1280,
-      "height": 656,
-      "top": 36,
-      "right": 1280,
-      "bottom": 692,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 211.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 285.453125,
-          "bottom": 32,
-          "left": 211.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 286.453125,
-          "y": 2,
-          "width": 63.1875,
-          "height": 30,
-          "top": 2,
-          "right": 349.640625,
-          "bottom": 32,
-          "left": 286.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 350.640625,
-          "y": 2,
-          "width": 61.8125,
-          "height": 30,
-          "top": 2,
-          "right": 412.453125,
-          "bottom": 32,
-          "left": 350.640625
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 413.453125,
-          "y": 2,
-          "width": 89.796875,
-          "height": 30,
-          "top": 2,
-          "right": 503.25,
-          "bottom": 32,
-          "left": 413.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 504.25,
-          "y": 2,
-          "width": 154.25,
-          "height": 30,
-          "top": 2,
-          "right": 658.5,
-          "bottom": 32,
-          "left": 504.25
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 659.5,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 695.5,
-          "bottom": 32,
-          "left": 659.5
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1228.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1274,
-          "bottom": 31,
-          "left": 1228.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1256,
-          "height": 640,
-          "top": 44,
-          "right": 1268,
-          "bottom": 684,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "prepare",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "drill",
-    "width": 1280,
-    "height": 720,
-    "doc": [
-      1280,
-      720
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 36,
-      "top": 0,
-      "right": 1280,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1280,
-      "height": 656,
-      "top": 36,
-      "right": 1280,
-      "bottom": 692,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 211.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 285.453125,
-          "bottom": 32,
-          "left": 211.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 286.453125,
-          "y": 2,
-          "width": 62.359375,
-          "height": 30,
-          "top": 2,
-          "right": 348.8125,
-          "bottom": 32,
-          "left": 286.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 349.8125,
-          "y": 2,
-          "width": 62.609375,
-          "height": 30,
-          "top": 2,
-          "right": 412.421875,
-          "bottom": 32,
-          "left": 349.8125
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 413.421875,
-          "y": 2,
-          "width": 89.796875,
-          "height": 30,
-          "top": 2,
-          "right": 503.21875,
-          "bottom": 32,
-          "left": 413.421875
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 504.21875,
-          "y": 2,
-          "width": 154.25,
-          "height": 30,
-          "top": 2,
-          "right": 658.46875,
-          "bottom": 32,
-          "left": 504.21875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 659.46875,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 695.46875,
-          "bottom": 32,
-          "left": 659.46875
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1228.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1274,
-          "bottom": 31,
-          "left": 1228.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1256,
-          "height": 640,
-          "top": 44,
-          "right": 1268,
-          "bottom": 684,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "drill",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "research",
-    "width": 1280,
-    "height": 720,
-    "doc": [
-      1280,
-      720
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 36,
-      "top": 0,
-      "right": 1280,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1280,
-      "height": 656,
-      "top": 36,
-      "right": 1280,
-      "bottom": 692,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 211.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 285.453125,
-          "bottom": 32,
-          "left": 211.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 286.453125,
-          "y": 2,
-          "width": 62.359375,
-          "height": 30,
-          "top": 2,
-          "right": 348.8125,
-          "bottom": 32,
-          "left": 286.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 349.8125,
-          "y": 2,
-          "width": 61.8125,
-          "height": 30,
-          "top": 2,
-          "right": 411.625,
-          "bottom": 32,
-          "left": 349.8125
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 412.625,
-          "y": 2,
-          "width": 91.421875,
-          "height": 30,
-          "top": 2,
-          "right": 504.046875,
-          "bottom": 32,
-          "left": 412.625
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 505.046875,
-          "y": 2,
-          "width": 154.25,
-          "height": 30,
-          "top": 2,
-          "right": 659.296875,
-          "bottom": 32,
-          "left": 505.046875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 660.296875,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 696.296875,
-          "bottom": 32,
-          "left": 660.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1228.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1274,
-          "bottom": 31,
-          "left": 1228.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1256,
-          "height": 600,
-          "top": 44,
-          "right": 1268,
-          "bottom": 644,
-          "left": 12
-        }
-      },
-      {
-        "name": "page-turner",
-        "rect": {
-          "x": 12,
-          "y": 652,
-          "width": 1256,
-          "height": 32,
-          "top": 652,
-          "right": 1268,
-          "bottom": 684,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "research",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "ddpm",
-    "width": 1280,
-    "height": 720,
-    "doc": [
-      1280,
-      720
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 36,
-      "top": 0,
-      "right": 1280,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1280,
-      "height": 656,
-      "top": 36,
-      "right": 1280,
-      "bottom": 692,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 211.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 285.453125,
-          "bottom": 32,
-          "left": 211.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 286.453125,
-          "y": 2,
-          "width": 62.359375,
-          "height": 30,
-          "top": 2,
-          "right": 348.8125,
-          "bottom": 32,
-          "left": 286.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 349.8125,
-          "y": 2,
-          "width": 61.8125,
-          "height": 30,
-          "top": 2,
-          "right": 411.625,
-          "bottom": 32,
-          "left": 349.8125
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 412.625,
-          "y": 2,
-          "width": 89.796875,
-          "height": 30,
-          "top": 2,
-          "right": 502.421875,
-          "bottom": 32,
-          "left": 412.625
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 503.421875,
-          "y": 2,
-          "width": 157.640625,
-          "height": 30,
-          "top": 2,
-          "right": 661.0625,
-          "bottom": 32,
-          "left": 503.421875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 662.0625,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 698.0625,
-          "bottom": 32,
-          "left": 662.0625
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1228.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1274,
-          "bottom": 31,
-          "left": 1228.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1256,
-          "height": 640,
-          "top": 44,
-          "right": 1268,
-          "bottom": 684,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "ddpm",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "explore",
-    "width": 1440,
-    "height": 900,
-    "doc": [
-      1440,
-      900
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 36,
-      "top": 0,
-      "right": 1440,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1440,
-      "height": 836,
-      "top": 36,
-      "right": 1440,
-      "bottom": 872,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 219.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 246.296875,
-          "bottom": 32,
-          "left": 219.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 247.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 274.296875,
-          "bottom": 32,
-          "left": 247.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 275.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 302.296875,
-          "bottom": 32,
-          "left": 275.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 303.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 330.296875,
-          "bottom": 32,
-          "left": 303.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 331.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 358.296875,
-          "bottom": 32,
-          "left": 331.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 359.296875,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 386.296875,
-          "bottom": 32,
-          "left": 359.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Model view / มุมมอง",
-        "rect": {
-          "x": 398.296875,
-          "y": 3,
-          "width": 80.828125,
-          "height": 28,
-          "top": 3,
-          "right": 479.125,
-          "bottom": 31,
-          "left": 398.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Select coastal area",
-        "rect": {
-          "x": 491.125,
-          "y": 3,
-          "width": 131.5,
-          "height": 28,
-          "top": 3,
-          "right": 622.625,
-          "bottom": 31,
-          "left": 491.125
-        },
-        "clear": true
-      },
-      {
-        "name": "Rehearsal",
-        "rect": {
-          "x": 634.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 660.625,
-          "bottom": 31,
-          "left": 634.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Water level",
-        "rect": {
-          "x": 661.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 687.625,
-          "bottom": 31,
-          "left": 661.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Escape / ฝึกอพยพ",
-        "rect": {
-          "x": 688.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 714.625,
-          "bottom": 31,
-          "left": 688.625
-        },
-        "clear": true
-      },
-      {
-        "name": "3D terrain",
-        "rect": {
-          "x": 725.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 751.625,
-          "bottom": 31,
-          "left": 725.625
-        },
-        "clear": true
-      },
-      {
-        "name": "2D map",
-        "rect": {
-          "x": 752.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 778.625,
-          "bottom": 31,
-          "left": 752.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Fly-by",
-        "rect": {
-          "x": 779.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 805.625,
-          "bottom": 31,
-          "left": 779.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Walk-through",
-        "rect": {
-          "x": 806.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 832.625,
-          "bottom": 31,
-          "left": 806.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Overview",
-        "rect": {
-          "x": 833.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 859.625,
-          "bottom": 31,
-          "left": 833.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Queue",
-        "rect": {
-          "x": 860.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 886.625,
-          "bottom": 31,
-          "left": 860.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Compare departures",
-        "rect": {
-          "x": 893.625,
-          "y": 3,
-          "width": 26,
-          "height": 28,
-          "top": 3,
-          "right": 919.625,
-          "bottom": 31,
-          "left": 893.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Scene task / งาน",
-        "rect": {
-          "x": 931.625,
-          "y": 3,
-          "width": 91.59375,
-          "height": 28,
-          "top": 3,
-          "right": 1023.21875,
-          "bottom": 31,
-          "left": 931.625
-        },
-        "clear": true
-      },
-      {
-        "name": "Data & sources",
-        "rect": {
-          "x": 1035.21875,
-          "y": 0.90625,
-          "width": 26,
-          "height": 28,
-          "top": 0.90625,
-          "right": 1061.21875,
-          "bottom": 28.90625,
-          "left": 1035.21875
-        },
-        "clear": true
-      },
-      {
-        "name": "Sources, assumptions, settings & coverage",
-        "rect": {
-          "x": 1061.21875,
-          "y": 0.90625,
-          "width": 26,
-          "height": 28,
-          "top": 0.90625,
-          "right": 1087.21875,
-          "bottom": 28.90625,
-          "left": 1061.21875
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1388.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1434,
-          "bottom": 31,
-          "left": 1388.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": {
-      "x": 12,
-      "y": 44,
-      "width": 1000,
-      "height": 786,
-      "top": 44,
-      "right": 1012,
-      "bottom": 830,
-      "left": 12
-    },
-    "regions": [
-      {
-        "name": "terrain-stage",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1000,
-          "height": 786,
-          "top": 44,
-          "right": 1012,
-          "bottom": 830,
-          "left": 12
-        }
-      },
-      {
-        "name": "terrain-caption",
-        "rect": {
-          "x": 12,
-          "y": 834,
-          "width": 1000,
-          "height": 30,
-          "top": 834,
-          "right": 1012,
-          "bottom": 864,
-          "left": 12
-        }
-      },
-      {
-        "name": "terrain-operations",
-        "rect": {
-          "x": 1028,
-          "y": 44,
-          "width": 400,
-          "height": 820,
-          "top": 44,
-          "right": 1428,
-          "bottom": 864,
-          "left": 1028
-        }
-      },
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 1028,
-          "y": 44,
-          "width": 400,
-          "height": 780,
-          "top": 44,
-          "right": 1428,
-          "bottom": 824,
-          "left": 1028
-        }
-      },
-      {
-        "name": "page-turner",
-        "rect": {
-          "x": 1028,
-          "y": 832,
-          "width": 400,
-          "height": 32,
-          "top": 832,
-          "right": 1428,
-          "bottom": 864,
-          "left": 1028
-        }
-      }
-    ],
-    "surface": "explore",
-    "navCurrent": "page",
-    "terrainState": "ready",
-    "flatMapTop": 44,
-    "flatBands": []
-  },
-  {
-    "page": "prepare",
-    "width": 1440,
-    "height": 900,
-    "doc": [
-      1440,
-      900
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 36,
-      "top": 0,
-      "right": 1440,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1440,
-      "height": 836,
-      "top": 36,
-      "right": 1440,
-      "bottom": 872,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 219.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 293.453125,
-          "bottom": 32,
-          "left": 219.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 294.453125,
-          "y": 2,
-          "width": 63.1875,
-          "height": 30,
-          "top": 2,
-          "right": 357.640625,
-          "bottom": 32,
-          "left": 294.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 358.640625,
-          "y": 2,
-          "width": 61.8125,
-          "height": 30,
-          "top": 2,
-          "right": 420.453125,
-          "bottom": 32,
-          "left": 358.640625
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 421.453125,
-          "y": 2,
-          "width": 89.796875,
-          "height": 30,
-          "top": 2,
-          "right": 511.25,
-          "bottom": 32,
-          "left": 421.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 512.25,
-          "y": 2,
-          "width": 154.25,
-          "height": 30,
-          "top": 2,
-          "right": 666.5,
-          "bottom": 32,
-          "left": 512.25
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 667.5,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 703.5,
-          "bottom": 32,
-          "left": 667.5
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1388.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1434,
-          "bottom": 31,
-          "left": 1388.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1416,
-          "height": 820,
-          "top": 44,
-          "right": 1428,
-          "bottom": 864,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "prepare",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "drill",
-    "width": 1440,
-    "height": 900,
-    "doc": [
-      1440,
-      900
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 36,
-      "top": 0,
-      "right": 1440,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1440,
-      "height": 836,
-      "top": 36,
-      "right": 1440,
-      "bottom": 872,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 219.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 293.453125,
-          "bottom": 32,
-          "left": 219.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 294.453125,
-          "y": 2,
-          "width": 62.359375,
-          "height": 30,
-          "top": 2,
-          "right": 356.8125,
-          "bottom": 32,
-          "left": 294.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 357.8125,
-          "y": 2,
-          "width": 62.609375,
-          "height": 30,
-          "top": 2,
-          "right": 420.421875,
-          "bottom": 32,
-          "left": 357.8125
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 421.421875,
-          "y": 2,
-          "width": 89.796875,
-          "height": 30,
-          "top": 2,
-          "right": 511.21875,
-          "bottom": 32,
-          "left": 421.421875
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 512.21875,
-          "y": 2,
-          "width": 154.25,
-          "height": 30,
-          "top": 2,
-          "right": 666.46875,
-          "bottom": 32,
-          "left": 512.21875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 667.46875,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 703.46875,
-          "bottom": 32,
-          "left": 667.46875
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1388.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1434,
-          "bottom": 31,
-          "left": 1388.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1416,
-          "height": 820,
-          "top": 44,
-          "right": 1428,
-          "bottom": 864,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "drill",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "research",
-    "width": 1440,
-    "height": 900,
-    "doc": [
-      1440,
-      900
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 36,
-      "top": 0,
-      "right": 1440,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1440,
-      "height": 836,
-      "top": 36,
-      "right": 1440,
-      "bottom": 872,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 219.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 293.453125,
-          "bottom": 32,
-          "left": 219.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 294.453125,
-          "y": 2,
-          "width": 62.359375,
-          "height": 30,
-          "top": 2,
-          "right": 356.8125,
-          "bottom": 32,
-          "left": 294.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 357.8125,
-          "y": 2,
-          "width": 61.8125,
-          "height": 30,
-          "top": 2,
-          "right": 419.625,
-          "bottom": 32,
-          "left": 357.8125
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 420.625,
-          "y": 2,
-          "width": 91.421875,
-          "height": 30,
-          "top": 2,
-          "right": 512.046875,
-          "bottom": 32,
-          "left": 420.625
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 513.046875,
-          "y": 2,
-          "width": 154.25,
-          "height": 30,
-          "top": 2,
-          "right": 667.296875,
-          "bottom": 32,
-          "left": 513.046875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 668.296875,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 704.296875,
-          "bottom": 32,
-          "left": 668.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1388.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1434,
-          "bottom": 31,
-          "left": 1388.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1416,
-          "height": 780,
-          "top": 44,
-          "right": 1428,
-          "bottom": 824,
-          "left": 12
-        }
-      },
-      {
-        "name": "page-turner",
-        "rect": {
-          "x": 12,
-          "y": 832,
-          "width": 1416,
-          "height": 32,
-          "top": 832,
-          "right": 1428,
-          "bottom": 864,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "research",
-    "navCurrent": "page",
-    "terrainState": null
-  },
-  {
-    "page": "ddpm",
-    "width": 1440,
-    "height": 900,
-    "doc": [
-      1440,
-      900
-    ],
-    "header": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 36,
-      "top": 0,
-      "right": 1440,
-      "bottom": 36,
-      "left": 0
-    },
-    "main": {
-      "x": 0,
-      "y": 36,
-      "width": 1440,
-      "height": 836,
-      "top": 36,
-      "right": 1440,
-      "bottom": 872,
-      "left": 0
-    },
-    "controls": [
-      {
-        "name": "Khao Lak (Phang Nga)",
-        "rect": {
-          "x": 105.15625,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 201.296875,
-          "bottom": 31,
-          "left": 105.15625
-        },
-        "clear": true
-      },
-      {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 219.296875,
-          "y": 2,
-          "width": 74.15625,
-          "height": 30,
-          "top": 2,
-          "right": 293.453125,
-          "bottom": 32,
-          "left": 219.296875
-        },
-        "clear": true
-      },
-      {
-        "name": "Plan / แผน",
-        "rect": {
-          "x": 294.453125,
-          "y": 2,
-          "width": 62.359375,
-          "height": 30,
-          "top": 2,
-          "right": 356.8125,
-          "bottom": 32,
-          "left": 294.453125
-        },
-        "clear": true
-      },
-      {
-        "name": "Drill / ซ้อมอพยพ",
-        "rect": {
-          "x": 357.8125,
-          "y": 2,
-          "width": 61.8125,
-          "height": 30,
-          "top": 2,
-          "right": 419.625,
-          "bottom": 32,
-          "left": 357.8125
-        },
-        "clear": true
-      },
-      {
-        "name": "Research / งานวิจัย",
-        "rect": {
-          "x": 420.625,
-          "y": 2,
-          "width": 89.796875,
-          "height": 30,
-          "top": 2,
-          "right": 510.421875,
-          "bottom": 32,
-          "left": 420.625
-        },
-        "clear": true
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 511.421875,
-          "y": 2,
-          "width": 157.640625,
-          "height": 30,
-          "top": 2,
-          "right": 669.0625,
-          "bottom": 32,
-          "left": 511.421875
-        },
-        "clear": true
-      },
-      {
-        "name": "Manual / คู่มือ",
-        "rect": {
-          "x": 670.0625,
-          "y": 2,
-          "width": 36,
-          "height": 30,
-          "top": 2,
-          "right": 706.0625,
-          "bottom": 32,
-          "left": 670.0625
-        },
-        "clear": true
-      },
-      {
-        "name": "Warning guidance / คำเตือน",
-        "rect": {
-          "x": 1388.0625,
-          "y": 3,
-          "width": 45.9375,
-          "height": 28,
-          "top": 3,
-          "right": 1434,
-          "bottom": 31,
-          "left": 1388.0625
-        },
-        "clear": true
-      }
-    ],
-    "failures": [],
-    "stage": null,
-    "regions": [
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 12,
-          "y": 44,
-          "width": 1416,
-          "height": 820,
-          "top": 44,
-          "right": 1428,
-          "bottom": 864,
-          "left": 12
-        }
-      }
-    ],
-    "surface": "ddpm",
-    "navCurrent": "page",
-    "terrainState": null
+    "terrainState": null,
+    "viewport": [
+      1169,
+      674
+    ]
   }
 ]
