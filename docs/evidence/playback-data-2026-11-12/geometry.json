@@ -64,7 +64,14 @@
       "right": 338.65625,
       "bottom": 89.1875
     },
-    "map": null,
+    "map": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
     "dialog": null,
     "files": null,
     "pages": "1",
@@ -82,8 +89,8 @@
       1440,
       900
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -150,7 +157,14 @@
       "right": 338.65625,
       "bottom": 73.796875
     },
-    "map": null,
+    "map": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
     "dialog": null,
     "files": null,
     "pages": "1",
@@ -168,8 +182,8 @@
       1024,
       768
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -261,8 +275,8 @@
       1280,
       720
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -354,8 +368,8 @@
       1169,
       674
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -447,8 +461,8 @@
       390,
       844
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -540,8 +554,8 @@
       390,
       600
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -633,8 +647,8 @@
       320,
       700
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -726,8 +740,8 @@
       667,
       375
     ],
-    "case": "results-en",
-    "lang": "en"
+    "lang": "en",
+    "case": "results-en"
   },
   {
     "header": {
@@ -819,8 +833,8 @@
       1440,
       900
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -912,8 +926,8 @@
       1024,
       768
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -1005,8 +1019,8 @@
       1280,
       720
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -1098,8 +1112,8 @@
       1169,
       674
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -1191,8 +1205,8 @@
       390,
       844
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -1284,8 +1298,8 @@
       390,
       600
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -1377,8 +1391,8 @@
       320,
       700
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   },
   {
     "header": {
@@ -1470,7 +1484,7 @@
       667,
       375
     ],
-    "case": "results-th",
-    "lang": "th"
+    "lang": "th",
+    "case": "results-th"
   }
 ]

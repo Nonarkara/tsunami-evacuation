@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-01T12:53:37Z",
-  "commit": "51c856a848175560d55517679eb2e7197f9f5899",
-  "origin": "http://127.0.0.1:4191",
+  "capturedAt": "2026-12-03T02:49:59Z",
+  "commit": "cf04eb103b62b12e37523204096e38757336156a",
+  "origin": "https://tsunami.nonarkara.org",
   "viewports": [
     "390x844",
     "1024x768",
@@ -16,12 +16,12 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-B5NqYH6E.js",
-      "sha256": "a164bec9b44ee637df44ee64ad5785f9089e9af93dc7c07ef2645cd1d5fbaf23"
-    },
-    {
       "path": "/assets/index-CRBvXYig.css",
       "sha256": "6cbaed989e58b633541ccf54da5af1199a220ab2f41178a949b1b4f5dc623a3e"
+    },
+    {
+      "path": "/assets/index-Dn6X1Yqk.js",
+      "sha256": "a7c73c8e4b7708807885189a27bec534e5f7680ae16735e3e00c2f6480214b4c"
     }
   ],
   "pages": [
@@ -254,17 +254,17 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 90.1,
-      "tallestVoidPx": 24,
-      "tallestVoidPct": 3.3,
-      "voidPosition": "tail",
+      "fillPct": 92.3,
+      "tallestVoidPx": 16,
+      "tallestVoidPct": 2.2,
+      "voidPosition": "interior",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
@@ -272,62 +272,6 @@
         844
       ],
       "pageIndex": 1,
-      "flowIndex": 0,
-      "lastPage": false
-    },
-    {
-      "label": "Research",
-      "page": "9",
-      "slice": {
-        "w": 374,
-        "h": 732
-      },
-      "fillPct": 91.2,
-      "tallestVoidPx": 32,
-      "tallestVoidPct": 4.4,
-      "voidPosition": "interior",
-      "splitBlocks": [
-        "SECTION",
-        "research-results-figure",
-        "research-method-pair",
-        "DIV",
-        "LI",
-        "P"
-      ],
-      "section": "research",
-      "viewport": [
-        390,
-        844
-      ],
-      "pageIndex": 2,
-      "flowIndex": 0,
-      "lastPage": false
-    },
-    {
-      "label": "Research",
-      "page": "9",
-      "slice": {
-        "w": 374,
-        "h": 732
-      },
-      "fillPct": 90.1,
-      "tallestVoidPx": 24,
-      "tallestVoidPct": 3.3,
-      "voidPosition": "interior",
-      "splitBlocks": [
-        "SECTION",
-        "research-results-figure",
-        "research-method-pair",
-        "DIV",
-        "LI",
-        "P"
-      ],
-      "section": "research",
-      "viewport": [
-        390,
-        844
-      ],
-      "pageIndex": 3,
       "flowIndex": 0,
       "lastPage": false
     },
@@ -347,8 +291,64 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
+      ],
+      "section": "research",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageIndex": 2,
+      "flowIndex": 0,
+      "lastPage": false
+    },
+    {
+      "label": "Research",
+      "page": "9",
+      "slice": {
+        "w": 374,
+        "h": 732
+      },
+      "fillPct": 100,
+      "tallestVoidPx": 0,
+      "tallestVoidPct": 0,
+      "voidPosition": "none",
+      "splitBlocks": [
+        "SECTION",
+        "research-results-figure",
+        "research-method-pair",
+        "DIV",
+        "P",
+        "LI"
+      ],
+      "section": "research",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageIndex": 3,
+      "flowIndex": 0,
+      "lastPage": false
+    },
+    {
+      "label": "Research",
+      "page": "9",
+      "slice": {
+        "w": 374,
+        "h": 732
+      },
+      "fillPct": 96.7,
+      "tallestVoidPx": 8,
+      "tallestVoidPct": 1.1,
+      "voidPosition": "head",
+      "splitBlocks": [
+        "SECTION",
+        "research-results-figure",
+        "research-method-pair",
+        "DIV",
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
@@ -375,8 +375,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
@@ -403,8 +403,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
@@ -431,8 +431,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
@@ -459,8 +459,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
@@ -487,8 +487,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "LI",
-        "P"
+        "P",
+        "LI"
       ],
       "section": "research",
       "viewport": [
