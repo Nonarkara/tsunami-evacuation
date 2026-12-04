@@ -1,0 +1,98 @@
+{
+  "capturedAt": "2026-12-04T11:20:30+00:00",
+  "commit": "9e14e80376f8cf84ed8f962da5ed67126a05d4a7",
+  "origin": "https://tsunami.nonarkara.org",
+  "preset": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "latencyMs": 150,
+    "throughput": "4 Mbit/s"
+  },
+  "entries": [
+    {
+      "entry": "explore",
+      "transferredBytes": 570413,
+      "jsBytes": 521790,
+      "cssBytes": 47038,
+      "resources": {
+        "/": 1585,
+        "/assets/EvacuationGuide-Dl3qPBku.js": 3372,
+        "/assets/TerrainRehearsal-BkPRvgc0.js": 401983,
+        "/assets/TerrainRehearsal-C7tP4GwP.css": 17219,
+        "/assets/index-CRBvXYig.css": 29819,
+        "/assets/index-Dn6X1Yqk.js": 116435
+      },
+      "fallbackSeen": true,
+      "stuckStatusNodes": 0,
+      "thaiRendered": null,
+      "activeElementAfterLoad": "BODY"
+    },
+    {
+      "entry": "prepare",
+      "transferredBytes": 154104,
+      "jsBytes": 121139,
+      "cssBytes": 29833,
+      "resources": {
+        "/": 3132,
+        "/assets/Prepare-BhKzU21v.js": 4886,
+        "/assets/index-CRBvXYig.css": 29833,
+        "/assets/index-Dn6X1Yqk.js": 116253
+      },
+      "fallbackSeen": true,
+      "stuckStatusNodes": 0,
+      "thaiRendered": true,
+      "activeElementAfterLoad": "BODY"
+    },
+    {
+      "entry": "drill",
+      "transferredBytes": 157530,
+      "jsBytes": 124568,
+      "cssBytes": 29844,
+      "resources": {
+        "/": 3118,
+        "/assets/Drill-CgZBN1U4.js": 4819,
+        "/assets/EvacuationGuide-Dl3qPBku.js": 3340,
+        "/assets/index-CRBvXYig.css": 29844,
+        "/assets/index-Dn6X1Yqk.js": 116409
+      },
+      "fallbackSeen": true,
+      "stuckStatusNodes": 0,
+      "thaiRendered": true,
+      "activeElementAfterLoad": "BODY"
+    },
+    {
+      "entry": "research",
+      "transferredBytes": 163361,
+      "jsBytes": 130415,
+      "cssBytes": 29815,
+      "resources": {
+        "/": 3131,
+        "/assets/ResearchSection-uNNucemN.js": 13968,
+        "/assets/index-CRBvXYig.css": 29815,
+        "/assets/index-Dn6X1Yqk.js": 116447
+      },
+      "fallbackSeen": true,
+      "stuckStatusNodes": 0,
+      "thaiRendered": true,
+      "activeElementAfterLoad": "BODY"
+    },
+    {
+      "entry": "ddpm",
+      "transferredBytes": 147832,
+      "jsBytes": 116433,
+      "cssBytes": 29814,
+      "resources": {
+        "/": 1585,
+        "/assets/index-CRBvXYig.css": 29814,
+        "/assets/index-Dn6X1Yqk.js": 116433
+      },
+      "fallbackSeen": false,
+      "stuckStatusNodes": 0,
+      "thaiRendered": null,
+      "activeElementAfterLoad": "BODY"
+    }
+  ],
+  "failures": []
+}
