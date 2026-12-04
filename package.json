@@ -20,10 +20,10 @@
     "capture:geometry": "python3 scripts/capture-geometry-evidence.py https://tsunami.nonarkara.org",
     "release": "sh scripts/release.sh",
     "smoke:release": "python3 scripts/release-smoke.py",
-    "preflight": "npm test && npm run build && node scripts/check-contrast.mjs && npm run smoke:release"
-  ,
-  "check:slop": "node .non-slop/bin/non-slop.mjs scan . --baseline non-slop-baseline.json --fail-on=P1",
-  "check": "npm run check:slop"},
+    "preflight": "npm test && npm run build && node scripts/check-contrast.mjs && npm run smoke:release",
+    "check:slop": "node .non-slop/bin/non-slop.mjs scan . --baseline non-slop-baseline.json --fail-on=P1",
+    "check": "npm run check:slop"
+  },
   "dependencies": {
     "@fontsource/jost": "^5.2.0",
     "@fontsource/prompt": "^5.2.7",
