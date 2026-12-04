@@ -35,3 +35,10 @@ Rehearsal clocks: warning-relative schedules cannot be compared to earthquake-re
 Fixed-screen workspace (owner instruction,28 October2026): every route must stay within100dvh with no vertical document scrolling. Give the operating map the available height; place related controls, counts and a calibrated profile in its task column. Longer reading uses explicit, keyboard-accessible pagination/section jumps or native paged dialogs; never achieve the fit by clipping, unreadable type or deleting content. Preserve form data across page turns. Freshly verify actual content bounds and camera-control occlusion at390x844,1024x768,1280x720,1440x900,1169x674,667x375,390x600 and320x700; test page endpoints, Tab across pages, modal Escape/focus and empty/loading states. Earlier document-flow/map maximum-height contracts are historical and superseded by this owner requirement. `node scripts/check-viewport-evidence.mjs` evaluates the current captured receipts; it does not render a new build or replace browser trials.
 
 Single banner (owner correction,28 October2026): measure all stacked top chrome together, not just the masthead. Keep identity, geography, navigation and contextual scene controls in one36px banner; no separate workspace/place/camera/task rows above the operating scene. Map starts at42–44px including main padding. Use the compact named overflow when controls cannot fit legibly, preserve every action and map state, verify nested modal focus and responsive resize restoration. Capture both sides of760px and1100px breakpoints and evaluate fresh records with `node scripts/check-banner-evidence.mjs`. A36px masthead does not pass if more top bands remain underneath it.
+
+<!-- non-slop:start -->
+## Design quality: Non-Slop
+Before any UI, page, dashboard, deck or visual work, read `.non-slop/AGENTS.md` and follow it.
+`STYLE.md` lists this repo's deliberate choices: it wins over every generic rule, and nothing listed there is stripped.
+Check with `node .non-slop/bin/non-slop.mjs scan .` (and `render <url>` when Playwright is installed). A different agent or person reviews; never self-review.
+<!-- non-slop:end -->

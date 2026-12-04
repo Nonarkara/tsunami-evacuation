@@ -1,0 +1,364 @@
+{
+  "note": "These findings existed when the design law was adopted in this repository. They are a WORK QUEUE, not a clearance and not a naming. A naming has an owner, a reason, an anchor and an expiry; this file has none of those. Every entry stays here until it is fixed, or until STYLE.md names the choice on purpose (owner, reason, anchor, expiry). The gate does not fail on these, and it does fail on anything new. The key is the rule and the file, not the line: a line moves when the file is edited, and a queue that empties itself when the code shifts is not a queue.",
+  "created": "2026-12-04",
+  "tool": "non-slop",
+  "entries": [
+    {
+      "key": "accent-border-card@src/style.css",
+      "rule": "accent-border-card",
+      "file": "src/style.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "card-grid-3@src/style.css",
+      "rule": "card-grid-3",
+      "file": "src/style.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/axiom-tokens.css",
+      "rule": "eyebrow-caps",
+      "file": "src/axiom-tokens.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/escape-capture-2026-11-03/1440-schematic.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/escape-capture-2026-11-03/1440-schematic.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/escape-capture-2026-11-03/after-start-1440.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/escape-capture-2026-11-03/after-start-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/escape-capture-2026-11-03/rehearsal-1440.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/escape-capture-2026-11-03/rehearsal-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-2026-10-29/explore-1024.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-2026-10-29/explore-1024.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-2026-10-29/explore-1440.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-2026-10-29/explore-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-current/explore-1024.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-current/explore-1024.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-current/explore-1440.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-current/explore-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-shots/1024x768-page-1.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-shots/1024x768-page-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-shots/1024x768-page-2.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-shots/1024x768-page-2.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-shots/1440x900-page-1.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-shots/1440x900-page-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-shots/1440x900-page-2.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-shots/1440x900-page-2.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-viz-2026-11-02/after-explore-1440.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-viz-2026-11-02/after-explore-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@docs/evidence/msh-viz-2026-11-02/before-explore-1440.png",
+      "rule": "heavy-image",
+      "file": "docs/evidence/msh-viz-2026-11-02/before-explore-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/charts.tsx",
+      "rule": "index-key",
+      "file": "src/charts.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/Drill.tsx",
+      "rule": "index-key",
+      "file": "src/Drill.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/main.tsx",
+      "rule": "index-key",
+      "file": "src/main.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/Manual.tsx",
+      "rule": "index-key",
+      "file": "src/Manual.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/PagedFlow.tsx",
+      "rule": "index-key",
+      "file": "src/PagedFlow.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/ProvenancePanel.tsx",
+      "rule": "index-key",
+      "file": "src/ProvenancePanel.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/TimeScrubber.tsx",
+      "rule": "index-key",
+      "file": "src/TimeScrubber.tsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@index.html",
+      "rule": "lang-th",
+      "file": "index.html",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/BannerDock.tsx",
+      "rule": "lang-th",
+      "file": "src/BannerDock.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/charts.tsx",
+      "rule": "lang-th",
+      "file": "src/charts.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/DdpmMaps.tsx",
+      "rule": "lang-th",
+      "file": "src/DdpmMaps.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/DdpmRiskPanel.tsx",
+      "rule": "lang-th",
+      "file": "src/DdpmRiskPanel.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/Drill.tsx",
+      "rule": "lang-th",
+      "file": "src/Drill.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/EscapeGuide.tsx",
+      "rule": "lang-th",
+      "file": "src/EscapeGuide.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/EvacuationGuide.tsx",
+      "rule": "lang-th",
+      "file": "src/EvacuationGuide.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/ExerciseMethod.tsx",
+      "rule": "lang-th",
+      "file": "src/ExerciseMethod.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/InterventionComparison.tsx",
+      "rule": "lang-th",
+      "file": "src/InterventionComparison.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/MangaModel.tsx",
+      "rule": "lang-th",
+      "file": "src/MangaModel.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/NavConsole.tsx",
+      "rule": "lang-th",
+      "file": "src/NavConsole.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/OutcomeSummary.tsx",
+      "rule": "lang-th",
+      "file": "src/OutcomeSummary.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/PagedFlow.tsx",
+      "rule": "lang-th",
+      "file": "src/PagedFlow.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/Prepare.tsx",
+      "rule": "lang-th",
+      "file": "src/Prepare.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/ProvenancePanel.tsx",
+      "rule": "lang-th",
+      "file": "src/ProvenancePanel.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/ReadingDialog.tsx",
+      "rule": "lang-th",
+      "file": "src/ReadingDialog.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/SourceFooter.tsx",
+      "rule": "lang-th",
+      "file": "src/SourceFooter.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/SunIndicator.tsx",
+      "rule": "lang-th",
+      "file": "src/SunIndicator.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/TechnicalData.tsx",
+      "rule": "lang-th",
+      "file": "src/TechnicalData.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/TerrainLoadBoundary.tsx",
+      "rule": "lang-th",
+      "file": "src/TerrainLoadBoundary.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/TerrainRehearsal.tsx",
+      "rule": "lang-th",
+      "file": "src/TerrainRehearsal.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/TimeScrubber.tsx",
+      "rule": "lang-th",
+      "file": "src/TimeScrubber.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/WalkthroughCoach.tsx",
+      "rule": "lang-th",
+      "file": "src/WalkthroughCoach.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/WarningLesson.tsx",
+      "rule": "lang-th",
+      "file": "src/WarningLesson.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-zh@src/TerrainRehearsal.tsx",
+      "rule": "lang-zh",
+      "file": "src/TerrainRehearsal.tsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "shadow-everything@src/style.css",
+      "rule": "shadow-everything",
+      "file": "src/style.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "z-index-guess@src/style.css",
+      "rule": "z-index-guess",
+      "file": "src/style.css",
+      "severity": "P1",
+      "scope": "file"
+    }
+  ]
+}
