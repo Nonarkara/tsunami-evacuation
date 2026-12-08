@@ -34,7 +34,6 @@ import hashlib
 import http.server
 import json
 import os
-import socketserver
 import subprocess
 import sys
 import threading
@@ -124,8 +123,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def serve(directory: str, port: int):
     handler = functools.partial(Quiet, directory=directory)
-    socketserver.TCPServer.allow_reuse_address = True
-    server = socketserver.TCPServer(("127.0.0.1", port), handler)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
 
