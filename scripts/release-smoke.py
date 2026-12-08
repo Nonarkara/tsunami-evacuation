@@ -26,7 +26,7 @@ BOUNDS = """element => {
 def require_first_screen(target):
     target.wait_for(state="visible", timeout=45000)
     if not target.evaluate(BOUNDS):
-        raise RuntimeError(f"{target} is clipped or covered on the first Escape screen")
+        raise RuntimeError(f"{target} is clipped or covered on the first screen")
 
 
 def require_walk(scene):
@@ -145,6 +145,10 @@ def smoke(page, origin, language, width, height, falsify, large=False):
 def check_entry(browser, origin, tab, assets):
     page = browser.new_page(viewport={"width": 667, "height": 375})
     scripts = set()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("requestfailed", lambda request: errors.append(f"{request.url}: {request.failure}")
+            if request.url.startswith(origin) else None)
 
     def record(response):
         if response.url.startswith(f"{origin}/assets/") and response.url.endswith(".js"):
@@ -157,7 +161,10 @@ def check_entry(browser, origin, tab, assets):
     page.locator(f'main[data-page="{tab}"]').wait_for()
     if tab in ("prepare", "drill"):
         form = page.locator("#plan-form" if tab == "prepare" else "#drill-form")
-        form.first.wait_for(state="attached", timeout=30000)
+        try:
+            form.first.wait_for(state="attached", timeout=30000)
+        except Exception as error:
+            raise RuntimeError(f"{tab} direct entry did not mount. Browser errors: {errors}") from error
         expect(form).to_have_count(1)
         for other in {"prepare", "drill", "research"} - {tab}:
             target = {"prepare": "#plan-form", "drill": "#drill-form", "research": ".research-dossier"}[other]
@@ -203,8 +210,8 @@ def check_entry(browser, origin, tab, assets):
 
 
 
-def check_technical_link(browser, origin, assets):
-    page = browser.new_page(viewport={"width": 390, "height": 844})
+def check_technical_link(browser, origin, assets, width=390, height=844):
+    page = browser.new_page(viewport={"width": width, "height": height})
 
     def record(response):
         url = urlsplit(response.url)
@@ -217,7 +224,11 @@ def check_technical_link(browser, origin, assets):
     dialog = page.locator("dialog[open]")
     heading = dialog.locator("#tech-replay-water h3")
     expect(heading).to_be_focused(timeout=30000)
+    box = dialog.bounding_box()
+    if not box or box["y"] < 0 or box["y"] + box["height"] > height:
+        raise RuntimeError(f"Technical dialog extends beyond the {width}×{height} viewport: {box}")
     require_first_screen(heading)
+    require_first_screen(dialog.locator("#tech-replay-water a[download]"))
     page.keyboard.press("Escape")
     expect(dialog).to_have_count(0)
     expect(page.locator(".research-dossier .technical-data-trigger")).to_be_focused()
@@ -229,7 +240,7 @@ def check_technical_link(browser, origin, assets):
     page.keyboard.press("Escape")
     expect(link).to_be_focused()
     page.close()
-    return {"view": "technical-link", "language": "th", "viewport": [390, 844]}
+    return {"view": "technical-link", "language": "th", "viewport": [width, height]}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -243,7 +254,6 @@ def main():
         with sync_playwright() as playwright:
             headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
             browser_args = ["--use-gl=angle"] if headed else [flag for flag in capture["CHROMIUM_ARGS"] if flag != "--single-process"]
-            browser = playwright.chromium.launch(headless=not headed, args=browser_args)
             assets = set()
 
             def record_asset(response):
@@ -252,6 +262,14 @@ def main():
                     assets.add(url.path)
 
             cases = []
+            reading_browser = playwright.chromium.launch()
+            try:
+                cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
+                cases.extend(check_technical_link(reading_browser, origin, assets, *size)
+                             for size in ((390, 844), (667, 375)))
+            finally:
+                reading_browser.close()
+            browser = playwright.chromium.launch(headless=not headed, args=browser_args)
             for lang, size, large in (("th", (390, 844), False), ("th", (390, 600), True), ("en", (1440, 900), False)):
                 page = browser.new_page()
                 page.on("response", record_asset)
@@ -259,12 +277,6 @@ def main():
                 cases.append(smoke(page, origin, lang, *size, args.falsify, large=large))
                 page.close()
             browser.close()
-            reading_browser = playwright.chromium.launch()
-            try:
-                cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
-                cases.append(check_technical_link(reading_browser, origin, assets))
-            finally:
-                reading_browser.close()
         receipt = capture["live_assets"](origin)
         known = {entry["path"] for entry in receipt["receipts"]}
         for path in sorted(assets - known):

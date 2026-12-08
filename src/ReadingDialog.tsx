@@ -26,12 +26,14 @@ export function ReadingDialog({title,children,className='',language,triggerLabel
         if(openedByHash.current&&element.open)element.close();
         return;
       }
-      const heading=element.querySelector<HTMLElement>(`#${CSS.escape(hash)} > h3`);
+      const section=element.querySelector(`#${CSS.escape(hash)}`);
+      const heading=section?.querySelector<HTMLElement>(':scope > h3');
       if(!heading)return;
       if(!element.open)element.showModal();
       openedByHash.current=true;
       heading.tabIndex=-1;
       heading.focus({preventScroll:true});
+      section?.scrollIntoView({block:'nearest'});
     }
     function recordOpener(event:MouseEvent){
       if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;

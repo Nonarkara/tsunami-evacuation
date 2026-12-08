@@ -86,7 +86,7 @@
 }
 @media screen {
  .reading-dialog .banner-scene button[aria-pressed=true] { color:var(--companion); }
- .reading-dialog.compact-reading { height:auto; max-height:calc(100dvh - 32px); width:min(650px,calc(100vw - 24px)); }
+ .reading-dialog.compact-reading { height:auto; max-height:calc(100dvh - 60px); width:min(650px,calc(100vw - 24px)); }
  .compact-reading > .paged-flow { display:block; height:auto; }
  .compact-reading .flow-window { overflow:visible; }
  .compact-reading .flow-content { height:auto; column-count:1; transform:none !important; }
