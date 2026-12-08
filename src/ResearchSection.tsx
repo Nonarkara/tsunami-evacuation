@@ -34,16 +34,12 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
     <p className="research-scope">{t('One unreviewed Khao Lak preprint and our browser methods. No live forecast or approved routes.', 'ผลจากบทความเขาหลักที่ยังไม่ผ่านการประเมิน และวิธีของแบบฝึกในเบราว์เซอร์ ไม่ใช่การพยากรณ์แบบเวลาจริงหรือเส้นทางที่ได้รับอนุมัติ')}</p>
     <nav className="research-index" aria-label={t('Research sections','หัวข้องานวิจัย')}>{[
       ['results',t('Results','ผลการศึกษา')],['methods',t('Methods','วิธีวิจัย')],['sources',t('Sources','แหล่งข้อมูล')],['validation',t('Validation','แผนตรวจสอบ')],['reproduce',t('Reproduce & cite','ทำซ้ำและอ้างอิง')],
-    ].map(([id,label])=><a key={id} href={`#research-${id}`}>{label}</a>)}<TechnicalData language={language} /><button className="link-button" onClick={onDdpm}>{t('DDPM CSV audit','ตรวจ CSV ปภ.')} →</button></nav>
+    ].map(([id,label])=><a key={id} href={`#research-${id}`}>{label}</a>)}<TechnicalData language={language} deepLinks /><button className="link-button" onClick={onDdpm}>{t('DDPM CSV audit','ตรวจ CSV ปภ.')} →</button></nav>
     <nav className="research-quick-links" aria-label={t('Quick links to technical sections','ลิงก์ด่วนไปยังส่วนข้อมูลเทคนิค')}>
       <a href="#tech-reported-results">{t('Reported results','ผลรายงาน')}</a>
-      <span aria-hidden="true">·</span>
       <a href="#tech-practice-inputs">{t('Practice inputs','ข้อมูลแบบฝึก')}</a>
-      <span aria-hidden="true">·</span>
       <a href="#tech-ddpm">{t('DDPM inventory','บัญชี ปภ.')}</a>
-      <span aria-hidden="true">·</span>
       <a href="#tech-replay-water">{t('Replay & water','เล่นซ้ำและน้ำ')}</a>
-      <span aria-hidden="true">·</span>
       <a href="#tech-sources">{t('Sources','แหล่งที่มา')}</a>
     </nav>
 

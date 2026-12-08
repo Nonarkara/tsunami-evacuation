@@ -3025,6 +3025,8 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 .technical-files h3 { margin: 0; font-size: var(--fs-title); }
 .technical-files p { margin: 2px 0 5px; max-width: 65ch; font-size: var(--fs-body); }
 .technical-files .research-downloads { margin: 0; }
+.technical-action { break-inside: avoid; }
+.technical-nav, .research-quick-links { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 
 .results-title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .evidence-pane .stepdown > svg { max-width: 100%; }

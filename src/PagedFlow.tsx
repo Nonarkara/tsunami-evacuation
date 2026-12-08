@@ -50,8 +50,9 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
     setPage(Math.max(0,Math.min(total-1,Math.floor((x+1)/stride))));
   }
   useEffect(()=>{
-    const target=document.getElementById(location.hash.slice(1));
-    if(target&&content.current?.contains(target))reveal(target);
+    const hash=location.hash.slice(1);
+    const target=hash?content.current?.querySelector(`#${CSS.escape(hash)}`):null;
+    if(target&&target.getClientRects().length)reveal(target);
   // Re-evaluate a deep link after columns are measured, not after each page turn.
   },[total,stride]);
   return <div className={`paged-flow ${className}`} data-pages={total} aria-label={label}>

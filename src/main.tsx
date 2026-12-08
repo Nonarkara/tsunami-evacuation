@@ -70,7 +70,7 @@ const PACKAGE_TITLES_TH = ['กรณีฐานของงานวิจั�
 function tabFromHash(): Tab {
   const hash = location.hash.slice(1);
   if (hash.startsWith("ddpm-")) return "ddpm";
-  if (hash.startsWith("research-") || hash.startsWith("source-R") || hash === "satellite") return "research";
+  if (hash.startsWith("research-") || hash.startsWith("tech-") || hash.startsWith("source-R") || hash === "satellite") return "research";
   switch (hash) {
     case "prepare":
     case "drill":

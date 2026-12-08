@@ -202,6 +202,35 @@ def check_entry(browser, origin, tab, assets):
     }
 
 
+
+def check_technical_link(browser, origin, assets):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+
+    def record(response):
+        url = urlsplit(response.url)
+        if response.url.startswith(f"{origin}/assets/") and url.path.endswith((".js", ".css")):
+            assets.add(url.path)
+
+    page.on("response", record)
+    page.goto(f"{origin}/?lang=th#tech-replay-water", wait_until="domcontentloaded")
+    expect(page.locator("main")).to_have_attribute("data-page", "research", timeout=30000)
+    dialog = page.locator("dialog[open]")
+    heading = dialog.locator("#tech-replay-water h3")
+    expect(heading).to_be_focused(timeout=30000)
+    require_first_screen(heading)
+    page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    expect(page.locator(".research-dossier .technical-data-trigger")).to_be_focused()
+    link = page.locator('.research-quick-links a[href="#tech-practice-inputs"]')
+    link.click()
+    heading = dialog.locator("#tech-practice-inputs h3")
+    expect(heading).to_be_focused()
+    require_first_screen(heading)
+    page.keyboard.press("Escape")
+    expect(link).to_be_focused()
+    page.close()
+    return {"view": "technical-link", "language": "th", "viewport": [390, 844]}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin")
@@ -233,6 +262,7 @@ def main():
             reading_browser = playwright.chromium.launch()
             try:
                 cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
+                cases.append(check_technical_link(reading_browser, origin, assets))
             finally:
                 reading_browser.close()
         receipt = capture["live_assets"](origin)

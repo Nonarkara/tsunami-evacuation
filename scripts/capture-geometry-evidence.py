@@ -523,6 +523,65 @@ def write_json(path: Path, rows: list[dict]) -> None:
     path.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def served_assets(origin: str) -> list[dict]:
+    # ---- the byte receipt -------------------------------------------------
+    # The host answers a browser and refuses a bare urllib agent with 403, so
+    # the receipt is fetched with the same headers a reader sends.
+    def fetch(url: str) -> bytes:
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                                        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0 Safari/537.36"}
+        )
+        return urllib.request.urlopen(request, timeout=60).read()
+
+    html = fetch(f"{origin}/").decode("utf-8")
+    import re
+
+    served = []
+    for name in sorted(set(re.findall(r"assets/index-[A-Za-z0-9_-]+\.(?:js|css)", html))):
+        data = fetch(f"{origin}/{name}")
+        served.append(
+            {
+                "path": f"/{name}",
+                "bytes": len(data),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            }
+        )
+    return served
+
+
+def capture_all(origin: str, scratch: bool) -> int:
+    # A separate browser process per group bounds renderer lifetime and keeps
+    # completed observations available if a later group fails.
+    before = served_assets(origin)
+    sections = ("orchestration", "orchestration-expanded", "resume", "resume-tasks",
+                "resume-expanded", "resume-edges", "recovery")
+    for section in sections:
+        command = [sys.executable, str(Path(__file__).resolve()), origin, "--only", section]
+        if scratch:
+            command.append("--scratch")
+        result = subprocess.run(command)
+        if result.returncode:
+            print(f"Geometry capture stopped in {section}; earlier groups were saved.", flush=True)
+            return result.returncode
+    after = served_assets(origin)
+    if before != after:
+        print("Live assets changed during the geometry capture. Refresh every group.", flush=True)
+        return 1
+    if not after:
+        raise RuntimeError("No application bundles were found in the origin HTML")
+    record = {
+        "origin": origin,
+        "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "sections": sections,
+        "bytes": after,
+    }
+    BYTES.mkdir(parents=True, exist_ok=True)
+    (BYTES / "live-assets.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 def main() -> int:
     origin = (sys.argv[1] if len(sys.argv) > 1 else "https://tsunami.nonarkara.org").rstrip("/")
     scratch = "--scratch" in sys.argv
@@ -536,6 +595,8 @@ def main() -> int:
         RESUME = scratch_root / "resume-audit-2026-11-03"
         RECOVERY = scratch_root / "recovery-2026-11-05"
         BYTES = scratch_root / "geometry-evidence"
+    if ONLY is None:
+        return capture_all(origin, scratch)
     failures: list[str] = []
 
     with sync_playwright() as p:
@@ -725,46 +786,6 @@ def main() -> int:
         write_json(RESUME / "edges.json", resume_edges)
     if ONLY in (None, "recovery"):
         write_json(RECOVERY / "geometry.json", recovery)
-
-    # Partial runs are diagnostics; only a full pass can attest to the entire set.
-    if ONLY is None and not failures:
-        # ---- the byte receipt -------------------------------------------------
-        # The host answers a browser and refuses a bare urllib agent with 403, so
-        # the receipt is fetched with the same headers a reader sends.
-        def fetch(url: str) -> bytes:
-            request = urllib.request.Request(
-                url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                                            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0 Safari/537.36"}
-            )
-            return urllib.request.urlopen(request, timeout=60).read()
-
-        html = fetch(f"{origin}/").decode("utf-8")
-        import re
-
-        served = []
-        for name in sorted(set(re.findall(r"assets/index-[A-Za-z0-9_-]+\.(?:js|css)", html))):
-            data = fetch(f"{origin}/{name}")
-            served.append(
-                {
-                    "path": f"/{name}",
-                    "bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest(),
-                }
-            )
-        BYTES.mkdir(parents=True, exist_ok=True)
-        (BYTES / "live-assets.json").write_text(
-            json.dumps(
-                {
-                    "origin": origin,
-                    "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                    "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    "bytes": served,
-                },
-                indent=2,
-            )
-            + "\n",
-            encoding="utf-8",
-        )
 
     if failures:
         print("\nFAILURES", flush=True)

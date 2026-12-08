@@ -18,29 +18,37 @@ Usage:
     python3 scripts/measure-startup.py https://tsunami.nonarkara.org
     python3 scripts/measure-startup.py --local dist --port 4193
 
-Writes docs/evidence/startup-<date>/entry-bytes.json bound to the commit and
+Writes output/startup/entry-bytes.json with observed asset hashes and
 the origin, so check-served-bytes style provenance holds for startup claims.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from time import monotonic
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
 ENTRIES = ("explore", "prepare", "drill", "research", "ddpm")
-FALLBACK = {
-    "explore": "Loading terrain",
-    "prepare": "Loading plan",
-    "drill": "Loading drill",
-    "research": "Loading research",
-    "ddpm": None,  # DDPM panel is part of the main bundle
+ENTRY_CONTENT = {
+    "explore": ".terrain-rehearsal",
+    "prepare": "#plan-form",
+    "drill": "#drill-form",
+    "research": ".research-dossier",
+    "ddpm": ".ddpm-panel",
+}
+LAZY = {
+    "explore": ("TerrainRehearsal", "กำลังโหลดภูมิประเทศ…"),
+    "prepare": ("Prepare", "กำลังโหลดแผน…"),
+    "drill": ("Drill", "กำลังโหลดแบบฝึกซ้อม…"),
+    "research": ("ResearchSection", "กำลังโหลดงานวิจัย…"),
 }
 
 
@@ -57,11 +65,9 @@ def serve(dist: Path, port: int):
     """Serve dist like the other release scripts do."""
     import functools
     import http.server
-    import socketserver
 
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(dist))
-    socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", port), handler)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     import threading
 
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -72,20 +78,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("origin", nargs="?", help="live origin, e.g. https://tsunami.nonarkara.org")
     parser.add_argument("--local", help="serve this build directory instead")
-    parser.add_argument("--port", type=int, default=4193)
-    parser.add_argument("--out", default=None)
+    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--out", default="output/startup/entry-bytes.json")
+    parser.add_argument("--source-commit", help="deployed source identity, if independently known")
     args = parser.parse_args()
 
     server = None
     if args.local:
         server = serve(Path(args.local), args.port)
-        origin = f"http://127.0.0.1:{args.port}"
+        origin = f"http://127.0.0.1:{server.server_address[1]}"
     else:
         origin = (args.origin or "https://tsunami.nonarkara.org").rstrip("/")
 
-    out = Path(args.out or "docs/evidence/startup-2026-12-03/entry-bytes.json")
+    out = Path(args.out)
     entries = []
     failures = []
+    assets = {}
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
@@ -104,7 +112,7 @@ def main() -> int:
                 def on_request(params):
                     request_urls[params["requestId"]] = params["request"]["url"]
 
-                def on_finished2(params):
+                def on_finished(params):
                     url = request_urls.get(params.get("requestId", ""), "")
                     parsed = urlsplit(url)
                     if parsed.scheme in ("http", "https") and (
@@ -115,9 +123,9 @@ def main() -> int:
                         )
 
                 cdp.on("Network.requestWillBeSent", on_request)
-                cdp.on("Network.loadingFinished", on_finished2)
+                cdp.on("Network.loadingFinished", on_finished)
 
-                # Throttle so the Suspense fallback has a chance to render.
+                # Measure transfer with a repeatable throughput and latency preset.
                 cdp.send(
                     "Network.emulateNetworkConditions",
                     {
@@ -128,48 +136,26 @@ def main() -> int:
                     },
                 )
 
-                # Focus sentinel: what had focus before the chunk resolved.
-                page.goto(
-                    f"{origin}/?lang=en#{entry}", wait_until="domcontentloaded"
-                )
-                page.locator(f'main[data-page="{entry}"]').wait_for(timeout=30000)
-
-                fallback_seen = False
-                if FALLBACK[entry]:
-                    node = page.get_by_role("status").filter(has_text=FALLBACK[entry])
-                    try:
-                        node.wait_for(state="visible", timeout=5000)
-                        fallback_seen = True
-                    except Exception:
-                        # A fast connection may resolve the chunk before the
-                        # observer runs; that is not a failure of the load.
-                        fallback_seen = False
-
-                # Wait for the entry's real content, then confirm no status node remains.
+                # Each transfer result describes one English cold load. Thai interaction
+                # is tested in a separate context so it cannot inflate this sample.
+                start = monotonic()
+                page.goto(f"{origin}/?lang=en#{entry}", wait_until="domcontentloaded")
+                main = page.locator(f'main[data-page="{entry}"]')
+                main.locator(ENTRY_CONTENT[entry]).wait_for(state="visible", timeout=60000)
+                content_mount_ms = round((monotonic() - start) * 1000)
                 if entry == "explore":
-                    # Wait for terrain to be truly ready: Suspense fallback gone, terrain-rehearsal mounted with data-state="ready"
-                    page.locator(".terrain-rehearsal[data-state='ready']").wait_for(timeout=60000)
-                elif entry == "research":
-                    page.locator(".research-dossier").wait_for(timeout=60000)
-                elif entry in ("prepare", "drill"):
-                    page.locator("#plan-form, #drill-form").first.wait_for(timeout=60000)
+                    readiness = main.locator(".terrain-rehearsal").get_attribute("data-state")
                 else:
-                    page.locator(".ddpm-risk, main").first.wait_for(timeout=60000)
-                stuck = page.get_by_role("status").filter(
-                    has_text="Loading "
-                ).count()
-
-                # Language: Thai copy must render on a Thai direct entry.
-                thai_ok = None
-                if entry in ("prepare", "drill", "research"):
-                    page.goto(f"{origin}/?lang=th#{entry}", wait_until="domcontentloaded")
-                    page.locator(f'main[data-page="{entry}"]').wait_for(timeout=30000)
-                    body = page.locator("main").inner_text()
-                    thai_ok = any("ก" <= ch <= "ฮ" for ch in body)
-
-                # Focus: after navigation + lazy resolve, focus must sit on a
-                # real element inside the document (not silently dropped).
-                focus_tag = page.evaluate("() => document.activeElement?.tagName || 'NONE'")
+                    readiness = None
+                for path in sorted(transferred):
+                    if path == "/" or path.startswith("/assets/"):
+                        response = context.request.get(f"{origin}{path}")
+                        if not response.ok:
+                            raise RuntimeError(f"Cannot verify bytes for {path}: HTTP {response.status}")
+                        digest = hashlib.sha256(response.body()).hexdigest()
+                        if path in assets and assets[path] != digest:
+                            raise RuntimeError(f"Asset changed during the capture: {path}")
+                        assets[path] = digest
 
                 total = sum(transferred.values())
                 js = sum(v for k, v in transferred.items() if k.endswith(".js"))
@@ -180,22 +166,49 @@ def main() -> int:
                     "jsBytes": js,
                     "cssBytes": css,
                     "resources": dict(sorted(transferred.items())),
-                    "fallbackSeen": fallback_seen,
-                    "stuckStatusNodes": stuck,
-                    "thaiRendered": thai_ok,
-                    "activeElementAfterLoad": focus_tag,
+                    "contentMountMs": content_mount_ms,
+                    "terrainAtContentMount": readiness,
                 }
-                entries.append(record)
-                print(
-                    f"{entry:9s} total={total:>9,} js={js:>9,} css={css:>8,} "
-                    f"fallback={fallback_seen} stuck={stuck} thai={thai_ok} focus={focus_tag}",
-                    flush=True,
-                )
-                if stuck:
-                    failures.append(f"{entry}: {stuck} stuck Loading… status node(s) after resolve")
-                if thai_ok is False:
-                    failures.append(f"{entry}: Thai copy did not render at ?lang=th")
                 context.close()
+
+                context = browser.new_context(viewport={"width": 1440, "height": 900})
+                page = context.new_page()
+                held = []
+                if entry in LAZY:
+                    chunk, loading = LAZY[entry]
+                    page.route(f"**/assets/{chunk}-*.js", lambda route: held.append(route))
+                try:
+                    page.goto(f"{origin}/?lang=th#{entry}", wait_until="domcontentloaded")
+                    main = page.locator(f'main[data-page="{entry}"]')
+                    fallback = None
+                    if entry in LAZY:
+                        fallback = main.get_by_role("status").filter(has_text=loading)
+                        fallback.wait_for(state="visible", timeout=15000)
+                        sentinel = page.locator(".manual-trigger")
+                        sentinel.focus()
+                        page.wait_for_timeout(100)
+                        if not held:
+                            raise RuntimeError("Expected lazy module request was not held")
+                        for route in held:
+                            route.continue_()
+                    content = main.locator(ENTRY_CONTENT[entry])
+                    content.wait_for(state="visible", timeout=45000)
+                    if page.locator("html").get_attribute("lang") != "th":
+                        raise RuntimeError("Thai language was not applied to the document")
+                    if not any("ก" <= ch <= "ฮ" for ch in content.inner_text()):
+                        raise RuntimeError("Thai content did not render in the loaded view")
+                    if fallback is not None:
+                        fallback.wait_for(state="detached", timeout=10000)
+                        if not sentinel.evaluate("element => document.activeElement === element"):
+                            raise RuntimeError("The lazy view moved focus from the Manual control")
+                    record.update(thaiRendered=True, thaiFallbackSeen=fallback is not None,
+                                  focusRetained=True if fallback is not None else None)
+                except Exception as exc:
+                    failures.append(f"{entry}: {exc}")
+                finally:
+                    context.close()
+                entries.append(record)
+                print(f"{entry:9s} total={total:>9,} js={js:>9,} css={css:>8,}", flush=True)
         finally:
             browser.close()
             if server:
@@ -203,9 +216,11 @@ def main() -> int:
 
     receipt = {
         "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "commit": commit(),
+        "commit": args.source_commit or (commit() if args.local else None),
+        "receipts": [{"path": path, "sha256": sha} for path, sha in sorted(assets.items())],
         "origin": origin,
-        "preset": {"viewport": [1440, 900], "latencyMs": 150, "throughput": "4 Mbit/s"},
+        "preset": {"viewport": [1440, 900], "latencyMs": 150, "throughput": "4 Mbit/s",
+                   "transferScope": "Same-origin document, JavaScript and CSS through first content mount"},
         "entries": entries,
         "failures": failures,
     }
