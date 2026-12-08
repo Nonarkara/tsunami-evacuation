@@ -1,0 +1,142 @@
+{
+  "capturedAt": "2026-12-08T08:03:29+00:00",
+  "commit": "cf04eb103b62b12e37523204096e38757336156a",
+  "receipts": [
+    {
+      "path": "/",
+      "sha256": "87ce3dfbf1e486e4b86b15e75d7bc2d41165fd04d3ee4e7c48f4e86d369da30e"
+    },
+    {
+      "path": "/assets/Drill-CgZBN1U4.js",
+      "sha256": "d94e396f6a420ead020889090d8eb8a71e5fc6e8f50d7768ea2e862abf80c6a2"
+    },
+    {
+      "path": "/assets/EvacuationGuide-Dl3qPBku.js",
+      "sha256": "b5808a70926e01a649a8906921e480d1d794824be7834eb7f635566ff4ed6c0b"
+    },
+    {
+      "path": "/assets/Prepare-BhKzU21v.js",
+      "sha256": "bd1b93b85aa9bcb166774b10c4416cb6a8e47472789cf00839fd572c6e60eeb1"
+    },
+    {
+      "path": "/assets/ResearchSection-uNNucemN.js",
+      "sha256": "3ca9ace374fcc94c0a19728371581b99d4bd888c386215bc1044adb98293a3f3"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-BkPRvgc0.js",
+      "sha256": "6ad452ad6ac70989686f887243d7c989ad1cc70724f08496179f16baec16e729"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-C7tP4GwP.css",
+      "sha256": "245a2198a49ca18c380e4e97f4ebd9a74bd844f3e912e573b9dcc8444782b2fc"
+    },
+    {
+      "path": "/assets/index-CRBvXYig.css",
+      "sha256": "6cbaed989e58b633541ccf54da5af1199a220ab2f41178a949b1b4f5dc623a3e"
+    },
+    {
+      "path": "/assets/index-Dn6X1Yqk.js",
+      "sha256": "a7c73c8e4b7708807885189a27bec534e5f7680ae16735e3e00c2f6480214b4c"
+    }
+  ],
+  "origin": "https://tsunami.nonarkara.org",
+  "preset": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "latencyMs": 150,
+    "throughput": "4 Mbit/s",
+    "transferScope": "Same-origin document, JavaScript and CSS through first content mount"
+  },
+  "entries": [
+    {
+      "entry": "explore",
+      "transferredBytes": 570288,
+      "jsBytes": 521566,
+      "cssBytes": 47124,
+      "resources": {
+        "/": 1598,
+        "/assets/EvacuationGuide-Dl3qPBku.js": 3352,
+        "/assets/TerrainRehearsal-BkPRvgc0.js": 401790,
+        "/assets/TerrainRehearsal-C7tP4GwP.css": 17265,
+        "/assets/index-CRBvXYig.css": 29859,
+        "/assets/index-Dn6X1Yqk.js": 116424
+      },
+      "contentMountMs": 4438,
+      "terrainAtContentMount": "ready",
+      "thaiRendered": true,
+      "thaiFallbackSeen": true,
+      "focusRetained": true
+    },
+    {
+      "entry": "prepare",
+      "transferredBytes": 152702,
+      "jsBytes": 121243,
+      "cssBytes": 29857,
+      "resources": {
+        "/": 1602,
+        "/assets/Prepare-BhKzU21v.js": 4822,
+        "/assets/index-CRBvXYig.css": 29857,
+        "/assets/index-Dn6X1Yqk.js": 116421
+      },
+      "contentMountMs": 1565,
+      "terrainAtContentMount": null,
+      "thaiRendered": true,
+      "thaiFallbackSeen": true,
+      "focusRetained": true
+    },
+    {
+      "entry": "drill",
+      "transferredBytes": 155976,
+      "jsBytes": 124552,
+      "cssBytes": 29829,
+      "resources": {
+        "/": 1595,
+        "/assets/Drill-CgZBN1U4.js": 4723,
+        "/assets/EvacuationGuide-Dl3qPBku.js": 3387,
+        "/assets/index-CRBvXYig.css": 29829,
+        "/assets/index-Dn6X1Yqk.js": 116442
+      },
+      "contentMountMs": 1576,
+      "terrainAtContentMount": null,
+      "thaiRendered": true,
+      "thaiFallbackSeen": true,
+      "focusRetained": true
+    },
+    {
+      "entry": "research",
+      "transferredBytes": 161884,
+      "jsBytes": 130458,
+      "cssBytes": 29830,
+      "resources": {
+        "/": 1596,
+        "/assets/ResearchSection-uNNucemN.js": 13983,
+        "/assets/index-CRBvXYig.css": 29830,
+        "/assets/index-Dn6X1Yqk.js": 116475
+      },
+      "contentMountMs": 1670,
+      "terrainAtContentMount": null,
+      "thaiRendered": true,
+      "thaiFallbackSeen": true,
+      "focusRetained": true
+    },
+    {
+      "entry": "ddpm",
+      "transferredBytes": 147903,
+      "jsBytes": 116429,
+      "cssBytes": 29879,
+      "resources": {
+        "/": 1595,
+        "/assets/index-CRBvXYig.css": 29879,
+        "/assets/index-Dn6X1Yqk.js": 116429
+      },
+      "contentMountMs": 869,
+      "terrainAtContentMount": null,
+      "thaiRendered": true,
+      "thaiFallbackSeen": false,
+      "focusRetained": null
+    }
+  ],
+  "failures": []
+}

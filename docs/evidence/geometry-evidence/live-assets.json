@@ -1,17 +1,26 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "cf04eb103b62b12e37523204096e38757336156a",
-  "capturedAt": "2026-12-03T03:02:19+00:00",
+  "commit": "f6aa482468062100362a4887562a63f0b330e5a8",
+  "capturedAt": "2026-12-08T08:38:54+00:00",
+  "sections": [
+    "orchestration",
+    "orchestration-expanded",
+    "resume",
+    "resume-tasks",
+    "resume-expanded",
+    "resume-edges",
+    "recovery"
+  ],
   "bytes": [
     {
-      "path": "/assets/index-CRBvXYig.css",
-      "bytes": 144365,
-      "sha256": "6cbaed989e58b633541ccf54da5af1199a220ab2f41178a949b1b4f5dc623a3e"
+      "path": "/assets/index-DZPAROhY.css",
+      "bytes": 144480,
+      "sha256": "41ff939a54bab91dbb894a57054dc9cea0893e5bfa5d2cbdcd2cfe318918638f"
     },
     {
-      "path": "/assets/index-Dn6X1Yqk.js",
-      "bytes": 367664,
-      "sha256": "a7c73c8e4b7708807885189a27bec534e5f7680ae16735e3e00c2f6480214b4c"
+      "path": "/assets/index-DzCq54PA.js",
+      "bytes": 368629,
+      "sha256": "198731cb046ed52aea38f4da5499bb726d67ae1406bacd716c7e668bd0cadb35"
     }
   ]
 }

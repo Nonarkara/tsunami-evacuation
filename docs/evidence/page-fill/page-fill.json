@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-03T02:49:59Z",
-  "commit": "cf04eb103b62b12e37523204096e38757336156a",
-  "origin": "https://tsunami.nonarkara.org",
+  "capturedAt": "2026-12-08T08:12:45Z",
+  "commit": "4a4d9054ae96b7e989c239737776790fed2325cd",
+  "origin": "http://127.0.0.1:4191",
   "viewports": [
     "390x844",
     "1024x768",
@@ -16,12 +16,12 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-CRBvXYig.css",
-      "sha256": "6cbaed989e58b633541ccf54da5af1199a220ab2f41178a949b1b4f5dc623a3e"
+      "path": "/assets/index-DZPAROhY.css",
+      "sha256": "41ff939a54bab91dbb894a57054dc9cea0893e5bfa5d2cbdcd2cfe318918638f"
     },
     {
-      "path": "/assets/index-Dn6X1Yqk.js",
-      "sha256": "a7c73c8e4b7708807885189a27bec534e5f7680ae16735e3e00c2f6480214b4c"
+      "path": "/assets/index-DzCq54PA.js",
+      "sha256": "198731cb046ed52aea38f4da5499bb726d67ae1406bacd716c7e668bd0cadb35"
     }
   ],
   "pages": [
@@ -254,7 +254,7 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 92.3,
+      "fillPct": 94.5,
       "tallestVoidPx": 16,
       "tallestVoidPct": 2.2,
       "voidPosition": "interior",
