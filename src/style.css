@@ -1954,7 +1954,11 @@ textarea {
   .toolbar,
   .skip,
   .emergency-panel,
-  .map-controls-overlay {
+  .map-controls-overlay,
+  .plan-actions,
+  .form-message,
+  .plan-aside .inline-action,
+  .reading-trigger {
     display: none !important;
   }
 
@@ -1970,6 +1974,7 @@ textarea {
   }
 
   input:not([type="checkbox"]),
+  select,
   textarea {
     display: none;
   }

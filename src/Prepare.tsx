@@ -174,6 +174,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
                 value={distance}
                 onChange={(e) => setDistance(e.target.value)}
               />
+              <span className="print-value">{distance} m</span>
             </label>
             <label>
               {t("Speed","ความเร็ว")}
@@ -185,6 +186,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
                 <option value="0.8">0.8 m/s</option>
                 <option value="0.5">{t("0.5 m/s · assistance example","0.5 ม./วิ · ตัวอย่างกรณีมีผู้ช่วย")}</option>
               </select>
+              <span className="print-value">{speed} m/s</span>
             </label>
           </div>
           <div className="calc-result" aria-live="polite">
