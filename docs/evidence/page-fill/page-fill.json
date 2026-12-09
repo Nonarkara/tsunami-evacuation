@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-08T08:12:45Z",
-  "commit": "4a4d9054ae96b7e989c239737776790fed2325cd",
+  "capturedAt": "2026-12-09T05:16:03Z",
+  "commit": "6fafccb493482a515959ba1ef7f1bb7ad3f34b92",
   "origin": "http://127.0.0.1:4191",
   "viewports": [
     "390x844",
@@ -16,12 +16,12 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-DZPAROhY.css",
-      "sha256": "41ff939a54bab91dbb894a57054dc9cea0893e5bfa5d2cbdcd2cfe318918638f"
+      "path": "/assets/index-CCUZqbnY.css",
+      "sha256": "8d1491243fa4eec1224d6b51bf4aa6cff05f1c1cb2ccdc9da4b854af7134a828"
     },
     {
-      "path": "/assets/index-DzCq54PA.js",
-      "sha256": "198731cb046ed52aea38f4da5499bb726d67ae1406bacd716c7e668bd0cadb35"
+      "path": "/assets/index-s08tPu6p.js",
+      "sha256": "db84f7762b5c5385ed1f9f448d34618fdd3d183f0b0c13ac43f1e593841ae46d"
     }
   ],
   "pages": [
