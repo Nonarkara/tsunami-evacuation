@@ -405,3 +405,11 @@
  .reading-dialog:has(.ddpm-maps-content) .flow-content { column-count:1; }
  .reading-dialog:has(.ddpm-point-source[open]) { height:min(720px,calc(100dvh - 48px)); }
 }
+@media screen and (max-width: 760px) and (min-height: 501px), screen and (max-width: 599px) {
+  #main .terrain-rehearsal[data-compact-lesson=true] {
+    grid-template-rows: 32px minmax(70px, 1fr) 32px auto;
+  }
+  #main .terrain-rehearsal[data-compact-lesson=true] > .terrain-operations {
+    height: auto;
+  }
+}

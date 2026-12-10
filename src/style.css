@@ -3144,3 +3144,4 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 }
 .classroom-start .rehearsal-play { min-height: 32px; }
 .classroom-measures { break-inside: avoid; }
+.classroom-settings { align-self: flex-start; min-height: 28px; }
