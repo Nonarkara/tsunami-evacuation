@@ -816,6 +816,33 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
 {mode === 'escape' && operationView === 'operate' && escapeProps && <EscapePlayback {...escapeProps}/>}
       {mode === 'crowd' && operationView === 'operate' && isStudy && model && data && (
         <section className="classroom-console" aria-label={t('Evacuation exercise','แบบฝึกอพยพ')}>
+          <div className="classroom-start">
+            <span>{count.toLocaleString(language)} · {speed} {t('m/s walking','ม./วิ เดิน')}{runCount > 0 ? ` · ${Math.round(100 * runShare)}% ${t('run','วิ่ง')} ${RUN_PACE} ${t('m/s','ม./วิ')}` : ''}</span>
+            <button className="rehearsal-play" aria-label={isPlaying ? t('Pause rehearsal','หยุดชั่วคราวแบบฝึก') : started ? t('Resume rehearsal','เล่นต่อแบบฝึก') : t('Start rehearsal','เริ่มแบบฝึก')} onClick={startExercise}>{isPlaying ? t('Pause','หยุดชั่วคราว') : started ? t('Resume','เล่นต่อ') : t('Start','เริ่ม')}</button>
+          </div>
+      <ClassroomLesson language={language} data={data} model={model} person={selectedWalker}
+        width={width} preparation={preparation} seconds={seconds} arrived={current?.arrived ?? 0} started={started} onJump={jumpToEvent} />
+        </section>
+      )}
+<PagedFlow label="Rehearsal controls and guide" className="operations-pages"><div className="operations-content" hidden={operationView!=='guide'}>
+      {camera === 'walk' && !flat && progress && selectedSchedule && <WalkthroughCoach language={manualLanguage(location.search,navigator.language)} state={progress.state} remainingM={Math.max(0,progress.total-progress.metres)} finishSeconds={selectedSchedule.finishSeconds} remainingSeconds={selectedSchedule.remainingSeconds} queueSeconds={selectedSchedule.queueSeconds} pace={selectedWalker?.speed ?? 0} runner={runnerTwin?.run && runnerProgress ? { pace: runnerTwin.speed, remainingM: Math.max(0, runnerProgress.total - runnerProgress.metres), finishSeconds: runnerTwin.finish } : undefined} onReview={onReview} full/>}
+      </div><div className="operations-content" hidden={operationView!=='operate'}>
+    {camera === 'walk' && !isStudy && !flat && <div className="ground-walk-controls" aria-label="Terrain camera controls">
+      <button aria-label="Turn camera left" onClick={()=>setFreeWalk(p=>p ? {...p,bearing:p.bearing-8}:p)}>↶</button>
+      <button aria-label="Move camera forward" onClick={()=>setFreeWalk(p=>p ? {...p,coord:cameraStep(p.coord,p.bearing,2)}:p)}>↑</button>
+      <button aria-label="Move camera backward" onClick={()=>setFreeWalk(p=>p ? {...p,coord:cameraStep(p.coord,p.bearing,-2)}:p)}>↓</button>
+      <button aria-label="Turn camera right" onClick={()=>setFreeWalk(p=>p ? {...p,bearing:p.bearing+8}:p)}>↷</button>
+      <span>{eyeViewReady ? '1.65m camera' : 'Loading ground height'} · no route guidance / ไม่ใช่เส้นทางอพยพ</span>
+    </div>}
+    {!isStudy && <><WarningLesson language={language}/><p className="area-data-status">{t('No verified local route or destination, wave prediction or live warning feed is connected here. Terrain and buildings are reference only.','ยังไม่มีเส้นทาง ปลายทาง การพยากรณ์คลื่น หรือคำเตือนสดที่ยืนยันแล้วเชื่อมต่อที่นี่ ภูมิประเทศและอาคารเป็นข้อมูลอ้างอิงเท่านั้น')}</p><button onClick={onPlan}>{t('Confirm a local plan','ยืนยันแผนในพื้นที่')} →</button></>}
+    {!model && (hazard || animateWater) && <div className="imported-replay-controls"><button onClick={startExercise}>{isPlaying ? 'Pause' : started ? 'Run' : 'Start warning'}</button><label>Warning +{minutes(seconds)}<TimeScrubber label="Imported scenario time" duration={duration} value={seconds} onChange={value => { setStarted(true); seek(value); pause(); }} /></label><span>{waterFrame ? `Imported research frame \u00b7 ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m deep` : 'No model frame at this time'}</span></div>}
+    {isStudy && model && data && <>
+      <div className="rehearsal-panel" hidden={mode !== 'crowd'}>
+      <div className="rehearsal-timeline">
+        <button onClick={() => { seek(0); setStarted(false); pause(); setQueueFocus(undefined); }}>{t('Reset','รีเซ็ต')}</button>
+        <label className="timeline-label"><span>{started ? t('Elapsed +','ผ่านไป +') : t('Ready · ','พร้อม · ')}{minutes(seconds)}</span><TimeScrubber label="Exercise time" duration={duration} value={seconds} onChange={value => { seek(value); setStarted(true); pause(); }} /></label>
+        <label title={t('Playback speed','ความเร็วการเล่น')}><span className="sr-only">{t('Speed','ความเร็ว')}</span><select aria-label="Playback speed / ความเร็ว" value={rate} onChange={e => setRate(Number(e.target.value))}><option value={1}>1×</option><option value={5}>5×</option><option value={30}>30×</option><option value={120}>120×</option></select></label>
+      </div>
       <div className="rehearsal-controls" id="rehearsal-controls">
         <div className="control-group"><span className="control-group-label">{t('Group','กลุ่ม')}</span>
           <label>{t('People','ผู้คน')}<select aria-label={t('People','ผู้คน')} value={count} onChange={e => setCount(Number(e.target.value))}><option value={500}>500</option><option value={1500}>1,500</option><option value={5000}>5,000</option></select></label>
@@ -839,31 +866,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
             }
           }}><option value={0}>{t('Off','ปิด')}</option><option value={5}>+5 m</option><option value={10}>+10 m</option><option value={15}>+15 m</option><option value={20}>+20 m</option></select></label>
         </div>
-        <button className="rehearsal-play" aria-label={isPlaying ? t('Pause rehearsal','หยุดชั่วคราวแบบฝึก') : started ? t('Resume rehearsal','เล่นต่อแบบฝึก') : t('Start rehearsal','เริ่มแบบฝึก')} onClick={startExercise}>{isPlaying ? t('Pause','หยุดชั่วคราว') : started ? t('Resume','เล่นต่อ') : t('Start','เริ่ม')}</button>
       </div>
-      <ClassroomLesson language={language} data={data} model={model} person={selectedWalker}
-        width={width} preparation={preparation} seconds={seconds} arrived={current?.arrived ?? 0} started={started} onJump={jumpToEvent} />
-      <div className="rehearsal-timeline">
-        <button onClick={() => { seek(0); setStarted(false); pause(); setQueueFocus(undefined); }}>{t('Reset','รีเซ็ต')}</button>
-        <label className="timeline-label"><span>{started ? t('Elapsed +','ผ่านไป +') : t('Ready · ','พร้อม · ')}{minutes(seconds)}</span><TimeScrubber label="Exercise time" duration={duration} value={seconds} onChange={value => { seek(value); setStarted(true); pause(); }} /></label>
-        <label title={t('Playback speed','ความเร็วการเล่น')}><span className="sr-only">{t('Speed','ความเร็ว')}</span><select aria-label="Playback speed / ความเร็ว" value={rate} onChange={e => setRate(Number(e.target.value))}><option value={1}>1×</option><option value={5}>5×</option><option value={30}>30×</option><option value={120}>120×</option></select></label>
-      </div>
-        </section>
-      )}
-<PagedFlow label="Rehearsal controls and guide" className="operations-pages"><div className="operations-content" hidden={operationView!=='guide'}>
-      {camera === 'walk' && !flat && progress && selectedSchedule && <WalkthroughCoach language={manualLanguage(location.search,navigator.language)} state={progress.state} remainingM={Math.max(0,progress.total-progress.metres)} finishSeconds={selectedSchedule.finishSeconds} remainingSeconds={selectedSchedule.remainingSeconds} queueSeconds={selectedSchedule.queueSeconds} pace={selectedWalker?.speed ?? 0} runner={runnerTwin?.run && runnerProgress ? { pace: runnerTwin.speed, remainingM: Math.max(0, runnerProgress.total - runnerProgress.metres), finishSeconds: runnerTwin.finish } : undefined} onReview={onReview} full/>}
-      </div><div className="operations-content" hidden={operationView!=='operate'}>
-    {camera === 'walk' && !isStudy && !flat && <div className="ground-walk-controls" aria-label="Terrain camera controls">
-      <button aria-label="Turn camera left" onClick={()=>setFreeWalk(p=>p ? {...p,bearing:p.bearing-8}:p)}>↶</button>
-      <button aria-label="Move camera forward" onClick={()=>setFreeWalk(p=>p ? {...p,coord:cameraStep(p.coord,p.bearing,2)}:p)}>↑</button>
-      <button aria-label="Move camera backward" onClick={()=>setFreeWalk(p=>p ? {...p,coord:cameraStep(p.coord,p.bearing,-2)}:p)}>↓</button>
-      <button aria-label="Turn camera right" onClick={()=>setFreeWalk(p=>p ? {...p,bearing:p.bearing+8}:p)}>↷</button>
-      <span>{eyeViewReady ? '1.65m camera' : 'Loading ground height'} · no route guidance / ไม่ใช่เส้นทางอพยพ</span>
-    </div>}
-    {!isStudy && <><WarningLesson language={language}/><p className="area-data-status">{t('No verified local route or destination, wave prediction or live warning feed is connected here. Terrain and buildings are reference only.','ยังไม่มีเส้นทาง ปลายทาง การพยากรณ์คลื่น หรือคำเตือนสดที่ยืนยันแล้วเชื่อมต่อที่นี่ ภูมิประเทศและอาคารเป็นข้อมูลอ้างอิงเท่านั้น')}</p><button onClick={onPlan}>{t('Confirm a local plan','ยืนยันแผนในพื้นที่')} →</button></>}
-    {!model && (hazard || animateWater) && <div className="imported-replay-controls"><button onClick={startExercise}>{isPlaying ? 'Pause' : started ? 'Run' : 'Start warning'}</button><label>Warning +{minutes(seconds)}<TimeScrubber label="Imported scenario time" duration={duration} value={seconds} onChange={value => { setStarted(true); seek(value); pause(); }} /></label><span>{waterFrame ? `Imported research frame \u00b7 ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m deep` : 'No model frame at this time'}</span></div>}
-    {isStudy && model && data && <>
-      <div className="rehearsal-panel" hidden={mode !== 'crowd'}>
       <p className="exercise-boundary" aria-live="polite">{started ? (progress?.state === 'preparing' ? 'Preparing' : progress?.state === 'queued' ? 'Queued at model node' : progress?.state === 'arrived' ? 'Exercise endpoint reached' : t('Route rehearsal','ฝึกเส้นทาง')) : t('Beach → inland exercise endpoint','ชายหาด → ปลายทางฝึกด้านในแผ่นดิน')} · {hazard ? (waterFrame ? 'unverified replay; agents unaffected' : 'no replay frame; agents unaffected') : animateWater ? `Illustrative level +${shownWaterLevel.toFixed(1)}m MSL · agents unaffected` : t('wave prediction unavailable','ไม่มีข้อมูลพยากรณ์คลื่น')} · <span className="nowrap">{t('endpoint unapproved','ปลายทางยังไม่รับรอง')}</span></p>
       <div className="rehearsal-readout" aria-label="Crowd counts">
         <StackBar total={count} label={t('Crowd state','สถานะกลุ่มคน')} parts={[

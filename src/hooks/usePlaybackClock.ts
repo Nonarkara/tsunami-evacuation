@@ -153,6 +153,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     const clamped = Math.max(0, Math.min(duration, newSeconds));
     setSeconds(clamped);
     playbackSeconds.current = clamped;
+    if (latest.current.updateWater) latest.current.onWater?.(clamped);
     if (!playbackRunning.current) {
       // If paused, still update the display
       latest.current.onTime(clamped);

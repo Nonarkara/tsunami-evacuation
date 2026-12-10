@@ -46,7 +46,7 @@ export function ClassroomLesson({ language, data, model, person, width, preparat
   const presetUrl = `?lang=${language}&lesson=${classroomQuery}#explore`;
   const values = (run: Rehearsal) => <><td>{waitClock(run.maxQueueWait)}</td><td>{waitClock(run.duration)}</td></>;
 
-  return <section className="classroom-lesson" aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
+  return <section className="classroom-lesson" lang={language} aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
     <div className="classroom-events" aria-label={t('Jump to event', 'ไปยังเหตุการณ์')}>
       <button onClick={() => onJump(timeline.departure, 'routes')}>{t('Departure', 'ออกเดินทาง')}</button>
       {timeline.firstQueue !== undefined && <>
