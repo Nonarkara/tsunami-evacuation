@@ -1,25 +1,49 @@
 {
-  "commit": "36b568ac98985f3c2ff0a8f03b6b382da7161d07",
+  "commit": "23736acbf578015124c055561e648d74dd6067e4",
   "origin": "https://tsunami.nonarkara.org",
-  "capturedAt": "2026-12-10T09:40:31Z",
+  "capturedAt": "2026-12-10T12:01:09+00:00",
   "receipts": [
     {
       "path": "/",
+      "status": 200,
       "bytes": 1341,
-      "sha256": "64e78bb5b3fe0dfd7d0c4c5a0d6786ee0da55707353c7a0014363a2481ca5f2d",
-      "status": 200
+      "sha256": "1480a033539dc033f9eaca3d7f9cc528623e49b6ff18c9253c9cc33fbfde7424"
     },
     {
-      "path": "assets/index-DMNkB4uj.js",
+      "path": "/assets/index-CJURkF90.js",
+      "status": 200,
       "bytes": 370252,
-      "sha256": "40180726e37f5fe2481271fba707991f15a18cc5321e51df5a0a48963219d3df",
-      "status": 200
+      "sha256": "24adc902b665162913d167532137c0186a93f71eb6e648f19ceb6b05c89aeb05"
     },
     {
-      "path": "assets/index-DPvpGhQ6.css",
-      "bytes": 143751,
-      "sha256": "9a89f635ffacc1850d1634515081d03179c98e5377b6483dcb8d12f7b5d1e025",
-      "status": 200
+      "path": "/assets/index-CZI8m3CN.css",
+      "status": 200,
+      "bytes": 145444,
+      "sha256": "d39fa9f9028ce43aef64c3234f1ac93f7f2c6af4f21584db72e3bc945bfd2ea3"
+    },
+    {
+      "path": "/data/rehearsal-routes.json",
+      "status": 200,
+      "bytes": 23939,
+      "sha256": "03479dc0157e99306b94c8cc43e337a51f95c9d6326a7493fba226ba3d45fa23"
+    },
+    {
+      "path": "/data/terrain.json",
+      "status": 200,
+      "bytes": 102814,
+      "sha256": "0b38b6bb5de512feb264b4912687eb137fce8e2a260ff9827bffb847b0ab1e69"
+    },
+    {
+      "path": "/data/hazard-replay.schema.json",
+      "status": 200,
+      "bytes": 4339,
+      "sha256": "d0fc43bfa9b1a23f87b855a393c32b17dcbcb8f6345e3e677355206bc4d0998b"
+    },
+    {
+      "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
+      "status": 200,
+      "bytes": 106170,
+      "sha256": "c8007d092db9cd0ac1aa5ba806c4a88d6934e95bb2ec27cd8a9a59c48644a247"
     }
   ]
 }

@@ -17,18 +17,18 @@
           "x": 12,
           "y": 48,
           "w": 366,
-          "h": 212
+          "h": 288
         },
         "scroll": [
+          533,
+          286,
           364,
-          210,
-          364,
-          210
+          286
         ]
       },
       {
         "lang": "en",
-        "pages": "1",
+        "pages": "2",
         "title": "Sources, assumptions, settings & coverage",
         "rect": {
           "x": 12,
@@ -76,18 +76,18 @@
           "x": 12,
           "y": 48,
           "w": 643,
-          "h": 170
+          "h": 288
         },
         "scroll": [
           641,
-          168,
+          286,
           641,
-          168
+          286
         ]
       },
       {
         "lang": "en",
-        "pages": "3",
+        "pages": "4",
         "title": "Sources, assumptions, settings & coverage",
         "rect": {
           "x": 12,
@@ -135,13 +135,13 @@
           "x": 187,
           "y": 48,
           "w": 650,
-          "h": 123
+          "h": 204
         },
         "scroll": [
           648,
-          121,
+          202,
           648,
-          121
+          202
         ]
       },
       {

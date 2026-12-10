@@ -37,46 +37,33 @@
       "x": 8,
       "y": 42,
       "w": 374,
-      "h": 506.390625,
+      "h": 506.3984375,
       "right": 382,
-      "bottom": 548.390625
+      "bottom": 548.3984375
     },
     "stage": {
       "x": 8,
       "y": 42,
       "w": 374,
-      "h": 506.390625,
+      "h": 506.3984375,
       "right": 382,
-      "bottom": 548.390625
+      "bottom": 548.3984375
     },
     "caption": {
       "x": 8,
-      "y": 551.390625,
+      "y": 551.3984375,
       "w": 374,
       "h": 46,
       "right": 382,
-      "bottom": 597.390625
+      "bottom": 597.3984375
     },
     "start": null,
     "turn": null,
     "dialogs": [],
-    "readingPages": [
-      {
-        "label": "Rehearsal controls and guide",
-        "pages": "5"
-      }
-    ],
-    "pages": [
-      {
-        "pages": "5",
-        "rect": {
-          "w": 374,
-          "h": 214
-        }
-      }
-    ],
+    "readingPages": [],
+    "pages": [],
     "bodySize": "17px",
-    "readingSize": "13px",
+    "readingSize": null,
     "controlsInDom": 1,
     "textSize": "standard",
     "families": [
@@ -144,46 +131,33 @@
       "x": 8,
       "y": 42,
       "w": 374,
-      "h": 506.390625,
+      "h": 506.3984375,
       "right": 382,
-      "bottom": 548.390625
+      "bottom": 548.3984375
     },
     "stage": {
       "x": 8,
       "y": 42,
       "w": 374,
-      "h": 506.390625,
+      "h": 506.3984375,
       "right": 382,
-      "bottom": 548.390625
+      "bottom": 548.3984375
     },
     "caption": {
       "x": 8,
-      "y": 551.390625,
+      "y": 551.3984375,
       "w": 374,
       "h": 46,
       "right": 382,
-      "bottom": 597.390625
+      "bottom": 597.3984375
     },
     "start": null,
     "turn": null,
     "dialogs": [],
-    "readingPages": [
-      {
-        "label": "Rehearsal controls and guide",
-        "pages": "5"
-      }
-    ],
-    "pages": [
-      {
-        "pages": "5",
-        "rect": {
-          "w": 374,
-          "h": 214
-        }
-      }
-    ],
+    "readingPages": [],
+    "pages": [],
     "bodySize": "17px",
-    "readingSize": "13px",
+    "readingSize": null,
     "controlsInDom": 1,
     "textSize": "standard",
     "families": [
@@ -274,23 +248,10 @@
     "start": null,
     "turn": null,
     "dialogs": [],
-    "readingPages": [
-      {
-        "label": "Rehearsal controls and guide",
-        "pages": "5"
-      }
-    ],
-    "pages": [
-      {
-        "pages": "5",
-        "rect": {
-          "w": 290,
-          "h": 303
-        }
-      }
-    ],
+    "readingPages": [],
+    "pages": [],
     "bodySize": "17px",
-    "readingSize": "13px",
+    "readingSize": null,
     "controlsInDom": 1,
     "textSize": "standard",
     "families": [
@@ -381,23 +342,10 @@
     "start": null,
     "turn": null,
     "dialogs": [],
-    "readingPages": [
-      {
-        "label": "Rehearsal controls and guide",
-        "pages": "5"
-      }
-    ],
-    "pages": [
-      {
-        "pages": "5",
-        "rect": {
-          "w": 290,
-          "h": 303
-        }
-      }
-    ],
+    "readingPages": [],
+    "pages": [],
     "bodySize": "17px",
-    "readingSize": "13px",
+    "readingSize": null,
     "controlsInDom": 1,
     "textSize": "standard",
     "families": [

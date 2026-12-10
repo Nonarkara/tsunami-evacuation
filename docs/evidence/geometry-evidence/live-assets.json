@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "36b568ac98985f3c2ff0a8f03b6b382da7161d07",
-  "capturedAt": "2026-12-10T09:40:31Z",
+  "commit": "23736acbf578015124c055561e648d74dd6067e4",
+  "capturedAt": "2026-12-10T12:08:06+00:00",
   "sections": [
     "orchestration",
     "orchestration-expanded",
@@ -13,19 +13,14 @@
   ],
   "bytes": [
     {
-      "path": "/",
-      "bytes": 1341,
-      "sha256": "64e78bb5b3fe0dfd7d0c4c5a0d6786ee0da55707353c7a0014363a2481ca5f2d"
-    },
-    {
-      "path": "assets/index-DMNkB4uj.js",
+      "path": "/assets/index-CJURkF90.js",
       "bytes": 370252,
-      "sha256": "40180726e37f5fe2481271fba707991f15a18cc5321e51df5a0a48963219d3df"
+      "sha256": "24adc902b665162913d167532137c0186a93f71eb6e648f19ceb6b05c89aeb05"
     },
     {
-      "path": "assets/index-DPvpGhQ6.css",
-      "bytes": 143751,
-      "sha256": "9a89f635ffacc1850d1634515081d03179c98e5377b6483dcb8d12f7b5d1e025"
+      "path": "/assets/index-CZI8m3CN.css",
+      "bytes": 145444,
+      "sha256": "d39fa9f9028ce43aef64c3234f1ac93f7f2c6af4f21584db72e3bc945bfd2ea3"
     }
   ]
 }

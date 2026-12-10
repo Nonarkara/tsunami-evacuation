@@ -12,66 +12,66 @@
     "banner": {
       "x": 0,
       "y": 0,
-      "w": 390.296875,
+      "w": 390.2890625,
       "h": 36,
-      "right": 390.296875,
+      "right": 390.2890625,
       "bottom": 36
     },
     "header": {
       "x": 0,
       "y": 0,
-      "w": 390.296875,
+      "w": 390.2890625,
       "h": 36,
-      "right": 390.296875,
+      "right": 390.2890625,
       "bottom": 36
     },
     "main": {
       "x": 0,
       "y": 36,
-      "w": 390.296875,
+      "w": 390.2890625,
       "h": 784,
-      "right": 390.296875,
+      "right": 390.2890625,
       "bottom": 820
     },
     "map": {
       "x": 8,
       "y": 42,
-      "w": 374.296875,
-      "h": 506.390625,
-      "right": 382.296875,
-      "bottom": 548.390625
+      "w": 374.2890625,
+      "h": 506.3984375,
+      "right": 382.2890625,
+      "bottom": 548.3984375
     },
     "stage": {
       "x": 8,
       "y": 42,
-      "w": 374.296875,
-      "h": 506.390625,
-      "right": 382.296875,
-      "bottom": 548.390625
+      "w": 374.2890625,
+      "h": 506.3984375,
+      "right": 382.2890625,
+      "bottom": 548.3984375
     },
     "caption": {
       "x": 8,
-      "y": 551.390625,
-      "w": 374.296875,
+      "y": 551.3984375,
+      "w": 374.2890625,
       "h": 49,
-      "right": 382.296875,
-      "bottom": 600.390625
+      "right": 382.2890625,
+      "bottom": 600.3984375
     },
     "start": {
       "x": 8,
-      "y": 603.390625,
-      "w": 77.84375,
+      "y": 603.3984375,
+      "w": 77.8359375,
       "h": 30,
-      "right": 85.84375,
-      "bottom": 633.390625
+      "right": 85.8359375,
+      "bottom": 633.3984375
     },
     "turn": {
       "x": 8,
-      "y": 638.390625,
-      "w": 374.296875,
-      "h": 42.484375,
-      "right": 382.296875,
-      "bottom": 680.875
+      "y": 638.3984375,
+      "w": 374.2890625,
+      "h": 42.4921875,
+      "right": 382.2890625,
+      "bottom": 680.890625
     },
     "dialogs": [
       {
@@ -144,7 +144,7 @@
       "bottom": 548
     },
     "controls": null,
-    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N ≈ SE",
+    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
     "captionChildrenFit": true,
     "focus": "Close reading / ปิด",
     "taggedHeightRecords": 0,
@@ -193,41 +193,41 @@
       "x": 8,
       "y": 42,
       "w": 374,
-      "h": 506.390625,
+      "h": 506.3984375,
       "right": 382,
-      "bottom": 548.390625
+      "bottom": 548.3984375
     },
     "stage": {
       "x": 8,
       "y": 42,
       "w": 374,
-      "h": 506.390625,
+      "h": 506.3984375,
       "right": 382,
-      "bottom": 548.390625
+      "bottom": 548.3984375
     },
     "caption": {
       "x": 8,
-      "y": 551.390625,
+      "y": 551.3984375,
       "w": 374,
       "h": 49,
       "right": 382,
-      "bottom": 600.390625
+      "bottom": 600.3984375
     },
     "start": {
       "x": 8,
-      "y": 603.390625,
-      "w": 92.234375,
+      "y": 603.3984375,
+      "w": 92.2265625,
       "h": 30,
-      "right": 100.234375,
-      "bottom": 633.390625
+      "right": 100.2265625,
+      "bottom": 633.3984375
     },
     "turn": {
       "x": 8,
-      "y": 638.390625,
+      "y": 638.3984375,
       "w": 374,
-      "h": 42.484375,
+      "h": 42.4921875,
       "right": 382,
-      "bottom": 680.875
+      "bottom": 680.890625
     },
     "dialogs": [
       {
@@ -301,7 +301,7 @@
       "bottom": 548
     },
     "controls": null,
-    "captionText": "กำลังโหลดมุมมองพื้น · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. Rokehan ↗ © Esri & contributors · Mapzen · OSM N ≈ SE",
+    "captionText": "กำลังโหลดมุมมองพื้น · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. Rokehan ↗ © Esri & contributors · Mapzen · OSM N ใต้ขอบฟ้า",
     "captionChildrenFit": true,
     "focus": "Close reading / ปิด",
     "taggedHeightRecords": 0,
@@ -373,18 +373,18 @@
     "start": {
       "x": 748,
       "y": 44,
-      "w": 77.84375,
+      "w": 77.8359375,
       "h": 30,
-      "right": 825.84375,
+      "right": 825.8359375,
       "bottom": 74
     },
     "turn": {
       "x": 748,
       "y": 84,
       "w": 264,
-      "h": 79.96875,
+      "h": 79.984375,
       "right": 1012,
-      "bottom": 163.96875
+      "bottom": 163.984375
     },
     "dialogs": [
       {
@@ -457,7 +457,7 @@
       "bottom": 698
     },
     "controls": null,
-    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N ≈ SE",
+    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
     "captionChildrenFit": true,
     "focus": "Close reading / ปิด",
     "taggedHeightRecords": 0,
@@ -529,18 +529,18 @@
     "start": {
       "x": 748,
       "y": 44,
-      "w": 89.296875,
-      "h": 44.375,
-      "right": 837.296875,
-      "bottom": 88.375
+      "w": 89.703125,
+      "h": 44.390625,
+      "right": 837.703125,
+      "bottom": 88.390625
     },
     "turn": {
       "x": 748,
-      "y": 98.375,
+      "y": 98.390625,
       "w": 264,
-      "h": 57.875,
+      "h": 57.890625,
       "right": 1012,
-      "bottom": 156.25
+      "bottom": 156.28125
     },
     "dialogs": [
       {
@@ -614,7 +614,7 @@
       "bottom": 698
     },
     "controls": null,
-    "captionText": "กำลังโหลดมุมมองพื้น · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. Rokehan ↗ © Esri & contributors · Mapzen · OSM N ≈ SE",
+    "captionText": "กำลังโหลดมุมมองพื้น · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. Rokehan ↗ © Esri & contributors · Mapzen · OSM N ใต้ขอบฟ้า",
     "captionChildrenFit": true,
     "focus": "Close reading / ปิด",
     "taggedHeightRecords": 0,
@@ -686,18 +686,18 @@
     "start": {
       "x": 1028,
       "y": 44,
-      "w": 77.84375,
+      "w": 77.8359375,
       "h": 30,
-      "right": 1105.84375,
+      "right": 1105.8359375,
       "bottom": 74
     },
     "turn": {
       "x": 1028,
       "y": 84,
       "w": 400,
-      "h": 42.484375,
+      "h": 42.4921875,
       "right": 1428,
-      "bottom": 126.484375
+      "bottom": 126.4921875
     },
     "dialogs": [
       {
@@ -770,14 +770,14 @@
       "bottom": 830
     },
     "controls": {
-      "x": 725.625,
-      "y": 3,
+      "x": 725.6015625,
+      "y": 2.9921875,
       "w": 194,
       "h": 28,
-      "right": 919.625,
-      "bottom": 31
+      "right": 919.6015625,
+      "bottom": 30.9921875
     },
-    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N ≈ SE",
+    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
     "captionChildrenFit": true,
     "focus": "Close reading / ปิด",
     "taggedHeightRecords": 0,
@@ -849,18 +849,18 @@
     "start": {
       "x": 1028,
       "y": 44,
-      "w": 92.234375,
+      "w": 92.2265625,
       "h": 30,
-      "right": 1120.234375,
+      "right": 1120.2265625,
       "bottom": 74
     },
     "turn": {
       "x": 1028,
       "y": 84,
       "w": 400,
-      "h": 42.484375,
+      "h": 42.4921875,
       "right": 1428,
-      "bottom": 126.484375
+      "bottom": 126.4921875
     },
     "dialogs": [
       {
@@ -935,13 +935,13 @@
     },
     "controls": {
       "x": 717.921875,
-      "y": 3,
+      "y": 2.9921875,
       "w": 194,
       "h": 28,
       "right": 911.921875,
-      "bottom": 31
+      "bottom": 30.9921875
     },
-    "captionText": "กำลังโหลดมุมมองพื้น · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. Rokehan ↗ © Esri & contributors · Mapzen · OSM N ≈ SE",
+    "captionText": "กำลังโหลดมุมมองพื้น · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. Rokehan ↗ © Esri & contributors · Mapzen · OSM N ใต้ขอบฟ้า",
     "captionChildrenFit": true,
     "focus": "Close reading / ปิด",
     "taggedHeightRecords": 0,

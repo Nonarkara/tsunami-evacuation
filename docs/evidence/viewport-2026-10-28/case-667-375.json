@@ -64,32 +64,6 @@
           "bottom": 345,
           "left": 369
         }
-      },
-      {
-        "name": "flow-window",
-        "rect": {
-          "x": 369,
-          "y": 42,
-          "width": 290,
-          "height": 263,
-          "top": 42,
-          "right": 659,
-          "bottom": 305,
-          "left": 369
-        }
-      },
-      {
-        "name": "page-turner",
-        "rect": {
-          "x": 369,
-          "y": 313,
-          "width": 290,
-          "height": 32,
-          "top": 313,
-          "right": 659,
-          "bottom": 345,
-          "left": 369
-        }
       }
     ],
     "toolbar": [],
@@ -99,10 +73,10 @@
         "rect": {
           "x": 77.15625,
           "y": 3,
-          "width": 96.140625,
+          "width": 96.1328125,
           "height": 28,
           "top": 3,
-          "right": 173.296875,
+          "right": 173.2890625,
           "bottom": 31,
           "left": 77.15625
         }
@@ -110,79 +84,79 @@
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 321.65625,
+          "x": 321.6484375,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 348.65625,
+          "right": 348.6484375,
           "bottom": 32,
-          "left": 321.65625
+          "left": 321.6484375
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 349.65625,
+          "x": 349.6484375,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 376.65625,
+          "right": 376.6484375,
           "bottom": 32,
-          "left": 349.65625
+          "left": 349.6484375
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 377.65625,
+          "x": 377.6484375,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 404.65625,
+          "right": 404.6484375,
           "bottom": 32,
-          "left": 377.65625
+          "left": 377.6484375
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 405.65625,
+          "x": 405.6484375,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 432.65625,
+          "right": 432.6484375,
           "bottom": 32,
-          "left": 405.65625
+          "left": 405.6484375
         }
       },
       {
         "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
         "rect": {
-          "x": 433.65625,
+          "x": 433.6484375,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 460.65625,
+          "right": 460.6484375,
           "bottom": 32,
-          "left": 433.65625
+          "left": 433.6484375
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 461.65625,
+          "x": 461.6484375,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 488.65625,
+          "right": 488.6484375,
           "bottom": 32,
-          "left": 461.65625
+          "left": 461.6484375
         }
       },
       {
@@ -199,9 +173,7 @@
         }
       }
     ],
-    "pages": [
-      "← Previous / ก่อน1 / 5Next / ถัดไป →"
-    ],
+    "pages": [],
     "failures": [],
     "route": "model",
     "viewport": [
@@ -215,7 +187,8 @@
     "visibleRegions": [
       "geography-pane",
       "terrain-rehearsal",
-      "flow-window"
+      "classroom-console",
+      "classroom-lesson"
     ]
   },
   {
@@ -279,10 +252,10 @@
         "rect": {
           "x": 77.15625,
           "y": 3,
-          "width": 96.140625,
+          "width": 96.1328125,
           "height": 28,
           "top": 3,
-          "right": 173.296875,
+          "right": 173.2890625,
           "bottom": 31,
           "left": 77.15625
         }
@@ -444,10 +417,10 @@
         "rect": {
           "x": 77.15625,
           "y": 3,
-          "width": 96.140625,
+          "width": 96.1328125,
           "height": 28,
           "top": 3,
-          "right": 173.296875,
+          "right": 173.2890625,
           "bottom": 31,
           "left": 77.15625
         }
@@ -532,7 +505,7 @@
       }
     ],
     "pages": [
-      "← Previous / ก่อนSections / หัวข้อ1 / Record observed countsSaved records (0)Walk the plan, then review itIf warnings are real1 / 3Next / ถัดไป →"
+      "← Previous / ก่อนSections / หัวข้อ1 / Record observed countsDebrief and retestSaved records (0)Walk the plan, then review itIf warnings are real1 / 3Next / ถัดไป →"
     ],
     "failures": [],
     "route": "drill",
@@ -610,10 +583,10 @@
         "rect": {
           "x": 77.15625,
           "y": 3,
-          "width": 96.140625,
+          "width": 96.1328125,
           "height": 28,
           "top": 3,
-          "right": 173.296875,
+          "right": 173.2890625,
           "bottom": 31,
           "left": 77.15625
         }
@@ -780,10 +753,10 @@
         "rect": {
           "x": 77.15625,
           "y": 3,
-          "width": 96.140625,
+          "width": 96.1328125,
           "height": 28,
           "top": 3,
-          "right": 173.296875,
+          "right": 173.2890625,
           "bottom": 31,
           "left": 77.15625
         }

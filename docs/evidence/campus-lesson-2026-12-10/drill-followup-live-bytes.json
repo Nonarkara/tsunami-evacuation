@@ -1,0 +1,59 @@
+{
+  "origin": "https://tsunami.nonarkara.org",
+  "source": "cadcc16fe134dac4795d111dd28dc011649b9c50",
+  "version": "c965aff9-c793-456f-89cf-42661062e105",
+  "rollbackVersion": "48884321-ef61-4dc9-914a-2972d0c625c0",
+  "capturedAt": "2026-12-10T12:09:08.574703+00:00",
+  "receipts": [
+    {
+      "path": "/",
+      "bytes": 1341,
+      "sha256": "1e944a0bb1b5286341ec90c88456aea17ba81119eeb652a7f9541e8cf8a52089"
+    },
+    {
+      "path": "/assets/index-BeLIvSEb.js",
+      "bytes": 370252,
+      "sha256": "6e3accb7969111865a0876a25213ac7d874eb4c6204cfbff42bf53952d1cb9d1"
+    },
+    {
+      "path": "/assets/index-CZI8m3CN.css",
+      "bytes": 145444,
+      "sha256": "d39fa9f9028ce43aef64c3234f1ac93f7f2c6af4f21584db72e3bc945bfd2ea3"
+    },
+    {
+      "path": "/assets/Drill-xo1bxSbk.js",
+      "bytes": 12454,
+      "sha256": "7da5b7c68978e671034c8b41ec973adc0d06fe642f6b36905e439473634db1dc"
+    },
+    {
+      "path": "/assets/EvacuationGuide-D5GvWh-Q.js",
+      "bytes": 6731,
+      "sha256": "d97a184591be9249482fc78203d6ca20b4ed6dd502f25af3817ac40bf322a117"
+    },
+    {
+      "path": "/assets/Prepare-Chlh9efS.js",
+      "bytes": 11215,
+      "sha256": "27fa85ba43e1f8ed3db3f920d016c5d60bce73671a1bac3f20a235ce25d0942c"
+    },
+    {
+      "path": "/assets/ResearchSection-CuA_vEiN.js",
+      "bytes": 41027,
+      "sha256": "7f3cdde6954a2faa16388777b1ffd1057f1d64bccaa33e80bad762a9ff5b5bbf"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-C2ET0ifz.css",
+      "bytes": 86433,
+      "sha256": "c0e278cfc5342dfb762bd8ada427b172c74d47122355c28b58bf03678fff5aa1"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-eotO6AZ_.js",
+      "bytes": 1412262,
+      "sha256": "d81a9b4d046b32d40d897c88fff6053ffaf6fb49e95b623828f6e4a2d0578fa3"
+    },
+    {
+      "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
+      "bytes": 523961,
+      "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
+    }
+  ]
+}
