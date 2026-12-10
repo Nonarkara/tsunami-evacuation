@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { type CoastalRegion, type Place } from "./research";
+import type { RouteData } from './crowd';
+import { routeArrows } from './rehearsal';
 import type { BuildingPack } from "./buildings";
 import { riskPoint, villageHit, villageSummary, type RiskVillageSnapshot } from "./ddpm-maps";
 import { placeReference } from './place-references';
@@ -9,7 +11,7 @@ import { placeReference } from './place-references';
 /**
  * Basic 2D reference map used when 3D rendering is unavailable.
  * It draws only mapped facts: place markers and OpenStreetMap building footprints.
- * It never draws a hazard shape, a run-up level, a route or a refuge indication.
+ * The rehearsal may supply its sourced routes and synthetic exercise frame.
  */
 export function StudyMap({
   region,
@@ -18,6 +20,8 @@ export function StudyMap({
   buildings,
   villages,
   focus,
+  routes,
+  crowd,
 }: {
   region: CoastalRegion;
   selected: number;
@@ -25,6 +29,8 @@ export function StudyMap({
   buildings?: BuildingPack;
   villages?: RiskVillageSnapshot | null;
   focus?: [number, number] | null;
+  routes?: RouteData;
+  crowd?: GeoJSON.Feature<GeoJSON.Point>[];
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -109,6 +115,53 @@ export function StudyMap({
     };
   }, []);
 
+  const renderCrowd = useRef<{ group: L.LayerGroup; canvas: L.Canvas } | null>(null);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !routes) return;
+    const paths = L.layerGroup().addTo(m);
+    const bounds = L.latLngBounds([]);
+    for (const route of routes.routes) {
+      const points = route.coordinates.map(([lng, lat]) => L.latLng(lat, lng));
+      L.polyline(points, { color: '#12354e', weight: 5, interactive: false }).addTo(paths);
+      L.polyline(points, { color: '#fafaf7', weight: 2, interactive: false }).addTo(paths);
+      points.forEach(point => bounds.extend(point));
+      for (const arrow of routeArrows(route, 300).features) {
+        const [lng, lat] = arrow.geometry.coordinates;
+        const element = document.createElement('span');
+        element.className = 'fallback-direction';
+        element.textContent = '▲';
+        element.style.rotate = `${Number(arrow.properties?.heading) || 0}deg`;
+        L.marker([lat, lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'fallback-arrow', html: element, iconSize: [12, 12] }) }).addTo(paths);
+      }
+    }
+    const [longitude, latitude] = routes.destination;
+    L.circleMarker([latitude, longitude], { radius: 6, color: '#fafaf7', fillColor: '#12354e', fillOpacity: 1 }).addTo(paths);
+    const people = L.layerGroup().addTo(m);
+    const canvas = L.canvas().addTo(m);
+    renderCrowd.current = { group: people, canvas };
+    m.fitBounds(bounds, { padding: [24, 24], animate: false });
+    return () => { renderCrowd.current = null; people.remove(); paths.remove(); canvas.remove(); };
+  }, [routes]);
+
+  useEffect(() => {
+    if (!renderCrowd.current) return;
+    const { group: layer, canvas: renderer } = renderCrowd.current;
+    layer.clearLayers();
+    if (!crowd) return;
+    for (const point of crowd) {
+      const [lng, lat] = point.geometry.coordinates;
+      const status = point.properties?.status;
+      const running = point.properties?.run === true;
+      const fillColor = status === 'queued' ? '#f59e0b' : status === 'pending' ? '#9ba39a' : '#fafaf7';
+      const marker = L.circleMarker([lat, lng], {
+        renderer, radius: status === 'walking' ? 2.5 : 5, weight: 1,
+        color: '#12354e', fillColor, fillOpacity: running ? 0 : 1, interactive: false,
+      });
+      marker.addTo(layer);
+    }
+  }, [routes, crowd]);
+
   // Switch Base Tile Layer (Satellite vs Topo)
   useEffect(() => {
     if (!map.current || !satLayerRef.current || !topoLayerRef.current) return;
@@ -162,7 +215,7 @@ export function StudyMap({
       return [{index:i,marker}];
     });
 
-    if (region.places.length > 0 && !isFlownIn) {
+    if (region.places.length > 0 && !isFlownIn && !routes) {
       m.fitBounds(
         L.latLngBounds(region.places.map((p) => L.latLng(p.lat, p.lng))),
         { padding: [40, 40], maxZoom: 13 },

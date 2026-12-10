@@ -7,16 +7,19 @@ export type Person = { id: number; route: number; legs: Leg[]; finish: number; s
 export type Rehearsal = { people: Person[]; duration: number; bottleneck: string; distance: number[]; maxQueueWait: number; runCount: number; walkSpeed: number; runSpeed: number };
 /** A share of the group moving at a run pace. An assumed exercise parameter, not advice. */
 export type RunnerPlan = { count: number; speed: number };
+export const RELEASE_INTERVAL = 0.15;
+export const DEFAULT_LINK_WIDTH = 6;
+export function admissionRate(width: number) { return 1.2 * width; }
 export function distance(a: Coord, b: Coord) {
   const rad = Math.PI / 180, dy = (b[1] - a[1]) * rad, dx = (b[0] - a[0]) * rad;
   return 6371000 * 2 * Math.asin(Math.sqrt(Math.sin(dy / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(dx / 2) ** 2));
 }
-export function simulate(data: RouteData, count: number, speed: number, width: number, preparationSeconds = 0, runners?: RunnerPlan): Rehearsal {
+export function simulate(data: RouteData, count: number, speed: number, width: number, preparationSeconds = 0, runners?: RunnerPlan, changePaceFor?: number): Rehearsal {
   if (!Number.isInteger(count) || count < 1 || count > 10000 || !Number.isFinite(speed) || !Number.isFinite(width) || speed <= 0 || width <= 0) throw new Error('Invalid exercise inputs');
   if (!Number.isFinite(preparationSeconds) || preparationSeconds < 0 || preparationSeconds > 3600) throw new Error('Invalid preparation delay');
   const runCount = Math.min(count, Math.max(0, Math.round(runners?.count ?? 0)));
-  const runSpeed = runCount ? runners!.speed : 0;
-  if (runCount && (!Number.isFinite(runSpeed) || runSpeed <= speed)) throw new Error('Run pace must be faster than the walking pace');
+  const runSpeed = runCount || changePaceFor !== undefined ? (runners?.speed ?? 0) : 0;
+  if ((runCount || changePaceFor !== undefined) && (!Number.isFinite(runSpeed) || runSpeed <= speed)) throw new Error('Run pace must be faster than the walking pace');
   // The route snapshot is a shortest-path tree: each shared node has one downstream link.
   const nodes = new Map<string, { from: Coord; to: Coord; next: string; metres: number; remaining: number; arrivals: { id: number; time: number }[] }>();
   const lengths = data.routes.map(r => r.coordinates.slice(1).reduce((v, p, i) => v + distance(r.coordinates[i], p), 0));
@@ -34,19 +37,27 @@ export function simulate(data: RouteData, count: number, speed: number, width: n
   const shared = [...nodes].filter(([id]) => data.routes.every(r => r.nodeIds.includes(id))).sort((a, b) => b[1].remaining - a[1].remaining);
   const bottleneck = shared[Math.min(2, shared.length - 1)]?.[0] ?? data.routes[0].nodeIds[0];
   const people: Person[] = Array.from({ length: count }, (_, id) => ({ id, route: id % data.routes.length, legs: [], finish: 0, speed, run: false }));
-  // Spread the runners evenly through the release order so the run pace is not
-  // confounded with release position.
+  // Apportion runners by origin before spreading them across release slots.
+  const routeCount = data.routes.length;
+  const sizes = data.routes.map((_, i) => Math.floor((count + routeCount - 1 - i) / routeCount));
+  const quotas = sizes.map(size => Math.floor(size * runCount / count));
+  const remainder = runCount - quotas.reduce((total, quota) => total + quota, 0);
+  const remaining = sizes.map((size, i) => ({ i, fraction: size * runCount / count - quotas[i] }));
+  remaining.sort((a, b) => b.fraction - a.fraction).slice(0, remainder).forEach(({ i }) => quotas[i]++);
   people.forEach(p => {
-    if (!runCount) return;
-    const run = Math.floor((p.id + 1) * runCount / count) > Math.floor(p.id * runCount / count);
-    if (run) { p.run = true; p.speed = runSpeed; }
+    const slot = Math.floor(p.id / routeCount);
+    const fraction = quotas[p.route] / sizes[p.route];
+    const phase = p.route / routeCount;
+    const assignedRun = Math.floor((slot + 1) * fraction + phase) > Math.floor(slot * fraction + phase);
+    p.run = p.id === changePaceFor ? !assignedRun : assignedRun;
+    if (p.run) p.speed = runSpeed;
+    nodes.get(data.routes[p.route].nodeIds[0])!.arrivals.push({ id: p.id, time: preparationSeconds + slot * RELEASE_INTERVAL });
   });
-  people.forEach(p => nodes.get(data.routes[p.route].nodeIds[0])!.arrivals.push({ id: p.id, time: preparationSeconds + Math.floor(p.id / data.routes.length) * 0.15 }));
   let maxQueueWait = 0;
   [...nodes].sort((a, b) => b[1].remaining - a[1].remaining).forEach(([id, n]) => {
     n.arrivals.sort((a, b) => a.time - b.time || a.id - b.id);
     let nextEntry = 0;
-    const headway = 1 / (1.2 * (id === bottleneck ? width : 6));
+    const headway = 1 / admissionRate(id === bottleneck ? width : DEFAULT_LINK_WIDTH);
     n.arrivals.forEach(a => {
       const person = people[a.id];
       const enter = Math.max(a.time, nextEntry), exit = enter + n.metres / person.speed;
@@ -57,7 +68,7 @@ export function simulate(data: RouteData, count: number, speed: number, width: n
       nodes.get(n.next)?.arrivals.push({ id: a.id, time: exit });
     });
   });
-  return { people, duration: Math.ceil(Math.max(...people.map(p => p.finish))), bottleneck, distance: lengths, maxQueueWait, runCount, walkSpeed: speed, runSpeed };
+  return { people, duration: Math.ceil(Math.max(...people.map(p => p.finish))), bottleneck, distance: lengths, maxQueueWait, runCount: people.filter(p => p.run).length, walkSpeed: speed, runSpeed };
 }
 export function frame(model: Rehearsal, seconds: number) {
   let arrived = 0, queued = 0, walking = 0, pending = 0, running = 0;

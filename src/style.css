@@ -3128,7 +3128,10 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 .classroom-map-queue {
   background: var(--companion);
   color: var(--paper);
-  font: 600 var(--fs-micro) var(--font-display, inherit);
+  font-size: var(--fs-micro);
+  font-weight: 600;
   padding: 1px 3px;
   pointer-events: none;
 }
+.classroom-console { flex: none; min-width: 0; }
+.classroom-measures { break-inside: avoid; }

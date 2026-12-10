@@ -44,14 +44,7 @@ export interface PlaybackClockControls {
 
 export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockControls {
   const {
-    rate,
     duration,
-    updateWater,
-    onTime,
-    onWater,
-    onFinish,
-    drawCamera,
-    maxFrameMs = 250,
   } = options;
 
   const [seconds, setSeconds] = useState(0);
@@ -64,10 +57,8 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
   const lastWaterTime = useRef(performance.now());
   const animationFrameId = useRef<number | null>(null);
 
-  // Keep refs updated without triggering re-renders
-  useEffect(() => {
-    playbackSeconds.current = seconds;
-  }, [seconds]);
+  const latest = useRef(options);
+  latest.current = options;
 
   // Reset when duration changes (e.g., model or hazard changed)
   useEffect(() => {
@@ -85,6 +76,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
   const tick = useCallback(() => {
     if (!playbackRunning.current) return;
 
+    const { rate, updateWater, onTime, onWater, onFinish, drawCamera, maxFrameMs = 250 } = latest.current;
     const now = performance.now();
     const elapsedMs = now - lastFrameTime.current;
     lastFrameTime.current = now;
@@ -100,7 +92,8 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
       playbackRunning.current = false;
       setIsPlaying(false);
       setSeconds(newTime);
-      if (onFinish) onFinish();
+      if (updateWater) onWater?.(newTime);
+      onFinish?.();
       if (animationFrameId.current) {
         cancelAnimationFrame(animationFrameId.current);
         animationFrameId.current = null;
@@ -122,7 +115,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     }
 
     animationFrameId.current = requestAnimationFrame(tick);
-  }, [rate, duration, updateWater, drawCamera, onTime, onWater, onFinish, maxFrameMs]);
+  }, [duration]);
 
   const start = useCallback(() => {
     if (duration <= 0) return;
@@ -140,6 +133,8 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
 
   const pause = useCallback(() => {
     playbackRunning.current = false;
+    if (animationFrameId.current !== null) cancelAnimationFrame(animationFrameId.current);
+    animationFrameId.current = null;
     setIsPlaying(false);
   }, []);
 
@@ -160,9 +155,9 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     playbackSeconds.current = clamped;
     if (!playbackRunning.current) {
       // If paused, still update the display
-      onTime(clamped);
+      latest.current.onTime(clamped);
     }
-  }, [duration, onTime]);
+  }, [duration]);
 
   const setRate = useCallback((_newRate: number) => {
     // Rate is passed via options prop, so this is a no-op in this hook

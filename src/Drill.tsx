@@ -1,3 +1,4 @@
+import { classroomId, classroomQuery } from './classroom';
 import { useState } from 'react';
 import { validateDrill } from './research';
 import { parseDrillArchive, type DrillRecord } from './drill-log';
@@ -16,6 +17,9 @@ export function Drill({language}:{language:ManualLanguage}) {
   const t=(en:string,th:string)=>language==='th'?th:en;
   const [draft,setDraft]=useState({participants:'',reached:'',assisted:'',minutes:''});
   const [route,setRoute]=useState(''),[review,setReview]=useState(''),[message,setMessage]=useState('');
+  const [owner, setOwner] = useState('');
+  const [retest, setRetest] = useState('');
+  const classroomDrill = new URLSearchParams(location.search).get('lesson') === classroomQuery;
   const [archive,setArchive]=useState(()=>{
     try {return readArchive();}
     catch{return{records:[],invalid:1};}
@@ -24,10 +28,40 @@ export function Drill({language}:{language:ManualLanguage}) {
   const complete=Object.values(draft).every(v=>v.trim()!=='');
   const valid=complete&&validateDrill(counts)&&counts.participants<=5000&&counts.minutes<=180;
   const missing=valid?counts.participants-counts.reached:null;
-  function record():DrillRecord{return{...counts,route,review,recordedAt:new Date().toISOString()};}
+  function record(): DrillRecord {
+    return {
+      ...counts, route, review, recordedAt: new Date().toISOString(),
+      ...(classroomDrill ? { scenario: classroomId } : {}),
+      ...(owner.trim() ? { owner: owner.trim() } : {}),
+      ...(retest ? { retest } : {}),
+    };
+  }
+  function exportDebrief() {
+    const drill = record();
+    const lines = [
+      'Drill debrief / สรุปผลการซ้อม',
+      drill.scenario ? `Classroom reference / บทเรียนอ้างอิง · ${drill.scenario}` : '',
+      `Route / เส้นทาง · ${drill.route || '—'}`,
+      `Counted / ตรวจนับ · ${drill.reached}/${drill.participants}`,
+      `Outstanding / ยังนับไม่ครบ · ${drill.participants - drill.reached}`,
+      `Assisted / ได้รับความช่วยเหลือ · ${drill.assisted}`,
+      `Observed minutes / นาทีที่สังเกต · ${drill.minutes}`,
+      `Constraint / อุปสรรค · ${drill.review || '—'}`,
+      `Action owner / ผู้รับผิดชอบ · ${drill.owner || '—'}`,
+      `Retest date / วันซ้อมซ้ำ · ${drill.retest || '—'}`,
+    ];
+    download(lines.filter(Boolean).join('\n'), 'soonami-drill-debrief.txt', 'text/plain;charset=utf-8');
+  }
+  function download(body: string, filename: string, type: string) {
+    const url = URL.createObjectURL(new Blob([body], { type }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   function exportRecords(records:DrillRecord[]){
-    const url=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download='soonami-drill-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    download(JSON.stringify(records, null, 2), 'soonami-drill-records.json', 'application/json');
   }
   function save(){
     if(!valid||archive.invalid)return;
@@ -75,6 +109,7 @@ export function Drill({language}:{language:ManualLanguage}) {
     <div className="drill-task-grid">
       <section className="drill-form" id="drill-form" aria-labelledby="drill-record-title">
         <h2 id="drill-record-title">{t('1 / Record observed counts','1 / บันทึกจำนวนที่สังเกตจริง')}</h2>
+        {classroomDrill && <p className="field-note"><a href={`?lang=${language}&lesson=${classroomQuery}#explore`}>{t('Classroom reference: Bang Niang v1', 'บทเรียนอ้างอิง: บางเนียง รุ่น 1')}</a></p>}
         <label className="drill-route">{t('Route / meeting point (optional)','เส้นทาง / จุดนัดหมาย (ถ้ามี)')}<input maxLength={300} value={route} onChange={e=>setRoute(e.target.value)}/></label>
         <div className="drill-counter-grid">{([
           ['participants',t('Participants','ผู้เข้าร่วม')],['reached',t('Counted at meeting point','นับได้ที่จุดนัดหมาย')],['assisted',t('People assisted','ผู้ได้รับความช่วยเหลือ')],['minutes',t('Elapsed minutes','เวลาที่ใช้ (นาที)')],
@@ -84,11 +119,17 @@ export function Drill({language}:{language:ManualLanguage}) {
         <div className="drill-reconciliation" aria-live="polite"><strong>{missing===null?'—':missing}</strong><span>{missing===null?t('Enter all four observations.','กรอกข้อมูลที่สังเกตทั้งสี่ช่อง'):missing>0?t('not yet accounted for — reconcile with the coordinator','คนที่ยังตรวจนับไม่ครบ — ประสานผู้ควบคุมการซ้อม'):t('all participants counted at the meeting point','ตรวจนับผู้เข้าร่วมครบที่จุดนัดหมาย')}</span></div>
         {complete&&!valid&&<p className="error" role="alert">{t('Check whole-person counts, totals within participants and a positive time up to180 minutes.','ตรวจจำนวนคนเป็นจำนวนเต็ม ไม่เกินผู้เข้าร่วม และเวลามากกว่า0ไม่เกิน180นาที')}</p>}
         <label className="drill-review">{t('2 / What needs changing before the next drill?','2 / ต้องปรับอะไรบ้างก่อนซ้อมครั้งต่อไป?')}<textarea rows={2} maxLength={1000} value={review} onChange={e=>setReview(e.target.value)} placeholder={t('Obstacle, owner and review date','ปัญหา ผู้รับผิดชอบ และวันทบทวน')}/></label>
+        <details className="drill-debrief">
+          <summary>{t('Debrief and retest', 'สรุปผลและนัดซ้อมซ้ำ')}</summary>
+          <label>{t('Responsible role', 'ตำแหน่งผู้รับผิดชอบ')} <input value={owner} onChange={e => setOwner(e.target.value)} maxLength={120} /></label>
+          <label>{t('Retest date', 'วันซ้อมซ้ำ')} <input type="date" value={retest} onChange={e => setRetest(e.target.value)} /></label>
+          <button disabled={!valid} onClick={exportDebrief}>{t('Export bilingual debrief', 'ส่งออกสรุปผลสองภาษา')}</button>
+        </details>
         <div className="drill-actions"><button className="primary" disabled={!valid||archive.invalid>0} onClick={save}>{t('Save drill record','บันทึกผลการซ้อม')}</button><button disabled={!valid} onClick={()=>exportRecords([record()])}>{t('Export current','ส่งออกบันทึกนี้')}</button></div>
         <p className="field-note">{t('On this device only. No participant names are needed.','เก็บในอุปกรณ์นี้เท่านั้น ไม่ต้องระบุชื่อผู้เข้าร่วม')}</p>
         {message&&<p role="status">{message}</p>}
         {archive.invalid>0&&<p className="error" role="alert">{t('Some stored records cannot be read. Original storage is preserved; export the current record instead of overwriting it.','บางบันทึกเดิมอ่านไม่ได้ ระบบเก็บข้อมูลเดิมไว้ ส่งออกบันทึกนี้แทนการเขียนทับ')}</p>}
-        <details className="drill-history"><summary>{t('Saved records','บันทึกที่เก็บไว้')} ({archive.records.length})</summary>{archive.records.length===0?<p>{t('No saved drill records.','ยังไม่มีบันทึกการซ้อม')}</p>:<><button onClick={()=>exportRecords(archive.records)}>{t('Export saved records','ส่งออกบันทึกที่เก็บไว้')}</button><ol>{archive.records.map((d,i)=><li key={i}><strong>{d.reached}/{d.participants}</strong> {t('counted','คนที่นับได้')} · {d.assisted} {t('assisted','คนที่ได้รับความช่วยเหลือ')} · {d.minutes} {t('min','นาที')}{d.recordedAt&&<time dateTime={d.recordedAt}> · {t('recorded','บันทึกเมื่อ')} {d.recordedAt.slice(0,10)}</time>}{d.route&&<p>{d.route}</p>}{d.review&&<p>{d.review}</p>}{!archive.invalid&&<button type="button" className="inline-action" onClick={()=>removeSavedRecord(d)}>{t("Remove record","ลบบันทึก")}</button>}</li>)}</ol></>}</details>
+        <details className="drill-history"><summary>{t('Saved records','บันทึกที่เก็บไว้')} ({archive.records.length})</summary>{archive.records.length===0?<p>{t('No saved drill records.','ยังไม่มีบันทึกการซ้อม')}</p>:<><button onClick={()=>exportRecords(archive.records)}>{t('Export saved records','ส่งออกบันทึกที่เก็บไว้')}</button><ol>{archive.records.map((d,i)=><li key={i}><strong>{d.reached}/{d.participants}</strong> {t('counted','คนที่นับได้')} · {d.assisted} {t('assisted','คนที่ได้รับความช่วยเหลือ')} · {d.minutes} {t('min','นาที')}{d.recordedAt&&<time dateTime={d.recordedAt}> · {t('recorded','บันทึกเมื่อ')} {d.recordedAt.slice(0,10)}</time>}{d.route&&<p>{d.route}</p>}{d.review&&<p>{d.review}</p>}{(d.owner || d.retest)&&<p>{[d.owner, d.retest].filter(Boolean).join(' · ')}</p>}{!archive.invalid&&<button type="button" className="inline-action" onClick={()=>removeSavedRecord(d)}>{t("Remove record","ลบบันทึก")}</button>}</li>)}</ol></>}</details>
       </section>
       <aside className="drill-guide"><EvacuationGuide language={language}/></aside>
     </div>
