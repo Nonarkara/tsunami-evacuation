@@ -88,7 +88,7 @@ export function Drill({language}:{language:ManualLanguage}) {
         setArchive(latest);
         return;
       }
-      const serialized = JSON.stringify(saved);
+      const serialized = JSON.stringify(parseDrillArchive([saved]).records[0]);
       const index = latest.records.findIndex(item => JSON.stringify(item) === serialized);
       if (index < 0) {
         setArchive(latest);
