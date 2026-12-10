@@ -3022,6 +3022,50 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
   font-size: var(--fs-body);
 }
 
+/* Water depth legend — gradient bar with depth labels */
+.water-legend {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  height: 28px;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.water-legend-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.water-legend-labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  pointer-events: none;
+}
+.water-legend-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.water-legend-unit {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.water-legend-title {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
 /* Data access follows the outcomes and source controls at their existing edge. */
 .condition-toggle-group { flex-wrap: wrap; align-items: center; }
 .technical-data-trigger { min-height: 28px; }
