@@ -1,3 +1,5 @@
+import { ClassroomLesson } from './ClassroomLesson';
+import { classroom } from './classroom';
 import { DockControls } from './BannerDock';
 import { ReadingDialog } from './ReadingDialog';
 import { ExerciseMethod } from './ExerciseMethod';
@@ -43,7 +45,7 @@ import { DDPM_VILLAGE_SNAPSHOT, parseRiskVillages, villageHit, riskPoint, type R
 const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 const minutes = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 /** Run pace used by the mixed-pace exercise. An assumed walking model, not advice. */
-const RUN_PACE = 3;
+const RUN_PACE = classroom.run;
 /** Walking paces the reader can compare, in metres per second. */
 const WALK_PACES = [0.8, 1.4, 2.4];
 
@@ -97,8 +99,8 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const [hazard, setHazard] = useState<HazardReplay>(), [importError, setImportError] = useState('');
   const [animateWater, setAnimateWater] = useState(initialLesson), [peak, setPeak] = useState(10), [riseMinutes, setRiseMinutes] = useState(10);
   const [flat, setFlat] = useState(false), [terrainLoaded, setTerrainLoaded] = useState(false);
-  const [count, setCount] = useState(1500), [speed, setSpeed] = useState(1.4), [width, setWidth] = useState(2);
-  const [runShare, setRunShare] = useState(0), [targetMinutes, setTargetMinutes] = useState(30);
+  const [count, setCount] = useState(classroom.count), [speed, setSpeed] = useState(classroom.walk), [width, setWidth] = useState(classroom.width);
+  const [runShare, setRunShare] = useState(initialLesson ? 0 : classroom.runShare), [targetMinutes, setTargetMinutes] = useState(30);
   const runCount = Math.round(count * runShare);
 
   const [mode, setMode] = useState<'crowd' | 'water' | 'escape'>(initialLesson?'escape':'crowd');
@@ -141,6 +143,8 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const [schematic,setSchematic] = useState(true);
   // Keep imported data intact; this learning mode always shows the chosen illustration.
   const [route, setRoute] = useState(1), [water, setWater] = useState(0), [screen, setScreen] = useState(initialLesson);
+  const pinchLabel = useRef<maplibregl.Marker | null>(null);
+  const [fallbackFocus, setFallbackFocus] = useState<Coord>();
   const [queueFocus, setQueueFocus] = useState<{ edge: string; status: string }>();
   const [point, setPoint] = useState<{ coord: Coord; elevation: number | null }>();
   const [buildingsEnabled, setBuildingsEnabled] = useState(true), [buildings, setBuildings] = useState<BuildingPack>();
@@ -154,7 +158,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const [pageVisible,setPageVisible] = useState(!document.hidden);
   const [modalOpen,setModalOpen] = useState(false);
   const manualCamera = useRef(false);
-  const playbackAllowed=sceneActive&&pageVisible&&!modalOpen&&!flat;
+  const playbackAllowed=sceneActive&&pageVisible&&!modalOpen;
   const cameraSuspended=useRef(!playbackAllowed); cameraSuspended.current=!playbackAllowed;
   const [walkCompare, setWalkCompare] = useState<'off' | 'compare'>('off');
   const language = manualLanguage(location.search,navigator.language);
@@ -247,7 +251,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       .catch(e => { if (e.name !== 'AbortError') setImportError('Some area datasets are unavailable. Terrain reference remains available.'); });
     return () => abort.abort();
   }, [areaPack]);
-  const compareModel = useMemo(() => data && isStudy && walkCompare === 'compare' ? simulate(data, count, speed, width, 0) : undefined, [data, count, speed, width, walkCompare, isStudy]);
+  const compareModel = useMemo(() => data && isStudy && walkCompare === 'compare' ? simulate(data, count, speed, width, 0, { count: runCount, speed: RUN_PACE }) : undefined, [data, count, speed, width, runCount, walkCompare, isStudy]);
   const current = useMemo(() => model ? frame(model, started ? seconds : -1) : undefined, [model, seconds, started]);
   const compareCurrent = useMemo(() => compareModel ? frame(compareModel, started ? seconds : -1) : undefined, [compareModel, seconds, started]);
   useEffect(() => { seek(0); setStarted(false); pause(); setQueueFocus(undefined); }, [count, speed, width, preparation, runShare, region.id, selected]);
@@ -388,18 +392,6 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       const p = model.people[0].legs.find(l => l.edge === model.bottleneck)?.from;
       (m.getSource('pinch') as GeoJSONSource | undefined)?.setData(p ? { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: p } } : empty);
     }
-    // Choke points for the active route (shown in Escape mode)
-    if (active && bottlenecks.length > 0) {
-      const chokeFeatures = bottlenecks.map((b, idx) => ({
-        type: 'Feature' as const,
-        properties: { rank: idx + 1, edge: b.edge, maxWaitSeconds: b.maxWaitSeconds, queueCount: b.queueCount },
-        geometry: { type: 'Point' as const, coordinates: active.coordinates[Math.min(b.chainageM, active.coordinates.length - 1)] ?? active.coordinates[0] }
-      }));
-      (m.getSource('choke-points') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: chokeFeatures });
-    } else {
-      (m.getSource('choke-points') as GeoJSONSource | undefined)?.setData(empty);
-    }
-
   }, [ready, data, isStudy, model]);
   useEffect(() => {
     if (!ready) return;
@@ -451,13 +443,21 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const selectedWalker = model?.people.find(p => p.route === route);
   const progress = selectedWalker && active ? walkerProgress(selectedWalker, active, started ? seconds : -1, chainage) : undefined;
   const selectedSchedule = selectedWalker ? walkerSchedule(selectedWalker, seconds) : undefined;
-  // A runner on the same route, used only to show what a run pace changes.
-  const runnerTwin = model?.people.find(p => p.route === route && p.run);
+  // Hold the selected person's identity, origin and release slot fixed.
+  const selectedPersonId = selectedWalker?.id;
+  const runnerTwin = useMemo(() => {
+    if (!data || !isStudy || selectedPersonId === undefined) return undefined;
+    return simulate(data, count, speed, width, preparation, { count: runCount, speed: RUN_PACE }, selectedPersonId).people[selectedPersonId];
+  }, [data, isStudy, selectedPersonId, count, speed, width, preparation, runCount]);
   const runnerProgress = runnerTwin && active ? walkerProgress(runnerTwin, active, started ? seconds : -1, chainage) : undefined;
   const selectedCompareWalker = compareModel?.people.find(p => p.route === route);
   const compareProgress = selectedCompareWalker && active ? walkerProgress(selectedCompareWalker, active, started ? seconds : -1, chainage) : undefined;
 
-  const arrows = useMemo(() => active && isStudy ? routeArrows(active, camera === 'walk' ? 20 : 120) : empty, [active, isStudy, camera]);
+  const arrows = useMemo(() => {
+    if (!data || !active || !isStudy) return empty;
+    if (camera === 'walk' || mode === 'escape') return routeArrows(active, camera === 'walk' ? 20 : 120);
+    return { ...empty, features: data.routes.flatMap(path => routeArrows(path).features) };
+  }, [active, data, isStudy, camera, mode]);
   const arrowAnchor = camera === 'walk' && progress ? Math.floor(progress.metres / 10) * 10 : null;
   useEffect(() => {
     const m = map.current;
@@ -607,7 +607,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     const m = map.current; if (!m || !data) return;
     const bounds = new maplibregl.LngLatBounds();
     data.routes.forEach(r => r.coordinates.forEach(p => bounds.extend(p)));
-    m.fitBounds(bounds, { padding: { top: 32, bottom: 68, left: 48, right: 48 }, pitch: dimension === '2d' ? 0 : 48, bearing: dimension === '2d' ? 0 : -35, duration });
+    m.fitBounds(bounds, { padding: { top: 32, bottom: 68, left: 48, right: 48 }, pitch: dimension === '2d' ? 0 : 48, bearing: dimension === '2d' ? 0 : -35, duration: reducedMotion.matches ? 0 : duration });
   }
   useEffect(() => { if (ready && data && isStudy && camera === 'overview' && !queueFocus) fitRoutes(); }, [ready, data, isStudy]);
   function view(which: typeof camera) {
@@ -625,13 +625,31 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     coastRequestHandled.current=cameraEpoch;
     map.current?.flyTo({center:data && isStudy ? alongRoute(data.routes[route],(model?.distance[route] ?? 0)*.7).coord : [region.places[selected].lng,region.places[selected].lat],zoom:15.5,pitch:70,bearing:85,duration:3000,essential:false});
   }, [ready,dimension,camera,cameraEpoch,selected,region.id,data,isStudy,route,model,playbackAllowed]);
+  function jumpToEvent(time: number, focus: 'routes' | 'junction' | 'end') {
+    pause();
+    map.current?.stop();
+    setCamera('overview');
+    setStarted(true);
+    seek(time);
+    setWaterSeconds(time);
+    if (focus === 'junction') { inspectQueue(); return; }
+    setQueueFocus(undefined);
+    map.current?.setCenterClampedToGround(true);
+    setFallbackFocus(focus === 'end' && data ? [...data.destination] : undefined);
+    if (focus === 'end' && data) {
+      map.current?.jumpTo({ center: data.destination, zoom: 16, pitch: dimension === '2d' ? 0 : 40 });
+    } else {
+      fitRoutes(0);
+    }
+  }
   function inspectQueue() {
     const p = model?.people[0].legs.find(l => l.edge === model.bottleneck)?.from;
     if (!p || !model) return;
+    setFallbackFocus([...p]);
     pause();map.current?.stop();
     setCamera('overview'); setQueueFocus({ edge: model.bottleneck, status: 'queued' });
     map.current?.setCenterClampedToGround(true);
-    map.current?.flyTo({ center: p, zoom: 17, pitch: dimension === '2d' ? 0 : 60, bearing: dimension === '2d' ? 0 : 70, duration: 1500 });
+    map.current?.flyTo({ center: p, zoom: 17, pitch: dimension === '2d' ? 0 : 60, bearing: dimension === '2d' ? 0 : 70, duration: reducedMotion.matches ? 0 : 750 });
   }
   async function importScenario(file: File | undefined) {
     if (!file) return;
@@ -665,6 +683,22 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     () => active && model ? bottleneckSummaries(route, active, model) : [],
     [active, model, route],
   );
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    // Choke points for the active route (shown in Escape mode)
+    if (active && bottlenecks.length > 0) {
+      const chokeFeatures = bottlenecks.map((b, idx) => ({
+        type: 'Feature' as const,
+        properties: { rank: idx + 1, edge: b.edge, maxWaitSeconds: b.maxWaitSeconds, queueCount: b.queueCount },
+        geometry: { type: 'Point' as const, coordinates: alongRoute(active, b.chainageM).coord }
+      }));
+      (m.getSource('choke-points') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: chokeFeatures });
+    } else {
+      (m.getSource('choke-points') as GeoJSONSource | undefined)?.setData(empty);
+    }
+
+  }, [ready, active, bottlenecks]);
   // Choke points layer styling (Escape mode)
   useEffect(() => {
     const m = map.current; if (!m) return;
@@ -692,6 +726,26 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const queues = useMemo(() => new Map(current?.features
     .filter(feature => feature.properties?.status === 'queued')
     .map(feature => [feature.properties?.edge, feature.properties?.count ?? 0])), [current]);
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m || !model || mode !== 'crowd') return;
+    const point = model.people[0].legs.find(leg => leg.edge === model.bottleneck)?.from;
+    if (!point) return;
+    const label = document.createElement('span');
+    label.className = 'classroom-map-queue';
+    label.setAttribute('aria-hidden', 'true');
+    label.hidden = true;
+    const marker = new maplibregl.Marker({ element: label, anchor: 'left', offset: [8, 0] }).setLngLat(point).addTo(m);
+    pinchLabel.current = marker;
+    return () => { marker.remove(); pinchLabel.current = null; };
+  }, [ready, model, mode]);
+  useEffect(() => {
+    const label = pinchLabel.current?.getElement();
+    if (!label) return;
+    const waiting = queues.get(model?.bottleneck) ?? 0;
+    label.hidden = waiting === 0;
+    label.textContent = waiting.toLocaleString(language);
+  }, [queues, model, language, mode, ready]);
   const profile = useMemo(() => active && grid ? active.coordinates.map(p => elevation(grid, p)) : [], [active, grid]);
   const knownHeights = profile.filter((h): h is number => h !== null && Number.isFinite(h));
   const heightText = (h: number | null | undefined) => h == null ? t('unknown','ไม่ทราบ') : `≈ ${Math.round(h)} m`;
@@ -718,15 +772,15 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   }
   return <section className="terrain-rehearsal" aria-label="Terrain and crowd rehearsal" data-exercise-seconds={seconds.toFixed(3)} data-water-seconds={waterSeconds.toFixed(3)} data-experiment={mode} data-water-source={activeHazard ? 'imported-replay' : 'illustration'} data-imported-replay={hazard ? 'retained' : 'none'} data-presentation="network-node-totals" data-camera={camera} data-buildings={buildingsEnabled && buildings ? 'shown' : 'off'} data-building-area={buildings?.area ?? ''} data-building-policy="explicit-height-tags-only" data-tagged-height-records={buildingsEnabled?buildings?.counts.heightTag??0:0} data-ddpm-source-records={showRiskVillages&&mode!=='escape'?riskVillages?.featureCount??0:0} data-state={flat ? 'flat' : ready ? 'ready' : 'loading'}>
     <DockControls target={bannerDock}><div className="terrain-toolbar">
-      {isStudy && <><div className="experiment-tabs" role="group" aria-label="Active experiment"><button aria-pressed={mode === 'crowd'} aria-label="Rehearsal" title="Rehearsal — crowd queue on the mapped network" onClick={() => { setMode('crowd'); setAnimateWater(false); setScreen(false); pause(); }}><CameraSymbol name="rehearsal" /></button><button aria-pressed={mode === 'water'} aria-label="Water level" title="Water level — illustrative static level on the terrain" onClick={() => { setMode('water'); setAnimateWater(false); setQueueFocus(undefined); setScreen(true); pause(); }}><CameraSymbol name="water" /></button><button aria-pressed={mode === 'escape'} aria-label="Escape / ฝึกอพยพ" title="Escape practice — water rise + crowd queue on mapped routes. Arrows are not approved evacuation directions. / ฝึกอพยพ — น้ำขึ้น + คิวชนบนเส้นทาง ลูกศรไม่ใช่เส้นทางรับรอง" disabled={!ready || !model || !data || flat} onClick={() => { setMode('escape'); setOperationView('operate'); setAnimateWater(true); setScreen(true); seek(0); setStarted(false); pause(); setQueueFocus(undefined); setDimension('3d'); view('walk'); }}><CameraSymbol name="escape" /></button></div><span className="toolbar-divider" aria-hidden="true" /></>}
+      {isStudy && <><div className="experiment-tabs" role="group" aria-label="Active experiment"><button aria-pressed={mode === 'crowd'} aria-label="Rehearsal" title="Rehearsal — crowd queue on the mapped network" onClick={() => { setMode('crowd'); setAnimateWater(false); setScreen(false); pause(); }}><CameraSymbol name="rehearsal" /><span className="chip-word" aria-hidden="true">{t('Rehearsal','ฝึกซ้อม')}</span></button><button aria-pressed={mode === 'water'} aria-label="Water level" title="Water level — illustrative static level on the terrain" onClick={() => { setMode('water'); setAnimateWater(false); setQueueFocus(undefined); setScreen(true); pause(); }}><CameraSymbol name="water" /><span className="chip-word" aria-hidden="true">{t('Water','น้ำ')}</span></button><button aria-pressed={mode === 'escape'} aria-label="Escape / ฝึกอพยพ" title="Escape practice — water rise + crowd queue on mapped routes. Arrows are not approved evacuation directions. / ฝึกอพยพ — น้ำขึ้น + คิวชนบนเส้นทาง ลูกศรไม่ใช่เส้นทางรับรอง" disabled={!ready || !model || !data || flat} onClick={() => { setMode('escape'); setOperationView('operate'); setAnimateWater(true); setScreen(true); seek(0); setStarted(false); pause(); setQueueFocus(undefined); setDimension('3d'); view('walk'); }}><CameraSymbol name="escape" /><span className="chip-word" aria-hidden="true">{t('Escape','อพยพ')}</span></button></div><span className="toolbar-divider" aria-hidden="true" /></>}
       <div className="terrain-view-controls" role="group" aria-label="Camera controls">
-        <button aria-pressed={!flat && dimension === '3d'} aria-label="3D terrain" title="3D terrain" onClick={() => { setFlat(false); setDimension('3d'); }}><CameraSymbol name="terrain3d" /></button>
-        <button aria-pressed={!flat && dimension === '2d'} aria-label="2D map" title="2D map — plan view" onClick={() => { setFlat(false); setDimension('2d'); setCamera('overview'); setQueueFocus(undefined); }}><CameraSymbol name="map2d" /></button>
-        {!flat && <><button disabled={!ready} aria-label="Fly-by" title="Fly-by — aerial sweep over the route or area" aria-pressed={camera === 'route' || camera === 'coast'} onClick={() => { setDimension('3d'); view(isStudy && model ? 'route' : 'coast'); }}><CameraSymbol name="flyby" /></button><button disabled={!ready || (isStudy && !model) || (!isStudy && !buildings?.walkStart)} aria-label="Walk-through" title="Walk-through — 1.65 m eye height on the mapped route" aria-pressed={camera === 'walk'} onClick={() => { setDimension('3d'); view('walk'); if (!isStudy) { const start=buildings?.walkStart;if(!start)return;const coord:Coord=start.coord; setFreeWalk({coord,bearing:start.bearing}); map.current?.easeTo({center:coord,zoom:16,pitch:60,duration:600}); map.current?.getCanvas().focus({preventScroll:true}); } }}><CameraSymbol name="walk" /></button><button disabled={!ready} aria-label="Overview" title="Overview — the whole exercise area" aria-pressed={camera === 'overview' && !queueFocus} onClick={() => view('overview')}><CameraSymbol name="overview" /></button><button disabled={!ready || !isStudy || !model} aria-label="Queue" title="Queue — totals waiting at network nodes" aria-pressed={!!queueFocus} onClick={inspectQueue}><CameraSymbol name="queue" /></button>{isStudy && model && <><span className="toolbar-divider" aria-hidden="true" /><button aria-label="Compare departures" title="Compare immediate and delayed departure" aria-pressed={walkCompare === 'compare'} onClick={() => setWalkCompare(walkCompare === 'off' ? 'compare' : 'off')}><CameraSymbol name="compare" /></button></>}</>}
+        <button aria-pressed={!flat && dimension === '3d'} aria-label="3D terrain" title="3D terrain" onClick={() => { setFlat(false); setDimension('3d'); }}><CameraSymbol name="terrain3d" /><span className="chip-word" aria-hidden="true">{t('3D','3 มิติ')}</span></button>
+        <button aria-pressed={!flat && dimension === '2d'} aria-label="2D map" title="2D map — plan view" onClick={() => { setFlat(false); setDimension('2d'); setCamera('overview'); setQueueFocus(undefined); }}><CameraSymbol name="map2d" /><span className="chip-word" aria-hidden="true">{t('2D','2 มิติ')}</span></button>
+        {!flat && <><button disabled={!ready} aria-label="Fly-by" title="Fly-by — aerial sweep over the route or area" aria-pressed={camera === 'route' || camera === 'coast'} onClick={() => { setDimension('3d'); view(isStudy && model ? 'route' : 'coast'); }}><CameraSymbol name="flyby" /><span className="chip-word" aria-hidden="true">{t('Fly','บิน')}</span></button><button disabled={!ready || (isStudy && !model) || (!isStudy && !buildings?.walkStart)} aria-label="Walk-through" title="Walk-through — 1.65 m eye height on the mapped route" aria-pressed={camera === 'walk'} onClick={() => { setDimension('3d'); view('walk'); if (!isStudy) { const start=buildings?.walkStart;if(!start)return;const coord:Coord=start.coord; setFreeWalk({coord,bearing:start.bearing}); map.current?.easeTo({center:coord,zoom:16,pitch:60,duration:600}); map.current?.getCanvas().focus({preventScroll:true}); } }}><CameraSymbol name="walk" /><span className="chip-word" aria-hidden="true">{t('Walk','เดิน')}</span></button><button disabled={!ready} aria-label="Overview" title="Overview — the whole exercise area" aria-pressed={camera === 'overview' && !queueFocus} onClick={() => view('overview')}><CameraSymbol name="overview" /><span className="chip-word" aria-hidden="true">{t('Overview','ภาพรวม')}</span></button><button disabled={!ready || !isStudy || !model} aria-label="Queue" title="Queue — totals waiting at network nodes" aria-pressed={!!queueFocus} onClick={inspectQueue}><CameraSymbol name="queue" /><span className="chip-word" aria-hidden="true">{t('Queue','คิว')}</span></button>{isStudy && model && <><span className="toolbar-divider" aria-hidden="true" /><button aria-label="Compare departures" title="Compare immediate and delayed departure" aria-pressed={walkCompare === 'compare'} onClick={() => setWalkCompare(walkCompare === 'off' ? 'compare' : 'off')}><CameraSymbol name="compare" /><span className="chip-word" aria-hidden="true">{t('Compare','เทียบ')}</span></button></>}</>}
       </div>
 
     </div></DockControls>
-    {flat ? <StudyMap region={region} selected={selected} onSelect={index=>{setVillagePick(null);setListedFocus(null);onSelect(index);}} buildings={buildings} villages={showRiskVillages&&mode!=='escape'?riskVillages:null} focus={listedFocus} /> : <div className="terrain-stage">
+    {flat ? <StudyMap region={region} selected={selected} onSelect={index=>{setVillagePick(null);setListedFocus(null);onSelect(index);}} buildings={buildings} villages={showRiskVillages&&mode!=='escape'?riskVillages:null} focus={fallbackFocus ?? listedFocus} routes={isStudy ? data : undefined} crowd={mode === 'water' ? undefined : current?.features} /> : <div className="terrain-stage">
       <div ref={host} className="terrain-canvas" aria-label="3D terrain map. Drag to pan, right-drag to tilt. Click for terrain height." />
 
       {!ready && !failure && <p className="terrain-notice" role="status">{t('Loading terrain…','กำลังโหลดภูมิประเทศ…')}</p>}
@@ -742,8 +796,8 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
 
     </div>}
     <div className="terrain-caption"><div className="caption-top">
-      <span>{villagePick ? `${villagePick.Village} \u00b7 DDPM ${villagePick.OBJECTID} \u00b7 ${t('inventory only','\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19')}` : showRiskVillages&&mode!=='escape'&&riskVillages ? `DDPM \u00b7 ${riskVillages.featureCount} \u00b7 ${t('inventory, not refuges','\u0e1a\u0e31\u0e0d\u0e0a\u0e35 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}` : queueFocus ? `${queueCount.toLocaleString()} ${queueFocus.status === 'queued' ? t('queued','รอคิว') : t('awaiting release','รอปล่อยตัว')} · ${t('model node, no crowd footprint','จุดโครงข่าย ไม่จำลองพื้นที่ฝูงชน')}` : point ? `${point.coord[1].toFixed(5)}, ${point.coord[0].toFixed(5)} · ${point.elevation === null ? t('height unavailable','ไม่มีข้อมูลความสูง') : `DEM ≈ ${Math.round(point.elevation)} m · ${t('not a safety test','ไม่ยืนยันความปลอดภัย')}`}` : <>{`${camera === 'walk' && !flat ? '' : `${t(region.places[selected]?.name,region.places[selected]?.thaiName ?? region.places[selected]?.name)} · `}${flat ? t('basic 2D reference','แผนที่อ้างอิง 2D') : dimension === '2d' ? t('2D replay','เล่นซ้ำ 2D') : camera === 'walk' ? `${eyeViewReady ? t('1.65m eye','สายตา 1.65m') : t('Ground view loading','กำลังโหลดมุมมองพื้น')} · DEM${buildingsEnabled && buildings ? ` · ${t('unknown heights flat','ไม่ทราบความสูง: แบน')}` : ''}` : activeHazard && waterFrame ? `${t('depth','ความลึก')} ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m` : buildingsEnabled && buildings ? `${buildings.counts.heightTag} ${t('tagged heights; others flat','ระบุความสูง ส่วนอื่นแบน')}` : terrainLoaded ? t('1× relief','ความสูง 1 เท่า') : t('terrain loading','กำลังโหลดภูมิประเทศ')}`} <span className="nowrap">({t('practice only','ฝึกเท่านั้น')})</span></>}</span>
-      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy && !flat ? t('Lines: mapped practice approaches. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','เส้น: ทางฝึกตามแผนที่ จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
+      <span>{villagePick ? `${villagePick.Village} \u00b7 DDPM ${villagePick.OBJECTID} \u00b7 ${t('inventory only','\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19')}` : showRiskVillages&&mode!=='escape'&&riskVillages ? `DDPM \u00b7 ${riskVillages.featureCount} \u00b7 ${t('inventory, not refuges','\u0e1a\u0e31\u0e0d\u0e0a\u0e35 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}` : queueFocus ? `${queueCount.toLocaleString()} ${queueFocus.status === 'queued' ? t('queued','รอคิว') : t('awaiting release','รอปล่อยตัว')} · ${t('model node, no crowd footprint','จุดโครงข่าย ไม่จำลองพื้นที่ฝูงชน')}` : point ? `${point.coord[1].toFixed(5)}, ${point.coord[0].toFixed(5)} · ${point.elevation === null ? t('height unavailable','ไม่มีข้อมูลความสูง') : `DEM ≈ ${Math.round(point.elevation)} m · ${t('not a safety test','ไม่ยืนยันความปลอดภัย')}`}` : <>{`${camera === 'walk' && !flat ? '' : `${t(region.places[selected]?.name,region.places[selected]?.thaiName ?? region.places[selected]?.name)} · `}${flat ? (isStudy ? t('2D rehearsal','แบบฝึก 2 มิติ') : t('basic 2D reference','แผนที่อ้างอิง 2D')) : dimension === '2d' ? t('2D replay','เล่นซ้ำ 2D') : camera === 'walk' ? `${eyeViewReady ? t('1.65m eye','สายตา 1.65m') : t('Ground view loading','กำลังโหลดมุมมองพื้น')} · DEM${buildingsEnabled && buildings ? ` · ${t('unknown heights flat','ไม่ทราบความสูง: แบน')}` : ''}` : activeHazard && waterFrame ? `${t('depth','ความลึก')} ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m` : buildingsEnabled && buildings ? `${buildings.counts.heightTag} ${t('tagged heights; others flat','ระบุความสูง ส่วนอื่นแบน')}` : terrainLoaded ? t('1× relief','ความสูง 1 เท่า') : t('terrain loading','กำลังโหลดภูมิประเทศ')}`} <span className="nowrap">({t('practice only','ฝึกเท่านั้น')})</span></>}</span>
+      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy ? t('Lines: mapped practice approaches. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','เส้น: ทางฝึกตามแผนที่ จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
 {(mode === 'water' || animateWater || activeHazard) && <p><WaterLegend maxDepth={activeHazard ? fileDepthScale(activeHazard.frames ?? []) : animateWater ? peak : 0} language={language} /> <span className="water-legend-title">{activeHazard ? t('Imported replay depth scale', 'สเกลความลึกไฟล์เล่นซ้ำ') : t('Illustrative water depth scale', 'สเกลความลึกน้ำสาธิต')}</span></p>}
 {roofs && roofs.size > 0 && <p>{t(`Ridge lines: the roof's ridge for buildings that have a roof reading — ${roofCounts.gables} gables here (${roofCounts.stated} stated by the source snapshot, ${roofCounts.judged} read from the aerial image). The ridge runs along the footprint's long edge, because the source gives the roof shape and not its direction. These buildings have no known height, so the roof is drawn in plan, not in three dimensions. ${roofCounts.total} of ${buildings?.features.length ?? 0} buildings in this area have a roof reading; the rest are not judged.`,`เส้นหลังคา: แนวหลังคาของอาคารที่มีข้อมูลรูปหลังคา — หลังคาจั่ว ${roofCounts.gables} หลังในพื้นที่นี้ (${roofCounts.stated} ระบุจากแหล่งข้อมูล ${roofCounts.judged} อ่านจากภาพถ่ายทางอากาศ) เส้นวางตามด้านยาวของอาคาร เพราะแหล่งข้อมูลระบุรูปหลังคาแต่ไม่ระบุทิศของหลังคา อาคารเหล่านี้ไม่มีความสูงที่ทราบ จึงแสดงหลังคาในแบบผัง ไม่ใช่ในสามมิติ มีข้อมูลรูปหลังคา ${roofCounts.total} จาก ${buildings?.features.length ?? 0} อาคารในพื้นที่นี้ ที่เหลือไม่ได้ประเมิน`)}</p>}{activeHazard && <p>{t(`Water shade: the depth the model gives for each cell \u2014 pale is shallow, dark is deep, on one scale for the whole file (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} m), so the water darkens as it deepens and one moment can be compared with the next. A cell the model gives no depth for is not shaded at all: unknown, never safe.`,`การลงสีน้ำ: ความลึกที่แบบจำลองให้ในแต่ละเซลล์ \u2014 สีอ่อนคือตื้น สีเข้มคือลึก โดยใช้สเกลเดียวกันทั้งไฟล์ (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} เมตร) น้ำจึงเข้มขึ้นเมื่อลึกขึ้น และเปรียบเทียบช่วงเวลาต่าง ๆ ได้ เซลล์ที่แบบจำลองไม่ให้ความลึกจะไม่ถูกลงสีเลย: ไม่ทราบ ไม่ใช่ปลอดภัย`)}</p>}{scene && <p>{t('Rokehan scene ↗ opens an external tool that draws this place from OpenStreetMap and elevation as a manga-style 3D scene, at the sourced OSM camera node, with this place’s approximate light and the current view’s scale. It estimates the heights and details this project does not have, so it is an illustration — not a survey, a street photograph or a verified evacuation path. It opens in a new tab: the tool only permits framing on its own site. Rokehan / Location Scout is by MIYADAIKU / おやすみゲーム開発部; free to use with attribution. Camera node:','ฉาก Rokehan ↗ เปิดเครื่องมือภายนอกที่วาดสถานที่นี้จาก OpenStreetMap และข้อมูลความสูงเป็นฉาก 3 มิติสไตล์มังงะ ที่จุด OSM ที่อ้างอิง พร้อมแสงโดยประมาณของสถานที่และระยะของมุมมองปัจจุบัน เครื่องมือประมาณความสูงและรายละเอียดที่โครงการนี้ยังไม่มี จึงเป็นภาพประกอบ ไม่ใช่งานสำรวจ ไม่ใช่ภาพถ่ายระดับถนน และไม่ใช่เส้นทางอพยพที่ยืนยันแล้ว เปิดในแท็บใหม่ เพราะเครื่องมืออนุญาตให้ฝังเฟรมเฉพาะบนเว็บของผู้พัฒนาเท่านั้น Rokehan / Location Scout โดย MIYADAIKU / おやすみゲーム開発部 ใช้ฟรีโดยต้องให้เครดิต จุดกล้อง:')} <a href={`https://www.openstreetmap.org/${scene.node}`} target="_blank" rel="noreferrer">{scene.node}</a>.</p>}</ReadingDialog>
       {region.id==='khao-lak'&&<DdpmMaps language={language} snapshot={riskVillages} shown={showRiskVillages&&mode!=='escape'} onShown={value=>{setShowRiskVillages(value);pause();if(value){manualCamera.current=true;setMode('crowd');setCamera('overview');map.current?.stop();}}} error={riskError} onShowPoint={showListedPoint}/>}
@@ -753,14 +807,14 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       {camera === 'walk' && <SunIndicator language={manualLanguage(location.search,navigator.language)} latitude={region.places[selected]?.lat ?? region.center[0]} longitude={region.places[selected]?.lng ?? region.center[1]} />}
       </div>
     </div>
-    <div className="terrain-operations"><DockControls target={bannerDock}><label className="operation-switch"><span className="sr-only">Scene task / งาน</span><select aria-label="Scene task / งาน" value={operationView} onChange={e=>setOperationView(e.target.value)}><option value="operate">Controls</option><option value="guide" disabled={!guideAvailable}>Guide</option></select></label></DockControls>      {guideAvailable && operationView==='guide' && <div className="guide-playback" aria-label={t('Guide playback','การเล่นแบบฝึก')}>
+    <div className="terrain-operations"><DockControls target={bannerDock}><label className="operation-switch"><span className="sr-only">Scene task / งาน</span><select aria-label="Scene task / งาน" value={operationView} onChange={e=>setOperationView(e.target.value)}><option value="operate">{t('Operate','ควบคุม')}</option><option value="guide" disabled={!guideAvailable}>{t('Guide','นำฝึก')}</option></select></label></DockControls>      {guideAvailable && operationView==='guide' && <div className="guide-playback" aria-label={t('Guide playback','การเล่นแบบฝึก')}>
         <button disabled={!ready} onClick={startExercise}>{isPlaying?t('Pause','หยุดชั่วคราว'):t('Play route','เล่นเส้นทาง')}</button>
         <span>{t('Elapsed','ผ่านไป')} {minutes(seconds)}</span>
         <label>{t('Speed','ความเร็ว')} <select aria-label="Guide speed / ความเร็วในคู่มือ" value={rate} onChange={e=>setRate(Number(e.target.value))}><option value={1}>1×</option><option value={5}>5×</option><option value={30}>30×</option><option value={120}>120×</option></select></label>
       </div>}
 {mode === 'escape' && operationView === 'operate' && escapeProps && <EscapePlayback {...escapeProps}/>}
 <PagedFlow label="Rehearsal controls and guide" className="operations-pages"><div className="operations-content" hidden={operationView!=='guide'}>
-      {camera === 'walk' && !flat && progress && selectedSchedule && <WalkthroughCoach language={manualLanguage(location.search,navigator.language)} state={progress.state} remainingM={Math.max(0,progress.total-progress.metres)} finishSeconds={selectedSchedule.finishSeconds} remainingSeconds={selectedSchedule.remainingSeconds} queueSeconds={selectedSchedule.queueSeconds} pace={selectedWalker?.speed ?? 0} runner={runnerTwin && runnerProgress ? { pace: runnerTwin.speed, remainingM: Math.max(0, runnerProgress.total - runnerProgress.metres), finishSeconds: runnerTwin.finish } : undefined} onReview={onReview} full/>}
+      {camera === 'walk' && !flat && progress && selectedSchedule && <WalkthroughCoach language={manualLanguage(location.search,navigator.language)} state={progress.state} remainingM={Math.max(0,progress.total-progress.metres)} finishSeconds={selectedSchedule.finishSeconds} remainingSeconds={selectedSchedule.remainingSeconds} queueSeconds={selectedSchedule.queueSeconds} pace={selectedWalker?.speed ?? 0} runner={runnerTwin?.run && runnerProgress ? { pace: runnerTwin.speed, remainingM: Math.max(0, runnerProgress.total - runnerProgress.metres), finishSeconds: runnerTwin.finish } : undefined} onReview={onReview} full/>}
       </div><div className="operations-content" hidden={operationView!=='operate'}>
     {camera === 'walk' && !isStudy && !flat && <div className="ground-walk-controls" aria-label="Terrain camera controls">
       <button aria-label="Turn camera left" onClick={()=>setFreeWalk(p=>p ? {...p,bearing:p.bearing-8}:p)}>↶</button>
@@ -773,7 +827,6 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     {!model && (hazard || animateWater) && <div className="imported-replay-controls"><button onClick={startExercise}>{isPlaying ? 'Pause' : started ? 'Run' : 'Start warning'}</button><label>Warning +{minutes(seconds)}<TimeScrubber label="Imported scenario time" duration={duration} value={seconds} onChange={value => { setStarted(true); seek(value); pause(); }} /></label><span>{waterFrame ? `Imported research frame \u00b7 ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m deep` : 'No model frame at this time'}</span></div>}
     {isStudy && model && data && <>
       <div className="rehearsal-panel" hidden={mode !== 'crowd'}>
-      {finding}
       <div className="rehearsal-controls" id="rehearsal-controls">
         <div className="control-group"><span className="control-group-label">{t('Group','กลุ่ม')}</span>
           <label>{t('People','ผู้คน')}<select aria-label={t('People','ผู้คน')} value={count} onChange={e => setCount(Number(e.target.value))}><option value={500}>500</option><option value={1500}>1,500</option><option value={5000}>5,000</option></select></label>
@@ -797,14 +850,16 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
             }
           }}><option value={0}>{t('Off','ปิด')}</option><option value={5}>+5 m</option><option value={10}>+10 m</option><option value={15}>+15 m</option><option value={20}>+20 m</option></select></label>
         </div>
-        <button className="rehearsal-play" aria-label={isPlaying ? t('Pause rehearsal','หยุดชั่วคราวแบบฝึก') : started ? t('Resume rehearsal','เล่นต่อแบบฝึก') : t('Start rehearsal','เริ่มแบบฝึก')} disabled={flat || !ready} onClick={startExercise}>{isPlaying ? t('Pause','หยุดชั่วคราว') : started ? t('Resume','เล่นต่อ') : t('Start','เริ่ม')}</button>
+        <button className="rehearsal-play" aria-label={isPlaying ? t('Pause rehearsal','หยุดชั่วคราวแบบฝึก') : started ? t('Resume rehearsal','เล่นต่อแบบฝึก') : t('Start rehearsal','เริ่มแบบฝึก')} disabled={!flat && !ready} onClick={startExercise}>{isPlaying ? t('Pause','หยุดชั่วคราว') : started ? t('Resume','เล่นต่อ') : t('Start evacuation exercise','เริ่มซ้อมอพยพ')}</button>
       </div>
+      <ClassroomLesson language={language} data={data} model={model} person={selectedWalker} paceTwin={runnerTwin}
+        width={width} preparation={preparation} seconds={seconds} arrived={current?.arrived ?? 0} started={started} onJump={jumpToEvent} />
       <div className="rehearsal-timeline">
         <button onClick={() => { seek(0); setStarted(false); pause(); setQueueFocus(undefined); }}>{t('Reset','รีเซ็ต')}</button>
         <label className="timeline-label"><span>{started ? t('Elapsed +','ผ่านไป +') : t('Ready · ','พร้อม · ')}{minutes(seconds)}</span><TimeScrubber label="Exercise time" duration={duration} value={seconds} onChange={value => { seek(value); setStarted(true); pause(); }} /></label>
         <label title={t('Playback speed','ความเร็วการเล่น')}><span className="sr-only">{t('Speed','ความเร็ว')}</span><select aria-label="Playback speed / ความเร็ว" value={rate} onChange={e => setRate(Number(e.target.value))}><option value={1}>1×</option><option value={5}>5×</option><option value={30}>30×</option><option value={120}>120×</option></select></label>
       </div>
-      <p className="exercise-boundary" aria-live="polite">{started ? (progress?.state === 'preparing' ? 'Preparing' : progress?.state === 'queued' ? 'Queued at model node' : progress?.state === 'arrived' ? 'Exercise endpoint reached' : t('Route rehearsal','ฝึกเส้นทาง')) : t('Choose a view, then Start','เลือกมุมมอง แล้วกดเริ่ม')} · {hazard ? (waterFrame ? 'unverified replay; agents unaffected' : 'no replay frame; agents unaffected') : animateWater ? `Illustrative level +${shownWaterLevel.toFixed(1)}m MSL · agents unaffected` : 'no wave prediction'} · <span className="nowrap">{t('endpoint unapproved','ปลายทางยังไม่รับรอง')}</span></p>
+      <p className="exercise-boundary" aria-live="polite">{started ? (progress?.state === 'preparing' ? 'Preparing' : progress?.state === 'queued' ? 'Queued at model node' : progress?.state === 'arrived' ? 'Exercise endpoint reached' : t('Route rehearsal','ฝึกเส้นทาง')) : t('Beach → inland exercise endpoint','ชายหาด → ปลายทางฝึกด้านในแผ่นดิน')} · {hazard ? (waterFrame ? 'unverified replay; agents unaffected' : 'no replay frame; agents unaffected') : animateWater ? `Illustrative level +${shownWaterLevel.toFixed(1)}m MSL · agents unaffected` : 'no wave prediction'} · <span className="nowrap">{t('endpoint unapproved','ปลายทางยังไม่รับรอง')}</span></p>
       <div className="rehearsal-readout" aria-label="Crowd counts">
         <StackBar total={count} label={t('Crowd state','สถานะกลุ่มคน')} parts={[
           { kind: 'pending', label: t('awaiting','รอออกเดิน'), value: current?.pending ?? count },
@@ -815,6 +870,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
         <span>{t('Last arrival','มาถึงล่าสุด')} <strong>{minutes(model.duration)}</strong> · {t('max wait','รอนานสุด')} <strong>{minutes(model.maxQueueWait)}</strong></span>
         {runCount > 0 && <span className="runner-count"><strong>{current?.running.toLocaleString()}</strong> running of {runCount.toLocaleString()} runners</span>}
       </div>
+      {finding}
       {active && model && (
         <div className="escape-timing" aria-label="Modelled time to the exercise end">
           <div className="escape-timing-head">
@@ -905,7 +961,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       </div>
     </>}
     </div></PagedFlow></div>
-      <DockControls target={bannerDock}><div className="exercise-console" id="exercise-console"><TechnicalData language={language} symbol /><ReadingDialog language={language} title={t('Sources, assumptions, settings & coverage','แหล่งข้อมูล สมมติฐาน การตั้งค่า และพื้นที่ครอบคลุม')}><div className="console-sections">
+      <DockControls target={bannerDock}><div className="exercise-console" id="exercise-console"><TechnicalData language={language} symbol /><ReadingDialog language={language} triggerLabel={t('Sources','แหล่งข้อมูล')} title={t('Sources, assumptions, settings & coverage','แหล่งข้อมูล สมมติฐาน การตั้งค่า และพื้นที่ครอบคลุม')}><div className="console-sections">
       {isStudy && model && data && <section className="console-section" id="console-method">
         <h3>{t('Sources and assumptions','แหล่งข้อมูลและสมมติฐาน')}</h3>
       <ExerciseMethod language={language} speed={speed} preparation={preparation} width={width} accessed={data.accessed} terrainAccessed={grid?.accessed}/>

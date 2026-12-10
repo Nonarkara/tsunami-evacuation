@@ -74,7 +74,7 @@ export function TechnicalFiles({ language, prefix = '' }: { language: ResearchLa
 
 export function TechnicalData({ language, symbol = false, deepLinks = false }: { language: ResearchLanguage; symbol?: boolean; deepLinks?: boolean }) {
   const instance = useId();
-  return <ReadingDialog compact hashPrefix={deepLinks ? 'tech-' : undefined} language={language} className="technical-data-trigger" triggerLabel={symbol ? '↓' : undefined}
+  return <ReadingDialog compact hashPrefix={deepLinks ? 'tech-' : undefined} language={language} className="technical-data-trigger" triggerLabel={symbol ? (language === 'th' ? 'ข้อมูล ↓' : 'Data ↓') : undefined}
     title={language === 'th' ? 'ข้อมูลและไฟล์ต้นทาง' : 'Data & sources'}>
     <TechnicalFiles language={language} prefix={deepLinks ? '' : instance} />
   </ReadingDialog>;

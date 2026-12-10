@@ -43,12 +43,26 @@
  #main .terrain-rehearsal > .terrain-caption { grid-area:caption; }
  #main .terrain-rehearsal > .terrain-operations { grid-area:operations; }
  .banner-overflow { width:30px; height:28px; padding:0; color:inherit; font-size:var(--fs-num); }
- .reading-dialog .banner-context,.reading-dialog .banner-scene { display:flex; flex-wrap:wrap; gap:10px; color:var(--ink); margin-block:10px; }
- .reading-dialog .banner-context select,.reading-dialog .banner-scene select { width:auto; max-width:100%; min-height:32px; font-size:var(--fs-body); }
+ /* The same controls inside the Map controls dialog are read, not glanced at
+    from across a desk: every chip carries its word, the two data triggers name
+    what they open, the selects share one column track, and the selected chip is
+    the amber action fill rather than a grey tile. The 36px banner keeps the
+    bare glyphs — its own 36px law forbids the words there. */
+ .reading-dialog .banner-context { display:grid; grid-template-columns:max-content; gap:6px; align-items:center; color:var(--ink); margin-block:10px; }
+ .reading-dialog .banner-scene { display:flex; flex-wrap:wrap; gap:10px; color:var(--ink); margin-block:10px; }
+ .reading-dialog .banner-context select,.reading-dialog .banner-scene select { width:auto; max-width:100%; height:34px; min-height:34px; font-size:var(--fs-body); }
+ .reading-dialog .banner-context > select { width:100%; padding:3px 22px 3px 6px; }
+ .reading-dialog .banner-context .area-selector { margin:0; }
  .reading-dialog .banner-context .area-selector select { width:180px; }
  .reading-dialog .banner-scene .terrain-toolbar { flex-wrap:wrap; gap:10px; }
+ .reading-dialog .banner-scene .chip-word { display:inline; margin-left:4px; }
+ .reading-dialog .banner-scene .terrain-toolbar button { width:auto; min-width:0; padding:2px 7px; gap:4px; font-size:var(--fs-body); }
+ .reading-dialog .banner-scene .experiment-tabs { background:transparent; }
+ .reading-dialog .banner-scene .toolbar-divider { background:var(--line-2); }
  .reading-dialog .banner-scene button { height:32px; min-height:32px; }
- .reading-dialog .banner-scene button[aria-pressed=true] { background:var(--line); border-bottom-color:var(--companion); }
+ .reading-dialog .banner-scene button[aria-pressed=true] { background:var(--accent); color:var(--ink); }
+ .reading-dialog .banner-scene .exercise-console .reading-trigger { width:auto; max-width:none; font-size:var(--fs-body); }
+ .reading-dialog .banner-scene .exercise-console .reading-trigger::before { content:none; }
  @media(max-width:1099px) {
   .soonami-masthead .masthead-status { display:none; }
   .soonami-masthead .region-picker-wrap { width:125px; max-width:125px; }
@@ -85,7 +99,6 @@
  @media(max-width:360px) { .soonami-masthead .region-picker-wrap { width:92px; max-width:92px; } }
 }
 @media screen {
- .reading-dialog .banner-scene button[aria-pressed=true] { color:var(--companion); }
  .reading-dialog.compact-reading { height:auto; max-height:calc(100dvh - 60px); width:min(650px,calc(100vw - 24px)); }
  .compact-reading > .paged-flow { display:block; height:auto; }
  .compact-reading .flow-window { overflow:visible; }

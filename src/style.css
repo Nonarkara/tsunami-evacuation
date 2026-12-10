@@ -2423,6 +2423,10 @@ main { padding-bottom:6px; }
   padding-bottom: 6px;
 }
 
+/* The chip word is for the Map controls dialog, where the controls are read
+   rather than glanced at across a desk. The 36px banner keeps the bare glyph. */
+.chip-word { display: none; }
+
 .experiment-tabs,
 .terrain-view-controls {
   display: flex;
@@ -3096,4 +3100,35 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
   grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
   margin-top: 0;
+}
+
+/* Column instruments at the map exit. Event steps share the exercise clock. */
+.classroom-lesson { break-inside: avoid; min-width: 0; }
+.classroom-events, .classroom-measures, .classroom-arrivals > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.classroom-events button, .classroom-measures button { min-height: 28px; padding: 2px 4px; }
+.classroom-measures, .classroom-arrivals > div { justify-content: space-between; }
+.classroom-arrivals { color: var(--companion); font-variant-numeric: tabular-nums; }
+.classroom-arrivals svg { display: block; width: 100%; height: 32px; }
+.classroom-arrivals path, .classroom-arrivals line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.classroom-arrivals .classroom-arrival-grid { stroke: var(--line-2); stroke-width: 1; }
+.classroom-arrivals line { stroke: var(--accent); }
+.classroom-comparison { width: 100%; text-align: start; }
+.classroom-comparison th, .classroom-comparison td { padding: 4px; text-align: start; }
+.fallback-direction { display: block; color: #fafaf7; font-size: var(--fs-micro); text-align: center; }
+.classroom-map-queue {
+  background: var(--companion);
+  color: var(--paper);
+  font: 600 var(--fs-micro) var(--font-display, inherit);
+  padding: 1px 3px;
+  pointer-events: none;
 }
