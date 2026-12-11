@@ -25,8 +25,8 @@
     "check": "npm run check:slop"
   },
   "dependencies": {
-    "@fontsource/jost": "^5.2.0",
-    "@fontsource/prompt": "^5.2.7",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/prompt": "^5.3.1",
     "earcut": "^3.2.4",
     "leaflet": "^1.9.4",
     "maplibre-gl": "^6.21.0",
