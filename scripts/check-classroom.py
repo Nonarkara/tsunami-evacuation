@@ -90,6 +90,8 @@ with sync_playwright() as playwright:
     page.wait_for_timeout(250)
     assert snapshot(page) == frozen
     scrub = page.get_by_role("slider", name="Exercise time", exact=True)
+    scrub.fill("100")
+    expect(page.locator(".classroom-cue")).to_contain_text("Follow the route arrows")
     scrub.fill("2620")
     hold = snapshot(page)
     scrub.fill("2640")

@@ -147,7 +147,11 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     updateWater: animateWater || !!activeHazard,
     onWater: setWaterSeconds,
     drawCamera: time => {
-      if (!reducedMotion.matches) alignCamera.current?.(time);
+      if (reducedMotion.matches) return;
+      // Let the camera interpolate between clock renders, but hold it if the
+      // visible readout falls behind under load.
+      const displayedTime = cameraPlayback.current.seconds;
+      alignCamera.current?.(Math.min(time, displayedTime + rate * 0.1));
     },
   });
   const cameraPlayback = useRef({ seconds, isPlaying });
@@ -769,7 +773,9 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     : `${routeName} · ${progress?.state === 'preparing' ? t('Waiting to depart','รอออกเดินทาง')
       : progress?.state === 'queued' ? t('Waiting at a junction','รอคิวที่จุดเชื่อม')
       : progress?.state === 'arrived' ? t('Participant reached the endpoint','ตัวแทนถึงปลายทางแล้ว')
-      : cueDirection ? `${cueDirection.direction === 'left' ? t('← Left','← ซ้าย') : t('→ Right','→ ขวา')} ${cueDirection.distanceM} m`
+      : cueDirection && cueDirection.distanceM <= 300 ? (cueDirection.direction === 'left'
+        ? t(`← Left in ${cueDirection.distanceM} m`, `← อีก ${cueDirection.distanceM} ม. เลี้ยวซ้าย`)
+        : t(`→ Right in ${cueDirection.distanceM} m`, `→ อีก ${cueDirection.distanceM} ม. เลี้ยวขวา`))
       : t('Follow the route arrows','ตามลูกศรไปตามเส้นทาง')}`;
   const paceLadder = useMemo(() => active && model ? paceLines(active, model, WALK_PACES, RUN_PACE, runCount) : [], [active, model, runCount]);
   const waits = useMemo(() => active && model ? segmentWaits(route, active, model) : [], [active, model, route]);
