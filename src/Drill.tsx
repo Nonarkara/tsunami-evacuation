@@ -1,4 +1,4 @@
-import { classroomId, classroomQuery } from './classroom';
+import { classroomFromSearch, classroomId, classroomLink, classroomRunCode } from './classroom';
 import { useState } from 'react';
 import { validateDrill } from './research';
 import { parseDrillArchive, type DrillRecord } from './drill-log';
@@ -19,7 +19,8 @@ export function Drill({language}:{language:ManualLanguage}) {
   const [route,setRoute]=useState(''),[review,setReview]=useState(''),[message,setMessage]=useState('');
   const [owner, setOwner] = useState('');
   const [retest, setRetest] = useState('');
-  const classroomDrill = new URLSearchParams(location.search).get('lesson') === classroomQuery;
+  const reference = classroomFromSearch(location.search);
+  const classroomDrill = reference.guided && !reference.invalid;
   const [archive,setArchive]=useState(()=>{
     try {return readArchive();}
     catch{return{records:[],invalid:1};}
@@ -32,6 +33,7 @@ export function Drill({language}:{language:ManualLanguage}) {
     return {
       ...counts, route, review, recordedAt: new Date().toISOString(),
       ...(classroomDrill ? { scenario: classroomId } : {}),
+      ...(classroomDrill && reference.run ? { scenarioRun: classroomRunCode(reference.run) } : {}),
       ...(owner.trim() ? { owner: owner.trim() } : {}),
       ...(retest ? { retest } : {}),
     };
@@ -41,6 +43,8 @@ export function Drill({language}:{language:ManualLanguage}) {
     const lines = [
       'Drill debrief / สรุปผลการซ้อม',
       drill.scenario ? `Classroom reference / บทเรียนอ้างอิง · ${drill.scenario}` : '',
+      classroomDrill && reference.run ? `Modeled settings / ค่าจำลอง · ${reference.run.count} people · ${reference.run.walk} m/s · ${reference.run.runShare * 100}% run · ${reference.run.width} m · +${reference.run.delay} s · approach ${reference.run.route + 1}` : '',
+      classroomDrill ? `Replay reference / เปิดแบบฝึกอ้างอิง · ${new URL(classroomLink(language,'explore',reference.run),location.href)}` : '',
       `Route / เส้นทาง · ${drill.route || '—'}`,
       `Counted / ตรวจนับ · ${drill.reached}/${drill.participants}`,
       `Outstanding / ยังนับไม่ครบ · ${drill.participants - drill.reached}`,
@@ -109,7 +113,10 @@ export function Drill({language}:{language:ManualLanguage}) {
     <div className="drill-task-grid">
       <section className="drill-form" id="drill-form" aria-labelledby="drill-record-title">
         <h2 id="drill-record-title">{t('1 / Record observed counts','1 / บันทึกจำนวนที่สังเกตจริง')}</h2>
-        {classroomDrill && <p className="field-note"><a href={`?lang=${language}&lesson=${classroomQuery}#explore`}>{t('Classroom reference: Bang Niang v1', 'บทเรียนอ้างอิง: บางเนียง รุ่น 1')}</a></p>}
+        {classroomDrill && <p className="field-note"><a href={classroomLink(language,'explore',reference.run)}>{reference.run
+          ? t('Model reference: modified Bang Niang run', 'แบบจำลองอ้างอิง: บางเนียงที่ปรับค่า')
+          : t('Classroom reference: Bang Niang v1', 'บทเรียนอ้างอิง: บางเนียง รุ่น 1')}</a></p>}
+        {reference.invalid && <p className="field-note">{t('The exercise reference is unavailable.', 'ใช้แบบฝึกอ้างอิงจากลิงก์นี้ไม่ได้')} <a href={classroomLink(language,'drill')}>{t('Use Bang Niang v1', 'ใช้บางเนียง รุ่น 1')}</a></p>}
         <label className="drill-route">{t('Route / meeting point (optional)','เส้นทาง / จุดนัดหมาย (ถ้ามี)')}<input maxLength={300} value={route} onChange={e=>setRoute(e.target.value)}/></label>
         <div className="drill-counter-grid">{([
           ['participants',t('Participants','ผู้เข้าร่วม')],['reached',t('Counted at meeting point','นับได้ที่จุดนัดหมาย')],['assisted',t('People assisted','ผู้ได้รับความช่วยเหลือ')],['minutes',t('Elapsed minutes','เวลาที่ใช้ (นาที)')],

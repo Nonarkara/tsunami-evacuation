@@ -15,3 +15,11 @@ test('corrupt drill archives are counted rather than treated as writable empty h
   assert.equal(result.invalid,3);assert.equal(result.records.length,1);
   assert.equal(parseDrillArchive([{participants:2,reached:1,assisted:0,minutes:5,recordedAt:'not a date'}]).invalid,1);
 });
+
+test('modified classroom references preserve old records and reject unsupported settings', () => {
+  const counts = { participants: 8, reached: 7, assisted: 1, minutes: 12 };
+  const base = { ...counts, scenario: 'bang-niang-classroom-v1' };
+  const modified = { ...base, scenarioRun: '500,1.4,0.25,1,60,1' };
+  assert.deepEqual(parseDrillArchive([base, modified]), { records: [base, modified], invalid: 0 });
+  assert.equal(parseDrillArchive([{ ...modified, scenarioRun: '500,1.4,0.25,0,60,1' }]).invalid, 1);
+});

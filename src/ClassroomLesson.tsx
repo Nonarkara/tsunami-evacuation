@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
-import { admissionRate, simulate, type Person, type Rehearsal, type RouteData } from './crowd';
-import { classroom, classroomQuery, classroomTimeline, journeyTimes } from './classroom';
+import { useMemo, useState, type ReactNode } from 'react';
+import { admissionRate, DEFAULT_LINK_WIDTH, RELEASE_INTERVAL, simulate, type Person, type Rehearsal, type RouteData } from './crowd';
+import { classroom, classroomId, classroomLink, classroomRunCode, classroomTimeline, defaultClassroomRun, eventsThrough, journeyTimes, type ClassroomRun } from './classroom';
 import { ReadingDialog } from './ReadingDialog';
+import { downloadTechnicalFile } from './TechnicalData';
 import type { ManualLanguage } from './manual-content';
 import { waitClock } from './viz';
 
@@ -10,16 +11,18 @@ type LessonProps = {
   data: RouteData;
   model: Rehearsal;
   person?: Person;
-  width: number;
-  preparation: number;
+  settings: ClassroomRun;
   seconds: number;
   arrived: number;
   started: boolean;
+  settingsControl?: ReactNode;
+  onReview: (run: ClassroomRun) => void;
   onJump: (seconds: number, focus: 'routes' | 'junction' | 'end') => void;
 };
 
-export function ClassroomLesson({ language, data, model, person, width, preparation, seconds, arrived, started, onJump }: LessonProps) {
+export function ClassroomLesson({ language, data, model, person, settings, seconds, arrived, started, onJump, onReview, settingsControl }: LessonProps) {
   const t = (en: string, th: string) => language === 'th' ? th : en;
+  const { width, delay: preparation } = settings;
   const [compare, setCompare] = useState(false);
   const [showPace, setShowPace] = useState(false);
   const personId = person?.id;
@@ -41,24 +44,43 @@ export function ClassroomLesson({ language, data, model, person, width, preparat
     return `M0 30${samples.join('')}H240`;
   }, [timeline, model.duration]);
   const own = person ? journeyTimes(person) : undefined;
-  const queued = timeline.junction.filter(leg => leg.arrival <= seconds && seconds < leg.enter).length;
-  const incoming = timeline.junction.filter(leg => leg.arrival <= seconds).length;
-  const presetUrl = `?lang=${language}&lesson=${classroomQuery}#explore`;
-  const values = (run: Rehearsal) => <><td>{waitClock(run.maxQueueWait)}</td><td>{waitClock(run.duration)}</td></>;
+  const incoming = started ? eventsThrough(timeline.incoming, seconds) : 0;
+  const admitted = started ? eventsThrough(timeline.admitted, seconds) : 0;
+  const queued = incoming - admitted;
+  const lastArrival = timeline.arrivals.at(-1)!;
+  const modified = classroomRunCode(settings) !== classroomRunCode(defaultClassroomRun);
+  const comparison = useMemo(() => alternative?.people.reduce((last, item) => Math.max(last, item.finish), 0), [alternative]);
+  const scale = comparison === undefined ? 0 : Math.ceil(Math.max(comparison, lastArrival) / 600) * 600;
+  function exportRun() {
+    downloadTechnicalFile('soonami-bang-niang-run-v1.json', JSON.stringify({
+      version: 1, scenario: classroomId, model: 'deterministic-fifo-point-queue-v1',
+      tier: 'illustrative practice', origin: 'exercise warning', timeUnit: 's',
+      routes: { file: '/data/rehearsal-routes.json', source: data.source, accessed: data.accessed,
+        approaches: data.routes.map(route => route.name), endNode: data.routes[0]?.nodeIds.at(-1) },
+      settings, runPaceMps: classroom.run,
+      assumptions: { releaseIntervalPerApproachS: RELEASE_INTERVAL,
+        admissionPeoplePerMetrePerSecond: admissionRate(1), otherLinkWidthM: DEFAULT_LINK_WIDTH },
+      selected: person && { id: person.id, route: person.route, paceMps: person.speed, timing: own },
+      events: { departure: timeline.departure, pinchFirstWait: timeline.firstQueue ?? null,
+        pinchPeak: timeline.peak.count ? timeline.peak : null, lastArrival },
+      results: { participants: model.people.length, runners: model.runCount,
+        longestSingleWaitS: model.maxQueueWait, pinchNode: model.bottleneck },
+    }, null, 2), 'application/json');
+  }
 
   return <section className="classroom-lesson" lang={language} aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
     <div className="classroom-events" aria-label={t('Jump to event', 'ไปยังเหตุการณ์')}>
       <button onClick={() => onJump(timeline.departure, 'routes')}>{t('Departure', 'ออกเดินทาง')}</button>
       {timeline.firstQueue !== undefined && <>
-        <button onClick={() => onJump(timeline.firstQueue, 'junction')}>{t('First queue', 'เริ่มมีคิว')}</button>
-        <button onClick={() => onJump(timeline.peak.seconds, 'junction')}>{t('Peak queue', 'คิวมากสุด')}</button>
+        <button onClick={() => onJump(timeline.firstQueue, 'junction')}>{t('First pinch wait', 'เริ่มรอที่คอขวด')}</button>
+        <button onClick={() => onJump(timeline.peak.seconds, 'junction')}>{t('Peak at pinch', 'คอขวดคนรอมากสุด')}</button>
       </>}
-      <button onClick={() => onJump(model.duration, 'end')}>{t('Last arrival', 'ถึงคนสุดท้าย')}</button>
+      <button onClick={() => onJump(lastArrival, 'end')}>{t('Last arrival', 'ถึงคนสุดท้าย')}</button>
     </div>
     <div className="classroom-measures">
       <span>{t('Exercise endpoint', 'ปลายทางฝึก')} <strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></span>
-      <span className="classroom-queue"><strong>{started ? queued.toLocaleString(language) : '0'}</strong> {t('at pinch', 'คนรอที่คอขวด')}</span>
-      <ReadingDialog compact language={language} title={t('How evacuation time is calculated', 'วิธีคำนวณเวลาอพยพ')} triggerLabel={t('Calculation', 'การคำนวณ')}>
+      <span className="classroom-queue"><strong>{queued.toLocaleString(language)}</strong> {t('at pinch', 'คนรอที่คอขวด')}</span>
+      <ReadingDialog language={language} title={t('How evacuation time is calculated', 'วิธีคำนวณเวลาอพยพ')} triggerLabel={t('Calculation', 'การคำนวณ')}>
         <section>
           <h3>{t('Arrivals after the exercise warning', 'จำนวนถึงปลายทางหลังคำเตือนในการฝึก')}</h3>
           <div className="classroom-arrivals" role="img" aria-label={t(`Cumulative arrivals: ${arrived} of ${model.people.length} at ${waitClock(seconds)} after warning`, `ถึงปลายทางสะสม ${arrived} จาก ${model.people.length} คน หลังคำเตือน ${waitClock(seconds)}`)}>
@@ -70,12 +92,15 @@ export function ClassroomLesson({ language, data, model, person, width, preparat
             </svg>
             <div><span>0:00</span><span>{waitClock(model.duration / 2)}</span><span>{waitClock(model.duration)} {t('min:sec', 'นาที:วินาที')}</span></div>
           </div>
+          <p>{t('Last arrival', 'ถึงคนสุดท้าย')} <strong>{waitClock(lastArrival)}</strong> · {t('Time labels show completed seconds.', 'เวลาแสดงวินาทีเต็มที่ผ่านไป')}</p>
+          <p>{t('The mapped destination is an unapproved practice endpoint. The exercise clock measures time since the practice warning.', 'ปลายทางที่แสดงเป็นจุดฝึกที่ยังไม่รับรอง นาฬิกาเริ่มจากสัญญาณเตือนในการฝึก')}</p>
         </section>
         <section>
           <h3>{t('At the assumed pinch point', 'ที่คอขวดสมมติ')}</h3>
           <p>{width} m × 1.2 {t('people per metre per second', 'คนต่อเมตรต่อวินาที')} = <strong>{Number(admissionRate(width).toFixed(2))} {t('people/s', 'คน/วินาที')}</strong></p>
-          <p>{t('At warning', 'หลังคำเตือน')} +{waitClock(seconds)} · {t('Reached junction', 'มาถึงจุดรวม')} {started ? incoming : 0} · {t('Admitted', 'ผ่านเข้าเส้นทาง')} {started ? incoming - queued : 0} · {t('Waiting', 'รออยู่')} {started ? queued : 0}</p>
-          <p>{t('Simulated people pass in order of arrival. Width and flow are exercise assumptions.', 'ผู้จำลองผ่านตามลำดับที่มาถึง ความกว้างและอัตราผ่านเป็นสมมติฐานของแบบฝึก')}</p>
+          <p>{t('Since warning', 'หลังคำเตือน')} +{waitClock(seconds)} · {t('Reached junction', 'มาถึงจุดรวม')} {incoming} · {t('Admitted', 'ผ่านเข้าเส้นทาง')} {admitted} · {t('Waiting', 'รออยู่')} {queued}</p>
+          <p>{t('At full flow, one admission every', 'เมื่อใช้ช่องทางเต็มอัตรา ให้ผ่านทุก')} <strong>{(1 / admissionRate(width)).toFixed(3)} {t('s', 'วิ')}</strong>. {t('Admission follows arrival order. Assembly capacity needs a separate measurement.', 'ให้ผ่านตามลำดับที่มาถึง ความจุจุดรวมพลต้องวัดแยก')}</p>
+          <p>{t('Release interval per approach', 'ช่วงปล่อยตัวต่อเส้นทาง')} {RELEASE_INTERVAL} {t('s', 'วิ')} · {t('Other link width assumed', 'สมมติความกว้างช่วงอื่น')} {DEFAULT_LINK_WIDTH} {t('m', 'ม.')}. {t('The model uses mapped distance and fixed pace. Elevation provides visual context.', 'แบบจำลองใช้ระยะทางตามแผนที่และความเร็วคงที่ ความสูงใช้ประกอบการดูภูมิประเทศ')}</p>
         </section>
         {own && person && <section>
           <h3>{t('One person’s journey', 'การเดินทางของผู้จำลองหนึ่งคน')}</h3>
@@ -87,17 +112,32 @@ export function ClassroomLesson({ language, data, model, person, width, preparat
         <section>
           <h3>{t('Change only the pinch width', 'เปลี่ยนเฉพาะความกว้างคอขวด')}</h3>
           <button onClick={() => setCompare(value => !value)} aria-expanded={compare}>{t(`Compare with ${alternativeWidth} m`, `เทียบกับ ${alternativeWidth} ม.`)}</button>
-          {alternative && <table className="classroom-comparison">
-            <thead><tr><th>{t('Assumed width', 'ความกว้างสมมติ')}</th><th>{t('Longest single wait', 'รอนานที่สุดต่อจุด')}</th><th>{t('Last arrival', 'ถึงคนสุดท้าย')}</th></tr></thead>
-            <tbody><tr><th scope="row">{width} m</th>{values(model)}</tr><tr><th scope="row">{alternativeWidth} m</th>{values(alternative)}</tr></tbody>
-          </table>}
+          {alternative && comparison !== undefined && <>
+            <div className="classroom-arrivals">
+              <div><span>{t('Last arrival after warning', 'คนสุดท้ายถึงหลังคำเตือน')}</span><span>{t('min', 'นาที')}</span></div>
+              {[[width, lastArrival], [alternativeWidth, comparison]].map(([metres, finish]) =>
+                <div className="classroom-width-row" key={metres}>
+                  <span>{metres} {t('m', 'ม.')}</span>
+                  <meter value={finish} min={0} max={scale} aria-label={t(`Last arrival with ${metres} m width`, `คนสุดท้ายถึงเมื่อกว้าง ${metres} ม.`)} />
+                  <strong>{waitClock(finish)}</strong>
+                </div>)}
+              <div className="classroom-width-ticks"><span>0</span><span>{scale / 120}</span><span>{scale / 60}</span></div>
+            </div>
+            <p>{t('Longest single wait anywhere', 'รอที่จุดเดียวนานที่สุดในโครงข่าย')} · {width} m {waitClock(model.maxQueueWait)} · {alternativeWidth} m {waitClock(alternative.maxQueueWait)}</p>
+          </>}
         </section>
         <section>
-          <h3>{t('Teach it again', 'นำกลับมาสอนอีกครั้ง')}</h3>
-          <p>{t('Bang Niang classroom v1', 'บทเรียนบางเนียง รุ่น 1')} · {classroom.count.toLocaleString(language)} · {classroom.walk}/{classroom.run} m/s · 25% {t('runners', 'วิ่ง')} · 2 m · {t('OSM snapshot', 'ข้อมูล OSM ณ วันที่')} {data.accessed}</p>
-          <p><a href={presetUrl}>{t('Open the classroom preset', 'เปิดค่าตั้งต้นสำหรับชั้นเรียน')}</a> · <a href={`?lang=${language}&lesson=${classroomQuery}#drill`}>{t('Record a campus drill', 'บันทึกการซ้อมในสถานศึกษา')}</a></p>
+          <h3>{t('Reproduce this run', 'ทำซ้ำแบบฝึกนี้')}</h3>
+          <p>{modified ? t('Modified Bang Niang exercise', 'แบบฝึกบางเนียงที่ปรับค่า') : t('Bang Niang classroom v1', 'บทเรียนบางเนียง รุ่น 1')} · {settings.count.toLocaleString(language)} · {settings.walk}/{classroom.run} m/s · {Math.round(settings.runShare * 100)}% {t('runners', 'วิ่ง')} · {settings.width} m · {t('OSM snapshot', 'ข้อมูล OSM ณ วันที่')} {data.accessed}</p>
+          <p><button onClick={exportRun}>{t('Download run JSON', 'ดาวน์โหลด JSON แบบฝึก')}</button></p>
+          <p><a href={classroomLink(language, 'explore', settings)}>{t('Open this run', 'เปิดแบบฝึกนี้')}</a> · <a href={classroomLink(language, 'drill', settings)} onClick={event => {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            onReview(settings);
+          }}>{t('Record a campus drill', 'บันทึกการซ้อมในสถานศึกษา')}</a></p>
         </section>
       </ReadingDialog>
+      {settingsControl}
     </div>
   </section>;
 }

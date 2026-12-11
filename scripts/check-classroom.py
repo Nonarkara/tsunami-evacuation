@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Exercise the classroom camera and degraded-data path in WebKit."""
+import argparse
+import json
+import math
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+from playwright.sync_api import expect, sync_playwright
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--origin", default="http://127.0.0.1:5193")
+parser.add_argument("--out")
+parser.add_argument("--profile", action="store_true")
+args = parser.parse_args()
+
+def snapshot(page):
+    return page.locator(".terrain-rehearsal").evaluate("""scene => {
+      const map = scene.querySelector('.terrain-canvas');
+      return {seconds: Number(scene.dataset.exerciseSeconds), camera: scene.dataset.camera,
+        following: Number(map?.dataset.followSeconds), bearing: Number(map?.dataset.followBearing), center: map?.dataset.cameraCenter?.split(',').map(Number)};
+    }""")
+
+def same_route_pose(sample):
+    route = json.loads(Path("public/data/rehearsal-routes.json").read_text())["routes"][1]["coordinates"]
+    # This participant is released at zero and moves at 1.4 m/s before the first queue on this approach.
+    remaining = sample["following"] * 1.4
+    for a, b in zip(route, route[1:]):
+        lon1, lat1, lon2, lat2 = map(math.radians, (*a, *b))
+        dlon, dlat = lon2 - lon1, lat2 - lat1
+        span = 12742000 * math.asin(math.sqrt(math.sin(dlat/2)**2 + math.cos(lat1)*math.cos(lat2)*math.sin(dlon/2)**2))
+        if remaining > span:
+            remaining -= span
+            continue
+        position = [a[i] + (b[i] - a[i]) * remaining / span for i in range(2)]
+        assert math.dist(position, sample["center"]) < 0.000005, (position, sample)
+        ahead = position
+        # Heading can span upcoming bends. Compare against the point 100 m ahead.
+        left = 100 + remaining
+        index = route.index(a)
+        for c, d in zip(route[index:], route[index+1:]):
+            x, y, u, v = map(math.radians, (*c, *d))
+            length = 12742000 * math.asin(math.sqrt(math.sin((v-y)/2)**2 + math.cos(y)*math.cos(v)*math.sin((u-x)/2)**2))
+            if left <= length:
+                ahead = [c[i] + (d[i] - c[i]) * left / length for i in range(2)]
+                break
+            left -= length
+        x, y, u, v = map(math.radians, (*position, *ahead))
+        expected = math.degrees(math.atan2(math.sin(u-x)*math.cos(v), math.cos(y)*math.sin(v)-math.sin(y)*math.cos(v)*math.cos(u-x)))
+        assert abs((sample["bearing"] - expected + 180) % 360 - 180) < 0.5, (expected, sample)
+        return
+    raise AssertionError(sample)
+
+
+def turn_until(dialog, locator):
+    for _ in range(12):
+        if locator.is_visible() and locator.evaluate("""el => {
+          const r=el.getBoundingClientRect(), w=el.closest('.flow-window').getBoundingClientRect();
+          return r.x>=w.x-1 && r.right<=w.right+1 && r.top>=w.top-1 && r.bottom<=w.bottom+1;
+        }"""):
+            return
+        dialog.get_by_role("button", name="Next page / หน้าถัดไป").click(timeout=4000)
+    raise AssertionError("Reading surface never reached " + str(locator))
+
+
+with sync_playwright() as playwright:
+    browser = playwright.webkit.launch()
+    page = browser.new_page(viewport={"width": 1280, "height": 720}, reduced_motion="no-preference")
+    url = f"{args.origin}/?lang=en&lesson=bang-niang-v1#explore"
+    page.goto(url, wait_until="domcontentloaded")
+    page.get_by_role("button", name="Walk-through", exact=True).click(timeout=45000)
+    expect(page.locator(".terrain-rehearsal")).to_have_attribute("data-camera", "walk")
+    expect(page.get_by_role("button", name="Reload page")).to_have_count(0)
+    fly = page.get_by_role("button", name="Fly-by", exact=True)
+    fly.click()
+    play = page.locator(".classroom-start .rehearsal-play")
+    page.get_by_label("Playback speed / ความเร็ว", exact=True).select_option("30")
+    play.click()
+    expect(play).to_have_text("Pause")
+    samples = []
+    for _ in range(2):
+        page.wait_for_timeout(1100)
+        samples.append(snapshot(page))
+    for sample in samples:
+        same_route_pose(sample)
+        assert sample["center"] and abs(sample["seconds"] - sample["following"]) < 12, samples
+    a, b = samples
+    assert b["seconds"] > a["seconds"] and math.dist(a["center"], b["center"]) > 0.00002, samples
+    play.click()
+    frozen = snapshot(page)
+    page.wait_for_timeout(250)
+    assert snapshot(page) == frozen
+    scrub = page.get_by_role("slider", name="Exercise time", exact=True)
+    scrub.fill("2620")
+    hold = snapshot(page)
+    scrub.fill("2640")
+    assert snapshot(page)["center"] == hold["center"], (hold, snapshot(page))
+    scrub.fill("2800")
+    assert snapshot(page)["center"] != hold["center"]
+    page.close()
+
+    cases = []
+    for lang, size in (("th", (390, 844)), ("en", (667, 375))):
+        page = browser.new_page(viewport={"width": size[0], "height": size[1]})
+        page.route("**/data/terrain.json", lambda route: route.fulfill(status=503, body="unavailable"))
+        # Block WebGL at startup to exercise the separate Leaflet renderer.
+        page.add_init_script("""(() => {
+          const original = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (kind, ...options) {
+            return kind.startsWith('webgl') ? null : original.call(this, kind, ...options);
+          };
+        })()""")
+        page.goto(f"{args.origin}/?lang={lang}&lesson=bang-niang-v1#explore", wait_until="domcontentloaded")
+        expect(page.locator(".dataset-status")).to_be_visible()
+        play = page.locator(".classroom-start .rehearsal-play")
+        play.click()
+        leaflet = page.locator(".leaflet-container")
+        expect(leaflet).to_be_visible()
+        box = leaflet.bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + 20, y + 20, steps=3)
+        page.mouse.up()
+        expect(play).to_have_text("เล่นต่อ" if lang == "th" else "Resume")
+        page.get_by_role("button", name="ถึงคนสุดท้าย" if lang == "th" else "Last arrival", exact=True).click()
+        expect(play).to_have_text("เล่นใหม่" if lang == "th" else "Replay")
+        expect(page.locator(".classroom-measures")).to_contain_text("1,500 / 1,500")
+        assert page.evaluate("document.documentElement.scrollHeight <= innerHeight")
+        cases.append({"language": lang, "viewport": size, "fallback": "pass"})
+        page.close()
+    page = browser.new_page(viewport={"width": 1024, "height": 768}, accept_downloads=True, reduced_motion="reduce")
+    modified = "500,1.4,0.25,6,60,1"
+    page.goto(f"{url.replace('#explore','')}&run={modified}#explore", wait_until="domcontentloaded")
+    expect(page.locator(".classroom-start")).to_contain_text("500")
+    page.locator(".classroom-start .rehearsal-play").click()
+    expect(page.locator(".terrain-rehearsal")).to_have_attribute("data-camera", "overview")
+    trigger = page.get_by_role("button", name="How evacuation time is calculated")
+    trigger.click()
+    dialog = page.get_by_role("dialog", name="How evacuation time is calculated")
+    expect(dialog).to_be_visible()
+    download_file = dialog.get_by_role("button", name="Download run JSON")
+    turn_until(dialog, download_file)
+    with page.expect_download() as pending_download:
+        download_file.click()
+    exercise = json.loads(pending_download.value.path().read_text())
+    assert exercise["settings"] == {"count": 500, "walk": 1.4, "runShare": .25, "width": 6, "delay": 60, "route": 1}
+    assert exercise["results"]["participants"] == 500
+    link = dialog.get_by_role("link", name="Record a campus drill")
+    turn_until(dialog, link)
+    link.click()
+    expect(page.locator("#drill-form")).to_be_visible()
+    assert parse_qs(urlparse(page.url).query)["run"] == [modified]
+    expect(page.get_by_role("link", name="Model reference: modified Bang Niang run")).to_be_visible()
+    page.close()
+
+    profiles = []
+    if args.profile:
+        for renderer in ("3d", "leaflet"):
+            for count in (1500, 5000):
+                page = browser.new_page(viewport={"width": 1024, "height": 768}, reduced_motion="no-preference")
+                if renderer == "leaflet":
+                    page.add_init_script("""const getContext = HTMLCanvasElement.prototype.getContext;
+                        HTMLCanvasElement.prototype.getContext = function(kind, ...args) {
+                          return kind.startsWith('webgl') ? null : getContext.call(this, kind, ...args);
+                        };""")
+                page.goto(f"{url.replace('#explore','')}&run={count},1.4,0.25,2,0,1#explore", wait_until="domcontentloaded")
+                if renderer == "3d":
+                    expect(page.locator(".terrain-rehearsal")).to_have_attribute("data-state", "ready", timeout=45000)
+                play = page.locator(".classroom-start .rehearsal-play")
+                play.wait_for()
+                for i in range(3):
+                    page.locator(".classroom-console").get_by_role("button", name="Reset").click()
+                    stats = play.evaluate("""async button => {
+                      const scene = button.closest('.terrain-rehearsal');
+                      const start = performance.now(), frames = [];
+                      let last = start, first = null;
+                      button.click();
+                      return new Promise(resolve => {
+                        const tick = now => {
+                          frames.push(now - last);
+                          last = now;
+                          const seconds = Number(scene.dataset.exerciseSeconds);
+                          if (seconds > 0 && first === null) first = now - start;
+                          if (now - start < 2300) requestAnimationFrame(tick);
+                          else {
+                            frames.sort((a, b) => a - b);
+                            resolve({firstClockMs:first, p95Ms:frames[Math.ceil(frames.length * .95)-1],
+                              frames:frames.length, advancedSeconds:seconds, wallMs:now-start});
+                          }
+                        };
+                        requestAnimationFrame(tick);
+                      });
+                    }""")
+                    profiles.append(dict(renderer=renderer, people=count, repeat=i+1, **stats))
+                    play.click()
+                page.close()
+    browser.close()
+    result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "profiles": profiles}
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as out:
+            json.dump(result, out, indent=2)
+    print(json.dumps(result, ensure_ascii=False))

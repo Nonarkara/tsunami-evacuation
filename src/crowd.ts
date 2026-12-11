@@ -127,3 +127,59 @@ export function waterScreen(grid: TerrainGrid, level: number): GeoJSON.FeatureCo
   }
   return { type: 'FeatureCollection', features };
 }
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isCoordinate(value: unknown): value is Coord {
+  return Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
+    && Math.abs(value[0]) <= 180 && Math.abs(value[1]) <= 85;
+}
+
+export function parseExerciseRoutes(value: unknown): RouteData {
+  if (!isRecord(value) || typeof value.source !== 'string' || typeof value.accessed !== 'string'
+      || !isCoordinate(value.destination) || !Array.isArray(value.routes) || !value.routes.length) {
+    throw new Error('Invalid route snapshot');
+  }
+  const nodes = new Map<string, { point: Coord; next?: string }>();
+  const destination = value.destination.join(',');
+  let destinationNode: string | undefined;
+  for (const route of value.routes) {
+    if (!isRecord(route) || typeof route.name !== 'string' || !Array.isArray(route.nodeIds)
+        || !Array.isArray(route.coordinates) || route.nodeIds.length !== route.coordinates.length
+        || route.nodeIds.length < 2 || !route.nodeIds.every(id => typeof id === 'string' && id)
+        || new Set(route.nodeIds).size !== route.nodeIds.length || !route.coordinates.every(isCoordinate)
+        || !Array.isArray(route.osmWays) || !route.osmWays.every(id => typeof id === 'string')) {
+      throw new Error('Invalid route geometry');
+    }
+    const end = route.nodeIds.at(-1);
+    if (route.coordinates.at(-1)!.join(',') !== destination || (destinationNode !== undefined && end !== destinationNode)) {
+      throw new Error('Routes must terminate at one mapped node');
+    }
+    destinationNode = end;
+    const { nodeIds } = route;
+    route.coordinates.forEach((point, index, points) => {
+      const id = nodeIds[index], next = nodeIds[index + 1];
+      const existing = nodes.get(id);
+      if ((existing && (existing.next !== next || existing.point.join(',') !== point.join(',')))
+          || (points[index + 1] && point.join(',') === points[index + 1].join(','))) {
+        throw new Error('Invalid shared route node');
+      }
+      nodes.set(id, { point, next });
+    });
+  }
+  return value as unknown as RouteData;
+}
+
+export function parseTerrainGrid(value: unknown): TerrainGrid {
+  if (!isRecord(value) || typeof value.w !== 'number' || typeof value.h !== 'number'
+      || !Number.isInteger(value.w) || !Number.isInteger(value.h) || value.w < 2 || value.h < 2
+      || !isCoordinate([value.west, value.south]) || !isCoordinate([value.east, value.north])
+      || Number(value.west) >= Number(value.east) || Number(value.south) >= Number(value.north)
+      || typeof value.source !== 'string' || typeof value.accessed !== 'string'
+      || !Array.isArray(value.heights) || value.heights.length !== value.w * value.h || !value.heights.every(Number.isFinite)) {
+    throw new Error('Invalid elevation grid');
+  }
+  return value as unknown as TerrainGrid;
+}

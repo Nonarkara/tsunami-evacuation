@@ -38,6 +38,10 @@ step='public Results and data dialog evidence'
 npm run capture:playback
 step='public terrain, resume and linework evidence'
 npm run capture:geometry
+step='public page geometry'
+npm run verify:pages:live
+step='public classroom journey'
+python3 scripts/check-classroom.py --origin "$origin" --out output/release-classroom-live.json
 step='public Results pagination'
 npm run verify:pagination
 step='release receipts'

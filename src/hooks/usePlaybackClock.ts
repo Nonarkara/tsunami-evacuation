@@ -13,14 +13,10 @@ export interface PlaybackClockOptions {
   duration: number;
   /** Whether water animation is active */
   updateWater: boolean;
-  /** Called when the clock ticks (every ~50ms) */
-  onTime: (seconds: number) => void;
   /** Called when water should update (every ~200ms) */
   onWater?: (seconds: number) => void;
-  /** Called when exercise finishes */
-  onFinish?: () => void;
   /** Called to draw the camera (every frame) */
-  drawCamera?: () => void;
+  drawCamera?: (seconds: number) => void;
   /** Maximum frame interval in ms before anti-teleport kicks in */
   maxFrameMs?: number;
 }
@@ -34,12 +30,8 @@ export interface PlaybackClockControls {
   start: () => void;
   /** Pause the exercise */
   pause: () => void;
-  /** Reset the exercise to time 0 */
-  reset: () => void;
   /** Seek to a specific time */
   seek: (seconds: number) => void;
-  /** Set playback rate (no-op; rate comes from options) */
-  setRate: (rate: number) => void;
 }
 
 export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockControls {
@@ -76,7 +68,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
   const tick = useCallback(() => {
     if (!playbackRunning.current) return;
 
-    const { rate, updateWater, onTime, onWater, onFinish, drawCamera, maxFrameMs = 250 } = latest.current;
+    const { rate, updateWater, onWater, drawCamera, maxFrameMs = 250 } = latest.current;
     const now = performance.now();
     const elapsedMs = now - lastFrameTime.current;
     lastFrameTime.current = now;
@@ -85,7 +77,8 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     const newTime = advancePlayback(playbackSeconds.current, elapsedMs, rate, duration, maxFrameMs);
     playbackSeconds.current = newTime;
 
-    if (drawCamera) drawCamera();
+    drawCamera?.(newTime);
+    if (!playbackRunning.current) return;
 
     if (newTime >= duration) {
       // Exercise finished
@@ -93,7 +86,6 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
       setIsPlaying(false);
       setSeconds(newTime);
       if (updateWater) onWater?.(newTime);
-      onFinish?.();
       if (animationFrameId.current) {
         cancelAnimationFrame(animationFrameId.current);
         animationFrameId.current = null;
@@ -104,7 +96,6 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     // Update reading clock (~50ms)
     if (now - lastReadingTime.current >= 50) {
       setSeconds(newTime);
-      onTime(newTime);
       lastReadingTime.current = now;
     }
 
@@ -118,7 +109,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
   }, [duration]);
 
   const start = useCallback(() => {
-    if (duration <= 0) return;
+    if (duration <= 0 || playbackRunning.current) return;
     if (playbackSeconds.current >= duration) {
       setSeconds(0);
       playbackSeconds.current = 0;
@@ -128,42 +119,25 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     lastFrameTime.current = performance.now();
     lastReadingTime.current = performance.now();
     lastWaterTime.current = performance.now();
-    tick();
+    animationFrameId.current = requestAnimationFrame(tick);
   }, [duration, tick]);
 
   const pause = useCallback(() => {
+    if (!playbackRunning.current) return;
     playbackRunning.current = false;
     if (animationFrameId.current !== null) cancelAnimationFrame(animationFrameId.current);
     animationFrameId.current = null;
+    setSeconds(playbackSeconds.current);
+    if (latest.current.updateWater) latest.current.onWater?.(playbackSeconds.current);
     setIsPlaying(false);
-  }, []);
-
-  const reset = useCallback(() => {
-    playbackRunning.current = false;
-    setSeconds(0);
-    playbackSeconds.current = 0;
-    setIsPlaying(false);
-    if (animationFrameId.current) {
-      cancelAnimationFrame(animationFrameId.current);
-      animationFrameId.current = null;
-    }
   }, []);
 
   const seek = useCallback((newSeconds: number) => {
     const clamped = Math.max(0, Math.min(duration, newSeconds));
-    setSeconds(clamped);
     playbackSeconds.current = clamped;
+    setSeconds(clamped);
     if (latest.current.updateWater) latest.current.onWater?.(clamped);
-    if (!playbackRunning.current) {
-      // If paused, still update the display
-      latest.current.onTime(clamped);
-    }
   }, [duration]);
-
-  const setRate = useCallback((_newRate: number) => {
-    // Rate is passed via options prop, so this is a no-op in this hook
-    // The parent component should update the rate prop
-  }, []);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -179,8 +153,6 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     isPlaying,
     start,
     pause,
-    reset,
     seek,
-    setRate,
   };
 }

@@ -262,7 +262,7 @@ def main():
                     assets.add(url.path)
 
             cases = []
-            reading_browser = playwright.chromium.launch()
+            reading_browser = playwright.chromium.launch(headless=not headed)
             try:
                 cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
                 cases.extend(check_technical_link(reading_browser, origin, assets, *size)

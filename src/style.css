@@ -3122,8 +3122,14 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 }
 .classroom-arrivals .classroom-arrival-grid { stroke: var(--line-2); stroke-width: 1; }
 .classroom-arrivals line { stroke: var(--accent); }
-.classroom-comparison { width: 100%; text-align: start; }
-.classroom-comparison th, .classroom-comparison td { padding: 4px; text-align: start; }
+.classroom-arrivals .classroom-width-row {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr) 6ch;
+  gap: 6px;
+  align-items: center;
+}
+.classroom-width-row meter { width: 100%; accent-color: var(--companion); }
+.classroom-arrivals .classroom-width-ticks { margin-inline: calc(3ch + 6px) calc(6ch + 6px); }
 .fallback-direction { display: block; color: #fafaf7; font-size: var(--fs-micro); text-align: center; }
 .classroom-map-queue {
   background: var(--companion);
@@ -3135,13 +3141,15 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 }
 .classroom-console { flex: none; min-width: 0; }
 .classroom-start {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 2px 8px;
   font-size: var(--fs-body);
 }
+.classroom-cue { margin: 3px 0; font-size: var(--fs-micro); }
+.dataset-status { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; font-size: var(--fs-micro); }
+.dataset-status button { min-height: 28px; }
 .classroom-start .rehearsal-play { min-height: 32px; }
 .classroom-measures { break-inside: avoid; }
 .classroom-settings { align-self: flex-start; min-height: 28px; }

@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { ReadingDialog } from './ReadingDialog';
 import { bibtex, evidenceCsv, type ResearchLanguage } from './research-ledger';
 
-function save(name: string, content: string, type: string) {
+export function downloadTechnicalFile(name: string, content: string, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = url;
@@ -14,10 +14,10 @@ function save(name: string, content: string, type: string) {
 export function ResearchDownloads({ language }: { language: ResearchLanguage }) {
   const thai = language === 'th';
   return <div className="research-downloads">
-    <button onClick={() => save('khao-lak-reported-results.csv', evidenceCsv(), 'text/csv;charset=utf-8')}>
+    <button onClick={() => downloadTechnicalFile('khao-lak-reported-results.csv', evidenceCsv(), 'text/csv;charset=utf-8')}>
       {thai ? 'ดาวน์โหลดผล CSV' : 'Download results CSV'}
     </button>
-    <button onClick={() => save('khao-lak-citation.bib', bibtex, 'application/x-bibtex;charset=utf-8')}>
+    <button onClick={() => downloadTechnicalFile('khao-lak-citation.bib', bibtex, 'application/x-bibtex;charset=utf-8')}>
       {thai ? 'ดาวน์โหลด BibTeX' : 'Download BibTeX'}
     </button>
     <a href="https://github.com/Nonarkara/tsunami-evacuation" target="_blank" rel="noreferrer">

@@ -20,6 +20,10 @@ export function StudyMap({
   buildings,
   villages,
   focus,
+  overview,
+  pinchEdge,
+  trackedId,
+  onManualMove,
   routes,
   crowd,
 }: {
@@ -29,6 +33,10 @@ export function StudyMap({
   buildings?: BuildingPack;
   villages?: RiskVillageSnapshot | null;
   focus?: [number, number] | null;
+  overview?: number;
+  pinchEdge?: string;
+  trackedId?: number;
+  onManualMove?: () => void;
   routes?: RouteData;
   crowd?: GeoJSON.Feature<GeoJSON.Point>[];
 }) {
@@ -43,6 +51,8 @@ export function StudyMap({
 
   const callback = useRef(onSelect);
   callback.current = onSelect;
+  const manualMove = useRef(onManualMove);
+  manualMove.current = onManualMove;
 
   const [baseLayer, setBaseLayer] = useState<"sat" | "topo">("sat");
   const [isFlownIn, setIsFlownIn] = useState(false);
@@ -62,6 +72,15 @@ export function StudyMap({
       attributionControl: false,
     });
     map.current = m;
+    m.on('dragstart boxzoomstart click', () => manualMove.current?.());
+    const mapElement = container.current;
+    const pauseFromInput = (event: Event) => {
+      if (event instanceof KeyboardEvent && !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', '='].includes(event.key)) return;
+      manualMove.current?.();
+    };
+    mapElement.addEventListener('keydown', pauseFromInput);
+    mapElement.addEventListener('pointerdown', pauseFromInput);
+
 
     L.control.zoom({ position: "topright" }).addTo(m);
     L.control.scale({ position: "bottomleft", imperial: false }).addTo(m);
@@ -108,6 +127,8 @@ export function StudyMap({
 
     return () => {
       observer.disconnect();
+      mapElement.removeEventListener('keydown', pauseFromInput);
+      mapElement.removeEventListener('pointerdown', pauseFromInput);
       m.remove();
       map.current = null;
       buildingLayerRef.current = null;
@@ -115,7 +136,12 @@ export function StudyMap({
     };
   }, []);
 
-  const renderCrowd = useRef<{ group: L.LayerGroup; canvas: L.Canvas } | null>(null);
+  const renderCrowd = useRef<{
+    bounds: L.LatLngBounds;
+    group: L.LayerGroup;
+    canvas: L.Canvas;
+    markers: Map<string, L.CircleMarker>;
+  } | null>(null);
   useEffect(() => {
     const m = map.current;
     if (!m || !routes) return;
@@ -139,28 +165,55 @@ export function StudyMap({
     L.circleMarker([latitude, longitude], { radius: 6, color: '#fafaf7', fillColor: '#12354e', fillOpacity: 1 }).addTo(paths);
     const people = L.layerGroup().addTo(m);
     const canvas = L.canvas().addTo(m);
-    renderCrowd.current = { group: people, canvas };
+    renderCrowd.current = { bounds, group: people, canvas, markers: new Map() };
     m.fitBounds(bounds, { padding: [24, 24], animate: false });
     return () => { renderCrowd.current = null; people.remove(); paths.remove(); canvas.remove(); };
   }, [routes]);
 
   useEffect(() => {
     if (!renderCrowd.current) return;
-    const { group: layer, canvas: renderer } = renderCrowd.current;
-    layer.clearLayers();
-    if (!crowd) return;
-    for (const point of crowd) {
+    const { group, canvas: renderer, markers } = renderCrowd.current;
+    const visible = new Set<string>();
+    for (const point of crowd ?? []) {
       const [lng, lat] = point.geometry.coordinates;
       const status = point.properties?.status;
-      const running = point.properties?.run === true;
-      const fillColor = status === 'queued' ? '#f59e0b' : status === 'pending' ? '#9ba39a' : '#fafaf7';
-      const marker = L.circleMarker([lat, lng], {
-        renderer, radius: status === 'walking' ? 2.5 : 5, weight: 1,
-        color: '#12354e', fillColor, fillOpacity: running ? 0 : 1, interactive: false,
-      });
-      marker.addTo(layer);
+      const tracked = trackedId !== undefined && point.properties?.person === trackedId;
+      const id = String(tracked ? 'tracked:' + trackedId : point.properties?.person ?? `${status}:${point.properties?.edge}`);
+      visible.add(id);
+      let marker = markers.get(id);
+      if (!marker) {
+        const running = point.properties?.run === true;
+        const fillColor = status === 'queued' ? '#f59e0b' : status === 'pending' ? '#9ba39a' : '#fafaf7';
+        marker = L.circleMarker([lat, lng], {
+          renderer, radius: tracked ? 6 : status === 'walking' ? 2.5 : 5, weight: tracked ? 2 : 1,
+          color: tracked ? '#f59e0b' : '#12354e', fillColor, fillOpacity: running ? 0 : 1, interactive: false,
+        }).addTo(group);
+        markers.set(id, marker);
+      } else {
+        const previous = marker.getLatLng();
+        if (previous.lat !== lat || previous.lng !== lng) marker.setLatLng([lat, lng]);
+      }
     }
-  }, [routes, crowd]);
+    for (const [id, marker] of markers) {
+      if (visible.has(id)) continue;
+      group.removeLayer(marker);
+      markers.delete(id);
+    }
+  }, [routes, crowd, trackedId]);
+
+  const pinchCount = crowd?.find(point => point.properties?.status === 'queued' && point.properties?.edge === pinchEdge);
+  const waitingAtPinch = pinchCount?.properties?.count;
+  const pinchLng = pinchCount?.geometry.coordinates[0], pinchLat = pinchCount?.geometry.coordinates[1];
+  const pinchMarker = useRef<L.Marker | null>(null);
+  useEffect(() => {
+    if (!map.current || pinchLng === undefined || pinchLat === undefined || !waitingAtPinch) return;
+    const label = document.createElement('span');
+    label.className = 'classroom-map-queue';
+    label.textContent = String(waitingAtPinch);
+    const icon = L.divIcon({ className: 'fallback-queue-label', html: label, iconSize: [0, 0] });
+    pinchMarker.current = L.marker([pinchLat, pinchLng], { icon, interactive: false, keyboard: false }).addTo(map.current);
+    return () => { pinchMarker.current?.remove(); pinchMarker.current = null; };
+  }, [pinchLng, pinchLat, waitingAtPinch]);
 
   // Switch Base Tile Layer (Satellite vs Topo)
   useEffect(() => {
@@ -263,10 +316,11 @@ export function StudyMap({
   }, [villages]);
 
   useEffect(() => {
-    if (!map.current || !focus) return;
-    map.current.stop();
-    map.current.setView([focus[1], focus[0]], 14, { animate:false });
-  }, [focus]);
+    const m = map.current;
+    if (!m) return;
+    if (focus) m.stop().setView([focus[1], focus[0]], 14, { animate: false });
+    else if (overview && renderCrowd.current) m.stop().fitBounds(renderCrowd.current.bounds, { padding: [24, 24], animate: false });
+  }, [focus, overview]);
 
   // Fly-In Camera Action to Active Place
   const flyToPlace = useCallback((p: Place, zoomLevel = 15) => {

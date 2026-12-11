@@ -1,3 +1,4 @@
+import { classroomLink } from './classroom';
 import { lazy, Suspense, useState, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/jost/400.css";
@@ -356,7 +357,10 @@ function App() {
                   <p className="finding-line"><Sparkline values={scenarios.map(s=>condition==='baseline'?s.affected:s.delayed)} /><b>{scenarios[0][condition==='baseline'?'affected':'delayed'].toFixed(1)}% → {scenarios[4][condition==='baseline'?'affected':'delayed'].toFixed(1)}%</b> <span>{t('modeled victims of 39,041 · preprint, not a forecast','ผู้ประสบภัยจำลองจาก 39,041 · งานก่อนตีพิมพ์ ไม่ใช่การพยากรณ์')}</span><button className="link-button" onClick={()=>setModelView('evidence')}>{t('Results','ผลลัพธ์')} →</button></p>
                   <small>{t('Preprint · Khao Lak scenarios, not a forecast','งานก่อนตีพิมพ์ · ฉากทัศน์เขาหลัก ไม่ใช่การพยากรณ์')}</small>
                 </div> : undefined}
-                onReview={()=>navigate("drill")}
+                onReview={run => {
+                  if (run) history.replaceState(null, '', classroomLink(language, 'drill', run));
+                  navigate("drill");
+                }}
                 onPlan={()=>navigate("prepare")}
               />
                 </Suspense>
