@@ -161,8 +161,14 @@ export function StudyMap({
         L.marker([lat, lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'fallback-arrow', html: element, iconSize: [12, 12] }) }).addTo(paths);
       }
     }
+    for (const route of routes.routes) {
+      const [lng, lat] = route.coordinates[0];
+      L.circleMarker([lat, lng], { radius: 5, color: '#12354e', weight: 2, fillColor: '#fafaf7', fillOpacity: 1, interactive: false }).addTo(paths);
+    }
     const [longitude, latitude] = routes.destination;
-    L.circleMarker([latitude, longitude], { radius: 6, color: '#fafaf7', fillColor: '#12354e', fillOpacity: 1 }).addTo(paths);
+    L.marker([latitude, longitude], {
+      interactive: false, keyboard: false, icon: L.divIcon({ className: 'fallback-practice-end', iconSize: [12, 12] }),
+    }).addTo(paths);
     const people = L.layerGroup().addTo(m);
     const canvas = L.canvas().addTo(m);
     renderCrowd.current = { bounds, group: people, canvas, markers: new Map() };

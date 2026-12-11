@@ -3153,3 +3153,7 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 .classroom-start .rehearsal-play { min-height: 32px; }
 .classroom-measures { break-inside: avoid; }
 .classroom-settings { align-self: flex-start; min-height: 28px; }
+
+.fallback-practice-end { background: var(--companion); border: 2px solid var(--paper); }
+.area-data-status > p { margin-block: 4px; }
+.area-data-status > .link-button { margin-inline-start: 4px; }

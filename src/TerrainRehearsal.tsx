@@ -40,7 +40,7 @@ import { depthRange, fileDepthScale, WATER_SHALLOW_CSS, WATER_DEEP_CSS } from '.
 import { solarPosition } from './orientation';
 import { DdpmMaps } from './DdpmMaps';
 import { placeReference } from './place-references';
-import { DDPM_VILLAGE_SNAPSHOT, parseRiskVillages, villageHit, riskPoint, type RiskVillageSnapshot } from './ddpm-maps';
+import { ddpmSheetUrls, DDPM_VILLAGE_SNAPSHOT, parseRiskVillages, villageHit, riskPoint, type RiskVillageSnapshot } from './ddpm-maps';
 
 function sampledGround(map: maplibregl.Map, coord: Coord): number | null {
   const elevation = map.queryTerrainElevation(coord);
@@ -141,7 +141,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
 
   const alignCamera = useRef<((time: number) => void) | null>(null);
   const reducedMotion = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)'), []);
-  const { seconds, isPlaying, start, pause, seek } = usePlaybackClock({
+  const { seconds, isPlaying, stalled, start, pause, seek } = usePlaybackClock({
     rate,
     duration,
     updateWater: animateWater || !!activeHazard,
@@ -362,11 +362,23 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
         filter: ['==', ['get', 'person'], -1],
         paint: { 'circle-pitch-scale': 'viewport', 'circle-radius': 6, 'circle-opacity': 0,
           'circle-stroke-color': '#f59e0b', 'circle-stroke-width': 2 } });
-      m.addLayer({ id: 'ends', type: 'circle', source: 'ends', paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['case', ['==',['get','role'],'destination'], 7, 3], 'circle-color': '#12354e', 'circle-stroke-color': '#fafaf7', 'circle-stroke-width': 1.5 } });
       m.addLayer({ id: 'pinch', type: 'circle', source: 'pinch', paint: { 'circle-pitch-scale':'viewport', 'circle-radius': 5, 'circle-color': '#f59e0b', 'circle-stroke-color': '#12354e', 'circle-stroke-width': 1.5 } });
       m.addLayer({ id: 'choke-points', type: 'circle', source: 'choke-points', paint: { 'circle-pitch-scale':'viewport', 'circle-radius': 8, 'circle-color': '#f59e0b', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
       m.addLayer({ id: 'choke-points-label', type: 'symbol', source: 'choke-points', layout: { 'text-field': ['concat', '⚠ ', ['number-format', ['get', 'rank'], { 'min-fraction-digits': 0 }]], 'text-size': 11, 'text-font': ['Jost Bold'], 'text-offset': [0, -1.2], 'text-anchor': 'top', 'visibility': 'none' }, paint: { 'text-color': '#f59e0b', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
       m.addLayer({ id: 'waiting-groups', type: 'circle', source: 'people', filter: ['!=', ['get', 'status'], 'walking'], paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 15, 5.5, 17, 8, 19, 13], 'circle-color': ['match', ['get', 'status'], 'queued', '#f59e0b', '#9ba39a'], 'circle-stroke-color': '#12354e', 'circle-stroke-width': 1.5 } });
+      m.addLayer({ id: 'route-starts', type: 'circle', source: 'ends',
+        filter: ['==', ['get', 'role'], 'origin'],
+        paint: { 'circle-pitch-scale': 'viewport', 'circle-radius': 5, 'circle-color': '#fafaf7',
+          'circle-stroke-color': '#12354e', 'circle-stroke-width': 2 } });
+      const squareSide = 12;
+      const square = new Uint8Array(squareSide * squareSide * 4);
+      for (let y = 0; y < squareSide; y++) for (let x = 0; x < squareSide; x++) {
+        const border = x < 2 || y < 2 || x > 9 || y > 9;
+        square.set(border ? [250, 250, 247, 255] : [18, 53, 78, 255], (y * squareSide + x) * 4);
+      }
+      m.addImage('practice-end', { width: squareSide, height: squareSide, data: square });
+      m.addLayer({ id: 'route-end', type: 'symbol', source: 'ends', filter: ['==', ['get', 'role'], 'destination'],
+        layout: { 'icon-image': 'practice-end', 'icon-allow-overlap': true } });
       const side = 20, pixels = new Uint8Array(side * side * 4);
       for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) {
         const edge = Math.abs(x - 9.5);
@@ -514,7 +526,9 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       }),
     };
     source.setData(visible);
-    if (m?.getLayer('ends')) m.setLayoutProperty('ends', 'visibility', camera === 'walk' && dimension === '3d' ? 'none' : 'visible');
+    for (const id of ['route-starts', 'route-end']) {
+      if (m?.getLayer(id)) m.setLayoutProperty(id, 'visibility', camera === 'walk' && dimension === '3d' ? 'none' : 'visible');
+    }
   }, [ready, arrows, arrowAnchor, camera, dimension]);
 
   useEffect(() => {
@@ -688,7 +702,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     pause();
     map.current?.stop();
     setCamera('overview');
-    setStarted(true);
+    if (focus !== 'routes' || time > 0) setStarted(true);
     seek(time);
     setWaterSeconds(time);
     if (focus === 'junction') { inspectQueue(); return; }
@@ -749,7 +763,8 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     ? t('Replay','เล่นใหม่') : started ? t('Resume','เล่นต่อ') : t('Start','เริ่ม');
   const actionName = isPlaying ? t('Pause rehearsal','หยุดชั่วคราวแบบฝึก') : crowdFinished
     ? t('Replay rehearsal','เล่นแบบฝึกใหม่') : started ? t('Resume rehearsal','เล่นต่อแบบฝึก') : t('Start rehearsal','เริ่มแบบฝึก');
-  const classroomCue = !started ? t('Coastal streets → unapproved endpoint', 'ถนนชายฝั่ง → ปลายทางยังไม่รับรอง')
+  const routeKey = t('○ Coastal starts → ■ Practice end (unapproved)', '○ จุดเริ่มริมฝั่ง → ■ ปลายทางฝึก (ยังไม่รับรอง)');
+  const classroomCue = !started ? routeKey
     : crowdFinished ? t('Group reached the practice endpoint', 'กลุ่มถึงปลายทางฝึกแล้ว')
     : `${routeName} · ${progress?.state === 'preparing' ? t('Waiting to depart','รอออกเดินทาง')
       : progress?.state === 'queued' ? t('Waiting at a junction','รอคิวที่จุดเชื่อม')
@@ -849,7 +864,22 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     setShowRiskVillages(true);setMode('crowd');setListedFocus(coord);
     const m=map.current;if(m){m.stop();m.setCenterClampedToGround(true);m.jumpTo({center:coord,zoom:14,pitch:0,bearing:0,elevation:0});}
   }
-  const compactReading = compactLesson && mode === 'crowd' && operationView === 'operate' && isStudy && !!model && !!data;
+  const showClassroom = mode === 'crowd' && operationView === 'operate' && isStudy && !!model && !!data;
+  const compactReading = compactLesson && showClassroom;
+  const stallNotice = stalled && <div className="dataset-status playback-recovery">
+    <span role="status">{t('Playback paused after slow frames.', 'หยุดเล่นชั่วคราวเพราะภาพกระตุก')}</span>
+    {ready && !flat && dimension === '3d' && <button onClick={event => {
+      const resume = event.currentTarget.closest('.terrain-operations')
+        ?.querySelector<HTMLButtonElement>('.classroom-start .rehearsal-play, .escape-playback .primary, .guide-playback button');
+      map.current?.stop();
+      userPickedCamera.current = true;
+      setDimension('2d');
+      setCamera('overview');
+      setQueueFocus(undefined);
+      seek(seconds);
+      requestAnimationFrame(() => resume?.focus({ preventScroll: true }));
+    }}>{t('Switch to 2D', 'ใช้แผนที่ 2 มิติ')}</button>}
+  </div>;
   const exerciseTimeline = (
       <div className="rehearsal-timeline">
         <button onClick={() => { seek(0); setStarted(false); pause(); setQueueFocus(undefined); }}>{t('Reset','รีเซ็ต')}</button>
@@ -857,6 +887,12 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
         <label title={t('Playback speed','ความเร็วการเล่น')}><span className="sr-only">{t('Speed','ความเร็ว')}</span><select aria-label="Playback speed / ความเร็ว" value={rate} onChange={e => setRate(Number(e.target.value))}><option value={1}>1×</option><option value={5}>5×</option><option value={30}>30×</option><option value={120}>120×</option></select></label>
       </div>
   );
+  // The source sheets contain these specific area labels. Keep the broader
+  // catalogue accessible when the evidence does not establish a match.
+  const localSheet = region.id === 'khao-lak'
+    ? region.places[selected]?.name === 'Khuk Khak' ? 'PG_7'
+      : region.places[selected]?.name === 'Nang Thong' ? 'PG_6' : undefined
+    : undefined;
   const operationsContent = <><div className="operations-content" hidden={operationView!=='guide'}>
       {camera === 'walk' && !flat && progress && selectedSchedule && <WalkthroughCoach language={manualLanguage(location.search,navigator.language)} state={progress.state} remainingM={Math.max(0,progress.total-progress.metres)} finishSeconds={selectedSchedule.finishSeconds} remainingSeconds={selectedSchedule.remainingSeconds} queueSeconds={selectedSchedule.queueSeconds} pace={selectedWalker?.speed ?? 0} runner={runnerTwin?.run && runnerProgress ? { pace: runnerTwin.speed, remainingM: Math.max(0, runnerProgress.total - runnerProgress.metres), finishSeconds: runnerTwin.finish } : undefined} onReview={onReview} full/>}
       </div><div className="operations-content" hidden={operationView!=='operate'}>
@@ -867,7 +903,15 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       <button aria-label="Turn camera right" onClick={()=>setFreeWalk(p=>p ? {...p,bearing:p.bearing+8}:p)}>↷</button>
       <span>{eyeViewReady ? '1.65m camera' : 'Loading ground height'} · no route guidance / ไม่ใช่เส้นทางอพยพ</span>
     </div>}
-    {!isStudy && <><WarningLesson language={language}/><p className="area-data-status">{t('No verified local route or destination, wave prediction or live warning feed is connected here. Terrain and buildings are reference only.','ยังไม่มีเส้นทาง ปลายทาง การพยากรณ์คลื่น หรือคำเตือนสดที่ยืนยันแล้วเชื่อมต่อที่นี่ ภูมิประเทศและอาคารเป็นข้อมูลอ้างอิงเท่านั้น')}</p><button onClick={onPlan}>{t('Confirm a local plan','ยืนยันแผนในพื้นที่')} →</button></>}
+    {!isStudy && <>
+      <div className="area-data-status">
+        <strong>{t('Terrain reference · no local rehearsal', 'ดูภูมิประเทศ · ยังไม่มีแบบฝึกพื้นที่นี้')}</strong>
+        <p>{t('If a tsunami warning is issued, follow local evacuation signs inland or uphill.', 'เมื่อมีคำเตือนสึนามิ ให้ตามป้ายอพยพในพื้นที่ เข้าไปในแผ่นดินหรือขึ้นที่สูง')}</p>
+        {localSheet && <a href={ddpmSheetUrls(localSheet).pdf600} target="_blank" rel="noreferrer">{t('Published DDPM map', 'แผนที่ ปภ. ที่เผยแพร่')} {localSheet} ↗</a>}
+        <button className="link-button" onClick={onPlan}>{t('Make a local plan','จัดทำแผนในพื้นที่')} →</button>
+      </div>
+      <WarningLesson language={language}/>
+    </>}
     {!model && (hazard || animateWater) && <div className="imported-replay-controls"><button onClick={startExercise}>{isPlaying ? 'Pause' : started ? 'Run' : 'Start warning'}</button><label>Warning +{minutes(seconds)}<TimeScrubber label="Imported scenario time" duration={duration} value={seconds} onChange={value => { setStarted(true); seek(value); pause(); }} /></label><span>{waterFrame ? `Imported research frame \u00b7 ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m deep` : 'No model frame at this time'}</span></div>}
     {isStudy && model && data && <>
       <div className="rehearsal-panel" hidden={mode !== 'crowd'}>
@@ -1024,7 +1068,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     </div>}
     <div className="terrain-caption"><div className="caption-top">
       <span>{villagePick ? `${villagePick.Village} \u00b7 DDPM ${villagePick.OBJECTID} \u00b7 ${t('inventory only','\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19')}` : showRiskVillages&&mode!=='escape'&&riskVillages ? `DDPM \u00b7 ${riskVillages.featureCount} \u00b7 ${t('inventory, not refuges','\u0e1a\u0e31\u0e0d\u0e0a\u0e35 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}` : queueFocus ? `${queueCount.toLocaleString()} ${queueFocus.status === 'queued' ? t('queued','รอคิว') : t('awaiting release','รอปล่อยตัว')} · ${t('model node, no crowd footprint','จุดโครงข่าย ไม่จำลองพื้นที่ฝูงชน')}` : point ? `${point.coord[1].toFixed(5)}, ${point.coord[0].toFixed(5)} · ${point.elevation === null ? t('height unavailable','ไม่มีข้อมูลความสูง') : `DEM ≈ ${Math.round(point.elevation)} m · ${t('not a safety test','ไม่ยืนยันความปลอดภัย')}`}` : <>{`${camera === 'walk' && !flat ? '' : `${t(region.places[selected]?.name,region.places[selected]?.thaiName ?? region.places[selected]?.name)} · `}${flat ? (isStudy ? t('2D rehearsal','แบบฝึก 2 มิติ') : t('basic 2D reference','แผนที่อ้างอิง 2D')) : dimension === '2d' ? t('2D replay','เล่นซ้ำ 2D') : camera === 'walk' ? `${eyeViewReady ? t('1.65m eye','สายตา 1.65m') : t('Ground view loading','กำลังโหลดมุมมองพื้น')} · DEM${buildingsEnabled && buildings ? ` · ${t('unknown heights flat','ไม่ทราบความสูง: แบน')}` : ''}` : activeHazard && waterFrame ? `${t('depth','ความลึก')} ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m` : buildingsEnabled && buildings ? `${buildings.counts.heightTag} ${t('tagged heights; others flat','ระบุความสูง ส่วนอื่นแบน')}` : terrainLoaded ? t('1× relief','ความสูง 1 เท่า') : t('terrain loading','กำลังโหลดภูมิประเทศ')}`} <span className="nowrap">({t('practice only','ฝึกเท่านั้น')})</span></>}</span>
-      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy ? t('Lines: mapped practice approaches. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','เส้น: ทางฝึกตามแผนที่ จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
+      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy ? t('Open circles: coastal starts. Square: unapproved practice end. Chevrons: direction. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','วงกลมโปร่ง: จุดเริ่มริมฝั่ง สี่เหลี่ยม: ปลายทางฝึกที่ยังไม่รับรอง ลูกศร: ทิศทาง จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
 {(mode === 'water' || animateWater || activeHazard) && <p><WaterLegend maxDepth={activeHazard ? fileDepthScale(activeHazard.frames ?? []) : animateWater ? peak : 0} language={language} /> <span className="water-legend-title">{activeHazard ? t('Imported replay depth scale', 'สเกลความลึกไฟล์เล่นซ้ำ') : t('Illustrative water depth scale', 'สเกลความลึกน้ำสาธิต')}</span></p>}
 {roofs && roofs.size > 0 && <p>{t(`Ridge lines: the roof's ridge for buildings that have a roof reading — ${roofCounts.gables} gables here (${roofCounts.stated} stated by the source snapshot, ${roofCounts.judged} read from the aerial image). The ridge runs along the footprint's long edge, because the source gives the roof shape and not its direction. These buildings have no known height, so the roof is drawn in plan, not in three dimensions. ${roofCounts.total} of ${buildings?.features.length ?? 0} buildings in this area have a roof reading; the rest are not judged.`,`เส้นหลังคา: แนวหลังคาของอาคารที่มีข้อมูลรูปหลังคา — หลังคาจั่ว ${roofCounts.gables} หลังในพื้นที่นี้ (${roofCounts.stated} ระบุจากแหล่งข้อมูล ${roofCounts.judged} อ่านจากภาพถ่ายทางอากาศ) เส้นวางตามด้านยาวของอาคาร เพราะแหล่งข้อมูลระบุรูปหลังคาแต่ไม่ระบุทิศของหลังคา อาคารเหล่านี้ไม่มีความสูงที่ทราบ จึงแสดงหลังคาในแบบผัง ไม่ใช่ในสามมิติ มีข้อมูลรูปหลังคา ${roofCounts.total} จาก ${buildings?.features.length ?? 0} อาคารในพื้นที่นี้ ที่เหลือไม่ได้ประเมิน`)}</p>}{activeHazard && <p>{t(`Water shade: the depth the model gives for each cell \u2014 pale is shallow, dark is deep, on one scale for the whole file (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} m), so the water darkens as it deepens and one moment can be compared with the next. A cell the model gives no depth for is not shaded at all: unknown, never safe.`,`การลงสีน้ำ: ความลึกที่แบบจำลองให้ในแต่ละเซลล์ \u2014 สีอ่อนคือตื้น สีเข้มคือลึก โดยใช้สเกลเดียวกันทั้งไฟล์ (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} เมตร) น้ำจึงเข้มขึ้นเมื่อลึกขึ้น และเปรียบเทียบช่วงเวลาต่าง ๆ ได้ เซลล์ที่แบบจำลองไม่ให้ความลึกจะไม่ถูกลงสีเลย: ไม่ทราบ ไม่ใช่ปลอดภัย`)}</p>}{scene && <p>{t('Rokehan scene ↗ opens an external tool that draws this place from OpenStreetMap and elevation as a manga-style 3D scene, at the sourced OSM camera node, with this place’s approximate light and the current view’s scale. It estimates the heights and details this project does not have, so it is an illustration — not a survey, a street photograph or a verified evacuation path. It opens in a new tab: the tool only permits framing on its own site. Rokehan / Location Scout is by MIYADAIKU / おやすみゲーム開発部; free to use with attribution. Camera node:','ฉาก Rokehan ↗ เปิดเครื่องมือภายนอกที่วาดสถานที่นี้จาก OpenStreetMap และข้อมูลความสูงเป็นฉาก 3 มิติสไตล์มังงะ ที่จุด OSM ที่อ้างอิง พร้อมแสงโดยประมาณของสถานที่และระยะของมุมมองปัจจุบัน เครื่องมือประมาณความสูงและรายละเอียดที่โครงการนี้ยังไม่มี จึงเป็นภาพประกอบ ไม่ใช่งานสำรวจ ไม่ใช่ภาพถ่ายระดับถนน และไม่ใช่เส้นทางอพยพที่ยืนยันแล้ว เปิดในแท็บใหม่ เพราะเครื่องมืออนุญาตให้ฝังเฟรมเฉพาะบนเว็บของผู้พัฒนาเท่านั้น Rokehan / Location Scout โดย MIYADAIKU / おやすみゲーム開発部 ใช้ฟรีโดยต้องให้เครดิต จุดกล้อง:')} <a href={`https://www.openstreetmap.org/${scene.node}`} target="_blank" rel="noreferrer">{scene.node}</a>.</p>}</ReadingDialog>
       {region.id==='khao-lak'&&<DdpmMaps language={language} snapshot={riskVillages} shown={showRiskVillages&&mode!=='escape'} onShown={value=>{setShowRiskVillages(value);pause();if(value){manualCamera.current=true;setMode('crowd');setCamera('overview');map.current?.stop();}}} error={riskError} onShowPoint={showListedPoint}/>}
@@ -1040,13 +1084,13 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
         <label>{t('Speed','ความเร็ว')} <select aria-label="Guide speed / ความเร็วในคู่มือ" value={rate} onChange={e=>setRate(Number(e.target.value))}><option value={1}>1×</option><option value={5}>5×</option><option value={30}>30×</option><option value={120}>120×</option></select></label>
       </div>}
 {mode === 'escape' && operationView === 'operate' && escapeProps && <EscapePlayback {...escapeProps}/>}
-      {mode === 'crowd' && operationView === 'operate' && isStudy && model && data && (
+      {showClassroom && model && data && (
         <section className="classroom-console" aria-label={t('Evacuation exercise','แบบฝึกอพยพ')}>
+          {stallNotice || <p className="classroom-cue">{classroomCue}</p>}
           <div className="classroom-start">
-            <span>{count.toLocaleString(language)} · {speed} {t('m/s walking','ม./วิ เดิน')}{runCount > 0 ? ` · ${Math.round(100 * runShare)}% ${t('run','วิ่ง')} ${RUN_PACE} ${t('m/s','ม./วิ')}` : ''}</span>
+            <span title={t(`Walking ${speed} m/s · running ${RUN_PACE} m/s in the model`, `แบบจำลองเดิน ${speed} ม./วิ · วิ่ง ${RUN_PACE} ม./วิ`)}>{count.toLocaleString(language)} {t('people','คน')}{runCount > 0 && <> · {runCount.toLocaleString(language)} {t('at a run pace','ใช้จังหวะวิ่ง')}</>}</span>
             <button className="rehearsal-play" aria-label={actionName} onClick={startExercise}>{playbackAction}</button>
           </div>
-          {classroomEntry.guided && <p className="classroom-cue">{classroomCue}</p>}
           {classroomEntry.invalid && <p className="classroom-cue" role="status">{t('Exercise link settings unavailable.','ใช้การตั้งค่าจากลิงก์นี้ไม่ได้')} <a href={classroomLink(language, 'explore')}>{t('Open classroom preset','เปิดค่าตั้งต้นชั้นเรียน')}</a></p>}
           <ClassroomLesson language={language} data={data} model={model} person={selectedWalker}
             settings={{ count, walk: speed, runShare, width, delay: preparation, route }}
@@ -1056,8 +1100,9 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
           {exerciseTimeline}
         </section>
       )}
-      {isStudy && (dataFailures.routes || dataFailures.grid || dataFailures.replay) && <div className="dataset-status" role="status">
-        <span>{dataFailures.routes
+      {!showClassroom && stallNotice}
+      {isStudy && (dataFailures.routes || dataFailures.grid || dataFailures.replay) && <div className="dataset-status">
+        <span role="status">{dataFailures.routes
           ? t('Practice routes unavailable.', 'เส้นทางฝึกยังโหลดไม่ได้')
           : dataFailures.grid
             ? t('Elevation profile and water illustration unavailable.', 'ยังไม่มีกราฟความสูงและภาพสาธิตน้ำ')

@@ -153,6 +153,57 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("link", name="Model reference: modified Bang Niang run")).to_be_visible()
     page.close()
 
+    recovery = []
+    for lang, size in (("en", (1440, 900)), ("th", (390, 844))):
+        page = browser.new_page(viewport={"width": size[0], "height": size[1]}, reduced_motion="no-preference")
+        page.goto(f"{args.origin}/?lang={lang}#explore", wait_until="domcontentloaded")
+        scene = page.locator(".terrain-rehearsal")
+        expect(scene).to_have_attribute("data-state", "ready", timeout=45000)
+        key = page.locator(".classroom-cue")
+        expect(key).to_contain_text("○")
+        expect(key).to_contain_text("■")
+        button = page.locator(".classroom-start .rehearsal-play")
+        page.get_by_role("button", name="จุดเริ่ม" if lang == "th" else "Start points", exact=True).click()
+        expect(button).to_have_text("เริ่ม" if lang == "th" else "Start")
+        button.click()
+        expect(button).to_have_text("หยุด" if lang == "th" else "Pause")
+        # Use native frame handles so cancelling playback still cancels the
+        # queued callback. Drop frames by delaying each callback settlement.
+        page.evaluate("""() => {
+            const frame = window.requestAnimationFrame;
+            const cancel = window.cancelAnimationFrame;
+            window.requestAnimationFrame = callback => window.setTimeout(() => callback(performance.now()), 330);
+            window.cancelAnimationFrame = id => { window.clearTimeout(id); cancel.call(window, id); };
+            window.restoreSoonamiFrames = () => {
+                window.requestAnimationFrame = frame;
+                window.cancelAnimationFrame = cancel;
+            };
+        }""")
+        recovery_action = page.get_by_role("button", name="ใช้แผนที่ 2 มิติ" if lang == "th" else "Switch to 2D", exact=True)
+        expect(recovery_action).to_be_visible(timeout=15000)
+        expect(button).to_have_text("เล่นต่อ" if lang == "th" else "Resume")
+        held = scene.get_attribute("data-exercise-seconds")
+        page.evaluate("() => window.restoreSoonamiFrames()")
+        page.wait_for_timeout(350)
+        assert scene.get_attribute("data-exercise-seconds") == held
+        recovery_action.click()
+        expect(button).to_be_focused()
+        assert scene.get_attribute("data-exercise-seconds") == held
+        button.click()
+        expect(button).to_have_text("หยุด" if lang == "th" else "Pause")
+        page.wait_for_timeout(500)
+        assert float(scene.get_attribute("data-exercise-seconds")) > float(held)
+        if lang == "en":
+            page.get_by_label("Select coastal area", exact=True).select_option("3")
+            expect(page.get_by_text("Terrain reference · no local rehearsal", exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name="Published DDPM map PG_6 ↗")).to_be_visible()
+            expect(button).to_have_count(0)
+            page.get_by_label("Select coastal area", exact=True).select_option("1")
+            expect(page.get_by_role("link", name="Published DDPM map PG_7 ↗")).to_be_visible()
+        recovery.append({"language": lang, "viewport": size, "heldSeconds": held,
+                         "continuedIn2D": True, "areaSheets": lang == "en"})
+        page.close()
+
     profiles = []
     if args.profile:
         for renderer in ("3d", "leaflet"):
@@ -195,7 +246,7 @@ with sync_playwright() as playwright:
                     play.click()
                 page.close()
     browser.close()
-    result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "profiles": profiles}
+    result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "recovery": recovery, "profiles": profiles}
     if args.out:
         with open(args.out, "w", encoding="utf-8") as out:
             json.dump(result, out, indent=2)

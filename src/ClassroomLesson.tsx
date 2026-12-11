@@ -70,16 +70,16 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
 
   return <section className="classroom-lesson" lang={language} aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
     <div className="classroom-events" aria-label={t('Jump to event', 'ไปยังเหตุการณ์')}>
-      <button onClick={() => onJump(timeline.departure, 'routes')}>{t('Departure', 'ออกเดินทาง')}</button>
+      <button onClick={() => onJump(timeline.departure, 'routes')}>{t('Start points', 'จุดเริ่ม')}</button>
       {timeline.firstQueue !== undefined && <>
-        <button onClick={() => onJump(timeline.firstQueue, 'junction')}>{t('First pinch wait', 'เริ่มรอที่คอขวด')}</button>
+        <button onClick={() => onJump(timeline.firstQueue, 'junction')}>{t('First wait at pinch', 'เริ่มรอที่คอขวด')}</button>
         <button onClick={() => onJump(timeline.peak.seconds, 'junction')}>{t('Peak at pinch', 'คอขวดคนรอมากสุด')}</button>
       </>}
       <button onClick={() => onJump(lastArrival, 'end')}>{t('Last arrival', 'ถึงคนสุดท้าย')}</button>
     </div>
     <div className="classroom-measures">
       <span>{t('Exercise endpoint', 'ปลายทางฝึก')} <strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></span>
-      <span className="classroom-queue"><strong>{queued.toLocaleString(language)}</strong> {t('at pinch', 'คนรอที่คอขวด')}</span>
+      <span className="classroom-queue" title={t("Waiting where the routes narrow", "รอที่จุดทางแคบสมมติ")}><strong>{queued.toLocaleString(language)}</strong> {t("waiting", "รอคิว")}</span>
       <ReadingDialog language={language} title={t('How evacuation time is calculated', 'วิธีคำนวณเวลาอพยพ')} triggerLabel={t('Calculation', 'การคำนวณ')}>
         <section>
           <h3>{t('Arrivals after the exercise warning', 'จำนวนถึงปลายทางหลังคำเตือนในการฝึก')}</h3>

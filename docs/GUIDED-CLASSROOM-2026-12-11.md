@@ -19,4 +19,4 @@ Calculation can export the model inputs, OSM snapshot reference, assumed release
 - Physical-phone pacing, native-reader comprehension and a named campus field drill remain to be verified. A campus safety reviewer must provide routes and assembly points before any site-specific pilot.
 - The original local checkout retains prior staged and untracked work. The release used a clean checkout and a forward-only push. GitHub PR 15 is a separate font update.
 
-[Browser and profiling receipts](evidence/guided-classroom-2026-12-11/)
+[Area-rehearsal pilot](AREA-REHEARSAL-PILOT.md) · [Browser and profiling receipts](evidence/guided-classroom-2026-12-11/)

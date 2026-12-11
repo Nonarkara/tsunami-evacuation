@@ -26,6 +26,8 @@ export interface PlaybackClockControls {
   seconds: number;
   /** Whether the exercise is currently playing */
   isPlaying: boolean;
+  /** True after several consecutive frames were too late to advance safely. */
+  stalled: boolean;
   /** Start the exercise */
   start: () => void;
   /** Pause the exercise */
@@ -41,6 +43,8 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
 
   const [seconds, setSeconds] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [stalled, setStalled] = useState(false);
+  const lateFrames = useRef(0);
 
   const playbackSeconds = useRef(0);
   const playbackRunning = useRef(false);
@@ -65,6 +69,16 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     // Don't auto-reset seconds here; let the component decide via reset()
   }, [duration]);
 
+  const pause = useCallback(() => {
+    if (!playbackRunning.current) return;
+    playbackRunning.current = false;
+    if (animationFrameId.current !== null) cancelAnimationFrame(animationFrameId.current);
+    animationFrameId.current = null;
+    setSeconds(playbackSeconds.current);
+    if (latest.current.updateWater) latest.current.onWater?.(playbackSeconds.current);
+    setIsPlaying(false);
+  }, []);
+
   const tick = useCallback(() => {
     if (!playbackRunning.current) return;
 
@@ -72,6 +86,16 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     const now = performance.now();
     const elapsedMs = now - lastFrameTime.current;
     lastFrameTime.current = now;
+
+    // One late frame can come from a tile or resize. If playback cannot
+    // advance for three consecutive frames, hold the clock and let the
+    // learner choose how to resume.
+    lateFrames.current = elapsedMs > maxFrameMs ? lateFrames.current + 1 : 0;
+    if (lateFrames.current >= 3) {
+      pause();
+      if (!document.hidden) setStalled(true);
+      return;
+    }
 
     // Anti-teleport guard: don't advance if frame took too long
     const newTime = advancePlayback(playbackSeconds.current, elapsedMs, rate, duration, maxFrameMs);
@@ -106,10 +130,12 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     }
 
     animationFrameId.current = requestAnimationFrame(tick);
-  }, [duration]);
+  }, [duration, pause]);
 
   const start = useCallback(() => {
     if (duration <= 0 || playbackRunning.current) return;
+    setStalled(false);
+    lateFrames.current = 0;
     if (playbackSeconds.current >= duration) {
       setSeconds(0);
       playbackSeconds.current = 0;
@@ -122,17 +148,9 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
     animationFrameId.current = requestAnimationFrame(tick);
   }, [duration, tick]);
 
-  const pause = useCallback(() => {
-    if (!playbackRunning.current) return;
-    playbackRunning.current = false;
-    if (animationFrameId.current !== null) cancelAnimationFrame(animationFrameId.current);
-    animationFrameId.current = null;
-    setSeconds(playbackSeconds.current);
-    if (latest.current.updateWater) latest.current.onWater?.(playbackSeconds.current);
-    setIsPlaying(false);
-  }, []);
-
   const seek = useCallback((newSeconds: number) => {
+    setStalled(false);
+    lateFrames.current = 0;
     const clamped = Math.max(0, Math.min(duration, newSeconds));
     playbackSeconds.current = clamped;
     setSeconds(clamped);
@@ -151,6 +169,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
   return {
     seconds,
     isPlaying,
+    stalled,
     start,
     pause,
     seek,
