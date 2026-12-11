@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-10T12:00:35Z",
-  "commit": "23736acbf578015124c055561e648d74dd6067e4",
+  "capturedAt": "2026-12-11T11:10:08Z",
+  "commit": "71bf4d56d6e63bd9b3dfd9e66b0b68dca8e71683",
   "origin": "https://tsunami.nonarkara.org",
   "viewports": [
     "390x844",
@@ -16,12 +16,12 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-CJURkF90.js",
-      "sha256": "24adc902b665162913d167532137c0186a93f71eb6e648f19ceb6b05c89aeb05"
+      "path": "/assets/index-BYjyzsdV.css",
+      "sha256": "a63fcfd61b77cc3ddc9e1732a53164841541030bdafc0d69b04dc2ec0831fcfa"
     },
     {
-      "path": "/assets/index-CZI8m3CN.css",
-      "sha256": "d39fa9f9028ce43aef64c3234f1ac93f7f2c6af4f21584db72e3bc945bfd2ea3"
+      "path": "/assets/index-F8w2jl6W.js",
+      "sha256": "28b8be0ac56d2ae4d43b3d4267b167712fa2636fe962f08ac6f0edee33b86834"
     }
   ],
   "pages": [
@@ -441,11 +441,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 398
+        "h": 414
       },
-      "fillPct": 61.2,
+      "fillPct": 62.7,
       "tallestVoidPx": 136,
-      "tallestVoidPct": 34.2,
+      "tallestVoidPct": 32.9,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -465,11 +465,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 398
+        "h": 414
       },
-      "fillPct": 73.5,
-      "tallestVoidPx": 56,
-      "tallestVoidPct": 14.1,
+      "fillPct": 70.6,
+      "tallestVoidPx": 72,
+      "tallestVoidPct": 17.4,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -489,11 +489,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 398
+        "h": 414
       },
-      "fillPct": 69.4,
-      "tallestVoidPx": 112,
-      "tallestVoidPct": 28.1,
+      "fillPct": 66.7,
+      "tallestVoidPx": 128,
+      "tallestVoidPct": 30.9,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -513,11 +513,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 398
+        "h": 414
       },
-      "fillPct": 36.7,
-      "tallestVoidPx": 240,
-      "tallestVoidPct": 60.3,
+      "fillPct": 35.3,
+      "tallestVoidPx": 256,
+      "tallestVoidPct": 61.9,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",

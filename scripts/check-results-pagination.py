@@ -16,6 +16,8 @@ It guards four faults found on 15 November 2026, each invisible to a Chromium-on
 import argparse
 import os
 import sys
+from pathlib import Path
+from runpy import run_path
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -39,16 +41,9 @@ PLACE = r"""() => {
 }"""
 
 
-def open_results(page, lang):
-    page.goto(f"{BASE}/?lang={lang}#explore", wait_until="domcontentloaded", timeout=120000)
-    view = page.locator('select:has(option[value="evidence"])')
-    view.wait_for(state="attached", timeout=45000)
-    view.evaluate("""select => {
-      select.value = 'evidence';
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-    }""")
-    page.wait_for_selector(".evidence-pane .paged-flow[data-pages]", state="attached", timeout=30000)
-    page.wait_for_timeout(1200)
+# Open the visible overflow dialog on compact screens, just as the
+# Results capture does. Each case starts in a fresh document.
+open_results = run_path(str(Path(__file__).with_name("capture-playback-evidence.py")))["open_results"]
 
 
 failures, cases = [], 0
@@ -61,8 +56,11 @@ with sync_playwright() as p:
         for lang in ("en", "th"):
             for w, h in SIZES:
                 page = browser.new_page(viewport={"width": w, "height": h})
-                open_results(page, lang)
                 tag = f"{engine.name} {lang} {w}x{h}"
+                if not open_results(page, BASE, lang):
+                    failures.append(f"{tag}: could not open the Results view")
+                    page.close()
+                    continue
                 seen = []
                 for i in (4, 0, 1, 2, 3):
                     page.locator(".evidence-pane .measure-ladder button").nth(i).dispatch_event("click")

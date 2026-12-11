@@ -1,0 +1,45 @@
+{
+  "origin": "https://tsunami.nonarkara.org",
+  "follow": [
+    {
+      "seconds": 38.61,
+      "camera": "route",
+      "following": 39.63,
+      "bearing": 31.907,
+      "center": [
+        98.253626,
+        8.6713209
+      ]
+    },
+    {
+      "seconds": 76.02,
+      "camera": "route",
+      "following": 76.89,
+      "bearing": 49.659,
+      "center": [
+        98.2538325,
+        8.6716504
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "language": "th",
+      "viewport": [
+        390,
+        844
+      ],
+      "fallback": "pass"
+    },
+    {
+      "language": "en",
+      "viewport": [
+        667,
+        375
+      ],
+      "fallback": "pass"
+    }
+  ],
+  "modifiedRun": "pass",
+  "profiles": []
+}
