@@ -69,10 +69,10 @@
         "name": "flow-window",
         "rect": {
           "x": 1028,
-          "y": 178,
+          "y": 199.3984375,
           "width": 400,
-          "height": 646,
-          "top": 178,
+          "height": 624.6015625,
+          "top": 199.3984375,
           "right": 1428,
           "bottom": 824,
           "left": 1028

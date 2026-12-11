@@ -17,3 +17,11 @@ Desktop WebKit sampled three fresh 5,000-person starts and three moving windows 
 [GitHub PR 15](https://github.com/Nonarkara/tsunami-evacuation/pull/15) updated Jost and Prompt packaging. All 40 CSS and font inputs used by the app matched byte for byte. A clean candidate install passed all 109 unit tests, and all 77 files in the production build matched before the area changes.
 
 The [area-rehearsal pilot protocol](AREA-REHEARSAL-PILOT.md) gives Thai and English prompts for checking whether first-time readers can identify the direction, explain a queue, and find the published maps after changing areas.
+
+## Production checks
+
+Cloudflare deployment `54ed7cc8-1f5d-4d75-85ba-7a76a9a72f51` serves source `5352976`. The previous area release was `2e3fb4d4-38e2-4abe-b001-8a3e52a8e242`.
+
+An independent Codex reviewer checked 24 Thai and English area states at 390 × 844, 667 × 375, 1024 × 768 and 1440 × 900. Bang Niang kept the model key, Start and Calculation within the viewport. Khuk Khak and Nang Thong kept the warning cue, source and Plan visible. Five forced slow-frame trials held the exercise time, switched to 2D and returned focus to Resume. The two-language turn check held a one-line cue at a near turn and a distant turn. The initial geometry review ran on the area layout build, and live checks repeated the changed journey on the final build.
+
+All 109 unit tests, contrast, the non-slop P1 check and GitHub verify passed. Live smoke matched 14 local build files, the Results check passed 28 Chromium and WebKit cases, and page-fill checked 37 pages. The final served-byte, banner, viewport, orchestration, playback, resume and manga gates passed on fresh production receipts.

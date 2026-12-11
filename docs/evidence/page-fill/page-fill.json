@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-11T11:10:08Z",
-  "commit": "71bf4d56d6e63bd9b3dfd9e66b0b68dca8e71683",
+  "capturedAt": "2026-12-11T15:55:33Z",
+  "commit": "5352976efab8744ad3e1ea3ba260d0a9deeea1dc",
   "origin": "https://tsunami.nonarkara.org",
   "viewports": [
     "390x844",
@@ -16,12 +16,12 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-BYjyzsdV.css",
-      "sha256": "a63fcfd61b77cc3ddc9e1732a53164841541030bdafc0d69b04dc2ec0831fcfa"
+      "path": "/assets/index-1xfB98kQ.css",
+      "sha256": "347428cb3b21b7b8a325b23db5cc4d59bd059515836d51cd1987681feccdf72c"
     },
     {
-      "path": "/assets/index-F8w2jl6W.js",
-      "sha256": "28b8be0ac56d2ae4d43b3d4267b167712fa2636fe962f08ac6f0edee33b86834"
+      "path": "/assets/index-Cef6AC-y.js",
+      "sha256": "94b004fdda955cd1836e239538ff8cd836b0ae0c9653f8801a00a3b4c4e03741"
     }
   ],
   "pages": [
@@ -441,11 +441,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 414
+        "h": 392
       },
-      "fillPct": 62.7,
-      "tallestVoidPx": 136,
-      "tallestVoidPct": 32.9,
+      "fillPct": 65.3,
+      "tallestVoidPx": 120,
+      "tallestVoidPct": 30.6,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -465,11 +465,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 414
+        "h": 392
       },
-      "fillPct": 70.6,
-      "tallestVoidPx": 72,
-      "tallestVoidPct": 17.4,
+      "fillPct": 73.5,
+      "tallestVoidPx": 56,
+      "tallestVoidPct": 14.3,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -489,11 +489,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 414
+        "h": 392
       },
-      "fillPct": 66.7,
-      "tallestVoidPx": 128,
-      "tallestVoidPct": 30.9,
+      "fillPct": 69.4,
+      "tallestVoidPx": 112,
+      "tallestVoidPct": 28.5,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -513,11 +513,11 @@
       "page": "4",
       "slice": {
         "w": 264,
-        "h": 414
+        "h": 392
       },
-      "fillPct": 35.3,
-      "tallestVoidPx": 256,
-      "tallestVoidPct": 61.9,
+      "fillPct": 36.7,
+      "tallestVoidPx": 240,
+      "tallestVoidPct": 61.2,
       "voidPosition": "tail",
       "splitBlocks": [
         "terrain-secondary crowd",
@@ -715,11 +715,11 @@
       "page": "2",
       "slice": {
         "w": 400,
-        "h": 646
+        "h": 625
       },
-      "fillPct": 81.3,
-      "tallestVoidPx": 64,
-      "tallestVoidPct": 9.9,
+      "fillPct": 83.3,
+      "tallestVoidPx": 48,
+      "tallestVoidPct": 7.7,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
@@ -736,11 +736,11 @@
       "page": "2",
       "slice": {
         "w": 400,
-        "h": 646
+        "h": 625
       },
-      "fillPct": 56.3,
-      "tallestVoidPx": 256,
-      "tallestVoidPct": 39.6,
+      "fillPct": 57.7,
+      "tallestVoidPx": 240,
+      "tallestVoidPct": 38.4,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
