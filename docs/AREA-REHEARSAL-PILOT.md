@@ -12,10 +12,19 @@ Recruit five first-time Thai readers and five first-time English readers. Includ
 | Direction | Point to where people start and show me which way they go. | ชี้ให้ดูว่าคนเริ่มจากตรงไหนและไปทางไหน |
 | Queue | Pick a moment when people are waiting. What are they waiting for? | เลือกช่วงที่เห็นคนรออยู่ พวกเขารออะไร |
 | Meaning | What does the end marker represent? What would you rely on for a real drill here? | จุดปลายทางบนจอหมายถึงอะไร ถ้าซ้อมจริงที่นี่จะใช้ข้อมูลจากที่ไหน |
+| Water (if shown) | What does the water display tell you? | ภาพน้ำบนจอนี้บอกอะไรคุณบ้าง |
 | Recovery | Pause, go to the end of the exercise, then start it again. | หยุดชั่วคราว ไปดูตอนจบ แล้วเริ่มแบบฝึกอีกครั้ง |
 | Area coverage | Switch to Khuk Khak or Nang Thong. What can you use here, and where would you look for the full evacuation map? | เปลี่ยนเป็นคึกคักหรือนางทอง หน้านี้มีอะไรให้ใช้ แล้วจะหาแผนที่อพยพฉบับเต็มจากที่ไหน |
 
 Record time from the first prompt to the first successful Start, each unassisted response, and the point where a person asks for help. Keep observations local with an anonymous test number. For each language, record how many of five started within 10 seconds and explained direction and queueing. The pilot target is at least four of five per language. Correct any interpretation that the practice endpoint is approved or that water on the screen tells people when to leave before expanding the pilot. Treat these counts as usability observations from a small group.
+
+Copy this row into a local pilot record for each session. Use a fresh browser visit for each reader. Record each task before showing the next prompt or explaining the map.
+
+| Code | Language and browser | Start (s) | Direction | Wait explanation | Endpoint meaning | Replay | Published map found | First point of help |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TH-01 or EN-01 | | | | | | | | |
+
+Score direction when the reader identifies a mapped start marker and the way the route arrows lead. Score the wait when the reader explains that people queue to enter a constrained link. Count a reader toward the combined target when Start takes at most ten seconds and both explanations are unaided. Record an endpoint called an approved refuge, or water interpreted as a departure cue, even when the reader succeeds on the other tasks. For retests, use first-time readers who have yet to see the changed wording or symbol. Keep only aggregate counts and findings in shared release evidence.
 
 After the unaided test, open **Calculation**. Ask what changes if the effective width changes and the same people depart in the same order. In the default 1,500-person exercise, a 2 m assumed pinch admits 2.4 people per second under sustained demand and reaches 474 waiting. Holding other settings fixed, the 1 m assumption reaches 612 waiting. Both are model results tied to the practice warning clock.
 
@@ -31,8 +40,21 @@ Record the phone model, OS, browser version, language, portrait viewport and con
 | Select peak at pinch, then go to last arrival | The default scenario shows 474 waiting at peak and 1,500 at the exercise endpoint at the end. |
 | Open Calculation, turn to the last page and return | Values, final links and playback controls remain reachable by touch. |
 | Rotate to landscape, then try 2D | Controls remain reachable and the same scenario counts appear. |
+| Switch to another app during playback, then return | The clock remains paused until a tap to resume. |
+| In enlarged Thai text, reopen the lesson and try caption actions | Start, the first turn, Map key and attribution remain readable and tappable. |
 
 Use browser performance tools on the physical phone when available. Report the 95th-percentile interval from three playback samples, with duration, viewport and map mode recorded. The default run’s target is at most 50 ms p95. If frame metrics are unavailable, record observed hitches and tap-to-motion separately. Desktop emulation belongs in a separate result.
+
+### Timing a physical run
+
+1. Record the base URL, deployed entry assets or release commit, handset model, OS and browser versions, mode (3D or 2D), screen refresh rate and power mode if known, and whether each visit was cold or warm. Keep the viewport, color mode, cohort, route, playback speed and starting exercise time consistent across comparisons.
+2. For visible timing, record the screen from before opening the URL. Time the interval from page open to the enabled Start control. For the one-second target, use a recording where the actual tap and the first visible movement of the selected participant or camera can both be identified. An external camera aimed at the phone can capture both. Treat any low-resolution timing as an estimate. Run the performance probe separately if recording changes the phone's performance.
+3. For frame timing, attach the phone's browser inspector with the lesson open and ready. Paste [the pilot probe](../scripts/field-pilot-probe.js) into its console. Reset the exercise to 0, then run `soonamiPilot.next().then(result => console.log(JSON.stringify(result)))`. Tap Start on the phone and leave the app in the foreground for at least eight seconds of playback. Copy the JSON to the local record and repeat. Reloading clears the probe. If inspection is unavailable, keep the touch observations and mark frame evidence pending.
+4. For each of three comparable 1,500-person trials at the initial 30× rate, record the renderer, speed, tap-to-visible-motion, clock onset, p95 callback interval, wall time and clock advance. Select 1× using Playback speed for a separate normal-speed pass. At 1×, about eight seconds should advance in an uninterrupted eight-second window. Record unexplained stalls and repeat threshold misses in the same conditions. Keep a 5,000-person run and the reduced-motion check in additional rows. Missing and interrupted samples have no p95. A GPU or compositor diagnosis needs a platform trace.
+
+| Device, browser and renderer | Visit | People and rate | Open to ready (ms) | Tap to visible motion (ms) | Tap to clock advance (ms) | p95 callbacks (ms) | Wall and clock seconds | Observed issue |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | Cold or warm | 1,500 at 30× | | | | | | |
 
 ## Evidence for additional areas
 

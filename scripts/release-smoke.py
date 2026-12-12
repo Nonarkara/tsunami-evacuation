@@ -91,14 +91,25 @@ def smoke(page, origin, language, width, height, falsify, large=False):
     page.locator(".terrain-canvas[data-eye-viewport]").wait_for(state="attached", timeout=45000)
     page.evaluate("document.fonts.ready")
     before = require_escape_geometry(scene, width, height)
+    caption = scene.locator(".terrain-caption")
+    require_first_screen(caption.locator(".terrain-map-key:not(.ddpm-maps-trigger)"))
+    credits = caption.locator(".terrain-credits a")
+    expect(credits).to_have_count(3)
+    for credit in credits.all():
+        require_first_screen(credit)
     if falsify and width == 1440:
         stage = scene.locator(".terrain-stage")
         stage.evaluate("element => element.style.maxHeight = '620px'")
         reject_mutation(lambda: require_escape_geometry(scene, width, height), "desktop map")
         stage.evaluate("element => element.style.removeProperty('max-height')")
-    if falsify and width == 390 and large:
-        caption = scene.locator(".terrain-caption")
-        caption.evaluate("element => { element.style.maxHeight = '48px'; element.style.overflow = 'hidden'; }")
+    if falsify and width == 320 and large:
+        caption.evaluate("element => { element.style.minHeight = '78px'; }")
+        reject_mutation(lambda: require_escape_geometry(scene, width, height), "exceeds 60 pixels")
+        caption.evaluate("element => { element.style.removeProperty('min-height'); }")
+        caption.evaluate("""element => {
+            element.style.maxHeight = Math.floor(element.getBoundingClientRect().height / 2) + 'px';
+            element.style.overflow = 'hidden';
+        }""")
         reject_mutation(lambda: require_escape_geometry(scene, width, height), "caption clips")
         caption.evaluate("element => { element.style.removeProperty('max-height'); element.style.removeProperty('overflow'); }")
     start.click()
@@ -270,7 +281,8 @@ def main():
             finally:
                 reading_browser.close()
             browser = playwright.chromium.launch(headless=not headed, args=browser_args)
-            for lang, size, large in (("th", (390, 844), False), ("th", (390, 600), True), ("en", (1440, 900), False)):
+            for lang, size, large in (("th", (390, 844), False), ("th", (390, 600), True),
+                                      ("th", (320, 700), True), ("en", (1440, 900), False)):
                 page = browser.new_page()
                 page.on("response", record_asset)
                 print(f"Checking Escape {lang} {size[0]}×{size[1]}", flush=True)
