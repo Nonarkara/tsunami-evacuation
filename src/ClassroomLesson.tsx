@@ -87,7 +87,8 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
   return <section className="classroom-lesson" lang={language} aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
     <div className="classroom-events" aria-label={t('Key moments — jump to an event', 'จุดสำคัญ — ไปยังเหตุการณ์')}>
       {moments.map(moment => <button key={moment.id} onClick={() => onJump(moment.seconds, moment.focus)}
-        aria-label={`${moment.label} ${waitClock(moment.seconds)}`} title={moment.detail}>
+        aria-label={`${moment.label} ${waitClock(moment.seconds)}`}
+        title={`${moment.label} ${waitClock(moment.seconds)} — ${moment.detail}`}>
         <span>{moment.short
           ? <><span className="moment-full">{moment.label}</span><span className="moment-short">{moment.short}</span></>
           : moment.label}</span><b>{waitClock(moment.seconds)}</b>

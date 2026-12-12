@@ -297,46 +297,110 @@ def main() -> int:
             headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
             browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
             page = browser.new_page()
+            cases_done = 0
+
+            def restart_browser() -> None:
+                """Start a fresh renderer.
+
+                One renderer that has carried every Results case grows past the
+                memory a software rasteriser can hold on a machine that is
+                already busy, and the capture stops short of writing its
+                receipt. The geometry capture already restarts its browser
+                every few cases for the same reason; this is the same bound.
+                """
+                nonlocal browser, page
+                try:
+                    page.close()
+                except Exception:
+                    pass
+                browser.close()
+                browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+                page = browser.new_page()
+
+            def fresh_case() -> None:
+                nonlocal cases_done
+                if cases_done and cases_done % 4 == 0:
+                    restart_browser()
+                cases_done += 1
+
+            def attempt(body, label: str) -> None:
+                """Run one capture case, and take it again if the renderer dies.
+
+                A software-rasteriser renderer that crashes takes the whole
+                single-process browser with it. The case is measured again on a
+                fresh browser; if it fails a second time the error is raised, so
+                a case that really fails still stops the capture.
+                """
+                nonlocal browser, page
+                for try_number in (1, 2):
+                    try:
+                        body()
+                        return
+                    except Exception as error:
+                        message = str(error)
+                        dead_renderer = "has been closed" in message or (
+                            "Timeout" in message and "about:blank" in message
+                        )
+                        if try_number == 2 or not dead_renderer:
+                            raise
+                        print(f"      the renderer died on {label}; a fresh browser takes the case again", flush=True)
+                        restart_browser()
+
             for language in ("en", "th"):
                 for width, height in VIEWPORTS:
-                    page.set_viewport_size({"width": width, "height": height})
-                    if not open_results(page, base, language):
-                        print(f"FAIL  could not open the Results pane at {width}x{height} ({language})", flush=True)
-                        browser.close()
-                        return 1
-                    row = measure(page, language, width, height)
-                    row["case"] = "results-en" if language == "en" else "results-th"
-                    geometry.append(row)
-                    if args.screenshots:
-                        page.screenshot(path=str(out / f"results-{language}-{width}x{height}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
-                    print(f"ok    {language} {width}x{height} pages={row['pages']}", flush=True)
+                    fresh_case()
+                    taken: list[dict] = []
+
+                    def body(width=width, height=height, language=language, taken=taken) -> None:
+                        page.set_viewport_size({"width": width, "height": height})
+                        if not open_results(page, base, language):
+                            raise RuntimeError(f"could not open the Results pane at {width}x{height} ({language})")
+                        row = measure(page, language, width, height)
+                        row["case"] = "results-en" if language == "en" else "results-th"
+                        if args.screenshots:
+                            page.screenshot(path=str(out / f"results-{language}-{width}x{height}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
+                        taken.append(row)
+
+                    attempt(body, f"results {language} {width}x{height}")
+                    geometry.append(taken[-1])
+                    print(f"ok    {language} {width}x{height} pages={taken[-1]['pages']}", flush=True)
 
                 for width, height in DIALOG_VIEWPORTS:
-                    page.set_viewport_size({"width": width, "height": height})
-                    if not open_results(page, base, language):
-                        print(f"FAIL  could not open the Results pane at {width}x{height} ({language})", flush=True)
-                        browser.close()
-                        return 1
-                    page.click(".evidence-pane .technical-data-trigger")
-                    page.wait_for_selector("dialog[open]", timeout=15000)
-                    page.wait_for_timeout(700)
-                    row = measure(page, language, width, height)
-                    row["case"] = "data-en" if language == "en" else "data-th"
-                    dialogs.append(row)
-                    if args.screenshots:
-                        page.screenshot(path=str(out / f"data-{language}-{width}x{height}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
-                    page.keyboard.press("Escape")
-                    page.wait_for_timeout(400)
+                    fresh_case()
+                    taken: list[dict] = []
+
+                    def body(width=width, height=height, language=language, taken=taken) -> None:
+                        page.set_viewport_size({"width": width, "height": height})
+                        if not open_results(page, base, language):
+                            raise RuntimeError(f"could not open the Results pane at {width}x{height} ({language})")
+                        page.click(".evidence-pane .technical-data-trigger")
+                        page.wait_for_selector("dialog[open]", timeout=15000)
+                        page.wait_for_timeout(700)
+                        row = measure(page, language, width, height)
+                        row["case"] = "data-en" if language == "en" else "data-th"
+                        if args.screenshots:
+                            page.screenshot(path=str(out / f"data-{language}-{width}x{height}.png"), timeout=SCREENSHOT_TIMEOUT_MS)
+                        page.keyboard.press("Escape")
+                        page.wait_for_timeout(400)
+                        taken.append(row)
+
+                    attempt(body, f"dialog {language} {width}x{height}")
+                    dialogs.append(taken[-1])
                     print(f"ok    dialog {language} {width}x{height}", flush=True)
 
                 if language == "th":
+                    fresh_case()
                     width, height = THAI_LANDSCAPE
-                    page.set_viewport_size({"width": width, "height": height})
-                    if not open_results(page, base, language):
-                        print("FAIL  could not open the Results pane for the Thai landscape pages", flush=True)
-                        browser.close()
-                        return 1
-                    pages = measure_thai_landscape_pages(page, language, width, height, out if args.screenshots else None)
+                    taken: list[list] = []
+
+                    def body(width=width, height=height, language=language, taken=taken) -> None:
+                        page.set_viewport_size({"width": width, "height": height})
+                        if not open_results(page, base, language):
+                            raise RuntimeError("could not open the Results pane for the Thai landscape pages")
+                        taken.append(measure_thai_landscape_pages(page, language, width, height, out if args.screenshots else None))
+
+                    attempt(body, f"thai landscape {width}x{height}")
+                    pages = taken[-1]
                     print(f"ok    thai landscape pages={len(pages)}", flush=True)
             browser.close()
     except Exception as error:

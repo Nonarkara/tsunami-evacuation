@@ -240,9 +240,16 @@
 }
 @media (min-width: 1024px) and (min-height: 860px) { .evidence-pane .dotgrid svg { width: 200px; height: 200px; } }
 @media (min-width: 761px) and (max-width: 1099px) and (min-height: 501px) {
+  /* The task column is measured, not guessed. It has to hold the four key
+     moments as two columns of two in both languages: the English cells need
+     278px of column, and the map keeps 60% of the screen down to 761px wide,
+     which is where 264px is the limit. The column therefore grows with the
+     screen and stops at 300px. The reading flow's column grows with it, which
+     is what lets the two exercise cards (339px together) share one page
+     instead of each taking a page of its own. */
   #main .terrain-rehearsal,
   #main .terrain-rehearsal[data-camera=walk]:not([data-state=flat]),
-  #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-columns: minmax(0, 1fr) 264px; }
+  #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-columns: minmax(0, 1fr) clamp(264px, 29vw, 300px); }
   #main .terrain-operations .rehearsal-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #main .terrain-operations .rehearsal-timeline { grid-template-columns: auto 1fr auto; }
   #main .terrain-operations .rehearsal-timeline .timeline-label { grid-column: 1 / -1; grid-row: 2; }

@@ -603,6 +603,59 @@ def main() -> int:
         headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
         browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
         page = browser.new_page()
+        cases_done = 0
+
+        def restart_browser() -> None:
+            """Start a fresh renderer.
+
+            One renderer that has carried a run of cases grows past the memory
+            a software rasteriser can hold on a busy machine, and the capture
+            stops short of writing its receipt. A renderer that crashes takes
+            the whole single-process browser with it. The browser is therefore
+            restarted every few cases, and a case whose renderer died is taken
+            again on a fresh one.
+            """
+            nonlocal browser, page
+            try:
+                page.close()
+            except Exception:
+                pass
+            browser.close()
+            browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+            page = browser.new_page()
+
+        def fresh_case() -> None:
+            nonlocal cases_done
+            if cases_done and cases_done % 4 == 0:
+                restart_browser()
+            cases_done += 1
+
+        def attempt(body, label: str) -> None:
+            """Run one capture case, and take it again if the renderer dies.
+
+            The case is measured again on a fresh browser. If it fails a second
+            time the error is raised, so a case that really fails still stops
+            the capture; nothing is skipped and no measurement is invented.
+
+            Two failures mean a dead renderer rather than a bad page: the
+            target is closed, or the navigation to about:blank — which every
+            case opens with and which takes no time at all — times out
+            because the renderer is wedged.
+            """
+            nonlocal browser, page
+            for try_number in (1, 2):
+                try:
+                    body()
+                    return
+                except Exception as error:
+                    message = str(error)
+                    dead_renderer = "has been closed" in message or (
+                        "Timeout" in message and "about:blank" in message
+                    )
+                    if try_number == 2 or not dead_renderer:
+                        raise
+                    print(f"      the renderer died on {label}; a fresh browser takes the case again", flush=True)
+                    restart_browser()
 
         # ---- orchestration -------------------------------------------------
         geometry: list[dict] = []
@@ -613,13 +666,21 @@ def main() -> int:
         edges: list[dict] = []
 
         for case, url, (w, h), action in pick(ORCH_CASES, 'orchestration'):
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, url)
-            perform(page, action)
-            row = measure(page, origin)
-            row["case"] = case
-            row["buildingPolicy"] = "explicit-height-tags-only"
-            row["expectedViewport"] = [w, h]
+            fresh_case()
+            taken: list[dict] = []
+
+            def body(case=case, url=url, w=w, h=h, action=action, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, url)
+                perform(page, action)
+                row = measure(page, origin)
+                row["case"] = case
+                row["buildingPolicy"] = "explicit-height-tags-only"
+                row["expectedViewport"] = [w, h]
+                taken.append(row)
+
+            attempt(body, f"orch {case}")
+            row = taken[-1]
             print(f"orch {case} {w}x{h}", flush=True)
             if case.startswith("ddpm-sheets"):
                 geometry.append(row)
@@ -635,116 +696,152 @@ def main() -> int:
                 geometry.append(row)
 
         for case, url, (w, h) in pick(ORCH_EXPANDED_CASES, 'orchestration-expanded'):
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, url)
-            perform(page, "ddpm-expanded")
-            row = measure(page, origin)
-            row["case"] = case
-            row["buildingPolicy"] = "explicit-height-tags-only"
-            row["expectedViewport"] = [w, h]
-            expanded.append(row)
+            fresh_case()
+            taken: list[dict] = []
+
+            def body(case=case, url=url, w=w, h=h, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, url)
+                perform(page, "ddpm-expanded")
+                row = measure(page, origin)
+                row["case"] = case
+                row["buildingPolicy"] = "explicit-height-tags-only"
+                row["expectedViewport"] = [w, h]
+                taken.append(row)
+
+            attempt(body, f"orch {case}")
+            expanded.append(taken[-1])
             print(f"orch {case} {w}x{h}", flush=True)
 
         # ---- resume ---------------------------------------------------------
         resume_geometry: list[dict] = []
         for case, url, (w, h) in pick(RESUME_CASES, 'resume'):
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, url)
-            perform(page, "method" if case.startswith("method-") else "escape")
-            row = measure(page, origin)
-            row["case"] = case
-            resume_geometry.append(row)
+            fresh_case()
+            taken: list[dict] = []
+
+            def body(case=case, url=url, w=w, h=h, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, url)
+                perform(page, "method" if case.startswith("method-") else "escape")
+                row = measure(page, origin)
+                row["case"] = case
+                taken.append(row)
+
+            attempt(body, f"resume {case}")
+            resume_geometry.append(taken[-1])
             print(f"resume {case} {w}x{h}", flush=True)
 
         task_visibility: list[dict] = []
         for case, (w, h) in pick(TASK_VISIBILITY_CASES, 'resume-tasks'):
+            fresh_case()
             language = case.split("-")[-1]
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, orchestrate(language))
-            perform(page, "escape")
-            row = measure(page, origin)
-            tasks = []
-            for selector in (".escape-playback .primary", ".escape-route-cue"):
-                element = page.query_selector(selector)
-                if element is None:
-                    tasks.append({"selector": selector, "firstScreen": False, "x": 0, "y": 0, "w": 0, "h": 0})
-                    continue
-                box = element.bounding_box() or {}
-                tasks.append(
+            taken: list[dict] = []
+
+            def body(case=case, w=w, h=h, language=language, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, orchestrate(language))
+                perform(page, "escape")
+                row = measure(page, origin)
+                tasks = []
+                for selector in (".escape-playback .primary", ".escape-route-cue"):
+                    element = page.query_selector(selector)
+                    if element is None:
+                        tasks.append({"selector": selector, "firstScreen": False, "x": 0, "y": 0, "w": 0, "h": 0})
+                        continue
+                    box = element.bounding_box() or {}
+                    tasks.append(
+                        {
+                            "selector": selector,
+                            "firstScreen": bool(box) and box["y"] + box["height"] <= h + 1,
+                            "x": box.get("x", 0),
+                            "y": box.get("y", 0),
+                            "w": box.get("width", 0),
+                            "h": box.get("height", 0),
+                        }
+                    )
+                taken.append(
                     {
-                        "selector": selector,
-                        "firstScreen": bool(box) and box["y"] + box["height"] <= h + 1,
-                        "x": box.get("x", 0),
-                        "y": box.get("y", 0),
-                        "w": box.get("width", 0),
-                        "h": box.get("height", 0),
+                        "viewport": [w, h],
+                        "font": row["families"][0] if row["families"] else None,
+                        "task": tasks,
                     }
                 )
-            task_visibility.append(
-                {
-                    "viewport": [w, h],
-                    "font": row["families"][0] if row["families"] else None,
-                    "task": tasks,
-                }
-            )
+
+            attempt(body, f"resume task {case}")
+            task_visibility.append(taken[-1])
             print(f"resume task {case} {w}x{h}", flush=True)
 
         resume_expanded: list[dict] = []
         for (w, h) in pick(RESUME_EXPANDED_VIEWPORTS, 'resume-expanded'):
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, orchestrate("en"))
-            perform(page, "console-nested")
-            row = measure(page, origin)
-            resume_expanded.append(
-                {
-                    "viewport": [w, h],
-                    "document": row["document"],
-                    "dialogs": [
-                        {
-                            "lang": d.get("lang", ""),
-                            "pages": d.get("pages"),
-                            "title": d.get("title"),
-                            "rect": {k: d[k] for k in ("x", "y", "w", "h")},
-                            "scroll": d.get("scroll"),
-                        }
-                        for d in row["dialogs"]
-                    ],
-                    "checkboxes": row["checkboxes"],
-                    "families": row["families"],
-                }
-            )
+            fresh_case()
+            taken: list[dict] = []
+
+            def body(w=w, h=h, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, orchestrate("en"))
+                perform(page, "console-nested")
+                row = measure(page, origin)
+                taken.append(
+                    {
+                        "viewport": [w, h],
+                        "document": row["document"],
+                        "dialogs": [
+                            {
+                                "lang": d.get("lang", ""),
+                                "pages": d.get("pages"),
+                                "title": d.get("title"),
+                                "rect": {k: d[k] for k in ("x", "y", "w", "h")},
+                                "scroll": d.get("scroll"),
+                            }
+                            for d in row["dialogs"]
+                        ],
+                        "checkboxes": row["checkboxes"],
+                        "families": row["families"],
+                    }
+                )
+
+            attempt(body, f"resume expanded {w}x{h}")
+            resume_expanded.append(taken[-1])
             print(f"resume expanded {w}x{h}", flush=True)
 
         resume_edges: list[dict] = []
         for (w, h) in pick(RESUME_EDGE_VIEWPORTS, 'resume-edges'):
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, orchestrate("th"))
-            perform(page, "console")
-            row = measure(page, origin)
-            reading = [d for d in row["dialogs"] if d.get("console")]
-            dialog = reading[-1] if reading else None
-            if dialog is None:
-                failures.append(f"resume edges {w}x{h}: no reading dialog was open")
-                continue
-            resume_edges.append(
-                {
-                    "viewport": [w, h],
-                    "document": row["document"],
-                    "header": 36,
-                    "dialog": {
-                        "x": dialog["x"],
-                        "y": dialog["y"],
-                        "w": dialog["w"],
-                        "h": dialog["h"],
-                        "clientW": dialog["scroll"][2],
-                        "clientH": dialog["scroll"][3],
-                        "scrollW": dialog["scroll"][0],
-                        "scrollH": dialog["scroll"][1],
-                        "pages": dialog["pages"],
-                        "title": dialog["title"],
-                    },
-                }
-            )
+            fresh_case()
+            taken: list[dict] = []
+
+            def body(w=w, h=h, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, orchestrate("th"))
+                perform(page, "console")
+                row = measure(page, origin)
+                reading = [d for d in row["dialogs"] if d.get("console")]
+                dialog = reading[-1] if reading else None
+                if dialog is None:
+                    failures.append(f"resume edges {w}x{h}: no reading dialog was open")
+                    return
+                taken.append(
+                    {
+                        "viewport": [w, h],
+                        "document": row["document"],
+                        "header": 36,
+                        "dialog": {
+                            "x": dialog["x"],
+                            "y": dialog["y"],
+                            "w": dialog["w"],
+                            "h": dialog["h"],
+                            "clientW": dialog["scroll"][2],
+                            "clientH": dialog["scroll"][3],
+                            "scrollW": dialog["scroll"][0],
+                            "scrollH": dialog["scroll"][1],
+                            "pages": dialog["pages"],
+                            "title": dialog["title"],
+                        },
+                    }
+                )
+
+            attempt(body, f"resume edge {w}x{h}")
+            if taken:
+                resume_edges.append(taken[-1])
             print(f"resume edge {w}x{h}", flush=True)
 
         # ---- recovery / manga ------------------------------------------------
@@ -756,22 +853,28 @@ def main() -> int:
         # cases, the same bound the script already puts between groups.
         recovery: list[dict] = []
         for index, (case, url, (w, h)) in enumerate(pick(RECOVERY_CASES, 'recovery')):
-            if index and index % 4 == 0:
-                page.close()
-                browser.close()
-                browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
-                page = browser.new_page()
-            page.set_viewport_size({"width": w, "height": h})
-            open_page(page, origin, url)
-            if case.startswith("manga") or case.startswith("source"):
-                perform(page, "source" if case.startswith("source") else "manga")
-            else:
-                perform(page, "walk")
-            row = measure(page, origin)
-            row["case"] = case
-            row["expected"] = [w, h]
-            row["language"] = "th" if "th" in case else "en"
-            recovery.append(row)
+            fresh_case()
+            # These cases each load a WebGL scene and are the heaviest in the
+            # run, so the renderer is replaced every second one.
+            if index and index % 2 == 0:
+                restart_browser()
+            taken: list[dict] = []
+
+            def body(case=case, url=url, w=w, h=h, taken=taken) -> None:
+                page.set_viewport_size({"width": w, "height": h})
+                open_page(page, origin, url)
+                if case.startswith("manga") or case.startswith("source"):
+                    perform(page, "source" if case.startswith("source") else "manga")
+                else:
+                    perform(page, "walk")
+                row = measure(page, origin)
+                row["case"] = case
+                row["expected"] = [w, h]
+                row["language"] = "th" if "th" in case else "en"
+                taken.append(row)
+
+            attempt(body, f"recovery {case}")
+            recovery.append(taken[-1])
             print(f"recovery {case} {w}x{h}", flush=True)
 
         browser.close()

@@ -2347,15 +2347,17 @@ textarea {
 .ruler-middle { left:50%; transform:translateX(-50%); }
 .ruler-end { right:0; }
 .rehearsal-timeline .timeline-label > span:first-child { max-width:85px; white-space:normal; line-height:18px; }
-@container (max-width:130px) { .time-ruler.long-clock .ruler-middle { display:none; } }
-/* The three ruler labels are measured, not guessed: 0:00 is 22px, the half
-   mark 29px and the end 29px (28px, 36px and 36px in the enlarged reading
-   text). Three labels with the 8px insets need 103px of track (108px
-   enlarged), so the half mark goes below that instead of printing over the
-   end label. Below 80px the two remaining labels need the whole track, so
-   the ruler loses its 8px inset and sits on the track's own ends. */
-@container (max-width:102px) { .time-ruler .ruler-middle { display:none; } }
-@container (max-width:107px) { html[data-text-size=large] .time-ruler .ruler-middle { display:none; } }
+/* The ruler's labels are measured at runtime, not ruled by a threshold: the
+   track's width and the three labels' own widths decide what fits, so a long
+   clock, the enlarged reading text and a 58px phone track all get the right
+   answer without a rule written for one of them. A label that does not fit
+   is made invisible, not removed, so it keeps its width and can be measured
+   again when the track grows. The end label is the one that stays: it carries
+   the total, and the clock beside the track carries the moment.
+   Below 80px the two remaining labels need the whole track, so the ruler
+   loses its 8px inset and sits on the track's own ends. */
+.time-ruler[data-fit="ends"] .ruler-middle { visibility:hidden; }
+.time-ruler[data-fit="end"] .ruler-middle, .time-ruler[data-fit="end"] .ruler-start { visibility:hidden; }
 @container (max-width:79px) { .time-ruler { inset-inline:0; } }
 .comparison-heading { display:flex; flex-wrap:wrap; gap:2px 10px; justify-content:space-between; margin:0; padding:5px 8px; font-size:var(--fs-body); font-weight:600; border-bottom:1px solid var(--line); }
 .comparison-heading > span { font-weight:400; color:var(--ink-2); }
@@ -3187,7 +3189,11 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
   @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .moment-full { display: inline; } html[data-text-size=large] .classroom-lesson[lang="en"] .moment-short { display: none; } }
 }
 .classroom-measures button { min-height: 28px; padding: 2px 4px; }
-.classroom-measures, .classroom-arrivals > div { justify-content: space-between; }
+/* The measures row is one cluster. The numbers and the action that explains
+   them stand together at the left, so no void opens between them and the
+   action is never pushed to the far edge of a wide panel. */
+.classroom-measures, .classroom-metrics { justify-content: flex-start; }
+.classroom-arrivals > div { justify-content: space-between; }
 /* Metrics read as one group and the two actions read as another. Neither
    action floats alone on a line of its own, and neither is pushed away from
    the numbers it explains. */

@@ -21,27 +21,59 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
     const titles=flowHeadings(body).map(el=>el.textContent?.trim()??'');
     setOutline(old=>JSON.stringify(old)===JSON.stringify(titles)?old:titles);
     const step=box.clientWidth+24;
-    // Measure natural column flow independently of the optional single-page chart stretch.
-    const previousDisplay=body.style.display;
-    if(getComputedStyle(body).display==='flex')body.style.display='block';
-    // How many columns the content needs. A single-column flow is measured by
-    // height: the content's height divided by the column height. The width of
-    // a fragmented layout cannot be used — the number of pages decides how
-    // tall the window is, the window's height decides how the content
-    // fragments, and the fragments decide the number of pages. Read that loop
-    // and the layout flips between two states forever, the app never settles,
-    // and the renderer spins until it runs out of memory. The height is
-    // measured without touching the layout, so the measurement cannot wake
-    // the observer that asked for it.
     const perPage=parseInt(getComputedStyle(body).columnCount,10)||1;
-    const columnHeight=Math.max(1,body.clientHeight);
-    // The columns are exact: N columns of width W with gap G measure N*(W+G)-G.
-    // Rounding the remainder to the nearest column, rather than up, keeps a
-    // sub-pixel overflow from inventing a blank page at the end.
-    const count=perPage===1
-      ? Math.max(1,Math.ceil(body.scrollHeight/columnHeight))
-      : Math.max(1,Math.round((body.scrollWidth+24)/step));
-    body.style.display=previousDisplay;
+    // How many pages the content needs.
+    //
+    // The count cannot be read from the layout it measures: the turner takes
+    // 40px away from the window while it is showing, the window's height
+    // decides how the content fragments into columns, the columns decide the
+    // count, and a one-page flow is laid out as one stretched column instead
+    // of a fragmented one. Read that loop and the flow settles on one page
+    // with the rest of the text clipped where no turner can reach it, or
+    // flips between the two states while the renderer works itself out.
+    //
+    // So the count is measured against one fixed height — the height a column
+    // holds while the turner is showing — and in the layout a many-page flow
+    // uses: the content block, the one-page stretch rules set aside. What the
+    // browser then fragments is what the reader will turn through, waste and
+    // all: a block that may not be split leaves a gap in one column and needs
+    // another, which arithmetic on the content's height cannot see.
+    //
+    // The measurement touches no style that outlives it, so it cannot wake
+    // the observer that asked for it.
+    const styles=getComputedStyle(box);
+    const turner=parseFloat(styles.getPropertyValue('--flow-turner'))||0;
+    const gap=parseFloat(styles.getPropertyValue('--flow-gap'))||0;
+    // A flow whose content scrolls in one piece has no pages to count.
+    const bodyStyle=getComputedStyle(body);
+    const paged=bodyStyle.height!=='auto';
+    // The shortest column the content may be cut into. Below this a column
+    // holds no block at all and the browser fragments forever, so the flow
+    // keeps one block's height in every column.
+    const minColumn=parseFloat(bodyStyle.minHeight)||0;
+    // A window with no height has no page to count.
+    if(paged&&box.clientHeight<minColumn)return;
+    let count;
+    if(paged&&perPage===1){
+      const flow=box.parentElement;
+      const turnerUp=flow?.getAttribute('data-pages')!=='1';
+      const flowHeight=box.clientHeight+(turnerUp?turner+gap:0);
+      const columnHeight=Math.max(minColumn,flowHeight-turner-gap);
+      const previousDisplay=body.style.display,previousHeight=body.style.height;
+      const previousPages=flow?.getAttribute('data-pages');
+      if(flow)flow.removeAttribute('data-pages');
+      body.style.display='block';
+      body.style.height=`${columnHeight}px`;
+      const columnGap=parseFloat(getComputedStyle(body).columnGap)||24;
+      const columns=Math.max(1,Math.round((body.scrollWidth+columnGap)/(body.clientWidth+columnGap)));
+      body.style.height=previousHeight;
+      body.style.display=previousDisplay;
+      if(flow&&previousPages)flow.setAttribute('data-pages',previousPages);
+      count=columns;
+    } else {
+      // A flow of several columns reports the columns the browser has made.
+      count=Math.max(1,Math.round((body.scrollWidth+24)/step));
+    }
     setStride(step);setTotal(count);setPage(p=>Math.min(p,count-1));
   },[]);
   useLayoutEffect(()=>{

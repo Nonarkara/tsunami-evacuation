@@ -87,9 +87,17 @@
  .evidence-pane .pane-header { display:block; margin:0 0 8px; padding:0; }
  .evidence-pane .condition-toggle-group { margin-top:8px; }
  .evidence-pane .result-hud,.evidence-pane .comparison-selector,.evidence-pane .active-package-card,.evidence-pane .outcome-summary { break-inside:avoid; }
- .paged-flow { height:100%; min-height:0; min-width:0; display:grid; grid-template-rows:minmax(0,1fr) 32px; gap:8px; }
+ .paged-flow { --flow-turner:32px; --flow-gap:8px; height:100%; min-height:0; min-width:0; display:grid; grid-template-rows:minmax(0,1fr) var(--flow-turner); gap:var(--flow-gap); }
  .flow-window { min-height:0; min-width:0; overflow:clip; }
- .flow-content { height:100%; column-count:2; column-gap:24px; column-fill:auto; transform-origin:left top; }
+ /* A column that is shorter than a heading and a line of text holds no content
+    at all, and the browser then fragments the content into columns forever:
+    the layout never finishes, the renderer takes gigabytes, and the tab hangs.
+    That happens when a panel collapses its flow to no height — the operations
+    panel does exactly this on the way from the tablet layout to the phone
+    layout, where the fixed console leaves the flow nothing. The guard keeps
+    one block's height in every column, so a collapsed window costs a clipped
+    page instead of a runaway. */
+ .flow-content { height:100%; min-height:48px; column-count:2; column-gap:24px; column-fill:auto; transform-origin:left top; }
  .flow-content > article, .flow-content > .planning-grid { display:contents; }
  .flow-content .drill-task-grid,.flow-content .planning-grid,.flow-content .field-grid,.flow-content .plan-assistance-timing { display:contents; }
  .flow-content .drill-form,.flow-content .drill-guide,.flow-content .plan-form,.flow-content .plan-aside { display:contents; }
