@@ -3205,6 +3205,27 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 @media (min-width: 761px) {
   @container (max-width: 300px) { .classroom-metrics { flex-direction: column; } }
 }
+/* The calculation trigger stands in the same line as the numbers it explains.
+   Measured in the browser: at the task column's narrowest (264px) the endpoint
+   metric needs 210.4px in English and 172.1px in Thai, and the trigger's word
+   needs 68.9px (84.1px in the enlarged reading text) in English and 70.8px
+   (86.5px) in Thai, with 8px between them. So the word shares the line with
+   the numbers from 287px of column in English (302px in the enlarged text) and
+   from 251px in Thai (267px in the enlarged text). Below that the trigger
+   shows the summation mark instead of the word — 17.3px wide in the standard
+   reading text and 19.6px in the enlarged, against the word's 68.9px and
+   84.1px, so the numbers and the action share one line at every width the
+   column takes — and the full wording stays in the trigger's accessible name
+   and tooltip. The mark is the safe side of the measurement: a wider reading
+   would still show the word beside the numbers only where it fits. */
+.reading-trigger.classroom-calculation { font-size: var(--trigger-font, var(--fs-body)); }
+.reading-trigger.classroom-calculation::before { content: var(--trigger-mark, none); font-size: var(--fs-body); line-height: 24px; }
+@media (min-width: 761px) {
+  @container (max-width: 287px) { .classroom-lesson[lang="en"] .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; } }
+  @container (max-width: 302px) { html[data-text-size=large] .classroom-lesson[lang="en"] .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; } }
+  @container (max-width: 250px) { .classroom-lesson[lang="th"] .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; } }
+  @container (max-width: 266px) { html[data-text-size=large] .classroom-lesson[lang="th"] .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; } }
+}
 .classroom-arrivals { color: var(--companion); font-variant-numeric: tabular-nums; }
 .classroom-arrivals svg { display: block; width: 100%; height: 32px; }
 .classroom-arrivals path, .classroom-arrivals line {

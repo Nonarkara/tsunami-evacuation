@@ -49,7 +49,7 @@ export function ReadingDialog({title,children,className='',language,triggerLabel
       window.removeEventListener('hashchange',openSection);
     };
   },[hashPrefix]);
-  return <><button ref={trigger} type="button" className={`reading-trigger ${className}`} aria-haspopup="dialog" aria-label={title} onClick={()=>{dialog.current?.showModal();dialog.current?.querySelector<HTMLButtonElement>('.reading-close')?.focus({preventScroll:true});}}>{triggerLabel??title}</button>{createPortal(
+  return <><button ref={trigger} type="button" className={`reading-trigger ${className}`} aria-haspopup="dialog" aria-label={title} title={title} onClick={()=>{dialog.current?.showModal();dialog.current?.querySelector<HTMLButtonElement>('.reading-close')?.focus({preventScroll:true});}}>{triggerLabel??title}</button>{createPortal(
     <dialog ref={dialog} className={`reading-dialog${compact?' compact-reading':''}`} lang={language} aria-labelledby={id} onClose={()=>{
       if(openedByHash.current&&hashPrefix&&location.hash.slice(1).startsWith(hashPrefix))history.replaceState(null,'','#research');
       (hashOpener.current??trigger.current)?.focus({preventScroll:true});

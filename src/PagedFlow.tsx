@@ -83,10 +83,15 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
     const watchCharts=()=>body.querySelectorAll('.viz').forEach(el=>observer.observe(el));watchCharts();
     const mutation=new MutationObserver(()=>{watchCharts();requestAnimationFrame(measure);});
     mutation.observe(body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','height','width']});
+    // A resize is counted the moment the window changes, not only when the
+    // browser's rendering steps get round to it: under load those steps can be
+    // seconds behind, and until the count catches up the turner offers a page
+    // that holds nothing.
+    window.addEventListener('resize',measure);
     document.fonts.ready.then(measure);measure();
     // ponytail: late layout (map/terrain load) can move columns without any observable resize; two cheap re-counts cover it.
     const late=[1500,5000].map(ms=>setTimeout(measure,ms));
-    return()=>{observer.disconnect();mutation.disconnect();late.forEach(clearTimeout);};
+    return()=>{observer.disconnect();mutation.disconnect();window.removeEventListener('resize',measure);late.forEach(clearTimeout);};
   },[measure]);
   useLayoutEffect(measure,[children,measure]);
   function reveal(target:Element){
