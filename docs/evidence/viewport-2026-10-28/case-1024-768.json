@@ -455,8 +455,21 @@
           "x": 12,
           "y": 44,
           "width": 1000,
-          "height": 688,
+          "height": 648,
           "top": 44,
+          "right": 1012,
+          "bottom": 692,
+          "left": 12
+        }
+      },
+      {
+        "name": "page-turner",
+        "rect": {
+          "x": 12,
+          "y": 700,
+          "width": 1000,
+          "height": 32,
+          "top": 700,
           "right": 1012,
           "bottom": 732,
           "left": 12
@@ -570,7 +583,9 @@
         }
       }
     ],
-    "pages": [],
+    "pages": [
+      "← Previous / ก่อนSections / หัวข้อ1 / Record observed countsDebrief and retestSaved records (0)Walk the plan, then review itIf warnings are real1 / 2Next / ถัดไป →"
+    ],
     "failures": [],
     "route": "drill",
     "viewport": [
