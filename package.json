@@ -13,6 +13,7 @@
     "verify:release": "node scripts/check-served-bytes.mjs && node scripts/check-viewport-evidence.mjs && node scripts/check-banner-evidence.mjs && node scripts/check-playback-data-evidence.mjs && node scripts/check-orchestration-geometry.mjs && node scripts/check-resume-evidence.mjs && node scripts/check-manga-evidence.mjs",
     "capture:evidence": "python3 tools/viewport/capture.py https://tsunami.nonarkara.org",
     "verify:pagination": "python3 scripts/check-results-pagination.py https://tsunami.nonarkara.org",
+    "verify:print": "python3 scripts/check-print-record.py",
     "verify:pages": "python3 tools/viewport/pagefill.py docs/evidence/page-fill/page-fill.json --local dist --port 4191 --fail",
     "verify:pages:live": "python3 tools/viewport/pagefill.py docs/evidence/page-fill/page-fill.json --origin https://tsunami.nonarkara.org --fail",
     "verify:realestate": "python3 tools/viewport/realestate.py docs/evidence/page-fill/real-estate.json --local dist --port 4192",

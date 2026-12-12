@@ -44,5 +44,7 @@ step='public classroom journey'
 python3 scripts/check-classroom.py --origin "$origin" --out output/release-classroom-live.json
 step='public Results pagination'
 npm run verify:pagination
+step='public printed drill record'
+python3 scripts/check-print-record.py "$origin"
 step='release receipts'
 npm run verify:release

@@ -1957,7 +1957,10 @@ textarea {
   .map-controls-overlay,
   .plan-actions,
   .form-message,
-  .plan-aside .inline-action,
+  .inline-action,
+  .drill-actions,
+  .drill-debrief button,
+  .drill-history button,
   .reading-trigger {
     display: none !important;
   }
@@ -1976,6 +1979,24 @@ textarea {
   input:not([type="checkbox"]),
   select,
   textarea {
+    display: none;
+  }
+
+  /* The drill's two disclosures hold entered data — the debrief's owner and
+     retest date, and the saved records. On paper there is nothing to
+     collapse, so the sheet opens them and drops the triangle. Only the
+     drill's own disclosures are opened: another surface's closed section is
+     a choice its author made for the screen, not a record to print. */
+  .drill-debrief::details-content,
+  .drill-history::details-content {
+    content-visibility: visible;
+  }
+  .drill-debrief > summary,
+  .drill-history > summary {
+    list-style: none;
+  }
+  .drill-debrief > summary::-webkit-details-marker,
+  .drill-history > summary::-webkit-details-marker {
     display: none;
   }
 }
