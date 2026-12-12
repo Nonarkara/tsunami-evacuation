@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "capturedAt": "2026-12-11T16:01:17+00:00",
-  "commit": "5352976efab8744ad3e1ea3ba260d0a9deeea1dc",
+  "capturedAt": "2026-12-12T12:49:31+00:00",
+  "commit": "b1be1f6a9153ba37cd692996e2b2fa632458724e",
   "viewportCases": 8,
   "viewportRecords": 40,
   "bannerRows": 60,
@@ -9,17 +9,17 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "f3faff2abd900dfd2b66cb28cef1c8c013402b58028c08e479b474bd129fe63a"
+      "sha256": "a7b81c44a6380f781ac99984298225b10bd7b28846e43c1892eab6a0cd7c340a"
     },
     {
-      "path": "/assets/index-Cef6AC-y.js",
-      "bytes": 373233,
-      "sha256": "94b004fdda955cd1836e239538ff8cd836b0ae0c9653f8801a00a3b4c4e03741"
+      "path": "/assets/index-ChYDJx5v.js",
+      "bytes": 374018,
+      "sha256": "6eb513ce21596d04a7fc817f4a1a003640898786652644c659df2549531b608d"
     },
     {
-      "path": "/assets/index-1xfB98kQ.css",
-      "bytes": 145962,
-      "sha256": "347428cb3b21b7b8a325b23db5cc4d59bd059515836d51cd1987681feccdf72c"
+      "path": "/assets/index-DdZgXWzd.css",
+      "bytes": 150073,
+      "sha256": "d9b2926ad58e83117860d4076ae8cc3a32d4cea662253857b05a63a244ec0b2b"
     }
   ],
   "viewportSizes": [

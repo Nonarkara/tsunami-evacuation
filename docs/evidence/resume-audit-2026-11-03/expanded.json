@@ -70,7 +70,7 @@
     "dialogs": [
       {
         "lang": "",
-        "pages": "1",
+        "pages": "2",
         "title": "Map controls / เครื่องมือแผนที่",
         "rect": {
           "x": 12,
@@ -87,7 +87,7 @@
       },
       {
         "lang": "en",
-        "pages": "4",
+        "pages": "1",
         "title": "Sources, assumptions, settings & coverage",
         "rect": {
           "x": 12,
@@ -129,7 +129,7 @@
     "dialogs": [
       {
         "lang": "",
-        "pages": "1",
+        "pages": "2",
         "title": "Map controls / เครื่องมือแผนที่",
         "rect": {
           "x": 187,
@@ -146,7 +146,7 @@
       },
       {
         "lang": "en",
-        "pages": "1",
+        "pages": "2",
         "title": "Sources, assumptions, settings & coverage",
         "rect": {
           "x": 182,
@@ -188,7 +188,7 @@
     "dialogs": [
       {
         "lang": "en",
-        "pages": "1",
+        "pages": "2",
         "title": "Sources, assumptions, settings & coverage",
         "rect": {
           "x": 390,

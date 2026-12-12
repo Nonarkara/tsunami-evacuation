@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-11T15:55:33Z",
-  "commit": "5352976efab8744ad3e1ea3ba260d0a9deeea1dc",
+  "capturedAt": "2026-12-12T13:08:57Z",
+  "commit": "b1be1f6a9153ba37cd692996e2b2fa632458724e",
   "origin": "https://tsunami.nonarkara.org",
   "viewports": [
     "390x844",
@@ -16,12 +16,12 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-1xfB98kQ.css",
-      "sha256": "347428cb3b21b7b8a325b23db5cc4d59bd059515836d51cd1987681feccdf72c"
+      "path": "/assets/index-ChYDJx5v.js",
+      "sha256": "6eb513ce21596d04a7fc817f4a1a003640898786652644c659df2549531b608d"
     },
     {
-      "path": "/assets/index-Cef6AC-y.js",
-      "sha256": "94b004fdda955cd1836e239538ff8cd836b0ae0c9653f8801a00a3b4c4e03741"
+      "path": "/assets/index-DdZgXWzd.css",
+      "sha256": "d9b2926ad58e83117860d4076ae8cc3a32d4cea662253857b05a63a244ec0b2b"
     }
   ],
   "pages": [
@@ -374,9 +374,9 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 67,
-      "tallestVoidPx": 200,
-      "tallestVoidPct": 27.3,
+      "fillPct": 73.6,
+      "tallestVoidPx": 176,
+      "tallestVoidPct": 24,
       "voidPosition": "tail",
       "splitBlocks": [
         "ddpm-panel"
@@ -438,19 +438,16 @@
     },
     {
       "label": "Rehearsal controls and guide",
-      "page": "4",
+      "page": "3",
       "slice": {
-        "w": 264,
-        "h": 392
+        "w": 297,
+        "h": 424
       },
-      "fillPct": 65.3,
-      "tallestVoidPx": 120,
-      "tallestVoidPct": 30.6,
+      "fillPct": 63.5,
+      "tallestVoidPx": 136,
+      "tallestVoidPct": 32.1,
       "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
+      "splitBlocks": [],
       "section": "explore",
       "viewport": [
         1024,
@@ -462,19 +459,16 @@
     },
     {
       "label": "Rehearsal controls and guide",
-      "page": "4",
+      "page": "3",
       "slice": {
-        "w": 264,
-        "h": 392
+        "w": 297,
+        "h": 424
       },
-      "fillPct": 73.5,
-      "tallestVoidPx": 56,
-      "tallestVoidPct": 14.3,
+      "fillPct": 69.2,
+      "tallestVoidPx": 80,
+      "tallestVoidPct": 18.9,
       "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
+      "splitBlocks": [],
       "section": "explore",
       "viewport": [
         1024,
@@ -486,49 +480,22 @@
     },
     {
       "label": "Rehearsal controls and guide",
-      "page": "4",
+      "page": "3",
       "slice": {
-        "w": 264,
-        "h": 392
+        "w": 297,
+        "h": 424
       },
-      "fillPct": 69.4,
-      "tallestVoidPx": 112,
-      "tallestVoidPct": 28.5,
+      "fillPct": 92.3,
+      "tallestVoidPx": 16,
+      "tallestVoidPct": 3.8,
       "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
+      "splitBlocks": [],
       "section": "explore",
       "viewport": [
         1024,
         768
       ],
       "pageIndex": 3,
-      "flowIndex": 0,
-      "lastPage": false
-    },
-    {
-      "label": "Rehearsal controls and guide",
-      "page": "4",
-      "slice": {
-        "w": 264,
-        "h": 392
-      },
-      "fillPct": 36.7,
-      "tallestVoidPx": 240,
-      "tallestVoidPct": 61.2,
-      "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
-      "section": "explore",
-      "viewport": [
-        1024,
-        768
-      ],
-      "pageIndex": 4,
       "flowIndex": 0,
       "lastPage": true
     },
@@ -715,12 +682,12 @@
       "page": "2",
       "slice": {
         "w": 400,
-        "h": 625
+        "h": 618
       },
-      "fillPct": 83.3,
-      "tallestVoidPx": 48,
-      "tallestVoidPct": 7.7,
-      "voidPosition": "tail",
+      "fillPct": 88.3,
+      "tallestVoidPx": 24,
+      "tallestVoidPct": 3.9,
+      "voidPosition": "interior",
       "splitBlocks": [],
       "section": "explore",
       "viewport": [
@@ -736,11 +703,11 @@
       "page": "2",
       "slice": {
         "w": 400,
-        "h": 625
+        "h": 618
       },
-      "fillPct": 57.7,
-      "tallestVoidPx": 240,
-      "tallestVoidPct": 38.4,
+      "fillPct": 58.4,
+      "tallestVoidPx": 232,
+      "tallestVoidPct": 37.5,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
