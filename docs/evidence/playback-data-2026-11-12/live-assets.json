@@ -1,25 +1,25 @@
 {
-  "commit": "b1be1f6a9153ba37cd692996e2b2fa632458724e",
+  "commit": "3c8c22da735a8df901fe7792ec366b361ad7febb",
   "origin": "https://tsunami.nonarkara.org",
-  "capturedAt": "2026-12-12T12:52:34+00:00",
+  "capturedAt": "2026-12-12T14:55:18+00:00",
   "receipts": [
     {
       "path": "/",
       "status": 200,
       "bytes": 1341,
-      "sha256": "a7b81c44a6380f781ac99984298225b10bd7b28846e43c1892eab6a0cd7c340a"
+      "sha256": "e7cb50321a2e198c03e99c3c890d5cec09592af60241e9d73f071c434c1f67bc"
     },
     {
-      "path": "/assets/index-ChYDJx5v.js",
+      "path": "/assets/index-CKM3r2IQ.js",
       "status": 200,
-      "bytes": 374018,
-      "sha256": "6eb513ce21596d04a7fc817f4a1a003640898786652644c659df2549531b608d"
+      "bytes": 374101,
+      "sha256": "1761c79cd89dec5fb81d3a693b9fb555e795f2f28fd976c5b63121d72667d0a9"
     },
     {
-      "path": "/assets/index-DdZgXWzd.css",
+      "path": "/assets/index-8_TwEa8M.css",
       "status": 200,
-      "bytes": 150073,
-      "sha256": "d9b2926ad58e83117860d4076ae8cc3a32d4cea662253857b05a63a244ec0b2b"
+      "bytes": 150815,
+      "sha256": "811e84c2f4bc837d32c1ec9a11f65ed6a692edfcaeaac8b7bc487f4a7150a133"
     },
     {
       "path": "/data/rehearsal-routes.json",

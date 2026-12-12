@@ -11,7 +11,7 @@
     "dialogs": [
       {
         "lang": "",
-        "pages": "1",
+        "pages": "2",
         "title": "Map controls / เครื่องมือแผนที่",
         "rect": {
           "x": 12,
@@ -70,7 +70,7 @@
     "dialogs": [
       {
         "lang": "",
-        "pages": "2",
+        "pages": "1",
         "title": "Map controls / เครื่องมือแผนที่",
         "rect": {
           "x": 12,

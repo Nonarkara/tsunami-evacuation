@@ -60,9 +60,9 @@
     "start": {
       "x": 8,
       "y": 615.015625,
-      "w": 67.296875,
+      "w": 92.796875,
       "h": 30.75,
-      "right": 75.296875,
+      "right": 100.796875,
       "bottom": 645.765625
     },
     "turn": {
@@ -109,9 +109,9 @@
       "bottom": 548
     },
     "controls": null,
-    "captionText": "1.65m eye · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
+    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
     "captionChildrenFit": true,
-    "focus": "Skip to content\nSoonami\nSelect Coastal Region\nKhao Lak\nPhuket\nKrabi\nSatun/Trang\nRanong\nGulf coast\n⋯\n20 m\n1.65m eye · DEM · unknown heights flat (practice only)\nⓘ\nDDPM maps\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nBelow horizon\n▶ Start\n↺\n+0:00\n1×\n5×\n30×\n120×\nIn 71 m, turn left\nPractice route · destination NOT verified\nConfirm plan ↗\n\nAt the coast: if you notice ANY ONE…\n\nStrong / long shake\nStrange sea / roar\nOfficial warning\n→\nMove inland / higher\n\nProtect yourself during shaking. Move as soon as safe; follow local evacuation signs. Don’t wait to see water.\n\nChildren: go with a trusted adult.\nNWS ↗\nLocal instructions first\n4,516 m remaining · 1.4 m/s model pace\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nExercise clock, not time before a wave.\n\n+0.0 m\ndemo level\n0\n5\n10 m · chosen peak\n≈12 m\ncoarse DEM\nWhat this exercise can show\nBang Niang exercise: Central approach\npreparing\n100 m\n0\nmax per segment 4:34\n0.00\n2.3\n4.52 km\nDEM m · gaps = missing\nWait per segment\n\nReal warnings require prompt action following local guidance.\n\nStart ≈ 12 m\nDEM range ≈ 12–96 m\nEnd ≈ 94 m\nCRITICAL CHOKE POINTS\n01\n3.67 km\nMax wait 4:34\n↗\n02\n0.25 km\nMax wait 0:33\n↗\n03\n0.36 km\nMax wait 0:00\n↗\n←\n1 / 9\n→\nStudy & credits\nSSRN 7270357 ↗\nResearch →",
+    "focus": "Skip to content\nSoonami\nSelect Coastal Region\nKhao Lak\nPhuket\nKrabi\nSatun/Trang\nRanong\nGulf coast\n⋯\n500 m\nGround view loading · DEM · unknown heights flat (practice only)\nⓘ\nDDPM maps\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nBelow horizon\n… Loading\n↺\n+0:00\n1×\n5×\n30×\n120×\nIn 71 m, turn left\nPractice route · destination NOT verified\nConfirm plan ↗\n\nAt the coast: if you notice ANY ONE…\n\nStrong / long shake\nStrange sea / roar\nOfficial warning\n→\nMove inland / higher\n\nProtect yourself during shaking. Move as soon as safe; follow local evacuation signs. Don’t wait to see water.\n\nChildren: go with a trusted adult.\nNWS ↗\nLocal instructions first\n4,516 m remaining · 1.4 m/s model pace\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nExercise clock, not time before a wave.\n\n+0.0 m\ndemo level\n0\n5\n10 m · chosen peak\n≈12 m\ncoarse DEM\nWhat this exercise can show\nBang Niang exercise: Central approach\npreparing\n100 m\n0\nmax per segment 4:34\n0.00\n2.3\n4.52 km\nDEM m · gaps = missing\nWait per segment\n\nReal warnings require prompt action following local guidance.\n\nStart ≈ 12 m\nDEM range ≈ 12–96 m\nEnd ≈ 94 m\nCRITICAL CHOKE POINTS\n01\n3.67 km\nMax wait 4:34\n↗\n02\n0.25 km\nMax wait 0:33\n↗\n03\n0.36 km\nMax wait 0:00\n↗\n←\n1 / 9\n→\nStudy & credits\nSSRN 7270357 ↗\nResearch →",
     "taggedHeightRecords": 0,
     "case": "large-en",
     "buildingPolicy": "explicit-height-tags-only",
@@ -302,9 +302,9 @@
     "start": {
       "x": 715.046875,
       "y": 44.625,
-      "w": 92.796875,
+      "w": 67.296875,
       "h": 30.75,
-      "right": 807.84375,
+      "right": 782.34375,
       "bottom": 75.375
     },
     "turn": {
@@ -351,9 +351,9 @@
       "bottom": 698
     },
     "controls": null,
-    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps ○ Coastal starts → ■ Practice end (unapproved) Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
+    "captionText": "1.65m eye · DEM · unknown heights flat (practice only) ⓘ DDPM maps ○ Coastal starts → ■ Practice end (unapproved) Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
     "captionChildrenFit": true,
-    "focus": "Skip to content\nสู้\nSoonami\nSelect Coastal Region\nKhao Lak\nPhuket\nKrabi\nSatun/Trang\nRanong\nGulf coast\nTerrain\nResults\nStreet linework (ink)\nArea / พื้นที่\n1 · Pakarang Cape\n2 · Khuk Khak\n3 · Bang Niang\n4 · Nang Thong\n⋯\n1784\n500 m\nGround view loading · DEM · unknown heights flat (practice only)\nⓘ\nDDPM maps\n○ Coastal starts → ■ Practice end (unapproved)\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nBelow horizon\n… Loading\n↺\n+0:00\n1×\n5×\n30×\n120×\nIn 71 m, turn left\nPractice route · destination NOT verified\nConfirm plan ↗\n\nAt the coast: if you notice ANY ONE…\n\nStrong / long shake\nStrange sea / roar\nOfficial warning\n→\nMove inland / higher\n\nProtect yourself during shaking. Move as soon as safe; follow local evacuation signs. Don’t wait to see water.\n\nChildren: go with a trusted adult.\nNWS ↗\nLocal instructions first\n4,516 m remaining · 1.4 m/s model pace\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nExercise clock, not time before a wave.\n\n+0.0 m\ndemo level\n0\n5\n10 m · chosen peak\n≈12 m\ncoarse DEM\nWhat this exercise can show\nBang Niang exercise: Central approach\npreparing\n100 m\n0\nmax per segment 4:34\n0.00\n2.3\n4.52 km\nDEM m · gaps = missing\nWait per segment\n\nReal warnings require prompt action following local guidance.\n\nStart ≈ 12 m\nDEM range ≈ 12–96 m\nEnd ≈ 94 m\nCRITICAL CHOKE POINTS\n01\n3.67 km\nMax wait 4:34\n↗\n02\n0.25 km\nMax wait 0:33\n↗\n03\n0.36 km\nMax wait 0:00\n↗\n←\n1 / 2\n→\nStudy & credits\nSSRN 7270357 ↗\nResearch →",
+    "focus": "Skip to content\nสู้\nSoonami\nSelect Coastal Region\nKhao Lak\nPhuket\nKrabi\nSatun/Trang\nRanong\nGulf coast\nTerrain\nResults\nStreet linework (ink)\nArea / พื้นที่\n1 · Pakarang Cape\n2 · Khuk Khak\n3 · Bang Niang\n4 · Nang Thong\n⋯\n1784\n10 m\n1.65m eye · DEM · unknown heights flat (practice only)\nⓘ\nDDPM maps\n○ Coastal starts → ■ Practice end (unapproved)\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nBelow horizon\n▶ Start\n↺\n+0:00\n1×\n5×\n30×\n120×\nIn 71 m, turn left\nPractice route · destination NOT verified\nConfirm plan ↗\n\nAt the coast: if you notice ANY ONE…\n\nStrong / long shake\nStrange sea / roar\nOfficial warning\n→\nMove inland / higher\n\nProtect yourself during shaking. Move as soon as safe; follow local evacuation signs. Don’t wait to see water.\n\nChildren: go with a trusted adult.\nNWS ↗\nLocal instructions first\n4,516 m remaining · 1.4 m/s model pace\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nExercise clock, not time before a wave.\n\n+0.0 m\ndemo level\n0\n5\n10 m · chosen peak\n≈12 m\ncoarse DEM\nWhat this exercise can show\nBang Niang exercise: Central approach\npreparing\n100 m\n0\nmax per segment 4:34\n0.00\n2.3\n4.52 km\nDEM m · gaps = missing\nWait per segment\n\nReal warnings require prompt action following local guidance.\n\nStart ≈ 12 m\nDEM range ≈ 12–96 m\nEnd ≈ 94 m\nCRITICAL CHOKE POINTS\n01\n3.67 km\nMax wait 4:34\n↗\n02\n0.25 km\nMax wait 0:33\n↗\n03\n0.36 km\nMax wait 0:00\n↗\n←\n1 / 2\n→\nStudy & credits\nSSRN 7270357 ↗\nResearch →",
     "taggedHeightRecords": 0,
     "case": "large-en",
     "buildingPolicy": "explicit-height-tags-only",
@@ -544,9 +544,9 @@
     "start": {
       "x": 1028,
       "y": 44.625,
-      "w": 67.296875,
+      "w": 92.796875,
       "h": 30.75,
-      "right": 1095.296875,
+      "right": 1120.796875,
       "bottom": 75.375
     },
     "turn": {
@@ -600,9 +600,9 @@
       "right": 919.625,
       "bottom": 31
     },
-    "captionText": "1.65m eye · DEM · unknown heights flat (practice only) ⓘ DDPM maps ○ Coastal starts → ■ Practice end (unapproved) Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
+    "captionText": "Ground view loading · DEM · unknown heights flat (practice only) ⓘ DDPM maps ○ Coastal starts → ■ Practice end (unapproved) Rokehan ↗ © Esri & contributors · Mapzen · OSM N Below horizon",
     "captionChildrenFit": true,
-    "focus": "Skip to content\nสู้\nSoonami\nSelect Coastal Region\nKhao Lak\nPhuket\nKrabi\nSatun/Trang\nRanong\nGulf coast\nTerrain\nResults\nStreet linework (ink)\nArea / พื้นที่\n1 · Pakarang Cape\n2 · Khuk Khak\n3 · Bang Niang\n4 · Nang Thong\nScene task / งาน\nOperate\nGuide\nData ↓Sources\nResearch & practice · no live warning\n19:55:36\n1784\n10 m\n1.65m eye · DEM · unknown heights flat (practice only)\nⓘ\nDDPM maps\n○ Coastal starts → ■ Practice end (unapproved)\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nBelow horizon\n▶ Start\n↺\n+0:00\n1×\n5×\n30×\n120×\nIn 71 m, turn left\nPractice route · destination NOT verified\nConfirm plan ↗\n\nAt the coast: if you notice ANY ONE…\n\nStrong / long shake\nStrange sea / roar\nOfficial warning\n→\nMove inland / higher\n\nProtect yourself during shaking. Move as soon as safe; follow local evacuation signs. Don’t wait to see water.\n\nChildren: go with a trusted adult.\nNWS ↗\nLocal instructions first\n4,516 m remaining · 1.4 m/s model pace\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nExercise clock, not time before a wave.\n\n+0.0 m\ndemo level\n0\n5\n10 m · chosen peak\n≈12 m\ncoarse DEM\nWhat this exercise can show\nBang Niang exercise: Central approach\npreparing\n100 m\n0\nmax per segment 4:34\n0.00\n2.3\n4.52 km\nDEM m · gaps = missing\nWait per segment\n\nReal warnings require prompt action following local guidance.\n\nStart ≈ 12 m\nDEM range ≈ 12–96 m\nEnd ≈ 94 m\nCRITICAL CHOKE POINTS\n01\n3.67 km\nMax wait 4:34\n↗\n02\n0.25 km\nMax wait 0:33\n↗\n03\n0.36 km\nMax wait 0:00\n↗\n←\n1 / 2\n→\nStudy & credits\nSSRN 7270357 ↗\nResearch →",
+    "focus": "Skip to content\nสู้\nSoonami\nSelect Coastal Region\nKhao Lak\nPhuket\nKrabi\nSatun/Trang\nRanong\nGulf coast\nTerrain\nResults\nStreet linework (ink)\nArea / พื้นที่\n1 · Pakarang Cape\n2 · Khuk Khak\n3 · Bang Niang\n4 · Nang Thong\nScene task / งาน\nOperate\nGuide\nData ↓Sources\nResearch & practice · no live warning\n21:59:37\n1784\n500 m\nGround view loading · DEM · unknown heights flat (practice only)\nⓘ\nDDPM maps\n○ Coastal starts → ■ Practice end (unapproved)\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nBelow horizon\n… Loading\n↺\n+0:00\n1×\n5×\n30×\n120×\nIn 71 m, turn left\nPractice route · destination NOT verified\nConfirm plan ↗\n\nAt the coast: if you notice ANY ONE…\n\nStrong / long shake\nStrange sea / roar\nOfficial warning\n→\nMove inland / higher\n\nProtect yourself during shaking. Move as soon as safe; follow local evacuation signs. Don’t wait to see water.\n\nChildren: go with a trusted adult.\nNWS ↗\nLocal instructions first\n4,516 m remaining · 1.4 m/s model pace\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nExercise clock, not time before a wave.\n\n+0.0 m\ndemo level\n0\n5\n10 m · chosen peak\n≈12 m\ncoarse DEM\nWhat this exercise can show\nBang Niang exercise: Central approach\npreparing\n100 m\n0\nmax per segment 4:34\n0.00\n2.3\n4.52 km\nDEM m · gaps = missing\nWait per segment\n\nReal warnings require prompt action following local guidance.\n\nStart ≈ 12 m\nDEM range ≈ 12–96 m\nEnd ≈ 94 m\nCRITICAL CHOKE POINTS\n01\n3.67 km\nMax wait 4:34\n↗\n02\n0.25 km\nMax wait 0:33\n↗\n03\n0.36 km\nMax wait 0:00\n↗\n←\n1 / 2\n→\nStudy & credits\nSSRN 7270357 ↗\nResearch →",
     "taggedHeightRecords": 0,
     "case": "large-en",
     "buildingPolicy": "explicit-height-tags-only",
@@ -730,7 +730,7 @@
     },
     "captionText": "สายตา 1.65m · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น) ⓘ แผนที่ ปภ. ○ จุดเริ่มริมฝั่ง → ■ ปลายทางฝึก (ยังไม่รับรอง) Rokehan ↗ © Esri & contributors · Mapzen · OSM N ใต้ขอบฟ้า",
     "captionChildrenFit": true,
-    "focus": "Skip to content\nสู้\nSoonami\nSelect Coastal Region\nเขาหลัก\nภูเก็ต\nกระบี่\nสตูล/ตรัง\nระนอง\nอ่าวไทย\nภูมิประเทศ\nผลลัพธ์\nเค้าโครงถนน (มังงะ)\nArea / พื้นที่\n1 · แหลมปะการัง\n2 · คึกคัก\n3 · บางเนียง\n4 · นางทอง\nScene task / งาน\nควบคุม\nนำฝึก\nข้อมูล ↓แหล่งข้อมูล\nงานวิจัยและฝึกซ้อม · ไม่มีคำเตือนสด\n19:55:46\n1784\n5 m\nสายตา 1.65m · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น)\nⓘ\nแผนที่ ปภ.\n○ จุดเริ่มริมฝั่ง → ■ ปลายทางฝึก (ยังไม่รับรอง)\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nใต้ขอบฟ้า\n▶ เริ่ม\n↺\n+0:00\n1×\n5×\n30×\n120×\nอีก 71 ม. เลี้ยวซ้าย\nเส้นทางฝึก · ยังไม่ยืนยันปลายทาง\nยืนยันแผน ↗\n\nที่ชายฝั่ง: หากพบอย่างใดอย่างหนึ่ง…\n\nสั่นแรง / นาน\nทะเลผิดปกติ / คำราม\nเตือนจากทางการ\n→\nไปทางบก / ที่สูง\n\nป้องกันตัวขณะสั่น เคลื่อนที่ทันทีเมื่อทำได้ปลอดภัย ตามป้ายอพยพในพื้นที่ ไม่รอเห็นน้ำ\n\nเด็ก: ไปกับผู้ใหญ่ที่ไว้ใจ\nNWS ↗\nยึดคำสั่งในพื้นที่\n4,516 m เหลือ · 1.4 m/s จังหวะจำลอง\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nนาฬิกาแบบฝึก ไม่ใช่เวลาก่อนคลื่นมา\n\n+0.0 m\nระดับน้ำสาธิต\n0\n5\n10 m · ค่าสูงสุดที่ตั้ง\n≈12 m\nDEM หยาบ\nแบบฝึกนี้บอกอะไรได้\nบางเนียง: เส้นทางกลาง\nเตรียมในแบบฝึก\n100 m\n0\nสูงสุดต่อช่วง 4:34\n0.00\n2.3\n4.52 km\nDEM ม. · เว้นข้อมูลที่ขาด\nรอต่อช่วง\n\nหากเตือนจริงให้รีบปฏิบัติตามคำแนะนำในพื้นที่\n\nต้นทาง ≈ 12 m\nช่วง DEM ≈ 12–96 m\nปลายทาง ≈ 94 m\nจุดคอขวดสำคัญ\n01\n3.67 km\nรอนานสุด 4:34\n↗\n02\n0.25 km\nรอนานสุด 0:33\n↗\n03\n0.36 km\nรอนานสุด 0:00\n↗\n←\n1 / 2\n→\nที่มาและผู้จัดทำ\nSSRN 7270357 ↗\nงานวิจัย →",
+    "focus": "Skip to content\nสู้\nSoonami\nSelect Coastal Region\nเขาหลัก\nภูเก็ต\nกระบี่\nสตูล/ตรัง\nระนอง\nอ่าวไทย\nภูมิประเทศ\nผลลัพธ์\nเค้าโครงถนน (มังงะ)\nArea / พื้นที่\n1 · แหลมปะการัง\n2 · คึกคัก\n3 · บางเนียง\n4 · นางทอง\nScene task / งาน\nควบคุม\nนำฝึก\nข้อมูล ↓แหล่งข้อมูล\nงานวิจัยและฝึกซ้อม · ไม่มีคำเตือนสด\n21:59:55\n1784\n5 m\nสายตา 1.65m · DEM · ไม่ทราบความสูง: แบน (ฝึกเท่านั้น)\nⓘ\nแผนที่ ปภ.\n○ จุดเริ่มริมฝั่ง → ■ ปลายทางฝึก (ยังไม่รับรอง)\nRokehan ↗\n© Esri & contributors · Mapzen · OSM\nN\nใต้ขอบฟ้า\n▶ เริ่ม\n↺\n+0:00\n1×\n5×\n30×\n120×\nอีก 71 ม. เลี้ยวซ้าย\nเส้นทางฝึก · ยังไม่ยืนยันปลายทาง\nยืนยันแผน ↗\n\nที่ชายฝั่ง: หากพบอย่างใดอย่างหนึ่ง…\n\nสั่นแรง / นาน\nทะเลผิดปกติ / คำราม\nเตือนจากทางการ\n→\nไปทางบก / ที่สูง\n\nป้องกันตัวขณะสั่น เคลื่อนที่ทันทีเมื่อทำได้ปลอดภัย ตามป้ายอพยพในพื้นที่ ไม่รอเห็นน้ำ\n\nเด็ก: ไปกับผู้ใหญ่ที่ไว้ใจ\nNWS ↗\nยึดคำสั่งในพื้นที่\n4,516 m เหลือ · 1.4 m/s จังหวะจำลอง\n0\n2.3\n4.52 km\n0:00\n31:47\n63:35\n\nนาฬิกาแบบฝึก ไม่ใช่เวลาก่อนคลื่นมา\n\n+0.0 m\nระดับน้ำสาธิต\n0\n5\n10 m · ค่าสูงสุดที่ตั้ง\n≈12 m\nDEM หยาบ\nแบบฝึกนี้บอกอะไรได้\nบางเนียง: เส้นทางกลาง\nเตรียมในแบบฝึก\n100 m\n0\nสูงสุดต่อช่วง 4:34\n0.00\n2.3\n4.52 km\nDEM ม. · เว้นข้อมูลที่ขาด\nรอต่อช่วง\n\nหากเตือนจริงให้รีบปฏิบัติตามคำแนะนำในพื้นที่\n\nต้นทาง ≈ 12 m\nช่วง DEM ≈ 12–96 m\nปลายทาง ≈ 94 m\nจุดคอขวดสำคัญ\n01\n3.67 km\nรอนานสุด 4:34\n↗\n02\n0.25 km\nรอนานสุด 0:33\n↗\n03\n0.36 km\nรอนานสุด 0:00\n↗\n←\n1 / 2\n→\nที่มาและผู้จัดทำ\nSSRN 7270357 ↗\nงานวิจัย →",
     "taggedHeightRecords": 0,
     "case": "large-th",
     "buildingPolicy": "explicit-height-tags-only",
