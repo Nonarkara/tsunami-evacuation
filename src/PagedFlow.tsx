@@ -24,10 +24,23 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
     // Measure natural column flow independently of the optional single-page chart stretch.
     const previousDisplay=body.style.display;
     if(getComputedStyle(body).display==='flex')body.style.display='block';
+    // How many columns the content needs. A single-column flow is measured by
+    // height: the content's height divided by the column height. The width of
+    // a fragmented layout cannot be used — the number of pages decides how
+    // tall the window is, the window's height decides how the content
+    // fragments, and the fragments decide the number of pages. Read that loop
+    // and the layout flips between two states forever, the app never settles,
+    // and the renderer spins until it runs out of memory. The height is
+    // measured without touching the layout, so the measurement cannot wake
+    // the observer that asked for it.
+    const perPage=parseInt(getComputedStyle(body).columnCount,10)||1;
+    const columnHeight=Math.max(1,body.clientHeight);
     // The columns are exact: N columns of width W with gap G measure N*(W+G)-G.
     // Rounding the remainder to the nearest column, rather than up, keeps a
     // sub-pixel overflow from inventing a blank page at the end.
-    const count=Math.max(1,Math.round((body.scrollWidth+24)/step));
+    const count=perPage===1
+      ? Math.max(1,Math.ceil(body.scrollHeight/columnHeight))
+      : Math.max(1,Math.round((body.scrollWidth+24)/step));
     body.style.display=previousDisplay;
     setStride(step);setTotal(count);setPage(p=>Math.min(p,count-1));
   },[]);

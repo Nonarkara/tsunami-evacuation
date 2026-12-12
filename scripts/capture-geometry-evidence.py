@@ -748,8 +748,19 @@ def main() -> int:
             print(f"resume edge {w}x{h}", flush=True)
 
         # ---- recovery / manga ------------------------------------------------
+        # The manga and walk cases each load a WebGL scene. One renderer that
+        # has carried all of them grows past 13 GB of resident memory on a
+        # software rasteriser and crawls: a case that takes 7 s on a fresh
+        # renderer takes minutes on a loaded one, and the run stops short of
+        # writing the receipt. The browser is therefore restarted every few
+        # cases, the same bound the script already puts between groups.
         recovery: list[dict] = []
-        for case, url, (w, h) in pick(RECOVERY_CASES, 'recovery'):
+        for index, (case, url, (w, h)) in enumerate(pick(RECOVERY_CASES, 'recovery')):
+            if index and index % 4 == 0:
+                page.close()
+                browser.close()
+                browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+                page = browser.new_page()
             page.set_viewport_size({"width": w, "height": h})
             open_page(page, origin, url)
             if case.startswith("manga") or case.startswith("source"):

@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import expect, sync_playwright
@@ -124,7 +125,10 @@ with sync_playwright() as playwright:
         page.mouse.move(x + 20, y + 20, steps=3)
         page.mouse.up()
         expect(play).to_have_text("เล่นต่อ" if lang == "th" else "Resume")
-        page.get_by_role("button", name="ถึงคนสุดท้าย" if lang == "th" else "Last arrival", exact=True).click()
+        # The key moment buttons now carry their own clock value, so the
+        # accessible name is "Last arrival 62:19". Match the name it starts
+        # with: the jump button must still be the one that is found and used.
+        page.get_by_role("button", name=re.compile("^ถึงคนสุดท้าย") if lang == "th" else re.compile("^Last arrival")).click()
         expect(play).to_have_text("เล่นใหม่" if lang == "th" else "Replay")
         expect(page.locator(".classroom-measures")).to_contain_text("1,500 / 1,500")
         assert page.evaluate("document.documentElement.scrollHeight <= innerHeight")
@@ -161,11 +165,14 @@ with sync_playwright() as playwright:
         page.goto(f"{args.origin}/?lang={lang}#explore", wait_until="domcontentloaded")
         scene = page.locator(".terrain-rehearsal")
         expect(scene).to_have_attribute("data-state", "ready", timeout=45000)
-        key = page.locator(".classroom-cue")
+        # The map's symbol key sits with the map: in the map's own caption band
+        # on wide screens, under the map in the narrow panel. One copy is
+        # visible at a time, so the key must be readable wherever it is shown.
+        key = page.locator(".classroom-key:visible").first
         expect(key).to_contain_text("○")
         expect(key).to_contain_text("■")
         button = page.locator(".classroom-start .rehearsal-play")
-        page.get_by_role("button", name="จุดเริ่ม" if lang == "th" else "Start points", exact=True).click()
+        page.get_by_role("button", name=re.compile("^จุดเริ่ม") if lang == "th" else re.compile("^Start points")).click()
         expect(button).to_have_text("เริ่ม" if lang == "th" else "Start")
         button.click()
         expect(button).to_have_text("หยุด" if lang == "th" else "Pause")

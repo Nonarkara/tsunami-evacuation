@@ -2348,7 +2348,15 @@ textarea {
 .ruler-end { right:0; }
 .rehearsal-timeline .timeline-label > span:first-child { max-width:85px; white-space:normal; line-height:18px; }
 @container (max-width:130px) { .time-ruler.long-clock .ruler-middle { display:none; } }
-@container (max-width:95px) { .time-ruler .ruler-middle { display:none; } }
+/* The three ruler labels are measured, not guessed: 0:00 is 22px, the half
+   mark 29px and the end 29px (28px, 36px and 36px in the enlarged reading
+   text). Three labels with the 8px insets need 103px of track (108px
+   enlarged), so the half mark goes below that instead of printing over the
+   end label. Below 80px the two remaining labels need the whole track, so
+   the ruler loses its 8px inset and sits on the track's own ends. */
+@container (max-width:102px) { .time-ruler .ruler-middle { display:none; } }
+@container (max-width:107px) { html[data-text-size=large] .time-ruler .ruler-middle { display:none; } }
+@container (max-width:79px) { .time-ruler { inset-inline:0; } }
 .comparison-heading { display:flex; flex-wrap:wrap; gap:2px 10px; justify-content:space-between; margin:0; padding:5px 8px; font-size:var(--fs-body); font-weight:600; border-bottom:1px solid var(--line); }
 .comparison-heading > span { font-weight:400; color:var(--ink-2); }
 .comparison-selector .comparison-axis, .comparison-selector .scenario-list button { display:grid; grid-template-columns:104px minmax(60px,1fr) 56px; gap:8px; align-items:center; }
@@ -3103,15 +3111,94 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
 }
 
 /* Column instruments at the map exit. Event steps share the exercise clock. */
-.classroom-lesson { break-inside: avoid; min-width: 0; }
-.classroom-events, .classroom-measures, .classroom-arrivals > div {
+.classroom-lesson { break-inside: avoid; min-width: 0; container-type: inline-size; }
+.classroom-measures, .classroom-arrivals > div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 8px;
 }
-.classroom-events button, .classroom-measures button { min-height: 28px; padding: 2px 4px; }
+/* Four key moments in two equal columns. Four cells divide by two, so no cell
+   strands alone and no label wraps by accident. Every cell carries its own
+   clock value, so the row reads as the exercise's timetable and not as a row of
+   unlabelled tabs. The label is never broken: it holds its line whole.
+   Measured type (13px, and 16.25px in the enlarged reading text): the labels
+   are 35-81px in Thai and 58-96px in English (44-102px and 60-120px), the
+   values 27-34px (33-43px), with 4px between them. So a cell needs 119px in
+   Thai and 134px in English (149px and 167px), and two cells with the 10px
+   gap need 248px and 278px of column (308px and 344px).
+   The column must never be narrower than the grid's own width: an overflow of
+   a few pixels is enough to make the paging flow invent a column, and the page
+   count it invents changes the column height, and the two decide each other.
+   So below those widths the moments take a line each where the panel can grow
+   (the side column and the landscape row), and where it cannot grow (the
+   stacked phone) the first-wait moment shows its shorter wording and keeps its
+   value. Only below 232px of column (286px enlarged) does the value itself
+   have to go, and then it stays in the button's accessible name and title. */
+.classroom-events { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 10px; }
+.classroom-events button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 4px; min-height: 28px; padding: 2px 0; text-align: left; }
+.classroom-events button span { flex: 0 0 auto; white-space: nowrap; }
+.classroom-events button b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+/* The shorter wording of the first-wait moment, shown only where the full
+   wording and the clock value cannot share one line. The full wording stays
+   in the button's accessible name and title. */
+.classroom-events .moment-short { display: none; }
+/* Where the panel can grow — the side column and the landscape row — a moment
+   that will not fit two columns takes a line of its own and keeps its value. */
+@media (min-width: 761px) {
+  @container (max-width: 247px) { .classroom-lesson[lang="th"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 277px) { .classroom-lesson[lang="en"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 307px) { html[data-text-size=large] .classroom-lesson[lang="th"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+}
+/* The stacked phone panel is a fixed box, so it keeps two columns. Where the
+   full wording and the value cannot share a line, the first-wait moment shows
+   its shorter wording and keeps the value. */
+@media (max-width: 760px) {
+  @container (max-width: 307px) { html[data-text-size=large] .classroom-lesson[lang="th"] .moment-full { display: none; } html[data-text-size=large] .classroom-lesson[lang="th"] .moment-short { display: inline; } }
+  @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .moment-full { display: none; } html[data-text-size=large] .classroom-lesson[lang="en"] .moment-short { display: inline; } }
+}
+/* Below these the value cannot share a line with any wording, so the value
+   goes and the full wording keeps the line. The value stays in the button's
+   accessible name and title. */
+@media (max-width: 760px) {
+  @container (max-width: 231px) { .classroom-events button b { display: none; } }
+  @container (max-width: 285px) {
+    html[data-text-size=large] .classroom-events button b { display: none; }
+    html[data-text-size=large] .classroom-lesson:is([lang="th"],[lang="en"]) .moment-full { display: inline; }
+    html[data-text-size=large] .classroom-lesson:is([lang="th"],[lang="en"]) .moment-short { display: none; }
+  }
+}
+/* The landscape phone puts the panel beside the map, so it can grow: the
+   moments take a line each where two columns will not hold them, and the
+   value stays. */
+@media (min-width: 600px) and (max-height: 500px) {
+  @container (max-width: 247px) { .classroom-lesson[lang="th"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 277px) { .classroom-lesson[lang="en"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 307px) { html[data-text-size=large] .classroom-lesson[lang="th"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
+  @container (max-width: 247px) { .classroom-lesson[lang="th"] .classroom-events button b { display: revert; } }
+  @container (max-width: 277px) { .classroom-lesson[lang="en"] .classroom-events button b { display: revert; } }
+  @container (max-width: 307px) { html[data-text-size=large] .classroom-lesson[lang="th"] .classroom-events button b { display: revert; } }
+  @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .classroom-events button b { display: revert; } }
+  @container (max-width: 247px) { .classroom-lesson[lang="th"] .moment-full { display: inline; } .classroom-lesson[lang="th"] .moment-short { display: none; } }
+  @container (max-width: 277px) { .classroom-lesson[lang="en"] .moment-full { display: inline; } .classroom-lesson[lang="en"] .moment-short { display: none; } }
+  @container (max-width: 307px) { html[data-text-size=large] .classroom-lesson[lang="th"] .moment-full { display: inline; } html[data-text-size=large] .classroom-lesson[lang="th"] .moment-short { display: none; } }
+  @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .moment-full { display: inline; } html[data-text-size=large] .classroom-lesson[lang="en"] .moment-short { display: none; } }
+}
+.classroom-measures button { min-height: 28px; padding: 2px 4px; }
 .classroom-measures, .classroom-arrivals > div { justify-content: space-between; }
+/* Metrics read as one group and the two actions read as another. Neither
+   action floats alone on a line of its own, and neither is pushed away from
+   the numbers it explains. */
+.classroom-metrics, .classroom-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.classroom-actions { gap: 2px 12px; }
+/* In a narrow task column the metrics and the one dialog trigger cannot share
+   a line, so the metrics stack and the trigger stands beside them instead of
+   alone underneath. */
+@media (min-width: 761px) {
+  @container (max-width: 300px) { .classroom-metrics { flex-direction: column; } }
+}
 .classroom-arrivals { color: var(--companion); font-variant-numeric: tabular-nums; }
 .classroom-arrivals svg { display: block; width: 100%; height: 32px; }
 .classroom-arrivals path, .classroom-arrivals line {
@@ -3148,6 +3235,14 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
   font-size: var(--fs-body);
 }
 .classroom-cue { margin: 3px 0; font-size: var(--fs-micro); }
+/* The map's symbol key travels with the map: in the map's own caption band
+   where the band has the width for it, under the map in the narrow panel. One
+   copy is shown at a time, so the key is never stated twice on one screen. */
+.terrain-classroom-key { display: none; }
+@media (min-width: 1024px) {
+  .terrain-classroom-key { display: inline; }
+  .classroom-key-line { display: none; }
+}
 .dataset-status { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; font-size: var(--fs-micro); }
 .dataset-status button { min-height: 28px; }
 .classroom-start .rehearsal-play { min-height: 32px; }

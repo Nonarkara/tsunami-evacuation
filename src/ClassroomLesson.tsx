@@ -48,6 +48,22 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
   const admitted = started ? eventsThrough(timeline.admitted, seconds) : 0;
   const queued = incoming - admitted;
   const lastArrival = timeline.arrivals.at(-1)!;
+  /* The four key moments carry their own clock value, so the row reads as the
+     exercise's timetable instead of a row of unlabelled tabs. The peak moment
+     uses the same shorthand as the English label; its full wording stays in
+     the button's title. The first-wait moment carries a shorter wording for
+     the narrow phone, where the full wording and the clock value cannot share
+     one line; the full wording stays in the button's accessible name and
+     title, and the short wording is its prefix, so the visible label is
+     always inside the accessible name. */
+  const moments = [
+    { id: 'start', label: t('Start points', 'จุดเริ่ม'), short: undefined, detail: t('The mapped routes begin here', 'เส้นทางที่แสดงบนแผนที่เริ่มต้นที่นี่'), seconds: timeline.departure, focus: 'routes' as const },
+    ...(timeline.firstQueue !== undefined ? [
+      { id: 'first-wait', label: t('First wait at pinch', 'เริ่มรอที่คอขวด'), short: t('First wait', 'เริ่มรอ'), detail: t('The first moment people wait at the pinch', 'ช่วงแรกที่คนเริ่มรอที่คอขวด'), seconds: timeline.firstQueue, focus: 'junction' as const },
+      { id: 'peak', label: t('Peak at pinch', 'คอขวดสูงสุด'), short: undefined, detail: t('The pinch point where the most people wait', 'คอขวดที่คนรอมากที่สุด'), seconds: timeline.peak.seconds, focus: 'junction' as const },
+    ] : []),
+    { id: 'last', label: t('Last arrival', 'ถึงคนสุดท้าย'), short: undefined, detail: t('The last person reaches the practice endpoint', 'คนสุดท้ายมาถึงปลายทางฝึก'), seconds: lastArrival, focus: 'end' as const },
+  ];
   const modified = classroomRunCode(settings) !== classroomRunCode(defaultClassroomRun);
   const comparison = useMemo(() => alternative?.people.reduce((last, item) => Math.max(last, item.finish), 0), [alternative]);
   const scale = comparison === undefined ? 0 : Math.ceil(Math.max(comparison, lastArrival) / 600) * 600;
@@ -69,17 +85,20 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
   }
 
   return <section className="classroom-lesson" lang={language} aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
-    <div className="classroom-events" aria-label={t('Jump to event', 'ไปยังเหตุการณ์')}>
-      <button onClick={() => onJump(timeline.departure, 'routes')}>{t('Start points', 'จุดเริ่ม')}</button>
-      {timeline.firstQueue !== undefined && <>
-        <button onClick={() => onJump(timeline.firstQueue, 'junction')}>{t('First wait at pinch', 'เริ่มรอที่คอขวด')}</button>
-        <button onClick={() => onJump(timeline.peak.seconds, 'junction')}>{t('Peak at pinch', 'คอขวดคนรอมากสุด')}</button>
-      </>}
-      <button onClick={() => onJump(lastArrival, 'end')}>{t('Last arrival', 'ถึงคนสุดท้าย')}</button>
+    <div className="classroom-events" aria-label={t('Key moments — jump to an event', 'จุดสำคัญ — ไปยังเหตุการณ์')}>
+      {moments.map(moment => <button key={moment.id} onClick={() => onJump(moment.seconds, moment.focus)}
+        aria-label={`${moment.label} ${waitClock(moment.seconds)}`} title={moment.detail}>
+        <span>{moment.short
+          ? <><span className="moment-full">{moment.label}</span><span className="moment-short">{moment.short}</span></>
+          : moment.label}</span><b>{waitClock(moment.seconds)}</b>
+      </button>)}
     </div>
     <div className="classroom-measures">
-      <span>{t('Exercise endpoint', 'ปลายทางฝึก')} <strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></span>
-      <span className="classroom-queue" title={t("Waiting where the routes narrow", "รอที่จุดทางแคบสมมติ")}><strong>{queued.toLocaleString(language)}</strong> {t("waiting", "รอคิว")}</span>
+      <span className="classroom-metrics">
+        <span>{t('Exercise endpoint', 'ปลายทางฝึก')} <strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></span>
+        <span className="classroom-queue" title={t("Waiting where the routes narrow", "รอที่จุดทางแคบสมมติ")}><strong>{queued.toLocaleString(language)}</strong> {t("waiting", "รอคิว")}</span>
+      </span>
+      <span className="classroom-actions">
       <ReadingDialog language={language} title={t('How evacuation time is calculated', 'วิธีคำนวณเวลาอพยพ')} triggerLabel={t('Calculation', 'การคำนวณ')}>
         <section>
           <h3>{t('Arrivals after the exercise warning', 'จำนวนถึงปลายทางหลังคำเตือนในการฝึก')}</h3>
@@ -138,6 +157,7 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
         </section>
       </ReadingDialog>
       {settingsControl}
+      </span>
     </div>
   </section>;
 }

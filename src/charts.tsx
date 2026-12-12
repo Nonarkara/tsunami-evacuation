@@ -70,6 +70,7 @@ export function DotGrid({ parts, caption }: { parts: Part[]; caption: ReactNode 
 export function StackBar({ parts, total, label }: { parts: Part[]; total: number; label: string }) {
   const shares = reconciledShares(parts.map(p => p.value), total);
   return <div className="viz stackbar">
+    <div className="stack-head"><span>{label}</span><b>{Math.round(total).toLocaleString()}</b></div>
     {shares === null ? <p role="status">{label}: counts do not reconcile / จำนวนไม่ตรงกัน</p> : <div className="stack-track" role="img" aria-label={`${label}: ${parts.map(p => `${p.label} ${Math.round(p.value).toLocaleString()}`).join(', ')} / ${total.toLocaleString()}`}>
       {parts.map((p, i) => shares[i] > 0 && <span key={p.kind} className={`seg-${p.kind}`} style={{ width: `${shares[i]}%` }} />)}
     </div>}
