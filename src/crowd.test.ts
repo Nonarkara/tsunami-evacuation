@@ -102,12 +102,26 @@ test('a run pace slower than the walking pace is refused rather than silently ap
   assert.throws(() => simulate(routes, 100, 1.4, 2, 0, { count: 10, speed: 1.0 }), /Run pace must be faster/);
   assert.equal(simulate(routes, 100, 1.4, 2, 0, { count: 0, speed: 3 }).runCount, 0);
 });
-test('the modeled pinch admits and discharges first-in, first-out even with runners mixed in', () => {
+test('every link admits people in arrival order, runners included; at the classroom defaults the pinch also discharges in entry order', () => {
   const model = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 });
-  const legs = model.people.flatMap(p => p.legs.filter(l => l.edge === model.bottleneck).map(l => ({ enter: l.enter, exit: l.exit })))
-    .sort((a, b) => a.enter - b.enter);
-  assert.equal(legs.length, 1500);
-  for (let i = 1; i < legs.length; i++) assert.ok(legs[i].exit >= legs[i - 1].exit - 1e-9, `exit order inverted at pinch: ${legs[i - 1].exit} then ${legs[i].exit}`);
+  const byEdge = new Map<string, { arrival: number; enter: number; exit: number; id: number }[]>();
+  for (const p of model.people) for (const leg of p.legs) {
+    const legs = byEdge.get(leg.edge) ?? [];
+    legs.push({ arrival: leg.arrival, enter: leg.enter, exit: leg.exit, id: p.id });
+    byEdge.set(leg.edge, legs);
+  }
+  // Admission: enter times never go backwards in arrival order, on any link.
+  for (const legs of byEdge.values()) {
+    const byArrival = [...legs].sort((a, b) => a.arrival - b.arrival || a.id - b.id);
+    for (let i = 1; i < byArrival.length; i++) assert.ok(byArrival[i].enter >= byArrival[i - 1].enter - 1e-9, 'admission order inverted');
+  }
+  // Discharge at the pinch, classroom defaults only: on the short modeled
+  // link the admission headway exceeds any runner's gain, so exit order
+  // follows entry order. (On long wide links, and on the pinch at width 6
+  // with many runners, a faster person can exit ahead — free-flow links.)
+  const pinch = [...(byEdge.get(model.bottleneck) ?? [])].sort((a, b) => a.enter - b.enter || a.id - b.id);
+  assert.equal(pinch.length, 1500);
+  for (let i = 1; i < pinch.length; i++) assert.ok(pinch[i].exit >= pinch[i - 1].exit - 1e-9, 'pinch exit order inverted at classroom defaults');
 });
 test('the frame marks which moving agents are running', () => {
   const model = simulate(routes, 120, 1.4, 2, 0, { count: 60, speed: 3 });

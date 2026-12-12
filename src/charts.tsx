@@ -69,11 +69,14 @@ export function DotGrid({ parts, caption }: { parts: Part[]; caption: ReactNode 
 /* ── StackBar: one bar that always sums to its total ── */
 export function StackBar({ parts, total, label }: { parts: Part[]; total: number; label: string }) {
   const shares = reconciledShares(parts.map(p => p.value), total);
+  // Below ten people the midpoint tick is sub-person: naming it would label
+  // 50% with (nearly) the total itself. The ticks stay; the name goes.
+  const mid = Math.round(total / 2), showMid = total >= 10 && mid > 0 && mid < total;
   return <div className="viz stackbar">
     <div className="stack-head"><span>{label}</span><b>{Math.round(total).toLocaleString()}</b></div>
     {shares === null ? <p role="status">{label}: counts do not reconcile / จำนวนไม่ตรงกัน</p> : <><div className="stack-track" role="img" aria-label={`${label}: ${parts.map(p => `${p.label} ${Math.round(p.value).toLocaleString()}`).join(', ')} / ${total.toLocaleString()}`}>
       {parts.map((p, i) => shares[i] > 0 && <span key={p.kind} className={`seg-${p.kind}`} style={{ width: `${shares[i]}%` }} />)}
-    </div><div className="stack-scale" aria-hidden="true">{[0, 25, 50, 75, 100].map(t => <i key={t} style={{ left: `calc(${t}% - ${t === 100 ? 1 : 0}px)` }} />)}<span className="stack-scale-start">0</span><span className="stack-scale-mid">{Math.round(total / 2).toLocaleString()}</span><span className="stack-scale-end">{Math.round(total).toLocaleString()}</span></div></>}
+    </div><div className="stack-scale" aria-hidden="true">{[0, 25, 50, 75, 100].map(t => <i key={t} style={{ left: `calc(${t}% - ${t === 100 ? 1 : 0}px)` }} />)}<span className="stack-scale-start">0</span>{showMid && <span className="stack-scale-mid">{mid.toLocaleString()}</span>}<span className="stack-scale-end">{Math.round(total).toLocaleString()}</span></div></>}
     <dl className="stack-legend" style={{ '--stack-cols': Math.min(parts.length, 4), '--stack-cols-narrow': Math.min(parts.length, 2) } as CSSProperties}>{parts.map(p => <div key={p.kind}><dt><i className={`seg-${p.kind}`} aria-hidden="true" />{p.label}</dt><dd>{Math.round(p.value).toLocaleString()}</dd></div>)}</dl>
   </div>;
 }
