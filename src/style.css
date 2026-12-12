@@ -2359,7 +2359,7 @@ textarea {
 .ground-walk-controls button { width:32px; min-height:30px; padding:3px; }
 .ground-walk-controls span { font-size:var(--fs-body); color:var(--ink-2); }
 .time-scrubber { display:block; position:relative; flex:1; min-width:76px; height:36px; container-type:inline-size; }
-.terrain-rehearsal .time-scrubber input[type=range] { display:block; height:24px; min-height:24px; }
+.terrain-rehearsal .time-scrubber input[type=range] { display:block; height:32px; min-height:32px; }
 .time-ruler { position:absolute; inset:16px 8px 0; pointer-events:none; color:var(--ink-2); font-size:var(--fs-micro); line-height:12px; font-variant-numeric:tabular-nums; font-weight:400; }
 .time-ruler i { position:absolute; top:0; height:4px; border-left:1px solid var(--ink-2); }
 .time-ruler i.major { height:7px; }

@@ -54,7 +54,7 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
     // A window with no height has no page to count.
     if(paged&&box.clientHeight<minColumn)return;
     let count;
-    if(paged&&perPage===1){
+    if(paged){
       const flow=box.parentElement;
       const turnerUp=flow?.getAttribute('data-pages')!=='1';
       const flowHeight=box.clientHeight+(turnerUp?turner+gap:0);
@@ -65,11 +65,15 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
       body.style.display='block';
       body.style.height=`${columnHeight}px`;
       const columnGap=parseFloat(getComputedStyle(body).columnGap)||24;
-      const columns=Math.max(1,Math.round((body.scrollWidth+columnGap)/(body.clientWidth+columnGap)));
+      // Columns the browser makes at the reference height, then pages of
+      // perPage columns each. With one column per page this is the count
+      // itself; with two or three it keeps the measurement on the same fixed
+      // reference instead of reading the fragmented layout it is deciding.
+      const columns=Math.max(1,Math.round((body.scrollWidth+columnGap)/((body.clientWidth+columnGap)/perPage)));
       body.style.height=previousHeight;
       body.style.display=previousDisplay;
       if(flow&&previousPages)flow.setAttribute('data-pages',previousPages);
-      count=columns;
+      count=Math.max(1,Math.ceil(columns/perPage));
     } else {
       // A flow of several columns reports the columns the browser has made.
       count=Math.max(1,Math.round((body.scrollWidth+24)/step));

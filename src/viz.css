@@ -57,6 +57,14 @@
 .stack-head b { font-size: var(--fs-body); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
 .stack-track { display: flex; height: 10px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
 .stack-track span { display: block; height: 100%; transition: width .15s linear; }
+/* The track is drawn against its total: quartile ticks with the endpoints and
+   midpoint named, so a segment can be read against the range it sums to. */
+.stack-scale { position: relative; height: 15px; font-size: var(--fs-micro); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.stack-scale i { position: absolute; top: 0; width: 1px; height: 4px; background: var(--line-2); }
+.stack-scale span { position: absolute; top: 5px; line-height: 1; }
+.stack-scale-start { left: 0; }
+.stack-scale-mid { left: 50%; transform: translateX(-50%); }
+.stack-scale-end { right: 0; }
 /* The legend is a grid, not a wrapping row, so the last state never strands itself
    alone on a second line. The column count comes from the number of states and always
    divides it: four states in four columns or two, two states in two, eight in four. */

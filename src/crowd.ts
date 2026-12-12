@@ -1,4 +1,5 @@
-/** Deterministic FIFO point-queue exercise. Not calibrated evacuation ABMS. */
+/** Deterministic point-queue exercise: FIFO admission at each node, free-flow links
+ * (a faster person may pass a slower one on the same link). Not calibrated evacuation ABMS. */
 export type Coord = [number, number];
 export type ExerciseRoute = { name: string; nodeIds: string[]; coordinates: Coord[]; osmWays: string[] };
 export type RouteData = { source: string; accessed: string; destination: Coord; routes: ExerciseRoute[] };

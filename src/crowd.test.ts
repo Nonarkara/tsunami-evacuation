@@ -102,6 +102,13 @@ test('a run pace slower than the walking pace is refused rather than silently ap
   assert.throws(() => simulate(routes, 100, 1.4, 2, 0, { count: 10, speed: 1.0 }), /Run pace must be faster/);
   assert.equal(simulate(routes, 100, 1.4, 2, 0, { count: 0, speed: 3 }).runCount, 0);
 });
+test('the modeled pinch admits and discharges first-in, first-out even with runners mixed in', () => {
+  const model = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 });
+  const legs = model.people.flatMap(p => p.legs.filter(l => l.edge === model.bottleneck).map(l => ({ enter: l.enter, exit: l.exit })))
+    .sort((a, b) => a.enter - b.enter);
+  assert.equal(legs.length, 1500);
+  for (let i = 1; i < legs.length; i++) assert.ok(legs[i].exit >= legs[i - 1].exit - 1e-9, `exit order inverted at pinch: ${legs[i - 1].exit} then ${legs[i].exit}`);
+});
 test('the frame marks which moving agents are running', () => {
   const model = simulate(routes, 120, 1.4, 2, 0, { count: 60, speed: 3 });
   const f = frame(model, 400);
