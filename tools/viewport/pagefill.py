@@ -26,12 +26,9 @@ from __future__ import annotations
 
 import argparse
 import functools
-import hashlib
 import http.server
 import json
-import re
 import socketserver
-import subprocess
 import sys
 import threading
 from datetime import datetime, timezone
@@ -40,6 +37,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from release_evidence import asset_receipt, finish_assets, observe_assets, source_commit
+
 CHROMIUM_ARGS = [
     "--single-process",
     "--no-sandbox",
@@ -55,6 +55,22 @@ SECTIONS = ["explore", "prepare", "drill", "research", "ddpm"]
 FILL_FLOOR = 45.0
 # A void taller than this share of the slice is a hole in the page.
 VOID_FLOOR = 12.0
+
+FLOW_STATE = """() => {
+  return [...document.querySelectorAll('.paged-flow')].flatMap(flow => {
+    const w = flow.querySelector(':scope > .flow-window');
+    const content = w?.querySelector(':scope > .flow-content');
+    if (!content || flow.closest('[hidden]') || w.clientHeight < 20 || w.clientWidth < 20
+        || getComputedStyle(flow).visibility === 'hidden') return [];
+    const gap = parseFloat(getComputedStyle(content).columnGap) || 0;
+    const expected = Math.max(1, Math.round((content.scrollWidth + gap) / (w.clientWidth + gap)));
+    return [{
+      label: flow.getAttribute('aria-label'),
+      reported: Number(flow.dataset.pages), expected, height: w.clientHeight,
+    }];
+  });
+}"""
+
 
 MEASURE = """
 (index) => {
@@ -87,7 +103,7 @@ MEASURE = """
   // leaving them out would report the gap between two pieces of text as a void.
   const rects = [];
   const sel = 'p,li,h1,h2,h3,h4,dd,dt,td,th,a,button,input,select,textarea,canvas,svg,img,video,summary,label,code,figcaption,span,strong';
-  for (const el of document.querySelectorAll(sel)) {
+  for (const el of content.querySelectorAll(sel)) {
     if (!visible(el)) continue;
     const text = (el.textContent || '').trim();
     const media = /^(CANVAS|SVG|IMG|VIDEO|INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY)$/.test(el.tagName);
@@ -173,51 +189,6 @@ def serve(directory: str, port: int):
     return server
 
 
-def git_commit() -> str:
-    """The commit the receipt belongs to, so a stale receipt is visible."""
-    try:
-        return subprocess.run(
-            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-            capture_output=True, text=True, timeout=10, check=False,
-        ).stdout.strip() or "not recorded"
-    except Exception:
-        return "not recorded"
-
-
-def _fetch(url: str) -> bytes:
-    """Fetch with a browser's user agent: the host refuses the default one."""
-    import urllib.request
-
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                                                       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"})
-    return urllib.request.urlopen(request, timeout=120).read()
-
-
-def served_bytes(origin: str | None, local: str | None) -> list[dict]:
-    """The bytes this receipt describes: the built bundles, or the served ones.
-
-    A receipt without the bytes it measured against is a receipt that can be
-    read as proof of a release that never shipped.
-    """
-    if origin:
-        html = _fetch(f"{origin}/").decode("utf-8", "replace")
-        names = sorted(set(re.findall(r"assets/index-[A-Za-z0-9_-]+\.(?:js|css)", html)))
-        out = []
-        for name in names:
-            out.append({"path": f"/{name}", "sha256": hashlib.sha256(_fetch(f"{origin}/{name}")).hexdigest()})
-        return out
-    if local:
-        assets = Path(local) / "assets"
-        out = []
-        for path in sorted(p for p in assets.glob("index-*.*") if p.suffix in (".js", ".css")):
-            out.append({
-                "path": f"/assets/{path.name}",
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            })
-        return out
-    return []
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("out")
@@ -239,19 +210,23 @@ def main() -> int:
 
     sections = [s.strip() for s in args.sections.split(",") if s.strip()]
     rows = []
+    before = asset_receipt(base)
+    observed = set()
+    coverage = []
     receipt = {
         "capturedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "commit": git_commit(),
+        "commit": source_commit(),
         "origin": args.origin or base,
         "viewports": [f"{w}x{h}" for w, h in VIEWPORTS],
         "sections": sections,
-        "bytes": served_bytes(args.origin, args.local),
+        "bytes": [],
         "pages": [],
     }
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(args=CHROMIUM_ARGS)
             page = browser.new_page()
+            observe_assets(page, base, observed)
             for width, height in VIEWPORTS:
                 page.set_viewport_size({"width": width, "height": height})
                 for section in sections:
@@ -273,57 +248,40 @@ def main() -> int:
                         pass
                     page.wait_for_timeout(2500)
 
-                    # A reading page is measured once its column count and its
-                    # height have settled. A flow that has not been measured yet
-                    # renders as one tall column, and measuring that would
-                    # report a page the reader never sees. The flow's own count
-                    # must agree with the width it laid out.
+                    # Narrow Explore opens its reading in an explicit dialog.
+                    # This journey leaves that dialog closed.
+                    expected_flows = 0 if section == "explore" and width == 390 else 1
+                    page.wait_for_function(
+                        """section => document.querySelector('#main')?.dataset.page === section""",
+                        arg=section, timeout=30000,
+                    )
                     try:
                         page.wait_for_function(
-                            "() => {"
-                            " const flows = [...document.querySelectorAll('.paged-flow')].filter(flow => {"
-                            "  const r = flow.getBoundingClientRect();"
-                            "  if (r.height < 20 || r.width < 20) return false;"
-                            "  if (flow.closest('[hidden]')) return false;"
-                            "  const cs = getComputedStyle(flow);"
-                            "  return cs.display !== 'none' && cs.visibility !== 'hidden'; });"
-                            " const key = flows.map(f => {"
-                            "  const body = f.querySelector('.flow-content');"
-                            "  const win = f.querySelector('.flow-window');"
-                            "  if (!body || !win) return 'x';"
-                            "  const step = win.clientWidth + 24;"
-                            "  const expected = Math.max(1, Math.ceil((body.scrollWidth + 24) / step));"
-                            "  return f.getAttribute('data-pages') + '/' + expected + ':'"
-                            "   + Math.round(win.getBoundingClientRect().height); }).join('|');"
-                            " const previous = window.__pagefillKey;"
-                            " window.__pagefillKey = key;"
-                            " return key.length > 0 && previous === key; }",
-                            timeout=30000,
-                            polling=250,
+                            f"""count => {{
+                                const flows = ({FLOW_STATE})();
+                                const next = JSON.stringify(flows);
+                                const previous = window.__pagefillKey;
+                                window.__pagefillKey = next;
+                                return flows.length === count && previous === next
+                                    && flows.every(f => f.reported === f.expected);
+                            }}""",
+                            arg=expected_flows, timeout=20000, polling=250,
                         )
                     except Exception as error:
-                        print(f"      layout did not settle: {error}", file=sys.stderr, flush=True)
-
-                    # Measure every flow the reader can actually see.
-                    flow_total = page.evaluate(
-                        "() => [...document.querySelectorAll('.paged-flow')].filter(flow => {"
-                        " const r = flow.getBoundingClientRect();"
-                        " if (r.height < 20 || r.width < 20) return false;"
-                        " if (flow.closest('[hidden]')) return false;"
-                        " const cs = getComputedStyle(flow);"
-                        " return cs.display !== 'none' && cs.visibility !== 'hidden'; }).length"
-                    )
-                    for flow_index in range(flow_total):
-                        flows = page.query_selector_all(".paged-flow")
-                        visible = [f for f in flows if f.is_visible()]
-                        if flow_index >= len(visible):
-                            break
-                        flow = visible[flow_index]
+                        raise RuntimeError(
+                            f"{width}x{height} {section}: expected {expected_flows} settled flows, "
+                            f"observed {page.evaluate(FLOW_STATE)}"
+                        ) from error
+                    state = page.evaluate(FLOW_STATE)
+                    coverage.append({"viewport": [width, height], "section": section,
+                                     "expectedFlows": expected_flows, "flows": state})
+                    flows = [f for f in page.query_selector_all(".paged-flow") if f.is_visible()]
+                    for flow_index, flow in enumerate(flows):
                         total = int(flow.get_attribute("data-pages") or 1)
-                        for index in range(min(total, 12)):
+                        for index in range(total):
                             data = page.evaluate(MEASURE, flow_index)
                             if data is None:
-                                break
+                                raise RuntimeError(f"{section} page {index + 1} could not be measured")
                             data["section"] = section
                             data["viewport"] = [width, height]
                             data["pageIndex"] = index + 1
@@ -346,22 +304,21 @@ def main() -> int:
                                 flush=True,
                             )
                             nxt = flow.query_selector(".page-turner button:last-of-type")
-                            if nxt is None or nxt.is_disabled():
+                            if nxt is None or nxt.is_disabled() != (index == total - 1):
+                                raise RuntimeError(f"{section} page {index + 1}/{total} has the wrong Next state")
+                            if index == total - 1:
                                 break
                             # The page may be animating, and Playwright's click waits
                             # for the element to hold still. Turning the page is a
                             # button press, not a gesture, so dispatch it directly.
                             nxt.evaluate("(el) => el.click()")
                             # Measure only once the column has come to rest.
+                            status = flow.query_selector(".page-turner [aria-live]")
+                            if status is None:
+                                raise RuntimeError(f"{section}: page counter is missing")
                             page.wait_for_function(
-                                "() => { const c = document.querySelector('.flow-content');"
-                                " if (!c) return true;"
-                                " const t = getComputedStyle(c).transform;"
-                                " const previous = window.__pagefillTransform;"
-                                " window.__pagefillTransform = t;"
-                                " return previous === t; }",
-                                timeout=8000,
-                                polling=120,
+                                "([label, expected]) => label.textContent.trim() === expected",
+                                arg=[status, f"{index + 2} / {total}"], timeout=8000,
                             )
                             page.wait_for_timeout(250)
             browser.close()
@@ -369,6 +326,8 @@ def main() -> int:
         if server:
             server.shutdown()
 
+    receipt["bytes"] = finish_assets(base, before, observed) if args.origin else before
+    receipt["coverage"] = coverage
     receipt["pages"] = rows
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

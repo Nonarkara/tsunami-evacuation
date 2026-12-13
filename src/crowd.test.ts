@@ -102,26 +102,49 @@ test('a run pace slower than the walking pace is refused rather than silently ap
   assert.throws(() => simulate(routes, 100, 1.4, 2, 0, { count: 10, speed: 1.0 }), /Run pace must be faster/);
   assert.equal(simulate(routes, 100, 1.4, 2, 0, { count: 0, speed: 3 }).runCount, 0);
 });
-test('every link admits people in arrival order, runners included; at the classroom defaults the pinch also discharges in entry order', () => {
-  const model = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 });
+function linkVisits(model: ReturnType<typeof simulate>) {
   const byEdge = new Map<string, { arrival: number; enter: number; exit: number; id: number }[]>();
-  for (const p of model.people) for (const leg of p.legs) {
-    const legs = byEdge.get(leg.edge) ?? [];
-    legs.push({ arrival: leg.arrival, enter: leg.enter, exit: leg.exit, id: p.id });
-    byEdge.set(leg.edge, legs);
+  for (const person of model.people) for (const leg of person.legs) {
+    const visits = byEdge.get(leg.edge) ?? [];
+    visits.push({ arrival: leg.arrival, enter: leg.enter, exit: leg.exit, id: person.id });
+    byEdge.set(leg.edge, visits);
   }
-  // Admission: enter times never go backwards in arrival order, on any link.
-  for (const legs of byEdge.values()) {
-    const byArrival = [...legs].sort((a, b) => a.arrival - b.arrival || a.id - b.id);
-    for (let i = 1; i < byArrival.length; i++) assert.ok(byArrival[i].enter >= byArrival[i - 1].enter - 1e-9, 'admission order inverted');
+  return byEdge;
+}
+
+function exitOrderInversions(visits: { enter: number; exit: number; id: number }[]) {
+  const ordered = [...visits].sort((a, b) => a.enter - b.enter || a.id - b.id);
+  let inversions = 0;
+  for (let i = 0; i < ordered.length; i++) {
+    for (let j = i + 1; j < ordered.length; j++) {
+      if (ordered[i].exit > ordered[j].exit + 1e-9) inversions++;
+    }
   }
-  // Discharge at the pinch, classroom defaults only: on the short modeled
-  // link the admission headway exceeds any runner's gain, so exit order
-  // follows entry order. (On long wide links, and on the pinch at width 6
-  // with many runners, a faster person can exit ahead — free-flow links.)
-  const pinch = [...(byEdge.get(model.bottleneck) ?? [])].sort((a, b) => a.enter - b.enter || a.id - b.id);
-  assert.equal(pinch.length, 1500);
-  for (let i = 1; i < pinch.length; i++) assert.ok(pinch[i].exit >= pinch[i - 1].exit - 1e-9, 'pinch exit order inverted at classroom defaults');
+  return inversions;
+}
+
+test('admission stays in arrival order for the default and wide classroom fixtures', () => {
+  const fixtures = [
+    { count: 1500, pace: 1.4, width: 2, runners: 375, pinchInversions: 0 },
+    { count: 5000, pace: 2.4, width: 6, runners: 2500, pinchInversions: 4853 },
+  ];
+  for (const { count, pace, width, runners, pinchInversions } of fixtures) {
+    const model = simulate(routes, count, pace, width, 0, { count: runners, speed: 3 });
+    const byEdge = linkVisits(model);
+    for (const visits of byEdge.values()) {
+      const byArrival = [...visits].sort((a, b) => a.arrival - b.arrival || a.id - b.id);
+      for (let i = 1; i < byArrival.length; i++) {
+        assert.ok(byArrival[i].enter >= byArrival[i - 1].enter - 1e-9, 'admission order inverted');
+      }
+    }
+    const pinch = byEdge.get(model.bottleneck)!;
+    assert.equal(pinch.length, count);
+    assert.equal(exitOrderInversions(pinch), pinchInversions);
+    if (width === 2) {
+      const total = [...byEdge.values()].reduce((sum, visits) => sum + exitOrderInversions(visits), 0);
+      assert.equal(total, 71634);
+    }
+  }
 });
 test('the frame marks which moving agents are running', () => {
   const model = simulate(routes, 120, 1.4, 2, 0, { count: 60, speed: 3 });

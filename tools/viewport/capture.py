@@ -21,18 +21,18 @@ Requires the Playwright python package and a Chromium build for it.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
-import subprocess
 import sys
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from release_evidence import asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
+
 EVIDENCE = ROOT / "docs" / "evidence"
 VIEWPORT_DIR = EVIDENCE / "viewport-2026-10-28"
 BANNER_DIR = EVIDENCE / "banner-2026-10-28"
@@ -182,70 +182,24 @@ USER_AGENT = (
 )
 
 
-def fetch(url: str) -> bytes:
-    """Fetch bytes as a browser would; the host answers 403 to the default agent."""
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.read()
-
-
-def live_bytes(origin: str) -> list[dict]:
-    """Record the sha256 of the bytes the host actually serves."""
-    html = fetch(f"{origin}/").decode("utf-8")
-    assets: list[str] = []
-    for token in html.split('"'):
-        if token.startswith("/assets/") and token not in assets:
-            assets.append(token)
-    records = [{
-        "path": "/",
-        "bytes": len(html.encode("utf-8")),
-        "sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
-    }]
-    for asset in assets:
-        raw = fetch(f"{origin}{asset}")
-        records.append({
-            "path": asset,
-            "bytes": len(raw),
-            "sha256": hashlib.sha256(raw).hexdigest(),
-        })
-    return records
-
-
-def git_commit() -> str:
-    """Record the commit the measurements were taken on.
-
-    Bytes say which bundle was measured; the commit says which release it came
-    from. A receipt without it can be replayed against a tree that no longer
-    holds the code that produced it.
-    """
-    try:
-        out = subprocess.run(
-            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-            capture_output=True, text=True, timeout=30, check=True,
-        )
-        return out.stdout.strip()
-    except Exception:
-        return "unknown"
-
-
-def write_receipt(origin: str, viewport_sizes: list[tuple[int, int]] | None = None) -> dict:
+def write_receipt(origin: str, viewport_sizes: list[tuple[int, int]], bytes_records: list[dict]) -> dict:
     """Write the byte receipt that ties the measurements to one release."""
-    cases = sorted(VIEWPORT_DIR.glob("case-*.json"))
+    cases = [VIEWPORT_DIR / f"case-{width}-{height}.json" for width, height in VIEWPORT_SIZES]
     records = sum(len(json.loads(case.read_text(encoding="utf-8"))) for case in cases)
     rows = len(json.loads((BANNER_DIR / "cases.json").read_text(encoding="utf-8")))
-    bytes_records = live_bytes(origin)
     (VIEWPORT_DIR / "live-bytes.json").write_text(
         json.dumps(bytes_records, indent=2) + "\n", encoding="utf-8"
     )
     receipt = {
         "origin": origin,
         "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "commit": git_commit(),
+        "commit": source_commit(),
         "viewportCases": len(cases),
         "viewportRecords": records,
         "bannerRows": rows,
         "bytes": bytes_records,
-        "viewportSizes": viewport_sizes or [],
+        "viewportSizes": viewport_sizes,
+        "measurements": measurement_receipts(cases + [BANNER_DIR / "cases.json"]),
     }
     (VIEWPORT_DIR / "capture-receipt.json").write_text(
         json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
@@ -368,6 +322,8 @@ def main() -> int:
         sys.argv[sys.argv.index("--viewports") + 1] if "--viewports" in sys.argv else None
     )
     sizes = only or BANNER_SIZES
+    before = asset_receipt(origin) if not only else None
+    observed = set()
 
     viewport_records: dict[tuple[int, int], list[dict]] = {}
     banner_rows: list[dict] = []
@@ -408,6 +364,7 @@ def main() -> int:
                 viewport={"width": width, "height": height},
                 device_scale_factor=1,
             )
+            observe_assets(context, origin, observed)
             page = open_page(context, origin, width, height)
 
             for route, (tab, prefix) in ROUTES.items():
@@ -467,7 +424,7 @@ def main() -> int:
     if only:
         return 0
     try:
-        receipt = write_receipt(origin, sizes if not only else None)
+        receipt = write_receipt(origin, sizes, finish_assets(origin, before, observed))
     except Exception as exc:
         print(f"byte receipt failed: {exc}", flush=True)
         return 1

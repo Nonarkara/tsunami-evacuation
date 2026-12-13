@@ -34,16 +34,16 @@ pointing at yesterday.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import subprocess
 import sys
-import urllib.request
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from release_evidence import asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
 
 ROOT = Path(__file__).resolve().parents[1]
 ORCH = ROOT / "docs" / "evidence" / "orchestration-2026-11-04"
@@ -523,59 +523,37 @@ def write_json(path: Path, rows: list[dict]) -> None:
     path.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def served_assets(origin: str) -> list[dict]:
-    # ---- the byte receipt -------------------------------------------------
-    # The host answers a browser and refuses a bare urllib agent with 403, so
-    # the receipt is fetched with the same headers a reader sends.
-    def fetch(url: str) -> bytes:
-        request = urllib.request.Request(
-            url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                                        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0 Safari/537.36"}
-        )
-        return urllib.request.urlopen(request, timeout=60).read()
-
-    html = fetch(f"{origin}/").decode("utf-8")
-    import re
-
-    served = []
-    for name in sorted(set(re.findall(r"assets/index-[A-Za-z0-9_-]+\.(?:js|css)", html))):
-        data = fetch(f"{origin}/{name}")
-        served.append(
-            {
-                "path": f"/{name}",
-                "bytes": len(data),
-                "sha256": hashlib.sha256(data).hexdigest(),
-            }
-        )
-    return served
-
-
 def capture_all(origin: str, scratch: bool) -> int:
     # A separate browser process per group bounds renderer lifetime and keeps
     # completed observations available if a later group fails.
-    before = served_assets(origin)
+    before = asset_receipt(origin)
     sections = ("orchestration", "orchestration-expanded", "resume", "resume-tasks",
                 "resume-expanded", "resume-edges", "recovery")
-    for section in sections:
-        command = [sys.executable, str(Path(__file__).resolve()), origin, "--only", section]
-        if scratch:
-            command.append("--scratch")
-        result = subprocess.run(command)
-        if result.returncode:
-            print(f"Geometry capture stopped in {section}; earlier groups were saved.", flush=True)
-            return result.returncode
-    after = served_assets(origin)
-    if before != after:
-        print("Live assets changed during the geometry capture. Refresh every group.", flush=True)
-        return 1
-    if not after:
-        raise RuntimeError("No application bundles were found in the origin HTML")
+    observed = set()
+    with tempfile.TemporaryDirectory() as directory:
+        for section in sections:
+            command = [sys.executable, str(Path(__file__).resolve()), origin, "--only", section]
+            if scratch:
+                command.append("--scratch")
+            paths = Path(directory) / f"{section}.json"
+            result = subprocess.run(command, env={**os.environ, "SOONAMI_OBSERVED_ASSETS": str(paths)})
+            if result.returncode:
+                print(f"Geometry capture stopped in {section}; earlier groups were saved.", flush=True)
+                return result.returncode
+            observed.update(json.loads(paths.read_text()))
+    after = finish_assets(origin, before, observed)
+    paths = [ORCH / f"{name}.json" for name in ("geometry", "large-text", "other-workspaces",
+             "locate-edges", "edges", "expanded")]
+    paths += [RESUME / f"{name}.json" for name in ("geometry", "task-visibility", "expanded", "edges")]
+    paths.append(RECOVERY / "geometry.json")
+    root = BYTES.parent if scratch else ROOT
     record = {
         "origin": origin,
-        "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "commit": source_commit(),
         "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sections": sections,
         "bytes": after,
+        "measurements": measurement_receipts(paths, root),
     }
     BYTES.mkdir(parents=True, exist_ok=True)
     (BYTES / "live-assets.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
@@ -598,11 +576,13 @@ def main() -> int:
     if ONLY is None:
         return capture_all(origin, scratch)
     failures: list[str] = []
+    observed = set()
 
     with sync_playwright() as p:
         headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
         browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
         page = browser.new_page()
+        observe_assets(page, origin, observed)
         cases_done = 0
 
         def restart_browser() -> None:
@@ -623,6 +603,7 @@ def main() -> int:
             browser.close()
             browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
             page = browser.new_page()
+            observe_assets(page, origin, observed)
 
         def fresh_case() -> None:
             nonlocal cases_done
@@ -914,6 +895,8 @@ def main() -> int:
         f"{len(recovery)} recovery",
         flush=True,
     )
+    if destination := os.environ.get("SOONAMI_OBSERVED_ASSETS"):
+        Path(destination).write_text(json.dumps(sorted(observed)))
     return 0
 
 

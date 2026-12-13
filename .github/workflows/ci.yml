@@ -24,3 +24,25 @@ jobs:
         with:
           name: production-browser-smoke
           path: output/release-smoke.json
+  firefox-reading:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: python3 -m venv .venv-smoke
+      - run: .venv-smoke/bin/pip install playwright==1.60.0
+      - run: .venv-smoke/bin/python -m playwright install --with-deps firefox
+      - name: Firefox reading and Results
+        run: |
+          npm run preview -- --port 4199 --strictPort &
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4199/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          .venv-smoke/bin/python scripts/check-results-pagination.py http://127.0.0.1:4199 --engine firefox
+          .venv-smoke/bin/python scripts/check-reading-flow.py http://127.0.0.1:4199 --engine firefox

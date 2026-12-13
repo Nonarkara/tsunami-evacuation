@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from release_evidence import asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "docs" / "evidence" / "playback-data-2026-11-12"
@@ -291,12 +292,15 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     geometry, dialogs, pages = [], [], []
+    before = asset_receipt(base) if args.origin else None
+    observed = set()
 
     try:
         with sync_playwright() as p:
             headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
             browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
             page = browser.new_page()
+            observe_assets(page, base, observed)
             cases_done = 0
 
             def restart_browser() -> None:
@@ -316,6 +320,7 @@ def main() -> int:
                 browser.close()
                 browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
                 page = browser.new_page()
+                observe_assets(page, base, observed)
 
             def fresh_case() -> None:
                 nonlocal cases_done
@@ -410,13 +415,21 @@ def main() -> int:
         if server:
             server.shutdown()
 
+    assets = finish_assets(base, before, observed) if args.origin else None
     (out / "geometry.json").write_text(json.dumps(geometry, indent=2) + "\n", encoding="utf-8")
     (out / "data-dialogs.json").write_text(json.dumps(dialogs, indent=2) + "\n", encoding="utf-8")
     (out / "thai-landscape-pages.json").write_text(json.dumps(pages, indent=2) + "\n", encoding="utf-8")
     if args.origin:
-        assets = live_assets(args.origin)
-        (out / "live-assets.json").write_text(json.dumps(assets, indent=2) + "\n", encoding="utf-8")
-        print(f"recorded {len(assets['receipts'])} served paths from {args.origin}", flush=True)
+        root = ROOT if out.resolve().is_relative_to(ROOT) else out.resolve()
+        receipt = {
+            "origin": base, "commit": source_commit(),
+            "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "receipts": assets,
+            "measurements": measurement_receipts([out.resolve() / name for name in
+                ("geometry.json", "data-dialogs.json", "thai-landscape-pages.json")], root),
+        }
+        (out / "live-assets.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        print(f"recorded {len(assets)} served paths from {base}", flush=True)
 
     print(f"geometry {len(geometry)} · dialogs {len(dialogs)} · thai pages {len(pages)}", flush=True)
     return 0

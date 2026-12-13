@@ -1,10 +1,10 @@
-"""Results pagination in Chromium AND WebKit: no control split across pages, no control that moves.
+"""Results pagination in Chromium, WebKit and Firefox: no control split across pages, no control that moves.
 
 Usage:
     python3 scripts/check-results-pagination.py http://127.0.0.1:4173
     python3 scripts/check-results-pagination.py https://tsunami.nonarkara.org
 
-Release-time, like the other evidence gates (needs Playwright with chromium and webkit).
+Release-time, like the other evidence gates (needs Playwright with chromium, webkit and firefox).
 It guards four faults found on 15 November 2026, each invisible to a Chromium-only receipt:
   - WebKit will not fragment a flex box across columns, so the package card jumped whole
     to page 2 and left ~170px empty on the phone opening page;
@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("origin", nargs="?", default="http://127.0.0.1:4173")
-parser.add_argument("--engine", choices=("chromium", "webkit"))
+parser.add_argument("--engine", choices=("chromium", "webkit", "firefox"))
 args = parser.parse_args()
 BASE = args.origin.rstrip("/")
 SIZES = [(390, 844), (393, 659), (390, 600), (320, 700), (667, 375), (844, 390), (1024, 768)]
@@ -30,10 +30,11 @@ SIZES = [(390, 844), (393, 659), (390, 600), (320, 700), (667, 375), (844, 390),
 PLACE = r"""() => {
   const pane = document.querySelector('.evidence-pane');
   const win = pane.querySelector('.flow-window').getBoundingClientRect();
+  const gap = parseFloat(getComputedStyle(pane.querySelector('.flow-content')).columnGap);
   const pages = sel => {
     const e = pane.querySelector(sel); if (!e) return null;
     const rs = [...e.getClientRects()].filter(r => r.width > 20 && r.height > 2);
-    return [...new Set(rs.map(r => Math.floor((r.left - win.left + 4) / (win.width + 16))))];
+    return [...new Set(rs.map(r => Math.floor((r.left - win.left + 4) / (win.width + gap))))];
   };
   const l = pane.querySelector('.measure-ladder');
   return { ladder: pages('.measure-ladder'), chart: pages('.comparison-selector'),
@@ -48,11 +49,12 @@ open_results = run_path(str(Path(__file__).with_name("capture-playback-evidence.
 
 failures, cases = [], 0
 with sync_playwright() as p:
-    engines = (getattr(p, args.engine),) if args.engine else (p.chromium, p.webkit)
+    engines = (getattr(p, args.engine),) if args.engine else (p.chromium, p.webkit, p.firefox)
     headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
     for engine in engines:
         launch_args = ["--use-gl=angle"] if headed and engine.name == "chromium" else []
         browser = engine.launch(headless=not headed, args=launch_args)
+        print(f"{engine.name} {browser.version}", flush=True)
         for lang in ("en", "th"):
             for w, h in SIZES:
                 page = browser.new_page(viewport={"width": w, "height": h})
@@ -82,5 +84,5 @@ if failures:
     for f in dict.fromkeys(failures):
         print("  " + f)
     sys.exit(1)
-print(f"RESULTS_PAGINATION_PASS: {cases} cases ({args.engine or 'chromium + webkit'}, en + th), every package choice, "
+print(f"RESULTS_PAGINATION_PASS: {cases} cases ({args.engine or 'chromium + webkit + firefox'}, en + th), every package choice, "
       "ladder and chart each on one page, ladder fixed in place")
