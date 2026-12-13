@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Verify the served inputs and the measured rows of each production receipt. */
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
@@ -96,6 +97,10 @@ function verifyPageCoverage(receipt) {
   }
 }
 
+const expectedSource = process.env.SOONAMI_SOURCE_COMMIT
+  ? execFileSync('git', ['rev-parse', '--verify', `${process.env.SOONAMI_SOURCE_COMMIT}^{commit}`],
+    { encoding: 'utf8' }).trim()
+  : null;
 const failures = [];
 const notes = [];
 try {
@@ -116,6 +121,10 @@ try {
           || !Number.isFinite(Date.parse(receipt.capturedAt))) {
         throw new Error('missing or invalid source, origin or capture time');
       }
+      if (expectedSource && receipt.commit !== expectedSource) {
+        throw new Error(`measurement source ${receipt.commit} differs from expected ${expectedSource}`);
+      }
+      execFileSync('git', ['cat-file', '-e', `${receipt.commit}^{commit}`], { stdio: 'pipe' });
       const records = new Map((receipt[spec.key] ?? []).map(row => [
         row.path === '/' ? '/' : `/${row.path.replace(/^\//, '')}`, row.sha256,
       ]));

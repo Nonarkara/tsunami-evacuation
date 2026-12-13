@@ -6,7 +6,7 @@ import math
 import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout, expect, sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--origin", default="http://127.0.0.1:5193")
@@ -53,14 +53,29 @@ def same_route_pose(sample):
 
 
 def turn_until(dialog, locator):
+    page = dialog.page
+    page.evaluate("document.fonts.ready")
+    next_page = dialog.get_by_role("button", name="Next page / หน้าถัดไป")
+    counter = dialog.locator(".page-turner [aria-live]")
     for _ in range(12):
-        if locator.is_visible() and locator.evaluate("""el => {
-          const r=el.getBoundingClientRect(), w=el.closest('.flow-window').getBoundingClientRect();
-          return r.x>=w.x-1 && r.right<=w.right+1 && r.top>=w.top-1 && r.bottom<=w.bottom+1;
-        }"""):
+        button = locator.element_handle(timeout=5000)
+        try:
+            page.wait_for_function("""el => {
+              const r = el.getBoundingClientRect();
+              const w = el.closest('.flow-window').getBoundingClientRect();
+              const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return r.width > 0 && r.height > 0 && r.x >= w.x - 1 && r.right <= w.right + 1
+                && r.top >= w.top - 1 && r.bottom <= w.bottom + 1 && el.contains(hit);
+            }""", arg=button, timeout=1200)
             return
-        dialog.get_by_role("button", name="Next page / หน้าถัดไป").click(timeout=4000)
+        except PlaywrightTimeout:
+            if next_page.is_disabled():
+                raise AssertionError("Reading surface never exposed " + str(locator))
+            previous = counter.inner_text()
+            next_page.click(timeout=4000)
+            expect(counter).not_to_have_text(previous)
     raise AssertionError("Reading surface never reached " + str(locator))
+
 
 
 with sync_playwright() as playwright:

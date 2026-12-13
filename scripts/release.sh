@@ -9,6 +9,8 @@ if [ -n "$source_changes" ]; then
     exit 1
 fi
 
+export SOONAMI_SOURCE_COMMIT=$(git rev-parse HEAD)
+
 step='local production preflight'
 published=false
 report_failure() {

@@ -26,18 +26,28 @@ GEOMETRY = """flow => {
   for (let node; (node = walker.nextNode());) {
     const parent = node.parentElement;
     if (!node.textContent.trim() || parent.closest('[hidden],.sr-only,svg') ||
+        (parent.closest('details:not([open])') && !parent.closest('summary')) ||
         getComputedStyle(parent).visibility === 'hidden') continue;
     range.selectNodeContents(node);
     add(range.getClientRects());
   }
+  const finalText = rects.at(-1);
   for (const el of body.querySelectorAll('button,input,select,textarea,canvas,svg,img')) {
     if (!el.closest('[hidden],.sr-only') && getComputedStyle(el).visibility !== 'hidden')
       add(el.getClientRects());
   }
-  const groups = [...new Set(rects.map(box => Math.floor((box.left - base + 2) / stride)))].sort((a,b)=>a-b);
-  const visible = rects.some(box => box.left < win.right - 1 && box.right > win.left + 1 &&
-    box.top < win.bottom - 1 && box.bottom > win.top + 1);
-  return { groups, visible, reported: Number(flow.dataset.pages) };
+  const index = box => Math.max(0, Math.floor((box.left - base + 2) / stride));
+  const groups = [...new Set(rects.map(index))].sort((a,b)=>a-b);
+  const visible = [...new Set(rects.filter(box => {
+    const x = (box.left + box.right) / 2, y = (box.top + box.bottom) / 2;
+    return x >= win.left && x <= win.right && y >= win.top && y <= win.bottom;
+  }).map(index))].sort((a,b)=>a-b);
+  const focus = document.activeElement;
+  const focusInFlow = flow.contains(focus) && focus.getBoundingClientRect().width > 0;
+  const position = Math.round((win.left - base) / stride);
+  const terminal = !finalText || (finalText.left >= win.left - 2 && finalText.right <= win.right + 2
+    && finalText.top >= win.top - 2 && finalText.bottom <= win.bottom + 2);
+  return { groups, visible, position, terminal, focusInFlow, reported: Number(flow.dataset.pages) };
 }"""
 
 
@@ -48,17 +58,31 @@ def walk(page, flow):
     counter = flow.locator(":scope > .page-turner [aria-live]")
     page.evaluate("document.fonts.ready")
     flow.evaluate("el => el.getBoundingClientRect()")
+    for _ in range(int(flow.get_attribute("data-pages"))):
+        if prev.is_disabled():
+            break
+        prev.click()
     original = flow.evaluate(GEOMETRY)
     assert original["groups"] == list(range(original["reported"])), original
     expect(prev).to_be_disabled()
     for number in range(1, original["reported"] + 1):
         expect(counter).to_have_text(f"{number} / {original['reported']}")
-        assert flow.evaluate(GEOMETRY)["visible"], (number, original)
+        page.wait_for_function(
+            f"""([el, index]) => {{
+              const state = ({GEOMETRY})(el);
+              return state.position === index && state.visible.includes(index);
+            }}""",
+            arg=[flow.element_handle(), number - 1], timeout=5000,
+        )
         if number < original["reported"]:
             nxt.click()
     expect(nxt).to_be_disabled()
-    for _ in range(original["reported"] - 1):
+    final = flow.evaluate(GEOMETRY)
+    assert final["terminal"], ("terminal text is clipped", final)
+    for number in range(original["reported"] - 1, 0, -1):
         prev.click()
+        expect(counter).to_have_text(f"{number} / {original['reported']}")
+    assert flow.evaluate(GEOMETRY)["position"] == 0
     expect(prev).to_be_disabled()
     return original["reported"]
 
@@ -78,26 +102,33 @@ def resize(page, flow):
     next_page = flow.get_by_role("button", name="Next page / หน้าถัดไป")
     while next_page.is_enabled():
         next_page.click()
-    next_page.evaluate("el => el.parentElement.querySelector('button:first-child').focus()")
+    prev = flow.get_by_role("button", name="Previous page / หน้าก่อน")
+    prev.focus()
+    before = page.locator(".terrain-rehearsal").get_attribute("data-exercise-seconds")
+    page.evaluate("""() => window.addEventListener('resize',
+        () => { window.__readingResize = performance.now(); }, {once: true})""")
     page.set_viewport_size({"width": 800, "height": 768})
-    page.keyboard.press("Tab")
+    page.keyboard.press("Enter")
     page.wait_for_function(
         f"""selector => {{
           const flow = document.querySelector(selector);
-          if (!flow) return false;
           const state = ({GEOMETRY})(flow);
-          const label = flow.querySelector('.page-turner [aria-live]')?.textContent?.trim();
-          return state.visible && state.reported === state.groups.at(-1) + 1 &&
-            label?.endsWith('/ ' + state.reported);
+          const [page, total] = flow.querySelector('.page-turner [aria-live]').textContent.split('/').map(Number);
+          return state.position === page - 1 && state.visible.includes(page - 1)
+            && total === state.groups.at(-1) + 1;
         }}""",
         arg=".operations-pages", timeout=12000,
     )
-    assert flow.evaluate(GEOMETRY)["visible"]
+    elapsed = page.evaluate("Math.round(performance.now() - window.__readingResize)")
+    assert flow.evaluate(GEOMETRY)["focusInFlow"]
+    landing = counter.inner_text()
     for width, height in ((390, 844), (667, 375), (1440, 900), (1024, 768)):
         page.set_viewport_size({"width": width, "height": height})
         assert page.evaluate("document.documentElement.scrollHeight <= innerHeight")
     expect(counter).to_be_visible()
-    return counter.inner_text()
+    expect(page.locator(".terrain-rehearsal")).to_have_attribute("data-exercise-seconds", before)
+    return {"settledMs": elapsed, "landing": landing}
+
 
 
 with sync_playwright() as playwright:
@@ -119,7 +150,7 @@ with sync_playwright() as playwright:
                 results["thai-resize"] = resize(page, operations)
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(f"{origin}/?lang={lang}&text=large#research", wait_until="domcontentloaded")
-            research = page.locator("#main > .paged-flow:visible")
+            research = page.locator("#main .paged-flow:visible").filter(has=page.locator(".research-dossier"))
             page.locator(".research-dossier").wait_for(timeout=30000)
             results[f"{lang}-research"] = walk(page, research)
             results[f"{lang}-technical"] = check_dialog(page, page.locator(".research-dossier .technical-data-trigger"))

@@ -21,7 +21,7 @@ Usage:
 import argparse
 import sys
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("origin", nargs="?", default="http://127.0.0.1:4199")
@@ -88,13 +88,39 @@ ROLES = """
 }
 """
 
+def check_headcount(page):
+    fields = page.locator(".drill-counter-grid input")
+    expect(fields).to_have_count(4)
+    expect(page.locator(".drill-form .stackbar")).to_have_count(0)
+    for field, value in zip(fields.all(), ("1", "1", "0", "18")):
+        field.fill(value)
+    for total in (1, 9, 10):
+        fields.first.fill(str(total))
+        fields.nth(1).fill(str(total - 1))
+        for media in ("screen", "print"):
+            page.emulate_media(media=media)
+            stack = page.locator(".drill-form .stackbar")
+            expect(stack).to_be_visible()
+            expect(stack.locator(".stack-scale-start")).to_have_text("0")
+            expect(stack.locator(".stack-scale-end")).to_have_text(str(total))
+            expect(stack.locator(".stack-scale i")).to_have_count(5)
+            expect(stack.locator(".stack-scale-mid")).to_have_count(int(total >= 10))
+            if total == 10:
+                expect(stack.locator(".stack-scale-mid")).to_have_text("5")
+            expect(stack.locator(".stack-legend dd")).to_have_text([str(total - 1), "1"])
+            if media == "print":
+                expect(page.locator(".drill-counter-grid .print-value").first).to_have_text(str(total))
+            page.emulate_media(media="screen")
+    print("  Headcount scale verified on screen and in print for 1, 9 and 10", flush=True)
+
+
 failures = []
 with sync_playwright() as p:
     browser = p.chromium.launch(args=CHROMIUM_ARGS)
     for lang in ("en", "th"):
         page = browser.new_page(viewport={"width": 1024, "height": 768})
         page.goto(f"{BASE}/?lang={lang}#drill", wait_until="load", timeout=60000)
-        page.wait_for_timeout(2000)
+        check_headcount(page)
 
         # The debrief and the saved records are closed on the screen; open them
         # so their fields can be filled the way an observer would, then close

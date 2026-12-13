@@ -89,7 +89,7 @@ MEASURE = """
   const wr = win.getBoundingClientRect();
   if (wr.height < 20) return null;
   const visible = (el) => {
-    if (!el || el.closest('[hidden]')) return false;
+    if (!el || el.closest('[hidden], .sr-only')) return false;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return false;
     const cs = getComputedStyle(el);
@@ -108,9 +108,10 @@ MEASURE = """
     const text = (el.textContent || '').trim();
     const media = /^(CANVAS|SVG|IMG|VIDEO|INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY)$/.test(el.tagName);
     if (!text && !media) continue;
-    const r = el.getBoundingClientRect();
-    if (!inSlice(r)) continue;
-    rects.push({ l: Math.max(r.left, wr.left), t: Math.max(r.top, wr.top), r: Math.min(r.right, wr.right), b: Math.min(r.bottom, wr.bottom) });
+    for (const r of el.getClientRects()) {
+      if (!inSlice(r)) continue;
+      rects.push({ l: Math.max(r.left, wr.left), t: Math.max(r.top, wr.top), r: Math.min(r.right, wr.right), b: Math.min(r.bottom, wr.bottom) });
+    }
   }
 
   const ROW = 8;
@@ -164,6 +165,8 @@ MEASURE = """
 
   return {
     label: flow.getAttribute('aria-label') || '',
+    pageOffset: Math.round(wr.left - content.getBoundingClientRect().left),
+    stride,
     page: flow.getAttribute('data-pages'),
     slice: { w: Math.round(wr.width), h: Math.round(wr.height) },
     fillPct: +((contentRows / rows) * 100).toFixed(1),
@@ -209,6 +212,8 @@ def main() -> int:
         parser.error("give --origin or --local")
 
     sections = [s.strip() for s in args.sections.split(",") if s.strip()]
+    if not sections or len(sections) != len(set(sections)) or set(sections) - set(SECTIONS):
+        parser.error("select valid, distinct reading sections")
     rows = []
     before = asset_receipt(base)
     observed = set()
@@ -280,8 +285,8 @@ def main() -> int:
                         total = int(flow.get_attribute("data-pages") or 1)
                         for index in range(total):
                             data = page.evaluate(MEASURE, flow_index)
-                            if data is None:
-                                raise RuntimeError(f"{section} page {index + 1} could not be measured")
+                            if data is None or abs(data["pageOffset"] - index * data["stride"]) > 2:
+                                raise RuntimeError(f"{section} page {index + 1} did not reach its reading position")
                             data["section"] = section
                             data["viewport"] = [width, height]
                             data["pageIndex"] = index + 1
@@ -317,8 +322,16 @@ def main() -> int:
                             if status is None:
                                 raise RuntimeError(f"{section}: page counter is missing")
                             page.wait_for_function(
-                                "([label, expected]) => label.textContent.trim() === expected",
-                                arg=[status, f"{index + 2} / {total}"], timeout=8000,
+                                """([label, expected, index]) => {
+                                    const flow = label.closest('.paged-flow');
+                                    const win = flow.querySelector('.flow-window');
+                                    const content = flow.querySelector('.flow-content');
+                                    const stride = win.clientWidth + parseFloat(getComputedStyle(content).columnGap);
+                                    return label.textContent.trim() === expected && Math.abs(
+                                        win.getBoundingClientRect().left - content.getBoundingClientRect().left
+                                        - index * stride) <= 2;
+                                }""",
+                                arg=[status, f"{index + 2} / {total}", index + 1], timeout=8000,
                             )
                             page.wait_for_timeout(250)
             browser.close()
