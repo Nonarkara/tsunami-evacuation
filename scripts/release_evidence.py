@@ -19,8 +19,11 @@ DATA_PATHS = (
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/157.0 Safari/537.36"
 
 
-def source_commit():
-    revision = os.environ.get("SOONAMI_SOURCE_COMMIT", "HEAD")
+def source_commit(*, live=True):
+    revision = os.environ.get("SOONAMI_SOURCE_COMMIT")
+    if live and not revision:
+        raise RuntimeError("Set SOONAMI_SOURCE_COMMIT to the app revision deployed at this origin.")
+    revision = revision or "HEAD"
     return subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "--verify", f"{revision}^{{commit}}"], text=True,
     ).strip()
@@ -55,8 +58,7 @@ def observe_assets(target, origin, paths):
 def finish_assets(origin, before, observed):
     after = asset_receipt(origin, observed)
     by_path = {entry["path"]: entry for entry in after}
-    current_base = asset_receipt(origin)
-    if current_base != before or any(by_path.get(entry["path"]) != entry for entry in before):
+    if any(by_path.get(entry["path"]) != entry for entry in before):
         raise RuntimeError("Served HTML, entry bundles or data changed during capture.")
     return after
 

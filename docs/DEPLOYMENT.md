@@ -21,6 +21,8 @@ After committing the source and authenticating Wrangler, use `npm run release` (
 
 The last verified pre-scope version on 25 November 2026 was `2535e091-ead4-4dd3-a1f6-20702769f5e1`. Source `b91e4fe` builds its HTML and assets. The Cloudflare restore preview accepted those assets, and the same build passed Escape smoke locally and at the canonical host. The preview API returned no public URL, so verification did not reach that preview over HTTP.
 
+For a manual public recapture, set `SOONAMI_SOURCE_COMMIT` to the application revision named on the active Cloudflare deployment. Use it for each capture and for `npm run verify:release`. The release script supplies it from the source it deploys. GitHub's Linux Firefox job uses the pinned Playwright release. For a desktop run, install the matching Chromium, WebKit and Firefox builds before using `npm run verify:pagination`.
+
 If a public check fails, inspect its named step and the version in `output/previous-deployment.json`. If recovery is needed, run `npx wrangler rollback <version-id>`. Confirm the selected version with `npx wrangler deployments status`. Build the matching source in a separate checkout and run the public smoke against its `dist` to verify the restored release. [Cloudflare rollback documentation](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
 ## Sites publishing history

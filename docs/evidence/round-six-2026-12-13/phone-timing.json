@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-13",
+  "timeZone": "Asia/Bangkok",
+  "origin": "https://tsunami.nonarkara.org",
+  "source": "4caea1da128ab340724f31e91d878e616fd895ed",
+  "assets": [
+    "/assets/index-a8brnI46.js",
+    "/assets/index-B1qmOrY8.css",
+    "/assets/TerrainRehearsal-C2ET0ifz.css"
+  ],
+  "device": "Nothing A059P",
+  "android": "17",
+  "chrome": "159.0.8154.58",
+  "language": "th",
+  "people": 1500,
+  "input": "automated touch via CDP on a USB-connected physical handset",
+  "measure": "requestAnimationFrame callback interval over about eight seconds after clock onset",
+  "trials": {
+    "3d": [
+      {
+        "rate": 30,
+        "viewport": [
+          411,
+          727
+        ],
+        "devicePixelRatio": 2.625,
+        "initialCamera": "overview",
+        "tapToClockMs": 560,
+        "sampleMs": 8051,
+        "clockAdvanceDuringSampleSeconds": 227.94,
+        "frameIntervals": 88,
+        "p95RafIntervalMs": 166,
+        "intervalsOver50Ms": 76
+      },
+      {
+        "rate": 30,
+        "viewport": [
+          411,
+          727
+        ],
+        "devicePixelRatio": 2.625,
+        "initialCamera": "route",
+        "tapToClockMs": 201,
+        "sampleMs": 8026,
+        "clockAdvanceDuringSampleSeconds": 241.62,
+        "frameIntervals": 108,
+        "p95RafIntervalMs": 114,
+        "intervalsOver50Ms": 91
+      },
+      {
+        "rate": 30,
+        "viewport": [
+          411,
+          727
+        ],
+        "devicePixelRatio": 2.625,
+        "initialCamera": "route",
+        "tapToClockMs": 241,
+        "sampleMs": 8030,
+        "clockAdvanceDuringSampleSeconds": 239.82,
+        "frameIntervals": 119,
+        "p95RafIntervalMs": 111,
+        "intervalsOver50Ms": 91
+      }
+    ],
+    "2d": [
+      {
+        "rate": 30,
+        "viewport": [
+          411,
+          727
+        ],
+        "devicePixelRatio": 2.625,
+        "initialCamera": "overview",
+        "tapToClockMs": 188,
+        "sampleMs": 8024,
+        "clockAdvanceDuringSampleSeconds": 241.89,
+        "frameIntervals": 295,
+        "p95RafIntervalMs": 57,
+        "intervalsOver50Ms": 36
+      },
+      {
+        "rate": 30,
+        "viewport": [
+          411,
+          727
+        ],
+        "devicePixelRatio": 2.625,
+        "initialCamera": "overview",
+        "tapToClockMs": 150,
+        "sampleMs": 8009,
+        "clockAdvanceDuringSampleSeconds": 240.51,
+        "frameIntervals": 343,
+        "p95RafIntervalMs": 54,
+        "intervalsOver50Ms": 25
+      },
+      {
+        "rate": 30,
+        "viewport": [
+          411,
+          727
+        ],
+        "devicePixelRatio": 2.625,
+        "initialCamera": "overview",
+        "tapToClockMs": 144,
+        "sampleMs": 8029,
+        "clockAdvanceDuringSampleSeconds": 239.46,
+        "frameIntervals": 349,
+        "p95RafIntervalMs": 54,
+        "intervalsOver50Ms": 27
+      }
+    ]
+  }
+}

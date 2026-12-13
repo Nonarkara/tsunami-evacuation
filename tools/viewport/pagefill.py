@@ -220,7 +220,7 @@ def main() -> int:
     coverage = []
     receipt = {
         "capturedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "commit": source_commit(),
+        "commit": source_commit(live=bool(args.origin)),
         "origin": args.origin or base,
         "viewports": [f"{w}x{h}" for w, h in VIEWPORTS],
         "sections": sections,

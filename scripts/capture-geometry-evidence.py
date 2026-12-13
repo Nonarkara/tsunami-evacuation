@@ -39,6 +39,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -523,24 +524,26 @@ def write_json(path: Path, rows: list[dict]) -> None:
     path.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def capture_all(origin: str, scratch: bool) -> int:
+def capture_all(origin: str, scratch: bool, jobs: int) -> int:
     # A separate browser process per group bounds renderer lifetime and keeps
     # completed observations available if a later group fails.
     before = asset_receipt(origin)
     sections = ("orchestration", "orchestration-expanded", "resume", "resume-tasks",
                 "resume-expanded", "resume-edges", "recovery")
     observed = set()
-    with tempfile.TemporaryDirectory() as directory:
-        for section in sections:
+    with tempfile.TemporaryDirectory() as directory, ThreadPoolExecutor(max_workers=jobs) as pool:
+        def capture_section(section):
             command = [sys.executable, str(Path(__file__).resolve()), origin, "--only", section]
             if scratch:
                 command.append("--scratch")
             paths = Path(directory) / f"{section}.json"
             result = subprocess.run(command, env={**os.environ, "SOONAMI_OBSERVED_ASSETS": str(paths)})
             if result.returncode:
-                print(f"Geometry capture stopped in {section}; earlier groups were saved.", flush=True)
-                return result.returncode
-            observed.update(json.loads(paths.read_text()))
+                raise RuntimeError(f"Geometry capture failed in {section}; completed groups were saved.")
+            return json.loads(paths.read_text())
+
+        for paths in pool.map(capture_section, sections):
+            observed.update(paths)
     after = finish_assets(origin, before, observed)
     paths = [ORCH / f"{name}.json" for name in ("geometry", "large-text", "other-workspaces",
              "locate-edges", "edges", "expanded")]
@@ -574,7 +577,8 @@ def main() -> int:
         RECOVERY = scratch_root / "recovery-2026-11-05"
         BYTES = scratch_root / "geometry-evidence"
     if ONLY is None:
-        return capture_all(origin, scratch)
+        jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 1
+        return capture_all(origin, scratch, jobs)
     failures: list[str] = []
     observed = set()
 
