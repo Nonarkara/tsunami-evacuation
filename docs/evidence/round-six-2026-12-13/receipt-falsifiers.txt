@@ -1,0 +1,7 @@
+Fixture positive passed
+Rejected missing required hash
+Rejected served bytes changed
+Rejected missing unique page-fill case
+Rejected incomplete page measurement
+Rejected differs from expected
+Rejected stale measurement hash

@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-12T20:21:58Z",
-  "commit": "4caea1da128ab340724f31e91d878e616fd895ed",
+  "capturedAt": "2026-12-13T10:03:40Z",
+  "commit": "c893d5f3866246d1361d5c2441dd5a6b4e958ab6",
   "origin": "https://tsunami.nonarkara.org",
   "viewports": [
     "390x844",
@@ -16,17 +16,81 @@
   ],
   "bytes": [
     {
-      "path": "/assets/index-B1qmOrY8.css",
-      "sha256": "c3346169da203ca2a4094ee711cacbaf397a4bd7327e4d98d82b4110faba3364"
+      "path": "/",
+      "bytes": 1341,
+      "sha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
     },
     {
-      "path": "/assets/index-a8brnI46.js",
-      "sha256": "81228f10bdcf37ebba5366b55565dd7e5e3a9c95aacdf07b5fa867b76c37162e"
+      "path": "/assets/Drill-BBni7dHv.js",
+      "bytes": 14045,
+      "sha256": "f0719b61360b3d097c9b84c290685061a313aa62b9b434182f8de485ae099efd"
+    },
+    {
+      "path": "/assets/EvacuationGuide-C0ZUrtsJ.js",
+      "bytes": 5919,
+      "sha256": "fd309175fb982d548c45567385fbc8eecc6a734098b8df8055629cf803a7817b"
+    },
+    {
+      "path": "/assets/Prepare-Dt_demqz.js",
+      "bytes": 11215,
+      "sha256": "e19fb9fa5e0c822ae82cdc9d2e8b59e41df7cd5d22766014ea28c39155eca4cd"
+    },
+    {
+      "path": "/assets/ResearchSection-DFY1qi_O.js",
+      "bytes": 41229,
+      "sha256": "85855211eaedf6045351f380aaad31de0de466e5b274c6cd2d757ec8eb0147f5"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-C2ET0ifz.css",
+      "bytes": 86433,
+      "sha256": "c0e278cfc5342dfb762bd8ada427b172c74d47122355c28b58bf03678fff5aa1"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-D-1sUbZc.js",
+      "bytes": 1427095,
+      "sha256": "853fe6a8007d8bec00c967ee84d531d36fea56448279ae392c56ff34c0c3c999"
+    },
+    {
+      "path": "/assets/index-dvWKCv-z.js",
+      "bytes": 374590,
+      "sha256": "ab670e3c59d8a939e32fa9dc42ba631c0dc3017162164872ea43201ebb8abb12"
+    },
+    {
+      "path": "/assets/index-oGgOuspk.css",
+      "bytes": 151727,
+      "sha256": "926515a452321bd75e846ece3ad1df853f6fc79d4814198ae35469b1b6353bcc"
+    },
+    {
+      "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
+      "bytes": 523961,
+      "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
+    },
+    {
+      "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
+      "bytes": 106170,
+      "sha256": "c8007d092db9cd0ac1aa5ba806c4a88d6934e95bb2ec27cd8a9a59c48644a247"
+    },
+    {
+      "path": "/data/hazard-replay.schema.json",
+      "bytes": 4339,
+      "sha256": "d0fc43bfa9b1a23f87b855a393c32b17dcbcb8f6345e3e677355206bc4d0998b"
+    },
+    {
+      "path": "/data/rehearsal-routes.json",
+      "bytes": 23939,
+      "sha256": "03479dc0157e99306b94c8cc43e337a51f95c9d6326a7493fba226ba3d45fa23"
+    },
+    {
+      "path": "/data/terrain.json",
+      "bytes": 102814,
+      "sha256": "0b38b6bb5de512feb264b4912687eb137fce8e2a260ff9827bffb847b0ab1e69"
     }
   ],
   "pages": [
     {
       "label": "Personal plan",
+      "pageOffset": 0,
+      "stride": 398,
       "page": "2",
       "slice": {
         "w": 374,
@@ -48,6 +112,8 @@
     },
     {
       "label": "Personal plan",
+      "pageOffset": 398,
+      "stride": 398,
       "page": "2",
       "slice": {
         "w": 374,
@@ -69,15 +135,17 @@
     },
     {
       "label": "Drill record and walkthrough",
+      "pageOffset": 0,
+      "stride": 398,
       "page": "2",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 95.6,
+      "tallestVoidPx": 8,
+      "tallestVoidPct": 1.1,
+      "voidPosition": "interior",
       "splitBlocks": [
         "evacuation-guide ",
         "LI"
@@ -93,15 +161,17 @@
     },
     {
       "label": "Drill record and walkthrough",
+      "pageOffset": 398,
+      "stride": 398,
       "page": "2",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 84.6,
+      "tallestVoidPx": 112,
+      "tallestVoidPct": 15.3,
+      "voidPosition": "tail",
       "splitBlocks": [
         "evacuation-guide ",
         "LI"
@@ -117,6 +187,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 0,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
@@ -145,15 +217,17 @@
     },
     {
       "label": "Research",
+      "pageOffset": 398,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 89,
+      "tallestVoidPx": 32,
+      "tallestVoidPct": 4.4,
+      "voidPosition": "interior",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
@@ -173,15 +247,17 @@
     },
     {
       "label": "Research",
+      "pageOffset": 796,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 90.1,
+      "tallestVoidPx": 24,
+      "tallestVoidPct": 3.3,
+      "voidPosition": "interior",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
@@ -201,6 +277,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 1194,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
@@ -229,6 +307,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 1592,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
@@ -257,6 +337,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 1990,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
@@ -285,15 +367,17 @@
     },
     {
       "label": "Research",
+      "pageOffset": 2388,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 97.8,
+      "tallestVoidPx": 8,
+      "tallestVoidPct": 1.1,
+      "voidPosition": "interior",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
@@ -313,15 +397,17 @@
     },
     {
       "label": "Research",
+      "pageOffset": 2786,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 95.6,
+      "tallestVoidPx": 8,
+      "tallestVoidPct": 1.1,
+      "voidPosition": "interior",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
@@ -341,6 +427,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 3184,
+      "stride": 398,
       "page": "9",
       "slice": {
         "w": 374,
@@ -369,6 +457,8 @@
     },
     {
       "label": "DDPM tsunami-risk evidence",
+      "pageOffset": 0,
+      "stride": 398,
       "page": "3",
       "slice": {
         "w": 374,
@@ -392,6 +482,8 @@
     },
     {
       "label": "DDPM tsunami-risk evidence",
+      "pageOffset": 398,
+      "stride": 398,
       "page": "3",
       "slice": {
         "w": 374,
@@ -415,6 +507,8 @@
     },
     {
       "label": "DDPM tsunami-risk evidence",
+      "pageOffset": 796,
+      "stride": 398,
       "page": "3",
       "slice": {
         "w": 374,
@@ -438,6 +532,8 @@
     },
     {
       "label": "Rehearsal controls and guide",
+      "pageOffset": 0,
+      "stride": 321,
       "page": "3",
       "slice": {
         "w": 297,
@@ -459,6 +555,8 @@
     },
     {
       "label": "Rehearsal controls and guide",
+      "pageOffset": 321,
+      "stride": 321,
       "page": "3",
       "slice": {
         "w": 297,
@@ -480,6 +578,8 @@
     },
     {
       "label": "Rehearsal controls and guide",
+      "pageOffset": 642,
+      "stride": 321,
       "page": "3",
       "slice": {
         "w": 297,
@@ -501,6 +601,8 @@
     },
     {
       "label": "Personal plan",
+      "pageOffset": 0,
+      "stride": 1024,
       "page": "1",
       "slice": {
         "w": 1000,
@@ -522,15 +624,17 @@
     },
     {
       "label": "Drill record and walkthrough",
+      "pageOffset": 0,
+      "stride": 1024,
       "page": "2",
       "slice": {
         "w": 1000,
         "h": 648
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 95.1,
+      "tallestVoidPx": 8,
+      "tallestVoidPct": 1.2,
+      "voidPosition": "interior",
       "splitBlocks": [],
       "section": "drill",
       "viewport": [
@@ -543,6 +647,8 @@
     },
     {
       "label": "Drill record and walkthrough",
+      "pageOffset": 1024,
+      "stride": 1024,
       "page": "2",
       "slice": {
         "w": 1000,
@@ -564,6 +670,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 0,
+      "stride": 1024,
       "page": "5",
       "slice": {
         "w": 1000,
@@ -587,6 +695,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 1024,
+      "stride": 1024,
       "page": "5",
       "slice": {
         "w": 1000,
@@ -610,6 +720,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 2048,
+      "stride": 1024,
       "page": "5",
       "slice": {
         "w": 1000,
@@ -633,6 +745,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 3072,
+      "stride": 1024,
       "page": "5",
       "slice": {
         "w": 1000,
@@ -656,6 +770,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 4096,
+      "stride": 1024,
       "page": "5",
       "slice": {
         "w": 1000,
@@ -679,6 +795,8 @@
     },
     {
       "label": "DDPM tsunami-risk evidence",
+      "pageOffset": 0,
+      "stride": 1024,
       "page": "1",
       "slice": {
         "w": 1000,
@@ -700,6 +818,8 @@
     },
     {
       "label": "Rehearsal controls and guide",
+      "pageOffset": 0,
+      "stride": 424,
       "page": "2",
       "slice": {
         "w": 400,
@@ -721,6 +841,8 @@
     },
     {
       "label": "Rehearsal controls and guide",
+      "pageOffset": 424,
+      "stride": 424,
       "page": "2",
       "slice": {
         "w": 400,
@@ -742,6 +864,8 @@
     },
     {
       "label": "Personal plan",
+      "pageOffset": 0,
+      "stride": 1440,
       "page": "1",
       "slice": {
         "w": 1416,
@@ -763,6 +887,8 @@
     },
     {
       "label": "Drill record and walkthrough",
+      "pageOffset": 0,
+      "stride": 1440,
       "page": "1",
       "slice": {
         "w": 1416,
@@ -784,6 +910,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 0,
+      "stride": 1440,
       "page": "4",
       "slice": {
         "w": 1416,
@@ -807,6 +935,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 1440,
+      "stride": 1440,
       "page": "4",
       "slice": {
         "w": 1416,
@@ -830,6 +960,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 2880,
+      "stride": 1440,
       "page": "4",
       "slice": {
         "w": 1416,
@@ -853,6 +985,8 @@
     },
     {
       "label": "Research",
+      "pageOffset": 4320,
+      "stride": 1440,
       "page": "4",
       "slice": {
         "w": 1416,
@@ -876,6 +1010,8 @@
     },
     {
       "label": "DDPM tsunami-risk evidence",
+      "pageOffset": 0,
+      "stride": 1440,
       "page": "1",
       "slice": {
         "w": 1416,
@@ -894,6 +1030,241 @@
       "pageIndex": 1,
       "flowIndex": 0,
       "lastPage": true
+    }
+  ],
+  "coverage": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "section": "explore",
+      "expectedFlows": 0,
+      "flows": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "section": "prepare",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Personal plan",
+          "reported": 2,
+          "expected": 2,
+          "height": 732
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "section": "drill",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Drill record and walkthrough",
+          "reported": 2,
+          "expected": 2,
+          "height": 732
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "section": "research",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Research",
+          "reported": 9,
+          "expected": 9,
+          "height": 732
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "section": "ddpm",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "DDPM tsunami-risk evidence",
+          "reported": 3,
+          "expected": 3,
+          "height": 732
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "section": "explore",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Rehearsal controls and guide",
+          "reported": 3,
+          "expected": 3,
+          "height": 424
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "section": "prepare",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Personal plan",
+          "reported": 1,
+          "expected": 1,
+          "height": 688
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "section": "drill",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Drill record and walkthrough",
+          "reported": 2,
+          "expected": 2,
+          "height": 648
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "section": "research",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Research",
+          "reported": 5,
+          "expected": 5,
+          "height": 648
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "section": "ddpm",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "DDPM tsunami-risk evidence",
+          "reported": 1,
+          "expected": 1,
+          "height": 688
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "section": "explore",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Rehearsal controls and guide",
+          "reported": 2,
+          "expected": 2,
+          "height": 618
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "section": "prepare",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Personal plan",
+          "reported": 1,
+          "expected": 1,
+          "height": 820
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "section": "drill",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Drill record and walkthrough",
+          "reported": 1,
+          "expected": 1,
+          "height": 820
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "section": "research",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "Research",
+          "reported": 4,
+          "expected": 4,
+          "height": 780
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "section": "ddpm",
+      "expectedFlows": 1,
+      "flows": [
+        {
+          "label": "DDPM tsunami-risk evidence",
+          "reported": 1,
+          "expected": 1,
+          "height": 820
+        }
+      ]
     }
   ]
 }

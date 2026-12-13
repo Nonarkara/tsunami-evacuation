@@ -292,7 +292,7 @@ def settle(page, tab: str) -> str:
     terrain = page.locator(".terrain-rehearsal").first
     if not terrain.count():
         return ""
-    return terrain.get_attribute("data-state", timeout=1000) or ""
+    return terrain.get_attribute("data-state", timeout=15000) or ""
 
 
 def parse_viewports(flag: str | None) -> list[tuple[int, int]]:
@@ -371,14 +371,13 @@ def main() -> int:
                 for attempt in range(3):
                     try:
                         goto_tab(page, origin, tab)
+                        state = settle(page, tab)
                         break
                     except Exception as exc:
                         print(f"  nav to {route} attempt {attempt + 1} failed: {exc}", flush=True)
                         if attempt == 2:
                             raise
                         page = open_page(context, origin, width, height)
-                state = settle(page, tab)
-
                 surface = page.evaluate(
                     SURFACE_MEASURE.replace("SURFACE_PREFIX", json.dumps(prefix))
                 )

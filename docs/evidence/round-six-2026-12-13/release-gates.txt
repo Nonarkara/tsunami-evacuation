@@ -1,0 +1,30 @@
+
+> khao-lak-tsunami-preparedness@0.1.0 verify:release
+> node scripts/check-served-bytes.mjs && node scripts/check-viewport-evidence.mjs && node scripts/check-banner-evidence.mjs && node scripts/check-playback-data-evidence.mjs && node scripts/check-orchestration-geometry.mjs && node scripts/check-resume-evidence.mjs && node scripts/check-manga-evidence.mjs
+
+SERVED_BYTES_PASS — 2 entry bundles, 15 served paths and captured measurements
+  viewport/banner capture: 2026-12-13T10:04:02+00:00, source c893d5f3866246d1361d5c2441dd5a6b4e958ab6
+  playback geometry capture: 2026-12-13T10:06:18+00:00, source c893d5f3866246d1361d5c2441dd5a6b4e958ab6
+  page fill measure: 2026-12-13T10:03:40Z, source c893d5f3866246d1361d5c2441dd5a6b4e958ab6
+  geometry evidence: 2026-12-13T10:20:16+00:00, source c893d5f3866246d1361d5c2441dd5a6b4e958ab6
+  /assets/index-dvWKCv-z.js
+  /assets/index-oGgOuspk.css
+{
+  "cases": 40,
+  "oldDocumentHeight": 1216,
+  "oldViewportHeight": 720,
+  "oldFails": true,
+  "status": "BOUNDS_PASS",
+  "failures": []
+}
+{
+  "cases": 60,
+  "previousMapTop": 156,
+  "currentMapTopLimit": 44,
+  "status": "BANNER_PASS",
+  "failures": []
+}
+PASS 16 Results cases, 6 data dialogs and Thai landscape pagination.
+PASS 49 browser geometry receipts; original caption, dialog and unenlarged text rejected.
+PASS: 36 primary cases, 6 task pairs, 4 expanded dialogs, 11 edges; old 900px dialog rejected.
+PASS 16 fresh manga geometry cases; original220/260px caps, an overlaid control row and a duplicate row rejected.

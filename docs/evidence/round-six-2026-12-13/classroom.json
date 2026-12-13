@@ -1,0 +1,131 @@
+{
+  "origin": "https://tsunami.nonarkara.org",
+  "follow": [
+    {
+      "seconds": 35.91,
+      "camera": "route",
+      "following": 38.91,
+      "bearing": 32.079,
+      "center": [
+        98.2536169,
+        8.6713202
+      ]
+    },
+    {
+      "seconds": 87.72,
+      "camera": "route",
+      "following": 87.72,
+      "bearing": 57.842,
+      "center": [
+        98.2538511,
+        8.6717855
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "language": "th",
+      "viewport": [
+        390,
+        844
+      ],
+      "fallback": "pass"
+    },
+    {
+      "language": "en",
+      "viewport": [
+        667,
+        375
+      ],
+      "fallback": "pass"
+    }
+  ],
+  "modifiedRun": "pass",
+  "recovery": [
+    {
+      "language": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "heldSeconds": "3.300",
+      "continuedIn2D": true,
+      "areaSheets": true
+    },
+    {
+      "language": "th",
+      "viewport": [
+        390,
+        844
+      ],
+      "heldSeconds": "2.700",
+      "continuedIn2D": true,
+      "areaSheets": false
+    }
+  ],
+  "profiles": [],
+  "commit": "c893d5f3866246d1361d5c2441dd5a6b4e958ab6",
+  "capturedAt": "2026-12-13T10:05:23+00:00",
+  "receipts": [
+    {
+      "path": "/",
+      "bytes": 1341,
+      "sha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
+    },
+    {
+      "path": "/assets/Drill-BBni7dHv.js",
+      "bytes": 14045,
+      "sha256": "f0719b61360b3d097c9b84c290685061a313aa62b9b434182f8de485ae099efd"
+    },
+    {
+      "path": "/assets/EvacuationGuide-C0ZUrtsJ.js",
+      "bytes": 5919,
+      "sha256": "fd309175fb982d548c45567385fbc8eecc6a734098b8df8055629cf803a7817b"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-C2ET0ifz.css",
+      "bytes": 86433,
+      "sha256": "c0e278cfc5342dfb762bd8ada427b172c74d47122355c28b58bf03678fff5aa1"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-D-1sUbZc.js",
+      "bytes": 1427095,
+      "sha256": "853fe6a8007d8bec00c967ee84d531d36fea56448279ae392c56ff34c0c3c999"
+    },
+    {
+      "path": "/assets/index-dvWKCv-z.js",
+      "bytes": 374590,
+      "sha256": "ab670e3c59d8a939e32fa9dc42ba631c0dc3017162164872ea43201ebb8abb12"
+    },
+    {
+      "path": "/assets/index-oGgOuspk.css",
+      "bytes": 151727,
+      "sha256": "926515a452321bd75e846ece3ad1df853f6fc79d4814198ae35469b1b6353bcc"
+    },
+    {
+      "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
+      "bytes": 523961,
+      "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
+    },
+    {
+      "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
+      "bytes": 106170,
+      "sha256": "c8007d092db9cd0ac1aa5ba806c4a88d6934e95bb2ec27cd8a9a59c48644a247"
+    },
+    {
+      "path": "/data/hazard-replay.schema.json",
+      "bytes": 4339,
+      "sha256": "d0fc43bfa9b1a23f87b855a393c32b17dcbcb8f6345e3e677355206bc4d0998b"
+    },
+    {
+      "path": "/data/rehearsal-routes.json",
+      "bytes": 23939,
+      "sha256": "03479dc0157e99306b94c8cc43e337a51f95c9d6326a7493fba226ba3d45fa23"
+    },
+    {
+      "path": "/data/terrain.json",
+      "bytes": 102814,
+      "sha256": "0b38b6bb5de512feb264b4912687eb137fce8e2a260ff9827bffb847b0ab1e69"
+    }
+  ]
+}

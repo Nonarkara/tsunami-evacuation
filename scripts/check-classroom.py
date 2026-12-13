@@ -3,16 +3,23 @@
 import argparse
 import json
 import math
+import os
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import TimeoutError as PlaywrightTimeout, expect, sync_playwright
+from release_evidence import asset_receipt, finish_assets, observe_assets, source_commit
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--origin", default="http://127.0.0.1:5193")
 parser.add_argument("--out")
 parser.add_argument("--profile", action="store_true")
 args = parser.parse_args()
+args.origin = args.origin.rstrip("/")
+capture_source = source_commit() if os.environ.get("SOONAMI_SOURCE_COMMIT") else None
+before = asset_receipt(args.origin) if capture_source else None
+observed = set()
 
 def snapshot(page):
     return page.locator(".terrain-rehearsal").evaluate("""scene => {
@@ -93,6 +100,7 @@ def click_visible(locator):
 with sync_playwright() as playwright:
     browser = playwright.webkit.launch()
     page = browser.new_page(viewport={"width": 1280, "height": 720}, reduced_motion="no-preference")
+    observe_assets(page, args.origin, observed)
     url = f"{args.origin}/?lang=en&lesson=bang-niang-v1#explore"
     page.goto(url, wait_until="domcontentloaded")
     page.get_by_role("button", name="Walk-through", exact=True).click(timeout=45000)
@@ -131,6 +139,7 @@ with sync_playwright() as playwright:
     cases = []
     for lang, size in (("th", (390, 844)), ("en", (667, 375))):
         page = browser.new_page(viewport={"width": size[0], "height": size[1]})
+        observe_assets(page, args.origin, observed)
         page.route("**/data/terrain.json", lambda route: route.fulfill(status=503, body="unavailable"))
         # Block WebGL at startup to exercise the separate Leaflet renderer.
         page.add_init_script("""(() => {
@@ -162,6 +171,7 @@ with sync_playwright() as playwright:
         cases.append({"language": lang, "viewport": size, "fallback": "pass"})
         page.close()
     page = browser.new_page(viewport={"width": 1024, "height": 768}, accept_downloads=True, reduced_motion="reduce")
+    observe_assets(page, args.origin, observed)
     modified = "500,1.4,0.25,6,60,1"
     page.goto(f"{url.replace('#explore','')}&run={modified}#explore", wait_until="domcontentloaded")
     expect(page.locator(".classroom-start")).to_contain_text("500")
@@ -189,6 +199,7 @@ with sync_playwright() as playwright:
     recovery = []
     for lang, size in (("en", (1440, 900)), ("th", (390, 844))):
         page = browser.new_page(viewport={"width": size[0], "height": size[1]}, reduced_motion="no-preference")
+        observe_assets(page, args.origin, observed)
         page.goto(f"{args.origin}/?lang={lang}#explore", wait_until="domcontentloaded")
         scene = page.locator(".terrain-rehearsal")
         expect(scene).to_have_attribute("data-state", "ready", timeout=45000)
@@ -245,6 +256,7 @@ with sync_playwright() as playwright:
         for renderer in ("3d", "leaflet"):
             for count in (1500, 5000):
                 page = browser.new_page(viewport={"width": 1024, "height": 768}, reduced_motion="no-preference")
+                observe_assets(page, args.origin, observed)
                 if renderer == "leaflet":
                     page.add_init_script("""const getContext = HTMLCanvasElement.prototype.getContext;
                         HTMLCanvasElement.prototype.getContext = function(kind, ...args) {
@@ -283,6 +295,9 @@ with sync_playwright() as playwright:
                 page.close()
     browser.close()
     result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "recovery": recovery, "profiles": profiles}
+    if capture_source:
+        result.update(commit=capture_source, capturedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                      receipts=finish_assets(args.origin, before, observed))
     if args.out:
         with open(args.out, "w", encoding="utf-8") as out:
             json.dump(result, out, indent=2)

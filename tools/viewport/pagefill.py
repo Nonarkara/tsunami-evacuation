@@ -207,7 +207,7 @@ def main() -> int:
     base = args.origin
     if args.local:
         server = serve(args.local, args.port)
-        base = f"http://127.0.0.1:{args.port}"
+        base = f"http://127.0.0.1:{server.server_address[1]}"
     if not base:
         parser.error("give --origin or --local")
 

@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "capturedAt": "2026-12-12T20:21:51Z",
-  "commit": "4caea1da128ab340724f31e91d878e616fd895ed",
+  "capturedAt": "2026-12-13T10:04:02+00:00",
+  "commit": "c893d5f3866246d1361d5c2441dd5a6b4e958ab6",
   "viewportCases": 8,
   "viewportRecords": 40,
   "bannerRows": 60,
@@ -9,17 +9,72 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "96a034abbcd2e3092c42d6049badeb84601b97c35aeb651b760b3174b87ea1c4"
+      "sha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
     },
     {
-      "path": "assets/index-B1qmOrY8.css",
-      "bytes": 151530,
-      "sha256": "c3346169da203ca2a4094ee711cacbaf397a4bd7327e4d98d82b4110faba3364"
+      "path": "/assets/Drill-BBni7dHv.js",
+      "bytes": 14045,
+      "sha256": "f0719b61360b3d097c9b84c290685061a313aa62b9b434182f8de485ae099efd"
     },
     {
-      "path": "assets/index-a8brnI46.js",
+      "path": "/assets/EvacuationGuide-C0ZUrtsJ.js",
+      "bytes": 5919,
+      "sha256": "fd309175fb982d548c45567385fbc8eecc6a734098b8df8055629cf803a7817b"
+    },
+    {
+      "path": "/assets/Prepare-Dt_demqz.js",
+      "bytes": 11215,
+      "sha256": "e19fb9fa5e0c822ae82cdc9d2e8b59e41df7cd5d22766014ea28c39155eca4cd"
+    },
+    {
+      "path": "/assets/ResearchSection-DFY1qi_O.js",
+      "bytes": 41229,
+      "sha256": "85855211eaedf6045351f380aaad31de0de466e5b274c6cd2d757ec8eb0147f5"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-C2ET0ifz.css",
+      "bytes": 86433,
+      "sha256": "c0e278cfc5342dfb762bd8ada427b172c74d47122355c28b58bf03678fff5aa1"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-D-1sUbZc.js",
+      "bytes": 1427095,
+      "sha256": "853fe6a8007d8bec00c967ee84d531d36fea56448279ae392c56ff34c0c3c999"
+    },
+    {
+      "path": "/assets/index-dvWKCv-z.js",
       "bytes": 374590,
-      "sha256": "81228f10bdcf37ebba5366b55565dd7e5e3a9c95aacdf07b5fa867b76c37162e"
+      "sha256": "ab670e3c59d8a939e32fa9dc42ba631c0dc3017162164872ea43201ebb8abb12"
+    },
+    {
+      "path": "/assets/index-oGgOuspk.css",
+      "bytes": 151727,
+      "sha256": "926515a452321bd75e846ece3ad1df853f6fc79d4814198ae35469b1b6353bcc"
+    },
+    {
+      "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
+      "bytes": 523961,
+      "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
+    },
+    {
+      "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
+      "bytes": 106170,
+      "sha256": "c8007d092db9cd0ac1aa5ba806c4a88d6934e95bb2ec27cd8a9a59c48644a247"
+    },
+    {
+      "path": "/data/hazard-replay.schema.json",
+      "bytes": 4339,
+      "sha256": "d0fc43bfa9b1a23f87b855a393c32b17dcbcb8f6345e3e677355206bc4d0998b"
+    },
+    {
+      "path": "/data/rehearsal-routes.json",
+      "bytes": 23939,
+      "sha256": "03479dc0157e99306b94c8cc43e337a51f95c9d6326a7493fba226ba3d45fa23"
+    },
+    {
+      "path": "/data/terrain.json",
+      "bytes": 102814,
+      "sha256": "0b38b6bb5de512feb264b4912687eb137fce8e2a260ff9827bffb847b0ab1e69"
     }
   ],
   "viewportSizes": [
@@ -71,5 +126,52 @@
       1440,
       900
     ]
+  ],
+  "measurements": [
+    {
+      "path": "docs/evidence/banner-2026-10-28/cases.json",
+      "rows": 60,
+      "sha256": "c6cc8ed9755efb293babb9276d03ad7832ae2e1cf56465880b2933d3d08802c9"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-1024-768.json",
+      "rows": 5,
+      "sha256": "d91b0aba86162656219e017917452af54d7c6fa906054d0bbcf235932f6e693e"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-1169-674.json",
+      "rows": 5,
+      "sha256": "3e785989d77c612f06bcae873f1b99056f8636ea9a933ba6bab2729d74df8dde"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-1280-720.json",
+      "rows": 5,
+      "sha256": "8a019078d119fb410fe3c1ba770c25f358720fa85fa8a52e20b16f2128a6ebf4"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-1440-900.json",
+      "rows": 5,
+      "sha256": "d7739aefe82646155c20407c0253d055fcd4fb29800f77f03de108ab50f25b47"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-320-700.json",
+      "rows": 5,
+      "sha256": "92d64805baa2cd2f09ac30012dbcd90463f66c3dc2e7a0ec73cd56a51611929a"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-390-600.json",
+      "rows": 5,
+      "sha256": "8f6e1d228d3269b0b376fea83ce661d55d26812f4d6b4efd7af2fec2285cb0fa"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-390-844.json",
+      "rows": 5,
+      "sha256": "a50b50b351d941cefc7f1bea2d5f910619e667c0c61f4d301bb42e4ff69f8eca"
+    },
+    {
+      "path": "docs/evidence/viewport-2026-10-28/case-667-375.json",
+      "rows": 5,
+      "sha256": "2f889c407a4597599184826436a30659097f054e55c049890a1247bfd8ad6d9a"
+    }
   ]
 }

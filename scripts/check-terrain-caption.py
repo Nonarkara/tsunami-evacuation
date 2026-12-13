@@ -1,6 +1,7 @@
 """Check the caption with aerial tiles held during a change of place."""
 
 import argparse
+import os
 import struct
 import zlib
 from playwright.sync_api import expect, sync_playwright
@@ -29,11 +30,12 @@ def respond(route, body):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(args=flags)
+    headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
     for lang, loading, relief, area_name, plan in (
         ("en", "terrain loading", "1× relief", "Select coastal area", "2D replay"),
         ("th", "กำลังโหลดภูมิประเทศ", "ความสูง 1 เท่า", "เลือกพื้นที่ชายฝั่ง", "เล่นซ้ำ 2D"),
     ):
+        browser = playwright.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else flags)
         page = browser.new_page(viewport={"width": 1024, "height": 768}, reduced_motion="reduce")
         held = []
         hold_tiles = False
@@ -80,4 +82,4 @@ with sync_playwright() as playwright:
         expect(caption).to_contain_text(plan)
         print(f"{lang}: loading on area change, {len(held)} held requests, ready on return and correct 2D caption", flush=True)
         page.close()
-    browser.close()
+        browser.close()

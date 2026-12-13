@@ -1,0 +1,38 @@
+App source c893d5f · public Chromium/WebKit, matching-build Firefox on CI
+
+chromium 148.0.7778.96
+Checked chromium en 390x844
+Checked chromium en 393x659
+Checked chromium en 390x600
+Checked chromium en 320x700
+Checked chromium en 667x375
+Checked chromium en 844x390
+Checked chromium en 1024x768
+Checked chromium th 390x844
+Checked chromium th 393x659
+Checked chromium th 390x600
+Checked chromium th 320x700
+Checked chromium th 667x375
+Checked chromium th 844x390
+Checked chromium th 1024x768
+RESULTS_PAGINATION_PASS: 14 cases (chromium, en + th), every package choice, ladder and chart each on one page, ladder fixed in place
+
+webkit 26.4
+Checked webkit en 390x844
+Checked webkit en 393x659
+Checked webkit en 390x600
+Checked webkit en 320x700
+Checked webkit en 667x375
+Checked webkit en 844x390
+Checked webkit en 1024x768
+Checked webkit th 390x844
+Checked webkit th 393x659
+Checked webkit th 390x600
+Checked webkit th 320x700
+Checked webkit th 667x375
+Checked webkit th 844x390
+Checked webkit th 1024x768
+RESULTS_PAGINATION_PASS: 14 cases (webkit, en + th), every package choice, ladder and chart each on one page, ladder fixed in place
+
+Firefox 150.0.2 passed all 14 Results cases and the English/Thai reading journeys on Linux.
+https://github.com/Nonarkara/tsunami-evacuation/actions/runs/49095150835
