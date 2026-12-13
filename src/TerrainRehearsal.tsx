@@ -330,7 +330,19 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       if (e.error?.message?.includes('WebGL')) setFailure('graphics');
       else if (sourceErrors >= 4) setFailure('tiles');
     });
-    m.on('sourcedata', e => { if (e.sourceId === 'dem' && e.isSourceLoaded) setTerrainLoaded(true); if (e.sourceId === 'aerial') setDraped(e.isSourceLoaded); });
+    let imageryReady = false;
+    const showImageryState = (next: boolean) => {
+      if (imageryReady === next) return;
+      imageryReady = next;
+      setDraped(next);
+    };
+    m.on('movestart', () => showImageryState(false));
+    m.on('sourcedata', e => { if (e.sourceId === 'dem' && e.isSourceLoaded) setTerrainLoaded(true); });
+    // The renderer chooses the current tile set before firing render.
+    // Individual source events can still describe the previous view.
+    m.on('render', () => showImageryState(
+      !m.isMoving() && !!m.getSource('aerial') && m.isSourceLoaded('aerial'),
+    ));
     // 'style.load', not 'load': 'load' waits for every imagery tile, so one slow photo
     // server held the controls back for 20+ s. Overlays need the style only; the walking
     // view still waits for ground height (eyeViewReady), and tile errors still surface.

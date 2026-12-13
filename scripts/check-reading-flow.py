@@ -53,8 +53,8 @@ GEOMETRY = """flow => {
 
 def walk(page, flow):
     expect(flow).to_be_visible()
-    prev = flow.get_by_role("button", name="Previous page / หน้าก่อน")
-    nxt = flow.get_by_role("button", name="Next page / หน้าถัดไป")
+    prev = flow.locator(":scope > .page-turner button:first-of-type")
+    nxt = flow.locator(":scope > .page-turner button:last-of-type")
     counter = flow.locator(":scope > .page-turner [aria-live]")
     page.evaluate("document.fonts.ready")
     flow.evaluate("el => el.getBoundingClientRect()")
@@ -62,6 +62,12 @@ def walk(page, flow):
         if prev.is_disabled():
             break
         prev.click()
+    page.wait_for_function(
+        f"""el => {{
+          const state = ({GEOMETRY})(el);
+          return state.groups.length === state.reported && state.groups.every((n,i) => n === i);
+        }}""", arg=flow.element_handle(), timeout=8000, polling=100,
+    )
     original = flow.evaluate(GEOMETRY)
     assert original["groups"] == list(range(original["reported"])), original
     expect(prev).to_be_disabled()
@@ -90,7 +96,18 @@ def walk(page, flow):
 def check_dialog(page, trigger):
     trigger.click()
     dialog = page.locator("dialog[open]")
-    pages = walk(page, dialog.locator(".paged-flow"))
+    if dialog.evaluate("el => el.classList.contains('compact-reading')"):
+        last_link = dialog.locator(".technical-nav a").last
+        last_link.scroll_into_view_if_needed()
+        assert last_link.evaluate("""el => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return el.contains(hit);
+        }""")
+        assert page.evaluate("document.documentElement.scrollHeight <= innerHeight")
+        pages = "compact"
+    else:
+        pages = walk(page, dialog.locator(".paged-flow"))
     page.keyboard.press("Escape")
     expect(dialog).to_have_count(0)
     expect(trigger).to_be_focused()
@@ -102,7 +119,7 @@ def resize(page, flow):
     next_page = flow.get_by_role("button", name="Next page / หน้าถัดไป")
     while next_page.is_enabled():
         next_page.click()
-    prev = flow.get_by_role("button", name="Previous page / หน้าก่อน")
+    prev = flow.locator(":scope > .page-turner button:first-of-type")
     prev.focus()
     before = page.locator(".terrain-rehearsal").get_attribute("data-exercise-seconds")
     page.evaluate("""() => window.addEventListener('resize',

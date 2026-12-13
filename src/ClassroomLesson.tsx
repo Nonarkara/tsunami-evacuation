@@ -101,7 +101,7 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
       </span>
       <span className="classroom-actions">
       <ReadingDialog language={language} className="classroom-calculation" title={t('How evacuation time is calculated', 'วิธีคำนวณเวลาอพยพ')} triggerLabel={t('Calculation', 'การคำนวณ')}>
-        <section>
+        <section className="classroom-calculation-overview">
           <h3>{t('Arrivals after the exercise warning', 'จำนวนถึงปลายทางหลังคำเตือนในการฝึก')}</h3>
           <div className="classroom-arrivals" role="img" aria-label={t(`Cumulative arrivals: ${arrived} of ${model.people.length} at ${waitClock(seconds)} after warning`, `ถึงปลายทางสะสม ${arrived} จาก ${model.people.length} คน หลังคำเตือน ${waitClock(seconds)}`)}>
             <div><span>{t('At exercise endpoint', 'ถึงปลายทางฝึก')}</span><strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></div>

@@ -78,6 +78,18 @@ def turn_until(dialog, locator):
 
 
 
+def click_visible(locator):
+    # Pointer input at the verified target avoids WebKit's automation scroll
+    # moving a paged control behind the clipped edge of its reading window.
+    x, y = locator.evaluate("""el => {
+      const r = el.getBoundingClientRect();
+      const x = r.x + r.width / 2, y = r.y + r.height / 2;
+      if (!el.contains(document.elementFromPoint(x, y))) throw Error('Off-page control');
+      return [x, y];
+    }""")
+    locator.page.mouse.click(x, y)
+
+
 with sync_playwright() as playwright:
     browser = playwright.webkit.launch()
     page = browser.new_page(viewport={"width": 1280, "height": 720}, reduced_motion="no-preference")
@@ -162,13 +174,13 @@ with sync_playwright() as playwright:
     download_file = dialog.get_by_role("button", name="Download run JSON")
     turn_until(dialog, download_file)
     with page.expect_download() as pending_download:
-        download_file.click()
+        click_visible(download_file)
     exercise = json.loads(pending_download.value.path().read_text())
     assert exercise["settings"] == {"count": 500, "walk": 1.4, "runShare": .25, "width": 6, "delay": 60, "route": 1}
     assert exercise["results"]["participants"] == 500
     link = dialog.get_by_role("link", name="Record a campus drill")
     turn_until(dialog, link)
-    link.click()
+    click_visible(link)
     expect(page.locator("#drill-form")).to_be_visible()
     assert parse_qs(urlparse(page.url).query)["run"] == [modified]
     expect(page.get_by_role("link", name="Model reference: modified Bang Niang run")).to_be_visible()
