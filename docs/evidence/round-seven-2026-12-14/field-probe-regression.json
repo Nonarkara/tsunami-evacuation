@@ -1,0 +1,142 @@
+[
+  {
+    "status": "complete",
+    "recordedAt": "2026-12-14T13:46:59.847Z",
+    "origin": "http://127.0.0.1:4196",
+    "language": "th",
+    "lesson": "bang-niang-v1",
+    "enlargedText": false,
+    "assets": [
+      "/assets/index-BKRCwZzA.js",
+      "/assets/index-oGgOuspk.css",
+      "/assets/TerrainRehearsal-C2ET0ifz.css"
+    ],
+    "viewport": [
+      411,
+      727
+    ],
+    "devicePixelRatio": 2.625,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+    "reducedMotion": false,
+    "rate": 30,
+    "mode": "3D",
+    "initialCamera": "route",
+    "initialSceneState": "ready",
+    "input": "Playwright emulated touch",
+    "tapToClockMs": 121.6,
+    "clockStartSeconds": 0,
+    "clockAtWindowStartSeconds": 3.051,
+    "clockEndSeconds": 241.542,
+    "clockAdvanceDuringSampleSeconds": 238.491,
+    "sampleMs": 8000,
+    "frameIntervals": 960,
+    "p95RafIntervalMs": 9,
+    "intervalsOver50Ms": 0
+  },
+  {
+    "status": "playback paused, stalled or finished",
+    "recordedAt": "2026-12-14T13:47:08.670Z",
+    "origin": "http://127.0.0.1:4196",
+    "language": "en",
+    "lesson": "bang-niang-v1",
+    "enlargedText": false,
+    "assets": [
+      "/assets/index-BKRCwZzA.js",
+      "/assets/index-oGgOuspk.css",
+      "/assets/TerrainRehearsal-C2ET0ifz.css"
+    ],
+    "viewport": [
+      411,
+      727
+    ],
+    "devicePixelRatio": 2.625,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+    "reducedMotion": false,
+    "rate": 30,
+    "mode": "2D",
+    "initialCamera": "overview",
+    "initialSceneState": "ready",
+    "input": "Playwright emulated touch",
+    "tapToClockMs": 130.8,
+    "clockStartSeconds": 0,
+    "clockAtWindowStartSeconds": 3.213,
+    "clockEndSeconds": 4.47,
+    "clockAdvanceDuringSampleSeconds": 1.257,
+    "sampleMs": 41.5,
+    "frameIntervals": 4,
+    "p95RafIntervalMs": null,
+    "intervalsOver50Ms": 0
+  },
+  {
+    "status": "backgrounded",
+    "recordedAt": "2026-12-14T13:47:09.537Z",
+    "origin": "http://127.0.0.1:4196",
+    "language": "th",
+    "lesson": "bang-niang-v1",
+    "enlargedText": false,
+    "assets": [
+      "/assets/index-BKRCwZzA.js",
+      "/assets/index-oGgOuspk.css",
+      "/assets/TerrainRehearsal-C2ET0ifz.css"
+    ],
+    "viewport": [
+      411,
+      727
+    ],
+    "devicePixelRatio": 2.625,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+    "reducedMotion": false,
+    "rate": 30,
+    "mode": "2D",
+    "initialCamera": "overview",
+    "initialSceneState": "ready",
+    "input": "Playwright emulated touch",
+    "tapToClockMs": 131.4,
+    "clockStartSeconds": 0,
+    "clockAtWindowStartSeconds": 3.213,
+    "clockEndSeconds": 3.213,
+    "clockAdvanceDuringSampleSeconds": 0,
+    "sampleMs": 4,
+    "frameIntervals": 0,
+    "p95RafIntervalMs": null,
+    "intervalsOver50Ms": 0
+  },
+  {
+    "status": "clock stopped advancing",
+    "recordedAt": "2026-12-14T13:47:10.720Z",
+    "origin": "http://127.0.0.1:4196",
+    "language": "en",
+    "lesson": "bang-niang-v1",
+    "enlargedText": false,
+    "assets": [
+      "/assets/index-BKRCwZzA.js",
+      "/assets/index-oGgOuspk.css",
+      "/assets/TerrainRehearsal-C2ET0ifz.css"
+    ],
+    "viewport": [
+      411,
+      727
+    ],
+    "devicePixelRatio": 2.625,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+    "reducedMotion": false,
+    "rate": 30,
+    "mode": "2D",
+    "initialCamera": "overview",
+    "initialSceneState": "ready",
+    "input": "Playwright emulated touch",
+    "tapToClockMs": 131,
+    "clockStartSeconds": 0,
+    "clockAtWindowStartSeconds": 3.198,
+    "clockEndSeconds": 3.198,
+    "clockAdvanceDuringSampleSeconds": 0,
+    "sampleMs": 1000,
+    "frameIntervals": 119,
+    "p95RafIntervalMs": null,
+    "intervalsOver50Ms": 0
+  }
+]
