@@ -1,0 +1,71 @@
+{
+  "method": "Sum CDP sample time deltas for stacks containing each source function or library. Inclusive categories overlap. Units are milliseconds of sampled window on the Mac Chromium main thread. Workers and GPU are outside the profile.",
+  "builds": {
+    "reference": {
+      "origin": "http://127.0.0.1:50359",
+      "htmlSha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
+    },
+    "test": {
+      "origin": "http://127.0.0.1:50360",
+      "htmlSha256": "52b16f8277a7673606c0dc67939a5e1411c9cbd5ed0f7de322c5a0e8f5f571ef"
+    }
+  },
+  "rows": [
+    {
+      "scenario": "crowd-1500-30",
+      "build": "reference",
+      "sampledWindowMs": 4515,
+      "inclusiveMs": {
+        "crowdFrame": 107,
+        "react": 666,
+        "cameraAlign": 255,
+        "workerPostMessage": 150
+      },
+      "reactRootCommits": 149,
+      "cameraUpdates": 270,
+      "peopleSourceMessages": 71
+    },
+    {
+      "scenario": "crowd-1500-30",
+      "build": "test",
+      "sampledWindowMs": 4455,
+      "inclusiveMs": {
+        "crowdFrame": 54,
+        "react": 488,
+        "cameraAlign": 297,
+        "workerPostMessage": 89
+      },
+      "reactRootCommits": 114,
+      "cameraUpdates": 290,
+      "peopleSourceMessages": 38
+    },
+    {
+      "scenario": "2d-1500-30",
+      "build": "reference",
+      "sampledWindowMs": 4445,
+      "inclusiveMs": {
+        "crowdFrame": 115,
+        "react": 619,
+        "cameraAlign": 0,
+        "workerPostMessage": 136
+      },
+      "reactRootCommits": 79,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 75
+    },
+    {
+      "scenario": "2d-1500-30",
+      "build": "test",
+      "sampledWindowMs": 4398,
+      "inclusiveMs": {
+        "crowdFrame": 82,
+        "react": 375,
+        "cameraAlign": 0,
+        "workerPostMessage": 75
+      },
+      "reactRootCommits": 43,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38
+    }
+  ]
+}

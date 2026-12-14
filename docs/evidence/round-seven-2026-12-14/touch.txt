@@ -1,0 +1,5 @@
+Candidate index-BKRCwZzA.js
+{"canvas": {"coarse": true, "ratio": 2.625, "css": [395, 436], "render": [790, 872]}, "pause": "1200.333", "peakWaiting": 474, "lastArrival": 1500, "replay": "pass"}
+
+Release index-dvWKCv-z.js
+AssertionError: {'coarse': True, 'ratio': 2.625, 'css': [395, 436], 'render': [1037, 1145]}
