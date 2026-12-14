@@ -65,6 +65,7 @@ function positionEyeCamera(map: maplibregl.Map, from: Coord, ground: number, to:
 }
 
 const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+const coarsePointer = '(pointer: coarse)';
 const minutes = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 /** Run pace used by the mixed-pace exercise. An assumed walking model, not advice. */
 const RUN_PACE = classroom.run;
@@ -140,10 +141,14 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const duration = Math.max(model?.duration ?? 0, activeHazard?.frames.at(-1)?.seconds ?? 0, animateWater ? riseMinutes * 60 : 0);
 
   const alignCamera = useRef<((time: number) => void) | null>(null);
+  const touchPrimary = useMemo(() => matchMedia(coarsePointer), []);
   const reducedMotion = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)'), []);
   const { seconds, isPlaying, stalled, start, pause, seek } = usePlaybackClock({
     rate,
     duration,
+    // The crowd layer and its readout share each snapshot. Keep the camera on
+    // the animation clock, and leave the turn-by-turn Escape timing at 50 ms.
+    readingIntervalMs: mode === 'crowd' && touchPrimary.matches ? 100 : 50,
     updateWater: animateWater || !!activeHazard,
     onWater: setWaterSeconds,
     drawCamera: time => {
@@ -298,7 +303,10 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     setReady(false); setTerrainLoaded(false); setDraped(false); setEyeViewReady(false); setFailure(null); setWaterSurfaceError('');
     let m: maplibregl.Map;
     try {
-      m = new maplibregl.Map({ container: host.current, center: isStudy ? [98.265, 8.669] : [region.center[1], region.center[0]], zoom: isStudy ? 13.6 : region.zoom, pitch: dimension === '2d' ? 0 : 58, bearing: -65, maxPitch: 130, minZoom: 5, maxZoom: 23, renderWorldCopies: false, pixelRatio: Math.max(window.devicePixelRatio || 1, 2), canvasContextAttributes: {antialias:true},
+      const nativeRatio = window.devicePixelRatio || 1;
+      // Keep the CSS map and control sizes while bounding the touch device's drawing buffer.
+      const pixelRatio = touchPrimary.matches ? Math.min(nativeRatio, 2) : Math.max(nativeRatio, 2);
+      m = new maplibregl.Map({ container: host.current, center: isStudy ? [98.265, 8.669] : [region.center[1], region.center[0]], zoom: isStudy ? 13.6 : region.zoom, pitch: dimension === '2d' ? 0 : 58, bearing: -65, maxPitch: 130, minZoom: 5, maxZoom: 23, renderWorldCopies: false, pixelRatio, canvasContextAttributes: {antialias:true},
         style: { version: 8, sources: {
           aerial: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri and contributors' },
           dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 15, attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain © Mapzen / source credits</a>' }
@@ -423,7 +431,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     });
     const observer = new ResizeObserver(() => m.resize()); observer.observe(host.current);
     return () => { window.clearTimeout(loadTimeout); observer.disconnect(); m.remove(); map.current = null; waterLayer.current = null; };
-  }, [flat, region.id, mapAttempt]);
+  }, [flat, region.id, mapAttempt, touchPrimary]);
   useEffect(() => {
     if (!ready || !sceneActive || flat || camera !== 'walk' || dimension !== '3d' || eyeViewReady || failure) return;
     const timer = window.setTimeout(() => setFailure('ground'), 18000);
@@ -483,9 +491,13 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     }
   }, [ready, mode, schematic, route]);
 
+  const visibleCrowd = isStudy && (mode === 'crowd' || mode === 'escape') ? current : undefined;
   useEffect(() => {
-    if (ready && current) (map.current?.getSource('people') as GeoJSONSource)?.setData(isStudy && (mode === 'crowd' || mode === 'escape') ? { type: 'FeatureCollection', features: current.features } : empty);
-  }, [ready, current, isStudy, mode]);
+    if (!ready) return;
+    (map.current?.getSource('people') as GeoJSONSource | undefined)?.setData(
+      visibleCrowd ? { type: 'FeatureCollection', features: visibleCrowd.features } : empty,
+    );
+  }, [ready, visibleCrowd]);
   const waterFrame = useTerrainWater({
     map, layer: waterLayer, ready, visible: sceneActive, dimension, surfaceError: !!waterSurfaceError,
     grid, level: screen || animateWater ? shownWaterLevel : undefined,

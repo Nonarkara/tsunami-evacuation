@@ -1,318 +1,304 @@
 #!/usr/bin/env python3
-"""Profile playback frame intervals and exercise clock advance for Bang Niang Escape and Crowd flows.
+"""Compare the Bang Niang playback path on built artifacts.
 
-Measures:
-- p95 displayed frame interval (visible frame-to-frame)
-- Actual exercise clock advance (simulation seconds per wall second)
-- Tile and terrain startup time
-- Camera work cost (idle callback frequency)
-- Crowd source update cost (GeoJSON setData)
-- Water rendering cost (shader updates)
+Reports browser rAF intervals, exercise-clock progress, observed DOM updates,
+MapLibre people-source messages, synchronous postMessage time and canvas size.
+Use --cpu-profile for raw Chromium main-thread CPU profiles. CPU samples do
+not include worker/GPU execution. Each build uses the same browser and options.
 
-Usage:
-  python3 scripts/profile-playback.py --dist dist --out output/profile-results.json
-  python3 scripts/profile-playback.py --origin https://tsunami.nonarkara.org --out output/profile-results.json
+  python3 scripts/profile-playback.py --dist dist --reference-dist before/dist \
+      --out output/playback.json
+  python3 scripts/profile-playback.py --origin https://tsunami.nonarkara.org \
+      --out output/playback-live.json
 """
 
 import argparse
+import hashlib
 import json
+import platform
+import statistics
 import sys
+from contextlib import ExitStack
+from datetime import datetime, timezone
 from pathlib import Path
-from time import monotonic
 from runpy import run_path
+from urllib.parse import urlencode
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
-# Reuse the local server and chromium args from capture-playback-evidence
 capture = run_path(str(Path(__file__).with_name("capture-playback-evidence.py")))
 
-# In-page sampling script - runs in the browser context
-SAMPLE_SCRIPT = """async ({ length, sampleCamera, sampleCrowd, sampleWater }) => {
-  const scene = document.querySelector('.terrain-rehearsal');
-  if (!scene) throw new Error('terrain-rehearsal not found');
-  
-  const startClock = Number(scene.dataset.exerciseSeconds);
-  const start = performance.now();
-  let previous = start;
-  let elapsed = 0;
-  const frames = [];
-  const cameraTicks = [];
-  const crowdTicks = [];
-  const waterTicks = [];
-  let lastCamera = 0;
-  let lastCrowd = 0;
-  let lastWater = 0;
-
-  await new Promise(resolve => {
-    const tick = now => {
-      const frameInterval = now - previous;
-      frames.push(frameInterval);
-      previous = now;
-      elapsed = now - start;
-      
-      // Sample camera idle callback (approximate via idle callback)
-      if (sampleCamera && typeof requestIdleCallback === 'function') {
-        requestIdleCallback(deadline => {
-          cameraTicks.push(deadline.timeRemaining());
-        });
-      }
-      
-      if (elapsed >= length) resolve();
-      else requestAnimationFrame(tick);
+# Passive hooks record the source traffic and DOM updates separately from rAF.
+# The LD message and source field belong to the pinned MapLibre worker protocol.
+OBSERVE = """() => {
+    const messages = [];
+    const pending = new Map();
+    const observedWorkers = new WeakSet();
+    const original = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (message, ...options) {
+        if (message?.type !== 'LD' || message.data?.source !== 'people') {
+            return original.call(this, message, ...options);
+        }
+        if (!observedWorkers.has(this)) {
+            observedWorkers.add(this);
+            this.addEventListener('message', ({ data }) => {
+                if (data?.type !== '<response>') return;
+                const probe = pending.get(data.id);
+                if (!probe) return;
+                probe.replyMs = performance.now() - probe.at;
+                pending.delete(data.id);
+            });
+        }
+        const start = performance.now();
+        const result = original.call(this, message, ...options);
+        const count = message.data.data?.features?.length ?? null;
+        const probe = { at: start, ms: performance.now() - start, count };
+        messages.push(probe);
+        pending.set(message.id, probe);
+        return result;
     };
-    requestAnimationFrame(tick);
-  });
-
-  const advanced = Number(scene.dataset.exerciseSeconds) - startClock;
-  const wallSeconds = elapsed / 1000;
-  const exerciseRate = wallSeconds > 0 ? advanced / wallSeconds : 0;
-
-  frames.sort((a, b) => a - b);
-  const p50 = frames[Math.floor(frames.length * 0.5)];
-  const p95 = frames[Math.ceil(frames.length * 0.95) - 1];
-  const p99 = frames[Math.ceil(frames.length * 0.99) - 1];
-  const longFrames = frames.filter(ms => ms > 50).length;
-  const veryLongFrames = frames.filter(ms => ms > 100).length;
-
-  return {
-    p50Ms: +p50.toFixed(1),
-    p95Ms: +p95.toFixed(1),
-    p99Ms: +p99.toFixed(1),
-    frames: frames.length,
-    longFrames: longFrames,
-    veryLongFrames: veryLongFrames,
-    wallSeconds: +wallSeconds.toFixed(3),
-    exerciseSeconds: +advanced.toFixed(3),
-    exerciseRate: +exerciseRate.toFixed(3),
-    cameraIdleSamples: cameraTicks.length,
-    crowdUpdateSamples: crowdTicks.length,
-    waterUpdateSamples: waterTicks.length,
-  };
+    window.playbackBenchMessages = messages;
+    if (!window.__REACT_DEVTOOLS_GLOBAL_HOOK__) {
+        const commits = [];
+        window.playbackBenchCommits = commits;
+        window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+            supportsFiber: true,
+            inject: () => 1,
+            onCommitFiberRoot: () => commits.push(performance.now()),
+        };
+    }
 }"""
 
-# Startup timing script
-STARTUP_SCRIPT = """async () => {
-  const scene = document.querySelector('.terrain-rehearsal');
-  if (!scene) throw new Error('terrain-rehearsal not found');
-  
-  // Time to terrain ready (style.load)
-  const terrainReady = Number(scene.dataset.terrainReadyMs || 0);
-  
-  // Time to first DEM tile (via resource timing)
-  const demEntries = performance.getEntriesByType('resource')
-    .filter(e => e.name.includes('terrarium') || e.name.includes('elevation-tiles'));
-  const firstDemMs = demEntries.length ? Math.min(...demEntries.map(e => e.responseStart)) : null;
-  
-  // Time to WebGL context
-  const glEntries = performance.getEntriesByType('resource')
-    .filter(e => e.initiatorType === 'script' && e.name.includes('maplibre'));
-  const firstGlMs = glEntries.length ? Math.min(...glEntries.map(e => e.responseStart)) : null;
-  
-  // Camera ready (first idle callback fire)
-  let cameraReadyMs = null;
-  if (typeof requestIdleCallback === 'function') {
+
+SAMPLE = """async ({ duration, scene }) => {
+    const stage = scene.querySelector('.terrain-canvas');
+    const canvas = stage?.querySelector('canvas');
+    if (!canvas) throw Error('Expected a MapLibre canvas');
+    const gl = canvas.getContext('webgl2');
+    const debug = gl?.getExtension('WEBGL_debug_renderer_info');
+    const renderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null;
+    const startClock = Number(scene.dataset.exerciseSeconds);
     const start = performance.now();
-    await new Promise(r => requestIdleCallback(() => {
-      cameraReadyMs = performance.now() - start;
-      r();
-    }));
-  }
-  
-  return {
-    terrainReadyMs: terrainReady,
-    firstDemMs: firstDemMs ? +firstDemMs.toFixed(1) : null,
-    firstGlMs: firstGlMs ? +firstGlMs.toFixed(1) : null,
-    cameraReadyMs: cameraReadyMs ? +cameraReadyMs.toFixed(1) : null,
-  };
-}"""
+    let last = start;
+    let readingUpdates = 0;
+    let cameraUpdates = 0;
+    const observer = new MutationObserver(records => {
+        for (const entry of records) {
+            if (entry.attributeName === 'data-exercise-seconds') readingUpdates++;
+            if (entry.attributeName === 'data-follow-seconds') cameraUpdates++;
+        }
+    });
+    observer.observe(scene, { attributes: true, attributeFilter: ['data-exercise-seconds'] });
+    observer.observe(stage, { attributes: true, attributeFilter: ['data-follow-seconds'] });
 
-# Crowd source update cost script
-CROWD_UPDATE_SCRIPT = """async ({ durationMs }) => {
-  const scene = document.querySelector('.terrain-rehearsal');
-  if (!scene) throw new Error('terrain-rehearsal not found');
-  
-  const start = performance.now();
-  let lastUpdate = start;
-  const updates = [];
-  let elapsed = 0;
-  
-  // Hook into MapLibre source updates by observing the people source
-  const map = window.__mapInstance; // If exposed
-  // Fallback: time the visible frame intervals during active crowd
-  await new Promise(resolve => {
-    const tick = now => {
-      elapsed = now - start;
-      updates.push(now - lastUpdate);
-      lastUpdate = now;
-      if (elapsed >= durationMs) resolve();
-      else requestAnimationFrame(tick);
+    const frames = [];
+    const end = await new Promise(resolve => {
+        const tick = now => {
+            // rAF's timestamp may precede the observer's initial registration.
+            if (now > last) {
+                frames.push(now - last);
+                last = now;
+            }
+            if (now - start >= duration) resolve(now);
+            else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    });
+    observer.disconnect();
+
+    const round = n => Math.round(n * 1000) / 1000;
+    const p95 = values => {
+        if (!values.length) return null;
+        const ordered = [...values].sort((a, b) => a - b);
+        return round(ordered[Math.ceil(ordered.length * .95) - 1]);
     };
-    requestAnimationFrame(tick);
-  });
-  
-  updates.sort((a, b) => a - b);
-  return {
-    updates: updates.length,
-    p50Ms: +updates[Math.floor(updates.length * 0.5)].toFixed(1),
-    p95Ms: +updates[Math.ceil(updates.length * 0.95) - 1].toFixed(1),
-    maxMs: +Math.max(...updates).toFixed(1),
-  };
+    const messages = window.playbackBenchMessages.filter(m => m.at >= start && m.at <= end);
+    const wallSeconds = (end - start) / 1000;
+    const endClock = Number(scene.dataset.exerciseSeconds);
+    return {
+        startClock,
+        endClock,
+        wallSeconds: round(wallSeconds),
+        exerciseRate: round((endClock - startClock) / wallSeconds),
+        p95RafMs: p95(frames),
+        frames: frames.length,
+        intervalsOver50Ms: frames.filter(ms => ms > 50).length,
+        readingUpdates,
+        reactRootCommits: window.playbackBenchCommits?.filter(time => time >= start && time <= end).length ?? null,
+        cameraUpdates,
+        peopleSourceMessages: messages.length,
+        p95PostMessageMs: p95(messages.map(m => m.ms)),
+        repliedDuringWindow: messages.filter(m => m.replyMs !== undefined && m.at + m.replyMs <= end).length,
+        p95PeopleSourceReplyMs: p95(messages.filter(m => m.replyMs !== undefined && m.at + m.replyMs <= end).map(m => m.replyMs)),
+        peakFeatureCount: messages.some(m => m.count !== null)
+            ? Math.max(...messages.filter(m => m.count !== null).map(m => m.count))
+            : null,
+        canvasCssSize: [canvas.clientWidth, canvas.clientHeight],
+        canvasBufferSize: [canvas.width, canvas.height],
+        renderer,
+    };
 }"""
 
 
-def profile_scenario(page, origin, mode, people, rate, duration_ms=8000, repeats=3):
-    """Profile a single scenario: mode (escape/crowd), people count, playback rate."""
-    navigation_started = monotonic()
-    page.goto(f"{origin}/?lang=en#explore", wait_until="domcontentloaded")
-    
-    # Wait for terrain to be ready
+def parse_case(value):
+    try:
+        mode, people, rate = value.split("-")
+        people, rate = int(people), int(rate)
+        if mode not in {"crowd", "2d", "escape"} or people not in {500, 1500, 5000} or rate not in {1, 5, 30, 120}:
+            raise ValueError
+        return mode, people, rate
+    except ValueError:
+        raise argparse.ArgumentTypeError("Use crowd, 2d or escape, followed by people and rate, e.g. 2d-1500-30")
+
+
+def click_map_control(page, label):
+    control = page.get_by_role("button", name=label, exact=True)
+    if not control.is_visible():
+        page.locator(".banner-overflow:visible").click()
+        control.click()
+        page.locator("dialog[open] .reading-close").click()
+    else:
+        control.click()
+
+
+def profile(page, origin, case, args, profile_path):
+    mode, people, rate = case
+    params = {"lang": "en", "lesson": "escape" if mode == "escape" else "bang-niang-v1"}
+    if mode != "escape":
+        params["run"] = f"{people},1.4,0.25,2,0,1"
+    page.add_init_script(f"({OBSERVE})()")
+    cdp = page.context.new_cdp_session(page)
+    if args.cpu_throttle != 1:
+        cdp.send("Emulation.setCPUThrottlingRate", {"rate": args.cpu_throttle})
+    page.goto(f"{origin}/?{urlencode(params)}#explore", wait_until="domcontentloaded")
     scene = page.locator('.terrain-rehearsal[data-state="ready"]')
     scene.wait_for(timeout=60000)
-    ready_ms = round((monotonic() - navigation_started) * 1000)
-    
-    # Select people count
-    page.get_by_label("People", exact=True).select_option(str(people))
-    
+
     if mode == "escape":
-        page.get_by_role("button", name="Escape / ฝึกอพยพ").click()
         play = page.locator(".escape-playback .primary")
         speed = page.get_by_label("Practice playback speed", exact=True)
-        reset = page.get_by_role("button", name="Reset escape practice")
+        ruler = page.get_by_label("Practice time since exercise warning", exact=True)
+        if people != 1500:
+            page.get_by_label("People", exact=True).select_option(str(people), force=True)
+        expect(play).to_be_enabled(timeout=60000)
     else:
-        play = page.locator(".rehearsal-play")
-        speed = page.get_by_label("Playback speed / ความเร็ว", exact=True)
-        reset = page.locator(".rehearsal-timeline").get_by_role("button", name="Reset")
-    
+        play = page.locator(".classroom-start .rehearsal-play")
+        speed = page.locator(".classroom-console .rehearsal-timeline select")
+        ruler = page.locator(".classroom-console input[type=range]")
+        click_map_control(page, "2D map" if mode == "2d" else "Fly-by")
+
     speed.select_option(str(rate))
-    
-    runs = []
-    for _ in range(repeats):
-        # Wait for play button to be enabled
-        play.wait_for(state="visible", timeout=75000)
-        
-        # Reset
-        reset.dispatch_event("click")
-        page.wait_for_timeout(200)
-        
-        # Start
-        play.dispatch_event("click")
-        play.wait_for(state="visible", timeout=5000)
-        
-        # Sample frame intervals
-        result = page.evaluate(SAMPLE_SCRIPT, {
-            "length": duration_ms,
-            "sampleCamera": True,
-            "sampleCrowd": True,
-            "sampleWater": True,
-        })
-        
-        # Pause
-        play.dispatch_event("click")
-        page.wait_for_timeout(200)
-        
-        runs.append(result)
-    
-    return {
-        "mode": mode,
-        "people": people,
-        "rate": rate,
-        "readyMs": ready_ms,
-        "runs": runs,
-    }
+    if mode == "escape":
+        # The Escape time ruler can live on a reading page at this viewport.
+        ruler.evaluate("""(el, second) => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, second);
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }""", args.start_seconds)
+    else:
+        ruler.fill(str(args.start_seconds))
+    expect(scene).to_have_attribute("data-exercise-seconds", f"{args.start_seconds:.3f}")
+    # Discard startup, initial source requests and the first camera reposition.
+    page.wait_for_timeout(900)
+    play.click()
+    expect(play).to_have_accessible_name("Pause escape practice" if mode == "escape" else "Pause rehearsal")
+    if profile_path:
+        cdp.send("Profiler.enable")
+        cdp.send("Profiler.start")
+    result = page.evaluate(SAMPLE, {"duration": args.duration, "scene": scene.element_handle()})
+    if profile_path:
+        cpu_profile = cdp.send("Profiler.stop")["profile"]
+        profile_path.write_text(json.dumps(cpu_profile))
+        result["cpuProfile"] = profile_path.name
+    result["exerciseStillPlaying"] = (play.get_attribute("aria-label") or "").startswith("Pause")
+    result["entryAssets"] = page.evaluate("""() => [...document.querySelectorAll(
+        'script[type="module"][src], link[rel="stylesheet"][href]')]
+        .map(el => new URL(el.src || el.href).pathname)""")
+    return result
 
 
-def profile_startup(page, origin):
-    """Profile terrain startup timing."""
-    page.goto(f"{origin}/?lang=en#explore", wait_until="domcontentloaded")
-    scene = page.locator('.terrain-rehearsal[data-state="ready"]')
-    scene.wait_for(timeout=60000)
-    return page.evaluate(STARTUP_SCRIPT)
+def serve(stack, path):
+    server = capture["serve"](str(path.resolve()), 0)
+    stack.callback(server.server_close)
+    stack.callback(server.shutdown)
+    return f"http://127.0.0.1:{server.server_address[1]}"
+
+
+def save(path, receipt):
+    path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dist", default="dist", help="Local build directory to serve")
-    parser.add_argument("--origin", help="Remote origin to profile (e.g., https://tsunami.nonarkara.org)")
-    parser.add_argument("--repeats", type=int, default=3, help="Repeats per scenario")
-    parser.add_argument("--duration", type=int, default=8000, help="Sampling duration in ms per run")
-    parser.add_argument("--out", required=True, help="Output JSON file")
-    parser.add_argument("--headless", action="store_true", help="Use software rendering (headless)")
-    parser.add_argument("--scenarios", nargs="+", default=["escape-1500-1", "escape-1500-30", "escape-5000-1", "escape-5000-30",
-                                                            "crowd-1500-1", "crowd-1500-30", "crowd-5000-1", "crowd-5000-30"],
-                        help="Scenarios to run: mode-people-rate")
+    parser.add_argument("--dist", type=Path, default=Path("dist"))
+    parser.add_argument("--reference-dist", type=Path)
+    parser.add_argument("--origin")
+    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--duration", type=int, default=8000, help="Sample duration in wall milliseconds")
+    parser.add_argument("--start-seconds", type=int, default=1200, help="Start of the moving exercise window")
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--headless", action="store_true", help="Use software rendering on the desktop host")
+    parser.add_argument("--cpu-profile", action="store_true", help="Save a raw Chromium CPU profile for each sample")
+    parser.add_argument("--cpu-throttle", type=float, default=1, help="Chromium main-thread slowdown multiplier")
+    parser.add_argument("--scenarios", nargs="+", type=parse_case,
+                        default=[("crowd", 1500, 30), ("2d", 1500, 30), ("crowd", 1500, 1),
+                                 ("2d", 1500, 1), ("crowd", 5000, 30), ("2d", 5000, 30)])
     args = parser.parse_args()
-    
-    if args.origin:
-        origin = args.origin.rstrip("/")
-        server = None
-    else:
-        server = capture["serve"](args.dist, 0)
-        origin = f"http://127.0.0.1:{server.server_address[1]}"
-    
-    # Parse scenarios
-    scenarios = []
-    for s in args.scenarios:
-        parts = s.split("-")
-        if len(parts) == 3:
-            mode, people, rate = parts
-            scenarios.append((mode, int(people), int(rate)))
-    
-    results = {
-        "origin": origin,
-        "startup": None,
-        "scenarios": [],
+    if args.repeats < 1 or args.duration < 500 or args.start_seconds < 0 or args.cpu_throttle < 1:
+        parser.error("Use at least one repeat, 500 ms, a nonnegative start, and a CPU multiplier of at least 1.")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    viewport = {"width": 411, "height": 727}
+    receipt = {
+        "capturedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "host": platform.platform(),
+        "viewport": viewport,
+        "deviceScaleFactor": 2.625,
+        "input": "Playwright desktop browser with mobile viewport and touch settings",
+        "softwareRequested": args.headless,
+        "cpuThrottle": args.cpu_throttle,
+        "sampleDurationMs": args.duration,
+        "startSecond": args.start_seconds,
+        "complete": False,
+        "builds": {},
+        "samples": [],
     }
-    
-    try:
-        with sync_playwright() as playwright:
-            # Use hardware acceleration for realistic profiling
-            browser_args = capture["CHROMIUM_ARGS"] if args.headless else ["--use-gl=angle", "--ignore-gpu-blocklist"]
-            browser = playwright.chromium.launch(headless=args.headless, args=browser_args)
-            
-            # Profile startup once
-            print("Profiling terrain startup...", flush=True)
-            page = browser.new_page(viewport={"width": 1280, "height": 720})
-            results["startup"] = profile_startup(page, origin)
-            print(f"  Startup: {json.dumps(results['startup'])}", flush=True)
-            page.close()
-            
-            # Profile each scenario
-            for mode, people, rate in scenarios:
-                print(f"Profiling {mode} {people} people @ {rate}×...", flush=True)
-                page = browser.new_page(viewport={"width": 1280, "height": 720})
-                result = profile_scenario(page, origin, mode, people, rate, args.duration, args.repeats)
-                page.close()
-                results["scenarios"].append(result)
-                
-                # Print summary
-                p95s = [r["p95Ms"] for r in result["runs"]]
-                rates = [r["exerciseRate"] for r in result["runs"]]
-                print(f"  p95 frame: {min(p95s):.1f}-{max(p95s):.1f} ms | exercise rate: {min(rates):.2f}-{max(rates):.2f}×", flush=True)
-            
-            browser.close()
-    
-    finally:
-        if server:
-            server.shutdown()
-    
-    # Write results
-    out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(results, indent=2) + "\n")
-    print(f"\nResults written to {out_path}", flush=True)
-    
-    # Print summary table
-    print("\n=== SUMMARY ===")
-    print(f"{'Mode':<8} {'People':>6} {'Rate':>4} | {'p95 (ms)':>10} | {'Ex Rate':>8} | {'Frames':>6} | {'Long>50':>7}")
-    print("-" * 70)
-    for s in results["scenarios"]:
-        p95s = [r["p95Ms"] for r in s["runs"]]
-        rates = [r["exerciseRate"] for r in s["runs"]]
-        frames = [r["frames"] for r in s["runs"]]
-        longs = [r["longFrames"] for r in s["runs"]]
-        print(f"{s['mode']:<8} {s['people']:>6} {s['rate']:>4} | {min(p95s):>5.1f}-{max(p95s):<5.1f} | {min(rates):>5.2f}-{max(rates):<5.2f} | {min(frames):>6} | {min(longs):>7}")
-    
-    return 0
+    with ExitStack() as stack, sync_playwright() as playwright:
+        variants = {}
+        if args.reference_dist:
+            variants["reference"] = serve(stack, args.reference_dist)
+        variants["test"] = args.origin.rstrip("/") if args.origin else serve(stack, args.dist)
+        for name, origin in variants.items():
+            raw = capture["fetch"](f"{origin}/")
+            receipt["builds"][name] = {"origin": origin, "htmlSha256": hashlib.sha256(raw).hexdigest()}
+        flags = (["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+                 if args.headless else ["--use-gl=angle"])
+        browser = playwright.chromium.launch(headless=args.headless, args=flags)
+        receipt["browser"] = browser.version
+        for case in args.scenarios:
+            for repeat in range(args.repeats):
+                # Alternate order to limit warm-cache or run-order bias.
+                order = list(variants.items())
+                if repeat % 2:
+                    order.reverse()
+                for name, origin in order:
+                    context = browser.new_context(viewport=viewport, device_scale_factor=2.625, is_mobile=True, has_touch=True)
+                    try:
+                        page = context.new_page()
+                        label = "-".join(map(str, case))
+                        destination = args.out.with_name(f"{args.out.stem}-{label}-{name}-{repeat + 1}.cpuprofile") if args.cpu_profile else None
+                        print(f"{label} {name} repeat {repeat + 1}", flush=True)
+                        result = profile(page, origin, case, args, destination)
+                        receipt["samples"].append({"build": name, "scenario": label, "repeat": repeat + 1, **result})
+                        save(args.out, receipt)
+                        print(json.dumps(result), flush=True)
+                    finally:
+                        context.close()
+        browser.close()
+    receipt["complete"] = True
+    save(args.out, receipt)
+    for scenario in dict.fromkeys(sample["scenario"] for sample in receipt["samples"]):
+        for name in variants:
+            runs = [sample for sample in receipt["samples"] if sample["scenario"] == scenario and sample["build"] == name]
+            print(f"{scenario} {name}: median p95 rAF {statistics.median(row['p95RafMs'] for row in runs):.1f} ms", flush=True)
 
 
 if __name__ == "__main__":

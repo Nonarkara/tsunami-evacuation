@@ -17,6 +17,8 @@ export interface PlaybackClockOptions {
   onWater?: (seconds: number) => void;
   /** Called to draw the camera (every frame) */
   drawCamera?: (seconds: number) => void;
+  /** Minimum wall time between reading snapshots during continuous playback */
+  readingIntervalMs?: number;
   /** Maximum frame interval in ms before anti-teleport kicks in */
   maxFrameMs?: number;
 }
@@ -82,7 +84,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
   const tick = useCallback(() => {
     if (!playbackRunning.current) return;
 
-    const { rate, updateWater, onWater, drawCamera, maxFrameMs = 250 } = latest.current;
+    const { rate, updateWater, onWater, drawCamera, readingIntervalMs = 50, maxFrameMs = 250 } = latest.current;
     const now = performance.now();
     const elapsedMs = now - lastFrameTime.current;
     lastFrameTime.current = now;
@@ -117,8 +119,7 @@ export function usePlaybackClock(options: PlaybackClockOptions): PlaybackClockCo
       return;
     }
 
-    // Update reading clock (~50ms)
-    if (now - lastReadingTime.current >= 50) {
+    if (now - lastReadingTime.current >= readingIntervalMs) {
       setSeconds(newTime);
       lastReadingTime.current = now;
     }
