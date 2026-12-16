@@ -16,3 +16,6 @@ __pycache__/
 
 # non-slop render screenshots
 non-slop-shots/
+
+# Local contour preview. Publication of the clipped source awaits source clearance.
+/src/generated/khao-lak-contours-10m.geojson

@@ -3,6 +3,11 @@ set -eu
 
 origin=https://tsunami.nonarkara.org
 mkdir -p output
+contour_file=src/generated/khao-lak-contours-10m.geojson
+if [ -f "$contour_file" ] && ! git ls-files --error-unmatch "$contour_file" >/dev/null 2>&1; then
+    printf '%s\n' 'The local contour preview is present. Public release requires the cleared, tracked artifact.' >&2
+    exit 1
+fi
 source_changes=$(git status --porcelain --untracked-files=normal -- src public index.html package.json package-lock.json vite.config.ts tsconfig.json wrangler.jsonc)
 if [ -n "$source_changes" ]; then
     printf '%s\n' 'Commit the build inputs before releasing so the receipt can identify the source.' "$source_changes" >&2
@@ -34,6 +39,10 @@ wrangler deploy --message "Git $(git rev-parse HEAD)"
 published=true
 step='public Escape interaction and asset verification'
 npm run smoke:release -- --origin "$origin" --out output/release-smoke-live.json
+if [ -f "$contour_file" ]; then
+    step='public contour asset verification'
+    python3 scripts/check-contours.py "$origin" --bytes-only > output/release-contours-live.json
+fi
 step='public viewport evidence'
 npm run capture:evidence
 step='public Results and data dialog evidence'
