@@ -7,6 +7,7 @@ import { routeArrows } from './rehearsal';
 import type { BuildingPack } from "./buildings";
 import { riskPoint, villageHit, villageSummary, type RiskVillageSnapshot } from "./ddpm-maps";
 import { placeReference } from './place-references';
+import { contourInk, contourCasing, type ContourPack } from './contours';
 
 /**
  * Basic 2D reference map used when 3D rendering is unavailable.
@@ -26,6 +27,7 @@ export function StudyMap({
   onManualMove,
   routes,
   crowd,
+  contours,
 }: {
   region: CoastalRegion;
   selected: number;
@@ -39,6 +41,7 @@ export function StudyMap({
   onManualMove?: () => void;
   routes?: RouteData;
   crowd?: GeoJSON.Feature<GeoJSON.Point>[];
+  contours?: ContourPack;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -72,6 +75,7 @@ export function StudyMap({
       attributionControl: false,
     });
     map.current = m;
+    m.createPane('study-contours').style.zIndex = '350';
     m.on('dragstart boxzoomstart click', () => manualMove.current?.());
     const mapElement = container.current;
     const pauseFromInput = (event: Event) => {
@@ -135,6 +139,43 @@ export function StudyMap({
       villageLayerRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !contours || baseLayer !== 'sat') return;
+    const pane = 'study-contours';
+    const major: L.LatLngTuple[][] = [], minor: L.LatLngTuple[][] = [];
+    for (const { geometry, properties } of contours.features) {
+      if (geometry.type !== 'LineString') continue;
+      const points = geometry.coordinates.map(([lng, lat]): L.LatLngTuple => [lat, lng]);
+      (properties.elevation % 50 === 0 ? major : minor).push(points);
+    }
+    const renderer = L.canvas({ pane }).addTo(m);
+    const path = { renderer, pane, interactive: false, smoothFactor: 0 };
+    const casing = L.polyline(major, { ...path, color: contourCasing, weight: 2.25, opacity: 0.75 }).addTo(m);
+    const indexLines = L.polyline(major, { ...path, color: contourInk, weight: 1.35, opacity: 0.84 }).addTo(m);
+    const detailLines = L.polyline(minor, { ...path, color: contourInk, weight: 0.75 }).addTo(m);
+    const labels = L.geoJSON(contours, {
+      filter: feature => feature.geometry.type === 'Point',
+      pointToLayer: (feature, latlng) => {
+        const value = document.createElement('span');
+        value.textContent = `${feature.properties.elevation} m`;
+        return L.marker(latlng, { pane, interactive: false, keyboard: false,
+          icon: L.divIcon({ className: 'fallback-contour-label', html: value, iconSize: [28, 14] }) });
+      },
+    });
+    const onZoom = () => {
+      const zoom = m.getZoom();
+      detailLines.setStyle({ opacity: zoom >= 15 ? 0.55 : zoom >= 13 ? 0.32 : 0.14 });
+      if (zoom >= 12) labels.addTo(m); else labels.remove();
+    };
+    m.on('zoomend', onZoom);
+    onZoom();
+    return () => {
+      m.off('zoomend', onZoom);
+      labels.remove(); detailLines.remove(); indexLines.remove(); casing.remove(); renderer.remove();
+    };
+  }, [contours, baseLayer]);
 
   const renderCrowd = useRef<{
     bounds: L.LatLngBounds;

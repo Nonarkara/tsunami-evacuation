@@ -1,0 +1,22 @@
+{
+  "th": {
+    "path": "/assets/khao-lak-contours-10m-36cBF3DM.geojson",
+    "sha256": "c2259af995dc8236fd60c70bbc7af2a685c94ad2d23593ed2a345e4e5734d530",
+    "bytes": 1217065,
+    "mapTopPx": 42,
+    "seekAfterToggle": 1200
+  },
+  "en": {
+    "path": "/assets/khao-lak-contours-10m-36cBF3DM.geojson",
+    "sha256": "c2259af995dc8236fd60c70bbc7af2a685c94ad2d23593ed2a345e4e5734d530",
+    "bytes": 1217065,
+    "mapTopPx": 44,
+    "seekAfterToggle": 1200,
+    "mapKeyHeldPlayback": true,
+    "regionChangeClearedOverlay": true
+  },
+  "leaflet": {
+    "drawnContourPixels": true,
+    "topographicDuplicateSuppressed": true
+  }
+}

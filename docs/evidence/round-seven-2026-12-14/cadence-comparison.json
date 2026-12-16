@@ -1,0 +1,1252 @@
+{
+  "capturedAt": "2026-12-14T02:53:19+00:00",
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "viewport": {
+    "width": 411,
+    "height": 727
+  },
+  "deviceScaleFactor": 2.625,
+  "input": "Playwright desktop browser with mobile viewport and touch settings",
+  "softwareRequested": false,
+  "cpuThrottle": 3.0,
+  "sampleDurationMs": 4000,
+  "startSecond": 1200,
+  "complete": true,
+  "builds": {
+    "reference": {
+      "origin": "http://127.0.0.1:64186",
+      "htmlSha256": "c0a4bcc831a8951c527b8cc2ca86d03047e7c26aeddcebfec26a09285a6c3238"
+    },
+    "test": {
+      "origin": "http://127.0.0.1:64187",
+      "htmlSha256": "6bdfe0cdd77792f7eca5202583126870de5fa5135c00b7f33cca92b1df869d22"
+    }
+  },
+  "samples": [
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-30",
+      "repeat": 1,
+      "startClock": 1204.932,
+      "endClock": 1325.532,
+      "wallSeconds": 4.006,
+      "exerciseRate": 30.104,
+      "p95RafMs": 25.8,
+      "frames": 228,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 72,
+      "cameraUpdates": 229,
+      "peopleSourceMessages": 72,
+      "p95PostMessageMs": 2.3,
+      "repliedDuringWindow": 72,
+      "p95PeopleSourceReplyMs": 19.1,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-30",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1320.393,
+      "wallSeconds": 4.002,
+      "exerciseRate": 30.086,
+      "p95RafMs": 25,
+      "frames": 317,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 318,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 21.2,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-30",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1322.508,
+      "wallSeconds": 4.015,
+      "exerciseRate": 30.515,
+      "p95RafMs": 24.4,
+      "frames": 341,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 39,
+      "cameraUpdates": 342,
+      "peopleSourceMessages": 39,
+      "p95PostMessageMs": 2.3,
+      "repliedDuringWindow": 39,
+      "p95PeopleSourceReplyMs": 17.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-30",
+      "repeat": 2,
+      "startClock": 1203.375,
+      "endClock": 1324.644,
+      "wallSeconds": 4.009,
+      "exerciseRate": 30.253,
+      "p95RafMs": 25.1,
+      "frames": 254,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 72,
+      "cameraUpdates": 255,
+      "peopleSourceMessages": 71,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 71,
+      "p95PeopleSourceReplyMs": 17.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-30",
+      "repeat": 3,
+      "startClock": 1206.768,
+      "endClock": 1328.451,
+      "wallSeconds": 4.011,
+      "exerciseRate": 30.341,
+      "p95RafMs": 25.3,
+      "frames": 256,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 72,
+      "cameraUpdates": 257,
+      "peopleSourceMessages": 71,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 71,
+      "p95PeopleSourceReplyMs": 16.4,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-30",
+      "repeat": 3,
+      "startClock": 1203.018,
+      "endClock": 1323.372,
+      "wallSeconds": 4.014,
+      "exerciseRate": 29.981,
+      "p95RafMs": 24.9,
+      "frames": 336,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 337,
+      "peopleSourceMessages": 39,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 17.3,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-30",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1320.741,
+      "wallSeconds": 4.007,
+      "exerciseRate": 30.134,
+      "p95RafMs": 9.2,
+      "frames": 480,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 73,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 72,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 72,
+      "p95PeopleSourceReplyMs": 6.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-30",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1319.181,
+      "wallSeconds": 4.002,
+      "exerciseRate": 29.777,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 7.6,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-30",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1318.731,
+      "wallSeconds": 4.003,
+      "exerciseRate": 29.66,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 6.3,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-30",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1319.997,
+      "wallSeconds": 4.007,
+      "exerciseRate": 29.949,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 73,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 73,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 73,
+      "p95PeopleSourceReplyMs": 6.4,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-30",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1319.766,
+      "wallSeconds": 4.005,
+      "exerciseRate": 29.906,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 73,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 73,
+      "p95PostMessageMs": 2.4,
+      "repliedDuringWindow": 73,
+      "p95PeopleSourceReplyMs": 6.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-30",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1318.812,
+      "wallSeconds": 4.001,
+      "exerciseRate": 29.693,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.3,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 6.9,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-1",
+      "repeat": 1,
+      "startClock": 1200.17,
+      "endClock": 1204.187,
+      "wallSeconds": 4.005,
+      "exerciseRate": 1.003,
+      "p95RafMs": 17.4,
+      "frames": 322,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 73,
+      "cameraUpdates": 323,
+      "peopleSourceMessages": 73,
+      "p95PostMessageMs": 2.3,
+      "repliedDuringWindow": 72,
+      "p95PeopleSourceReplyMs": 14.7,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-1",
+      "repeat": 1,
+      "startClock": 1200.11,
+      "endClock": 1204.096,
+      "wallSeconds": 4.003,
+      "exerciseRate": 0.996,
+      "p95RafMs": 17,
+      "frames": 392,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 393,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 20,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-1",
+      "repeat": 2,
+      "startClock": 1200.109,
+      "endClock": 1204.153,
+      "wallSeconds": 4.005,
+      "exerciseRate": 1.01,
+      "p95RafMs": 17.1,
+      "frames": 393,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 39,
+      "cameraUpdates": 394,
+      "peopleSourceMessages": 39,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 39,
+      "p95PeopleSourceReplyMs": 15.3,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-1",
+      "repeat": 2,
+      "startClock": 1200.173,
+      "endClock": 1204.197,
+      "wallSeconds": 4.016,
+      "exerciseRate": 1.002,
+      "p95RafMs": 17.5,
+      "frames": 334,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 74,
+      "cameraUpdates": 335,
+      "peopleSourceMessages": 74,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 74,
+      "p95PeopleSourceReplyMs": 15.2,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-1",
+      "repeat": 3,
+      "startClock": 1200.116,
+      "endClock": 1204.119,
+      "wallSeconds": 4.011,
+      "exerciseRate": 0.998,
+      "p95RafMs": 17.5,
+      "frames": 342,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 74,
+      "cameraUpdates": 343,
+      "peopleSourceMessages": 75,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 74,
+      "p95PeopleSourceReplyMs": 13.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-1",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1204.09,
+      "wallSeconds": 4.005,
+      "exerciseRate": 1.021,
+      "p95RafMs": 16.7,
+      "frames": 428,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 39,
+      "cameraUpdates": 429,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 12.9,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-1",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1204.001,
+      "wallSeconds": 4.002,
+      "exerciseRate": 1,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 72,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 72,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 72,
+      "p95PeopleSourceReplyMs": 6.1,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-1",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1203.942,
+      "wallSeconds": 4.008,
+      "exerciseRate": 0.983,
+      "p95RafMs": 9.2,
+      "frames": 482,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 9.1,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-1",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1203.965,
+      "wallSeconds": 4.001,
+      "exerciseRate": 0.991,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.3,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 6.4,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-1",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1204.015,
+      "wallSeconds": 4.006,
+      "exerciseRate": 1.002,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 74,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 74,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 74,
+      "p95PeopleSourceReplyMs": 6.4,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-1",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1203.982,
+      "wallSeconds": 4.005,
+      "exerciseRate": 0.994,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 74,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 74,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 74,
+      "p95PeopleSourceReplyMs": 5.7,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-1",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1203.983,
+      "wallSeconds": 4.008,
+      "exerciseRate": 0.994,
+      "p95RafMs": 9.2,
+      "frames": 481,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 7.7,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-5000-30",
+      "repeat": 1,
+      "startClock": 1203.315,
+      "endClock": 1326.336,
+      "wallSeconds": 4.032,
+      "exerciseRate": 30.51,
+      "p95RafMs": 41.7,
+      "frames": 142,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 71,
+      "cameraUpdates": 143,
+      "peopleSourceMessages": 70,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 69,
+      "p95PeopleSourceReplyMs": 25.5,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-5000-30",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1320.462,
+      "wallSeconds": 4.004,
+      "exerciseRate": 30.084,
+      "p95RafMs": 33.4,
+      "frames": 281,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 282,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 22.2,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-5000-30",
+      "repeat": 2,
+      "startClock": 1203.111,
+      "endClock": 1324.779,
+      "wallSeconds": 4.021,
+      "exerciseRate": 30.256,
+      "p95RafMs": 33.4,
+      "frames": 262,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 39,
+      "cameraUpdates": 263,
+      "peopleSourceMessages": 39,
+      "p95PostMessageMs": 7.2,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 23.8,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-5000-30",
+      "repeat": 2,
+      "startClock": 1209.861,
+      "endClock": 1331.298,
+      "wallSeconds": 4.018,
+      "exerciseRate": 30.22,
+      "p95RafMs": 42.2,
+      "frames": 139,
+      "intervalsOver50Ms": 1,
+      "readingUpdates": 70,
+      "cameraUpdates": 140,
+      "peopleSourceMessages": 70,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 69,
+      "p95PeopleSourceReplyMs": 29.6,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "crowd-5000-30",
+      "repeat": 3,
+      "startClock": 1203.486,
+      "endClock": 1323.783,
+      "wallSeconds": 4.004,
+      "exerciseRate": 30.043,
+      "p95RafMs": 41.7,
+      "frames": 143,
+      "intervalsOver50Ms": 1,
+      "readingUpdates": 71,
+      "cameraUpdates": 144,
+      "peopleSourceMessages": 71,
+      "p95PostMessageMs": 6.5,
+      "repliedDuringWindow": 71,
+      "p95PeopleSourceReplyMs": 26.3,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-5000-30",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1321.725,
+      "wallSeconds": 4.007,
+      "exerciseRate": 30.38,
+      "p95RafMs": 33.3,
+      "frames": 313,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 39,
+      "cameraUpdates": 314,
+      "peopleSourceMessages": 39,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 25.1,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-5000-30",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1320.708,
+      "wallSeconds": 4.001,
+      "exerciseRate": 30.169,
+      "p95RafMs": 25.6,
+      "frames": 335,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 75,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 74,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 74,
+      "p95PeopleSourceReplyMs": 26,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-5000-30",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1317.774,
+      "wallSeconds": 4.001,
+      "exerciseRate": 29.434,
+      "p95RafMs": 16.7,
+      "frames": 445,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 15.8,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-5000-30",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1318.413,
+      "wallSeconds": 4.001,
+      "exerciseRate": 29.598,
+      "p95RafMs": 16.6,
+      "frames": 444,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 6.6,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 16.8,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-5000-30",
+      "repeat": 2,
+      "startClock": 1200,
+      "endClock": 1320.549,
+      "wallSeconds": 4.002,
+      "exerciseRate": 30.124,
+      "p95RafMs": 25.2,
+      "frames": 347,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 73,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 72,
+      "p95PostMessageMs": 6.5,
+      "repliedDuringWindow": 72,
+      "p95PeopleSourceReplyMs": 20.8,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-5000-30",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1320.192,
+      "wallSeconds": 4.009,
+      "exerciseRate": 29.978,
+      "p95RafMs": 25.1,
+      "frames": 351,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 74,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 74,
+      "p95PostMessageMs": 6.5,
+      "repliedDuringWindow": 73,
+      "p95PeopleSourceReplyMs": 16.5,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-CvXDc1D0.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-5000-30",
+      "repeat": 3,
+      "startClock": 1200,
+      "endClock": 1318.869,
+      "wallSeconds": 4.008,
+      "exerciseRate": 29.657,
+      "p95RafMs": 16.1,
+      "frames": 449,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 6.5,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 14.9,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-Cc6x2tXc.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    }
+  ],
+  "browser": "148.0.7778.96"
+}

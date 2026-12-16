@@ -1,0 +1,485 @@
+{
+  "origin": "http://127.0.0.1:4196",
+  "browser": "Chromium headed",
+  "observer": "independent",
+  "observations": [
+    {
+      "key": "390x844-th",
+      "overview": {
+        "canvasCss": [
+          374,
+          506
+        ],
+        "canvasBuffer": [
+          748,
+          1012
+        ],
+        "dpr": 2.625,
+        "coarse": true,
+        "text": "large",
+        "viewport": [
+          390,
+          844
+        ],
+        "root": [
+          390,
+          844
+        ],
+        "bar": 36,
+        "mapY": 42,
+        "mapBottom": 548.3984375,
+        "mapShareY": 59.99981486966825,
+        "captionY": 551.3984375,
+        "captionHeight": 46,
+        "caption": "บางเนียง · 0 ระบุความสูง ส่วนอื่นแบน (ฝึกเท่านั้น)",
+        "entry": "/assets/index-BKRCwZzA.js",
+        "css": "/assets/index-oGgOuspk.css",
+        "captionTargets": [
+          [
+            "ⓘ",
+            true
+          ],
+          [
+            "แผนที่ ปภ.",
+            true
+          ],
+          [
+            "Rokehan ↗",
+            true
+          ],
+          [
+            "Esri & contributors",
+            true
+          ],
+          [
+            "Mapzen",
+            true
+          ],
+          [
+            "OSM",
+            true
+          ]
+        ],
+        "actionTargets": [
+          [
+            "เริ่มแบบฝึก",
+            true
+          ],
+          [
+            "จุดเริ่ม 0:00",
+            true
+          ],
+          [
+            "เริ่มรอที่คอขวด 20:21",
+            true
+          ],
+          [
+            "คอขวดสูงสุด 44:57",
+            true
+          ],
+          [
+            "ถึงคนสุดท้าย 62:19",
+            true
+          ],
+          [
+            "วิธีคำนวณเวลาอพยพ",
+            true
+          ],
+          [
+            "เวลาแบบฝึก",
+            true
+          ]
+        ],
+        "camera": "overview",
+        "clock": "0.000",
+        "followTime": null,
+        "overviewScreenshot": "390x844-th-overview.png"
+      },
+      "at1200": {
+        "features": 1500,
+        "weighted": 1500,
+        "counts": {
+          "walking": 1500
+        }
+      },
+      "routeScreenshot": "390x844-th-route.png",
+      "paused": {
+        "clock": "1216.395",
+        "followTime": "1216.395",
+        "camera": "route"
+      },
+      "seek": {
+        "seconds": "1300.000",
+        "follow": "1300.000",
+        "people": {
+          "features": 1466,
+          "weighted": 1500,
+          "counts": {
+            "walking": 1465,
+            "queued": 35
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "key": "1024x768-en",
+      "overview": {
+        "canvasCss": [
+          687,
+          654
+        ],
+        "canvasBuffer": [
+          1374,
+          1308
+        ],
+        "dpr": 1,
+        "coarse": false,
+        "text": "standard",
+        "viewport": [
+          1024,
+          768
+        ],
+        "root": [
+          1024,
+          768
+        ],
+        "bar": 36,
+        "mapY": 44,
+        "mapBottom": 698,
+        "mapShareY": 85.15625,
+        "captionY": 702,
+        "captionHeight": 30,
+        "caption": "Bang Niang · 0 tagged heights; others flat (practice only)",
+        "entry": "/assets/index-BKRCwZzA.js",
+        "css": "/assets/index-oGgOuspk.css",
+        "captionTargets": [
+          [
+            "ⓘ",
+            true
+          ],
+          [
+            "DDPM maps",
+            true
+          ],
+          [
+            "Rokehan ↗",
+            true
+          ],
+          [
+            "Esri & contributors",
+            true
+          ],
+          [
+            "Mapzen",
+            true
+          ],
+          [
+            "OSM",
+            true
+          ]
+        ],
+        "actionTargets": [
+          [
+            "Start rehearsal",
+            true
+          ],
+          [
+            "Start points 0:00",
+            true
+          ],
+          [
+            "First wait at pinch 20:21",
+            true
+          ],
+          [
+            "Peak at pinch 44:57",
+            true
+          ],
+          [
+            "Last arrival 62:19",
+            true
+          ],
+          [
+            "How evacuation time is calculated",
+            true
+          ],
+          [
+            "Exercise time",
+            true
+          ]
+        ],
+        "camera": "overview",
+        "clock": "0.000",
+        "followTime": null,
+        "overviewScreenshot": "1024x768-en-overview.png"
+      },
+      "at1200": {
+        "features": 1500,
+        "weighted": 1500,
+        "counts": {
+          "walking": 1500
+        }
+      },
+      "routeScreenshot": "1024x768-en-route.png",
+      "paused": {
+        "clock": "1216.194",
+        "followTime": "1216.194",
+        "camera": "route"
+      },
+      "seek": {
+        "seconds": "1300.000",
+        "follow": "1300.000",
+        "people": {
+          "features": 1466,
+          "weighted": 1500,
+          "counts": {
+            "walking": 1465,
+            "queued": 35
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "key": "1440x900-th",
+      "overview": {
+        "canvasCss": [
+          1000,
+          786
+        ],
+        "canvasBuffer": [
+          2000,
+          1572
+        ],
+        "dpr": 1,
+        "coarse": false,
+        "text": "large",
+        "viewport": [
+          1440,
+          900
+        ],
+        "root": [
+          1440,
+          900
+        ],
+        "bar": 36,
+        "mapY": 44,
+        "mapBottom": 830,
+        "mapShareY": 87.33333333333333,
+        "captionY": 834,
+        "captionHeight": 30,
+        "caption": "บางเนียง · 0 ระบุความสูง ส่วนอื่นแบน (ฝึกเท่านั้น)",
+        "entry": "/assets/index-BKRCwZzA.js",
+        "css": "/assets/index-oGgOuspk.css",
+        "captionTargets": [
+          [
+            "ⓘ",
+            true
+          ],
+          [
+            "แผนที่ ปภ.",
+            true
+          ],
+          [
+            "Rokehan ↗",
+            true
+          ],
+          [
+            "Esri & contributors",
+            true
+          ],
+          [
+            "Mapzen",
+            true
+          ],
+          [
+            "OSM",
+            true
+          ]
+        ],
+        "actionTargets": [
+          [
+            "เริ่มแบบฝึก",
+            true
+          ],
+          [
+            "จุดเริ่ม 0:00",
+            true
+          ],
+          [
+            "เริ่มรอที่คอขวด 20:21",
+            true
+          ],
+          [
+            "คอขวดสูงสุด 44:57",
+            true
+          ],
+          [
+            "ถึงคนสุดท้าย 62:19",
+            true
+          ],
+          [
+            "วิธีคำนวณเวลาอพยพ",
+            true
+          ],
+          [
+            "เวลาแบบฝึก",
+            true
+          ]
+        ],
+        "camera": "overview",
+        "clock": "0.000",
+        "followTime": null,
+        "overviewScreenshot": "1440x900-th-overview.png"
+      },
+      "at1200": {
+        "features": 1500,
+        "weighted": 1500,
+        "counts": {
+          "walking": 1500
+        }
+      },
+      "routeScreenshot": "1440x900-th-route.png",
+      "paused": {
+        "clock": "1217.256",
+        "followTime": "1217.256",
+        "camera": "route"
+      },
+      "seek": {
+        "seconds": "1300.000",
+        "follow": "1300.000",
+        "people": {
+          "features": 1466,
+          "weighted": 1500,
+          "counts": {
+            "walking": 1465,
+            "queued": 35
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "key": "667x375-th",
+      "overview": {
+        "canvasCss": [
+          358,
+          254
+        ],
+        "canvasBuffer": [
+          716,
+          508
+        ],
+        "dpr": 2.625,
+        "coarse": true,
+        "text": "large",
+        "viewport": [
+          667,
+          375
+        ],
+        "root": [
+          667,
+          375
+        ],
+        "bar": 36,
+        "mapY": 42,
+        "mapBottom": 296,
+        "mapShareY": 67.73333333333333,
+        "captionY": 299,
+        "captionHeight": 46,
+        "caption": "บางเนียง · 0 ระบุความสูง ส่วนอื่นแบน (ฝึกเท่านั้น)",
+        "entry": "/assets/index-BKRCwZzA.js",
+        "css": "/assets/index-oGgOuspk.css",
+        "captionTargets": [
+          [
+            "ⓘ",
+            true
+          ],
+          [
+            "แผนที่ ปภ.",
+            true
+          ],
+          [
+            "Rokehan ↗",
+            true
+          ],
+          [
+            "Esri & contributors",
+            true
+          ],
+          [
+            "Mapzen",
+            true
+          ],
+          [
+            "OSM",
+            true
+          ]
+        ],
+        "actionTargets": [
+          [
+            "เริ่มแบบฝึก",
+            true
+          ],
+          [
+            "จุดเริ่ม 0:00",
+            true
+          ],
+          [
+            "เริ่มรอที่คอขวด 20:21",
+            true
+          ],
+          [
+            "คอขวดสูงสุด 44:57",
+            true
+          ],
+          [
+            "ถึงคนสุดท้าย 62:19",
+            true
+          ],
+          [
+            "วิธีคำนวณเวลาอพยพ",
+            true
+          ],
+          [
+            "เวลาแบบฝึก",
+            true
+          ]
+        ],
+        "camera": "overview",
+        "clock": "0.000",
+        "followTime": null,
+        "overviewScreenshot": "667x375-th-overview.png"
+      },
+      "at1200": {
+        "features": 1500,
+        "weighted": 1500,
+        "counts": {
+          "walking": 1500
+        }
+      },
+      "routeScreenshot": "667x375-th-route.png",
+      "paused": {
+        "clock": "1216.914",
+        "followTime": "1216.914",
+        "camera": "route"
+      },
+      "seek": {
+        "seconds": "1300.000",
+        "follow": "1300.000",
+        "people": {
+          "features": 1466,
+          "weighted": 1500,
+          "counts": {
+            "walking": 1465,
+            "queued": 35
+          }
+        }
+      },
+      "result": "PASS"
+    }
+  ],
+  "screenshotsDir": "/var/folders/4h/tw90t1j92mq90w5j_d9fy7rh0000gn/T/soonami-round-seven-review-e_9s9yfs",
+  "version": "148.0.7778.96"
+}

@@ -22,6 +22,7 @@ import { useTerrainWater } from './useTerrainWater';
 import { TimeScrubber } from './TimeScrubber';
 import { buildingAreaId, parseBuildings, buildingDisplay, cameraStep, EYE_HEIGHT_M, type BuildingPack } from './buildings';
 import { StudyMap } from './Map';
+import { addContours, hasKhaoLakContours, mitrearthSource, useContours } from './contours';
 import { CameraSymbol } from './CameraSymbol';
 import { WalkthroughCoach } from './WalkthroughCoach';
 import { manualLanguage } from './manual-content';
@@ -65,6 +66,7 @@ function positionEyeCamera(map: maplibregl.Map, from: Coord, ground: number, to:
 }
 
 const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+const coarsePointer = '(pointer: coarse)';
 const minutes = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 /** Run pace used by the mixed-pace exercise. An assumed walking model, not advice. */
 const RUN_PACE = classroom.run;
@@ -109,6 +111,11 @@ function WaterLegend({
 export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, finding, onReview, onPlan, bannerDock, active:sceneActive }: { region: CoastalRegion; selected: number; onSelect: (n: number) => void; consoleSlot?: ReactNode; finding?: ReactNode; onReview:(run?: ClassroomRun)=>void; onPlan:()=>void; bannerDock:HTMLElement|null; active:boolean }) {
   const areaPack = areaPacks[region.id];
   const isStudy = !!areaPack?.routesUrl && (areaPack.placeIndex === undefined || areaPack.placeIndex === selected);
+  const [contourPlace, setContourPlace] = useState<number>();
+  const contourAvailable = hasKhaoLakContours && isStudy && region.id === 'khao-lak';
+  const contoursEnabled = contourAvailable && selected === contourPlace;
+  const { data: contours, failed: contourFailed } = useContours(contoursEnabled);
+  useEffect(() => { setContourPlace(undefined); }, [region.id, selected]);
   const [classroomEntry] = useState(() => classroomFromSearch(location.search));
   const initialRun = classroomEntry.run ?? defaultClassroomRun;
   const initialLesson = isStudy && new URLSearchParams(location.search).get('lesson') === 'escape';
@@ -140,10 +147,14 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const duration = Math.max(model?.duration ?? 0, activeHazard?.frames.at(-1)?.seconds ?? 0, animateWater ? riseMinutes * 60 : 0);
 
   const alignCamera = useRef<((time: number) => void) | null>(null);
+  const touchPrimary = useMemo(() => matchMedia(coarsePointer), []);
   const reducedMotion = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)'), []);
   const { seconds, isPlaying, stalled, start, pause, seek } = usePlaybackClock({
     rate,
     duration,
+    // The crowd layer and its readout share each snapshot. Keep the camera on
+    // the animation clock, and leave the turn-by-turn Escape timing at 50 ms.
+    readingIntervalMs: mode === 'crowd' && touchPrimary.matches ? 100 : 50,
     updateWater: animateWater || !!activeHazard,
     onWater: setWaterSeconds,
     drawCamera: time => {
@@ -298,7 +309,10 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     setReady(false); setTerrainLoaded(false); setDraped(false); setEyeViewReady(false); setFailure(null); setWaterSurfaceError('');
     let m: maplibregl.Map;
     try {
-      m = new maplibregl.Map({ container: host.current, center: isStudy ? [98.265, 8.669] : [region.center[1], region.center[0]], zoom: isStudy ? 13.6 : region.zoom, pitch: dimension === '2d' ? 0 : 58, bearing: -65, maxPitch: 130, minZoom: 5, maxZoom: 23, renderWorldCopies: false, pixelRatio: Math.max(window.devicePixelRatio || 1, 2), canvasContextAttributes: {antialias:true},
+      const nativeRatio = window.devicePixelRatio || 1;
+      // Keep the CSS map and control sizes while bounding the touch device's drawing buffer.
+      const pixelRatio = touchPrimary.matches ? Math.min(nativeRatio, 2) : Math.max(nativeRatio, 2);
+      m = new maplibregl.Map({ container: host.current, center: isStudy ? [98.265, 8.669] : [region.center[1], region.center[0]], zoom: isStudy ? 13.6 : region.zoom, pitch: dimension === '2d' ? 0 : 58, bearing: -65, maxPitch: 130, minZoom: 5, maxZoom: 23, renderWorldCopies: false, pixelRatio, canvasContextAttributes: {antialias:true},
         style: { version: 8, sources: {
           aerial: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri and contributors' },
           dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 15, attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain © Mapzen / source credits</a>' }
@@ -423,7 +437,18 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     });
     const observer = new ResizeObserver(() => m.resize()); observer.observe(host.current);
     return () => { window.clearTimeout(loadTimeout); observer.disconnect(); m.remove(); map.current = null; waterLayer.current = null; };
-  }, [flat, region.id, mapAttempt]);
+  }, [flat, region.id, mapAttempt, touchPrimary]);
+  useEffect(() => {
+    const renderer = map.current;
+    if (!renderer || !ready || !contours || flat || !renderer.getLayer('route-casing')) return;
+    const remove = addContours(renderer, contours);
+    const element = renderer.getContainer();
+    element.dataset.contours = 'shown';
+    return () => {
+      if (map.current === renderer) remove();
+      delete element.dataset.contours;
+    };
+  }, [ready, flat, contours, region.id, mapAttempt]);
   useEffect(() => {
     if (!ready || !sceneActive || flat || camera !== 'walk' || dimension !== '3d' || eyeViewReady || failure) return;
     const timer = window.setTimeout(() => setFailure('ground'), 18000);
@@ -483,9 +508,13 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     }
   }, [ready, mode, schematic, route]);
 
+  const visibleCrowd = isStudy && (mode === 'crowd' || mode === 'escape') ? current : undefined;
   useEffect(() => {
-    if (ready && current) (map.current?.getSource('people') as GeoJSONSource)?.setData(isStudy && (mode === 'crowd' || mode === 'escape') ? { type: 'FeatureCollection', features: current.features } : empty);
-  }, [ready, current, isStudy, mode]);
+    if (!ready) return;
+    (map.current?.getSource('people') as GeoJSONSource | undefined)?.setData(
+      visibleCrowd ? { type: 'FeatureCollection', features: visibleCrowd.features } : empty,
+    );
+  }, [ready, visibleCrowd]);
   const waterFrame = useTerrainWater({
     map, layer: waterLayer, ready, visible: sceneActive, dimension, surfaceError: !!waterSurfaceError,
     grid, level: screen || animateWater ? shownWaterLevel : undefined,
@@ -1068,7 +1097,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       </div>
 
     </div></DockControls>
-    {flat ? <StudyMap region={region} selected={selected} onSelect={index=>{setVillagePick(null);setListedFocus(null);onSelect(index);}} buildings={buildings} villages={showRiskVillages&&mode!=='escape'?riskVillages:null} focus={fallbackFocus ?? listedFocus} overview={fallbackOverview} pinchEdge={model?.bottleneck} trackedId={trackedId} onManualMove={pause} routes={isStudy ? data : undefined} crowd={mode === 'water' ? undefined : current?.features} /> : <div className="terrain-stage">
+    {flat ? <StudyMap contours={contours} region={region} selected={selected} onSelect={index=>{setVillagePick(null);setListedFocus(null);onSelect(index);}} buildings={buildings} villages={showRiskVillages&&mode!=='escape'?riskVillages:null} focus={fallbackFocus ?? listedFocus} overview={fallbackOverview} pinchEdge={model?.bottleneck} trackedId={trackedId} onManualMove={pause} routes={isStudy ? data : undefined} crowd={mode === 'water' ? undefined : current?.features} /> : <div className="terrain-stage">
       <div ref={host} className="terrain-canvas" aria-label="3D terrain map. Drag to pan, right-drag to tilt. Click for terrain height." />
 
       {!ready && !failure && <p className="terrain-notice" role="status">{t('Loading terrain…','กำลังโหลดภูมิประเทศ…')}</p>}
@@ -1085,7 +1114,23 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     </div>}
     <div className="terrain-caption"><div className="caption-top">
       <span>{villagePick ? `${villagePick.Village} \u00b7 DDPM ${villagePick.OBJECTID} \u00b7 ${t('inventory only','\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19')}` : showRiskVillages&&mode!=='escape'&&riskVillages ? `DDPM \u00b7 ${riskVillages.featureCount} \u00b7 ${t('inventory, not refuges','\u0e1a\u0e31\u0e0d\u0e0a\u0e35 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}` : queueFocus ? `${queueCount.toLocaleString()} ${queueFocus.status === 'queued' ? t('queued','รอคิว') : t('awaiting release','รอปล่อยตัว')} · ${t('model node, no crowd footprint','จุดโครงข่าย ไม่จำลองพื้นที่ฝูงชน')}` : point ? `${point.coord[1].toFixed(5)}, ${point.coord[0].toFixed(5)} · ${point.elevation === null ? t('height unavailable','ไม่มีข้อมูลความสูง') : `DEM ≈ ${Math.round(point.elevation)} m · ${t('not a safety test','ไม่ยืนยันความปลอดภัย')}`}` : <>{`${camera === 'walk' && !flat ? '' : `${t(region.places[selected]?.name,region.places[selected]?.thaiName ?? region.places[selected]?.name)} · `}${flat ? (isStudy ? t('2D rehearsal','แบบฝึก 2 มิติ') : t('basic 2D reference','แผนที่อ้างอิง 2D')) : dimension === '2d' ? t('2D replay','เล่นซ้ำ 2D') : camera === 'walk' ? `${eyeViewReady ? t('1.65m eye','สายตา 1.65m') : t('Ground view loading','กำลังโหลดมุมมองพื้น')} · DEM${buildingsEnabled && buildings ? ` · ${t('unknown heights flat','ไม่ทราบความสูง: แบน')}` : ''}` : activeHazard && waterFrame ? `${t('depth','ความลึก')} ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m` : buildingsEnabled && buildings ? `${buildings.counts.heightTag} ${t('tagged heights; others flat','ระบุความสูง ส่วนอื่นแบน')}` : terrainLoaded && draped ? t('1× relief','ความสูง 1 เท่า') : t('terrain loading','กำลังโหลดภูมิประเทศ')}`} <span className="nowrap">({t('practice only','ฝึกเท่านั้น')})</span></>}</span>
-      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy ? t('Open circles: coastal starts. Square: unapproved practice end. Chevrons: direction. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','วงกลมโปร่ง: จุดเริ่มริมฝั่ง สี่เหลี่ยม: ปลายทางฝึกที่ยังไม่รับรอง ลูกศร: ทิศทาง จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
+      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ">
+        {contourAvailable && <div className="contour-key">
+          <label><input type="checkbox" checked={contoursEnabled}
+            onChange={event => setContourPlace(event.target.checked ? selected : undefined)} />
+            {t('10 m contours', 'เส้นชั้นความสูงทุก 10 ม.')}
+          </label>
+          <p>{t('Each line connects ground of equal elevation in metres within the Khao Lak study area.',
+            'แต่ละเส้นเชื่อมจุดที่สูงเท่ากัน หน่วยเป็นเมตร ในพื้นที่ศึกษาเขาหลัก')}
+            {' '}<a href={mitrearthSource} target="_blank" rel="noopener noreferrer">mitrearth</a>
+          </p>
+          {flat && <p>{t('Use the Aerial basemap to view this layer in the fallback map.',
+            'เลือกแผนที่ภาพถ่ายเพื่อดูเส้นชั้นความสูงในแผนที่สำรอง')}</p>}
+          {contoursEnabled && !contours && <p role="status">{contourFailed
+            ? t('Contours unavailable. Toggle to retry.', 'โหลดเส้นชั้นความสูงไม่สำเร็จ ปิดแล้วเปิดใหม่เพื่อลองอีกครั้ง')
+            : t('Loading contours…', 'กำลังโหลดเส้นชั้นความสูง…')}</p>}
+        </div>}
+        <p>{isStudy ? t('Open circles: coastal starts. Square: unapproved practice end. Chevrons: direction. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','วงกลมโปร่ง: จุดเริ่มริมฝั่ง สี่เหลี่ยม: ปลายทางฝึกที่ยังไม่รับรอง ลูกศร: ทิศทาง จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
 {(mode === 'water' || animateWater || activeHazard) && <p><WaterLegend maxDepth={activeHazard ? fileDepthScale(activeHazard.frames ?? []) : animateWater ? peak : 0} language={language} /> <span className="water-legend-title">{activeHazard ? t('Imported replay depth scale', 'สเกลความลึกไฟล์เล่นซ้ำ') : t('Illustrative water depth scale', 'สเกลความลึกน้ำสาธิต')}</span></p>}
 {roofs && roofs.size > 0 && <p>{t(`Ridge lines: the roof's ridge for buildings that have a roof reading — ${roofCounts.gables} gables here (${roofCounts.stated} stated by the source snapshot, ${roofCounts.judged} read from the aerial image). The ridge runs along the footprint's long edge, because the source gives the roof shape and not its direction. These buildings have no known height, so the roof is drawn in plan, not in three dimensions. ${roofCounts.total} of ${buildings?.features.length ?? 0} buildings in this area have a roof reading; the rest are not judged.`,`เส้นหลังคา: แนวหลังคาของอาคารที่มีข้อมูลรูปหลังคา — หลังคาจั่ว ${roofCounts.gables} หลังในพื้นที่นี้ (${roofCounts.stated} ระบุจากแหล่งข้อมูล ${roofCounts.judged} อ่านจากภาพถ่ายทางอากาศ) เส้นวางตามด้านยาวของอาคาร เพราะแหล่งข้อมูลระบุรูปหลังคาแต่ไม่ระบุทิศของหลังคา อาคารเหล่านี้ไม่มีความสูงที่ทราบ จึงแสดงหลังคาในแบบผัง ไม่ใช่ในสามมิติ มีข้อมูลรูปหลังคา ${roofCounts.total} จาก ${buildings?.features.length ?? 0} อาคารในพื้นที่นี้ ที่เหลือไม่ได้ประเมิน`)}</p>}{activeHazard && <p>{t(`Water shade: the depth the model gives for each cell \u2014 pale is shallow, dark is deep, on one scale for the whole file (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} m), so the water darkens as it deepens and one moment can be compared with the next. A cell the model gives no depth for is not shaded at all: unknown, never safe.`,`การลงสีน้ำ: ความลึกที่แบบจำลองให้ในแต่ละเซลล์ \u2014 สีอ่อนคือตื้น สีเข้มคือลึก โดยใช้สเกลเดียวกันทั้งไฟล์ (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} เมตร) น้ำจึงเข้มขึ้นเมื่อลึกขึ้น และเปรียบเทียบช่วงเวลาต่าง ๆ ได้ เซลล์ที่แบบจำลองไม่ให้ความลึกจะไม่ถูกลงสีเลย: ไม่ทราบ ไม่ใช่ปลอดภัย`)}</p>}{scene && <p>{t('Rokehan scene ↗ opens an external tool that draws this place from OpenStreetMap and elevation as a manga-style 3D scene, at the sourced OSM camera node, with this place’s approximate light and the current view’s scale. It estimates the heights and details this project does not have, so it is an illustration — not a survey, a street photograph or a verified evacuation path. It opens in a new tab: the tool only permits framing on its own site. Rokehan / Location Scout is by MIYADAIKU / おやすみゲーム開発部; free to use with attribution. Camera node:','ฉาก Rokehan ↗ เปิดเครื่องมือภายนอกที่วาดสถานที่นี้จาก OpenStreetMap และข้อมูลความสูงเป็นฉาก 3 มิติสไตล์มังงะ ที่จุด OSM ที่อ้างอิง พร้อมแสงโดยประมาณของสถานที่และระยะของมุมมองปัจจุบัน เครื่องมือประมาณความสูงและรายละเอียดที่โครงการนี้ยังไม่มี จึงเป็นภาพประกอบ ไม่ใช่งานสำรวจ ไม่ใช่ภาพถ่ายระดับถนน และไม่ใช่เส้นทางอพยพที่ยืนยันแล้ว เปิดในแท็บใหม่ เพราะเครื่องมืออนุญาตให้ฝังเฟรมเฉพาะบนเว็บของผู้พัฒนาเท่านั้น Rokehan / Location Scout โดย MIYADAIKU / おやすみゲーム開発部 ใช้ฟรีโดยต้องให้เครดิต จุดกล้อง:')} <a href={`https://www.openstreetmap.org/${scene.node}`} target="_blank" rel="noreferrer">{scene.node}</a>.</p>}</ReadingDialog>
       {region.id==='khao-lak'&&<DdpmMaps language={language} snapshot={riskVillages} shown={showRiskVillages&&mode!=='escape'} onShown={value=>{setShowRiskVillages(value);pause();if(value){manualCamera.current=true;setMode('crowd');setCamera('overview');map.current?.stop();}}} error={riskError} onShowPoint={showListedPoint}/>}

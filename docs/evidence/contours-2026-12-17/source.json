@@ -1,0 +1,47 @@
+{
+  "sourceId": "1d8TJ7aoeU1oMrIXvyvUAvRYUh3hyFo40",
+  "sourceSha256": "373047188238b4f1ec37e25e52290bc1383fb064fa9bca97318a11813f16dd01",
+  "assetSha256": "c2259af995dc8236fd60c70bbc7af2a685c94ad2d23593ed2a345e4e5734d530",
+  "bytes": 1217065,
+  "gzipBytes": 336938,
+  "sourceLinesInStudy": 847,
+  "clippedParts": 1090,
+  "indexLabels": 27,
+  "routeCrossings": {
+    "North approach": {
+      "10": 1,
+      "20": 1,
+      "30": 1,
+      "40": 1,
+      "50": 1,
+      "60": 1,
+      "70": 1,
+      "80": 1,
+      "90": 1,
+      "100": 1
+    },
+    "Central approach": {
+      "20": 1,
+      "30": 1,
+      "40": 1,
+      "50": 1,
+      "60": 1,
+      "70": 1,
+      "80": 1,
+      "90": 1,
+      "100": 1
+    },
+    "South approach": {
+      "10": 1,
+      "20": 1,
+      "30": 1,
+      "40": 1,
+      "50": 1,
+      "60": 1,
+      "70": 1,
+      "80": 1,
+      "90": 1,
+      "100": 1
+    }
+  }
+}

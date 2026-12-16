@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-12-14T02:59:40+00:00",
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "viewport": {
+    "width": 411,
+    "height": 727
+  },
+  "deviceScaleFactor": 2.625,
+  "input": "Playwright desktop browser with mobile viewport and touch settings",
+  "softwareRequested": false,
+  "cpuThrottle": 1,
+  "sampleDurationMs": 900,
+  "startSecond": 1200,
+  "complete": true,
+  "builds": {
+    "test": {
+      "origin": "http://127.0.0.1:51399",
+      "htmlSha256": "52b16f8277a7673606c0dc67939a5e1411c9cbd5ed0f7de322c5a0e8f5f571ef"
+    }
+  },
+  "samples": [
+    {
+      "build": "test",
+      "scenario": "escape-1500-1",
+      "repeat": 1,
+      "startClock": 1200,
+      "endClock": 1200.938,
+      "wallSeconds": 0.901,
+      "exerciseRate": 1.042,
+      "p95RafMs": 8.6,
+      "frames": 108,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 18,
+      "reactRootCommits": 116,
+      "cameraUpdates": 108,
+      "peopleSourceMessages": 18,
+      "p95PostMessageMs": 0.8,
+      "repliedDuringWindow": 17,
+      "p95PeopleSourceReplyMs": 10.9,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-BKRCwZzA.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "escape-5000-1",
+      "repeat": 1,
+      "startClock": 1200.052,
+      "endClock": 1200.976,
+      "wallSeconds": 0.908,
+      "exerciseRate": 1.018,
+      "p95RafMs": 8.4,
+      "frames": 109,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 18,
+      "reactRootCommits": 121,
+      "cameraUpdates": 110,
+      "peopleSourceMessages": 17,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 17,
+      "p95PeopleSourceReplyMs": 10.7,
+      "peakFeatureCount": 5000,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-BKRCwZzA.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    }
+  ],
+  "browser": "148.0.7778.96"
+}

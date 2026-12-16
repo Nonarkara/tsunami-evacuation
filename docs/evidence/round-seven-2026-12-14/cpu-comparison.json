@@ -1,0 +1,172 @@
+{
+  "capturedAt": "2026-12-14T02:57:59+00:00",
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "viewport": {
+    "width": 411,
+    "height": 727
+  },
+  "deviceScaleFactor": 2.625,
+  "input": "Playwright desktop browser with mobile viewport and touch settings",
+  "softwareRequested": false,
+  "cpuThrottle": 3.0,
+  "sampleDurationMs": 4000,
+  "startSecond": 1200,
+  "complete": true,
+  "builds": {
+    "reference": {
+      "origin": "http://127.0.0.1:50359",
+      "htmlSha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
+    },
+    "test": {
+      "origin": "http://127.0.0.1:50360",
+      "htmlSha256": "52b16f8277a7673606c0dc67939a5e1411c9cbd5ed0f7de322c5a0e8f5f571ef"
+    }
+  },
+  "samples": [
+    {
+      "build": "reference",
+      "scenario": "crowd-1500-30",
+      "repeat": 1,
+      "startClock": 1207.647,
+      "endClock": 1329.246,
+      "wallSeconds": 4.003,
+      "exerciseRate": 30.381,
+      "p95RafMs": 25,
+      "frames": 269,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 72,
+      "reactRootCommits": 149,
+      "cameraUpdates": 270,
+      "peopleSourceMessages": 71,
+      "p95PostMessageMs": 2.2,
+      "repliedDuringWindow": 71,
+      "p95PeopleSourceReplyMs": 18,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        1037,
+        1145
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "cpuProfile": "cpu-comparison-crowd-1500-30-reference-1.cpuprofile",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-dvWKCv-z.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "crowd-1500-30",
+      "repeat": 1,
+      "startClock": 1202.799,
+      "endClock": 1323.924,
+      "wallSeconds": 4.001,
+      "exerciseRate": 30.27,
+      "p95RafMs": 25.9,
+      "frames": 289,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "reactRootCommits": 114,
+      "cameraUpdates": 290,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 3,
+      "repliedDuringWindow": 37,
+      "p95PeopleSourceReplyMs": 24.4,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "cpuProfile": "cpu-comparison-crowd-1500-30-test-1.cpuprofile",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-BKRCwZzA.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "reference",
+      "scenario": "2d-1500-30",
+      "repeat": 1,
+      "startClock": 1202.298,
+      "endClock": 1322.628,
+      "wallSeconds": 4.006,
+      "exerciseRate": 30.037,
+      "p95RafMs": 9.2,
+      "frames": 479,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 74,
+      "reactRootCommits": 79,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 75,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 74,
+      "p95PeopleSourceReplyMs": 7.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        1037,
+        1145
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "cpuProfile": "cpu-comparison-2d-1500-30-reference-1.cpuprofile",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-dvWKCv-z.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    },
+    {
+      "build": "test",
+      "scenario": "2d-1500-30",
+      "repeat": 1,
+      "startClock": 1200.462,
+      "endClock": 1319.61,
+      "wallSeconds": 4.007,
+      "exerciseRate": 29.734,
+      "p95RafMs": 9.1,
+      "frames": 480,
+      "intervalsOver50Ms": 0,
+      "readingUpdates": 38,
+      "reactRootCommits": 43,
+      "cameraUpdates": 0,
+      "peopleSourceMessages": 38,
+      "p95PostMessageMs": 2.1,
+      "repliedDuringWindow": 38,
+      "p95PeopleSourceReplyMs": 8.5,
+      "peakFeatureCount": 1500,
+      "canvasCssSize": [
+        395,
+        436
+      ],
+      "canvasBufferSize": [
+        790,
+        872
+      ],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+      "cpuProfile": "cpu-comparison-2d-1500-30-test-1.cpuprofile",
+      "exerciseStillPlaying": true,
+      "entryAssets": [
+        "/assets/index-BKRCwZzA.js",
+        "/assets/index-oGgOuspk.css",
+        "/assets/TerrainRehearsal-C2ET0ifz.css"
+      ]
+    }
+  ],
+  "browser": "148.0.7778.96"
+}
