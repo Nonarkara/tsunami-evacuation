@@ -278,6 +278,31 @@ def check_banner(browser, origin):
     page.close()
 
 
+SAFETY_HIDDEN = """() => {
+  const panel = document.querySelector('.wave-panel'), frame = panel.getBoundingClientRect();
+  const line = [...panel.querySelectorAll('p')].find(p => p.textContent.includes('1784')).getBoundingClientRect();
+  return line.top < frame.top || line.bottom > Math.min(frame.bottom, innerHeight) + 1 ? `${line.top}-${line.bottom}, panel ends ${frame.bottom}` : '';
+}"""
+
+
+def check_wave_safety(browser, origin):
+    """The 2004 panel scrolls on phones; the line saying it is no forecast must not scroll away with it."""
+    page = browser.new_page()
+    for lang in ("th", "en"):
+        for width, height in ((320, 700), (390, 600), (390, 844), (667, 375), (1440, 900)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto("about:blank")
+            page.goto(f"{origin}/?lang={lang}#wave", wait_until="domcontentloaded")
+            page.locator(".wave-play .primary:enabled").wait_for(timeout=30000)
+            for face in page.locator(".wave-faces button:visible").all() or [None]:
+                if face:
+                    face.click()
+                hidden = page.evaluate(SAFETY_HIDDEN)
+                if hidden:
+                    raise RuntimeError(f"2004 safety line hidden {lang} {width}×{height}: {hidden}")
+    page.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin")
@@ -301,6 +326,7 @@ def main():
             reading_browser = playwright.chromium.launch(headless=not headed)
             try:
                 check_banner(reading_browser, origin)
+                check_wave_safety(reading_browser, origin)
                 cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
                 cases.extend(check_technical_link(reading_browser, origin, assets, *size)
                              for size in ((390, 844), (667, 375)))

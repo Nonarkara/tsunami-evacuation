@@ -71,8 +71,8 @@ export default function Wave2004({ active }: { active: boolean }) {
   useEffect(() => {
     if (!wave || !plan || !host.current) return;
     registerHeights(); setReady(false);
-    const phone = host.current.clientWidth < 600; let m: LibreMap;
-    const view = { center: (phone ? [98.2505, 8.664] : [98.2545, 8.6725]) as [number, number], zoom: phone ? 13.1 : 13.35, pitch: 50, bearing: 88 };
+    const width = host.current.clientWidth, phone = width < 600; let m: LibreMap;
+    const view = { center: (phone ? [98.2505, 8.664] : [98.2545, 8.6725]) as [number, number], zoom: phone ? 13.1 + Math.min(0, Math.log2(width / 366)) : 13.35, pitch: 50, bearing: 88 };
     try {
       m = new maplibregl.Map({ container: host.current, ...view, minZoom: 10, maxZoom: 17, maxPitch: 75, renderWorldCopies: false, attributionControl: false,
         style: { version: 8, sources: {
@@ -182,9 +182,9 @@ export default function Wave2004({ active }: { active: boolean }) {
       <footer>
         <p className="wave-lines"><span data-line="arrow">{t('DDPM arrow', 'ลูกศร ปภ.')}</span><span data-line="path">{t('our route', 'เส้นทางที่เราคำนวณ')}</span><span data-line="zone">{t('DDPM risk area', 'พื้นที่เสี่ยง ปภ.')}</span><span data-line="walker">{t('walker', 'คนเดิน')}</span><span data-line="met">{t('reached by water', 'น้ำถึงตัว')}</span></p>
         {key}
-        <p>{t('Not a forecast, a warning or a safety limit. If the sea draws back or the ground shakes, go high and inland. DDPM 1784.', 'ไม่ใช่คำพยากรณ์ คำเตือน หรือเส้นเขตปลอดภัย ถ้าน้ำทะเลลดหรือแผ่นดินไหว ให้ขึ้นที่สูงและออกห่างทะเล ปภ. โทร 1784')}</p>
         <ReadingDialog language={language} title={t('How this was made', 'ที่มาและข้อจำกัด')} triggerLabel={t('Sources and limits', 'ที่มาและข้อจำกัด')} className="wave-sources">{key}<Method th={th} /></ReadingDialog>
       </footer>
+      <p className="wave-safety">{t('Not a forecast, a warning or a safety limit. If the sea draws back or the ground shakes, go high and inland. DDPM 1784.', 'ไม่ใช่คำพยากรณ์ คำเตือน หรือเส้นเขตปลอดภัย ถ้าน้ำทะเลลดหรือแผ่นดินไหว ให้ขึ้นที่สูงและออกห่างทะเล ปภ. โทร 1784')}</p>
     </div>
   </section>;
 }

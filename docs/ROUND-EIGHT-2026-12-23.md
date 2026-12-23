@@ -23,6 +23,14 @@ An independent audit returned BLOCK with 20 findings. The main changes:
 - The plan screen shows the four local checks instead of hiding them in a dialog.
 - About 200 CSS rules whose classes appear nowhere in the source were removed. `style.css` went from 3,299 to about 2,440 lines.
 
+## Final recheck
+
+Two independent reviewers rechecked Worker `365ac58e-4d2b-48b7-8095-077e770bf688` (source `8028447`). Neither found a blocker.
+
+- Both found that the 2004 panel, which scrolls on small phones, had carried its safety line out of sight. The line now stays at the bottom of the panel, and `release-smoke.py` checks it in both languages at five sizes. The check fails on `8028447`.
+- At 320 px wide, the walker reached by water sat on the map edge, so the opening view is slightly wider. The water-colour key now shows on phones too.
+- Kept on purpose: the phone Map key stays in two pages. One reviewer asked for a shorter box, but the full text is taller than the screen, and the compact version scrolled by 418 px at 320×700.
+
 ## Limits
 
 - No real phone, Safari or screen reader has been used on the new screen.
