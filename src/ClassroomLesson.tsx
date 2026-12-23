@@ -64,10 +64,10 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
   const moments = [
     { id: 'start', label: t('Start points', 'จุดเริ่ม'), short: undefined, detail: t('The mapped routes begin here', 'เส้นทางที่แสดงบนแผนที่เริ่มต้นที่นี่'), seconds: timeline.departure, focus: 'routes' as const },
     ...(timeline.firstQueue !== undefined ? [
-      { id: 'first-wait', label: t('Queue starts', 'เริ่มมีคิว'), short: undefined, detail: t('The first moment people wait at the pinch', 'ช่วงแรกที่คนเริ่มรอที่คอขวด'), seconds: timeline.firstQueue, focus: 'junction' as const },
-      { id: 'peak', label: t('Longest queue', 'คิวยาวสุด'), short: undefined, detail: t('The pinch point where the most people wait', 'คอขวดที่คนรอมากที่สุด'), seconds: timeline.peak.seconds, focus: 'junction' as const },
+      { id: 'first-wait', label: t('Queue starts', 'เริ่มมีคิว'), short: t('Queue', 'เริ่มมีคิว'), detail: t('The first moment people wait at the pinch', 'ช่วงแรกที่คนเริ่มรอที่คอขวด'), seconds: timeline.firstQueue, focus: 'junction' as const },
+      { id: 'peak', label: t('Longest queue', 'คิวยาวสุด'), short: t('Longest', 'คิวยาวสุด'), detail: t('The pinch point where the most people wait', 'คอขวดที่คนรอมากที่สุด'), seconds: timeline.peak.seconds, focus: 'junction' as const },
     ] : []),
-    { id: 'last', label: t('Last arrival', 'ถึงคนสุดท้าย'), short: undefined, detail: t('The last person reaches the practice endpoint', 'คนสุดท้ายมาถึงปลายทางฝึก'), seconds: lastArrival, focus: 'end' as const },
+    { id: 'last', label: t('Last arrival', 'ถึงคนสุดท้าย'), short: t('Last', 'สุดท้าย'), detail: t('The last person reaches the practice endpoint', 'คนสุดท้ายมาถึงปลายทางฝึก'), seconds: lastArrival, focus: 'end' as const },
   ];
   const modified = !isPresetRun(settings);
   // Most of the group shows what the pinch does; the last arrival may be set by a slower walker instead.

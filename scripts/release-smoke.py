@@ -303,6 +303,35 @@ def check_wave_safety(browser, origin):
     page.close()
 
 
+TIMELINE_CUT = """() => {
+  const t = document.querySelector('.rehearsal-timeline').getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect();
+  const s = document.querySelector('.terrain-stage').getBoundingClientRect(), page = document.documentElement.scrollHeight;
+  return !t.height || t.bottom > m.bottom + 1 || page > innerHeight || s.height < m.height * .45
+    ? `timeline ${t.top}-${t.bottom}, main ends ${m.bottom}, page ${page}, map ${s.height} of ${m.height}` : '';
+}"""
+
+
+def check_timeline(browser, origin):
+    """main clips its overflow, so a task panel taller than its row silently loses the clock and speed."""
+    for text in ("", "&text=large"):
+        for lang in ("th", "en"):
+            page = browser.new_page()
+            for width, height in ((320, 700), (360, 740), (390, 600), (390, 844), (667, 375), (844, 390)):
+                page.set_viewport_size({"width": width, "height": height})
+                page.goto("about:blank")
+                page.goto(f"{origin}/?lang={lang}{text}#explore", wait_until="domcontentloaded")
+                play = page.locator(".terrain-rehearsal .rehearsal-play").first
+                play.wait_for(timeout=30000)
+                for state in ("idle", "running"):
+                    if state == "running":
+                        play.click()
+                        page.wait_for_timeout(1200)
+                    cut = page.evaluate(TIMELINE_CUT)
+                    if cut:
+                        raise RuntimeError(f"Timeline cut off {lang}{text} {width}×{height} {state}: {cut}")
+            page.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin")
@@ -327,6 +356,7 @@ def main():
             try:
                 check_banner(reading_browser, origin)
                 check_wave_safety(reading_browser, origin)
+                check_timeline(reading_browser, origin)
                 cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
                 cases.extend(check_technical_link(reading_browser, origin, assets, *size)
                              for size in ((390, 844), (667, 375)))

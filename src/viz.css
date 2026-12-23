@@ -228,7 +228,7 @@
 @media (max-width: 760px) and (orientation: portrait) {
   #main .terrain-rehearsal,
   #main .terrain-rehearsal[data-camera=walk]:not([data-state=flat]),
-  #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-rows: 60dvh auto minmax(0, 1fr); }
+  #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-rows: minmax(0, 60dvh) auto minmax(min-content, 1fr); }
   .panel-finding .comparison-selector, .panel-finding .finding-head, .panel-finding > small { display: none; }
   .finding-line .link-button { margin-left: auto; padding: 0; }
   #main .panel-finding .finding-line { gap: 0 6px; line-height: 18px; margin: 0; }
@@ -288,7 +288,14 @@
 @media (max-width: 760px) and (orientation: portrait) and (max-height: 719px) {
   #main .terrain-rehearsal,
   #main .terrain-rehearsal[data-camera=walk]:not([data-state=flat]),
-  #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-rows: minmax(120px, 1fr) auto 212px; }
+  #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-rows: minmax(120px, 1fr) auto minmax(212px, max-content); }
+}
+/* The panel never clips its timeline: it grows to its content and the map gives up the height. */
+@media (min-width: 761px) and (max-height: 500px) {
+  html[data-text-size=large] #main .classroom-cue { margin-block: 0; }
+  html[data-text-size=large] #main .classroom-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-text-size=large] #main .moment-full { display: none; }
+  html[data-text-size=large] #main .moment-short { display: inline; }
 }
 
 /* Legend numbers never break mid-figure ("1,23 / 2"). */

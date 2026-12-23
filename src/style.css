@@ -2309,11 +2309,11 @@ html[data-text-size=large] #main,html[data-text-size=large] dialog { --fs-micro:
   @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .classroom-events { grid-template-columns: minmax(0,1fr); } }
 }
 /* The stacked phone panel is a fixed box, so it keeps two columns. Where the
-   full wording and the value cannot share a line, the first-wait moment shows
-   its shorter wording and keeps the value. */
+   full wording and the value cannot share a line, the last-arrival moment
+   shows its shorter wording and keeps the value. */
 @media (max-width: 760px) {
-  @container (max-width: 307px) { html[data-text-size=large] .classroom-lesson[lang="th"] .moment-full { display: none; } html[data-text-size=large] .classroom-lesson[lang="th"] .moment-short { display: inline; } }
-  @container (max-width: 343px) { html[data-text-size=large] .classroom-lesson[lang="en"] .moment-full { display: none; } html[data-text-size=large] .classroom-lesson[lang="en"] .moment-short { display: inline; } }
+  @container (max-width: 331px) { html[data-text-size=large] .classroom-lesson[lang="th"] .moment-full { display: none; } html[data-text-size=large] .classroom-lesson[lang="th"] .moment-short { display: inline; } }
+  @container (max-width: 367px) { html[data-text-size=large] .classroom-lesson[lang="en"] .moment-full { display: none; } html[data-text-size=large] .classroom-lesson[lang="en"] .moment-short { display: inline; } }
 }
 /* Below these the value cannot share a line with any wording, so the value
    goes and the full wording keeps the line. The value stays in the button's

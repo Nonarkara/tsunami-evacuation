@@ -277,7 +277,7 @@ with sync_playwright() as playwright:
         else:
             expect(slopes).to_have_value("0")
             play.click()
-            page.wait_for_function("Number(document.querySelector('.terrain-rehearsal').dataset.exerciseSeconds) > 0")
+            page.wait_for_function("() => Number(document.querySelector('.terrain-rehearsal').dataset.exerciseSeconds) > 0")
             play.click()
             before_retry = page.locator(".terrain-rehearsal").get_attribute("data-exercise-seconds")
             mode[0] = "held"
