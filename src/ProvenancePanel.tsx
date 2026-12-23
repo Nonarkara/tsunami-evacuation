@@ -11,7 +11,7 @@ export function ProvenancePanel({ evidence, language='en', showLimitations=true,
   return (
     <section className="provenance-panel" aria-label={t('Source provenance and uncertainty','ที่มาและความไม่แน่นอน')}>
       <div className="provenance-head">
-        <span className="provenance-eyebrow">Provenance · แหล่งที่มา</span>
+        <span className="provenance-eyebrow">{document.documentElement.lang==='th'?'แหล่งที่มา':'Provenance'}</span>
         <span className={`provenance-status provenance-${evidence.verificationStatus}`}>
           {evidence.verificationStatus==='unreviewed'?t('Location unreviewed','ยังไม่ตรวจยืนยันตำแหน่ง'):evidence.verificationStatus==='reviewed'?t('Desk reviewed','ตรวจเอกสารแล้ว'):t('Field verified','ยืนยันภาคสนามแล้ว')}
         </span>

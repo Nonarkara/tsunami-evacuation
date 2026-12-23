@@ -42,10 +42,11 @@ import {
 
 const TerrainRehearsal = lazy(() => import("./TerrainRehearsal").then(module => ({ default: module.TerrainRehearsal })));
 const ResearchSection = lazy(() => import("./ResearchSection").then(module => ({ default: module.ResearchSection })));
+const Wave2004 = lazy(() => import("./Wave2004"));
 const Drill = lazy(() => import("./Drill").then(module => ({ default: module.Drill })));
 const Prepare = lazy(() => import("./Prepare").then(module => ({ default: module.Prepare })));
 
-type Tab = "explore" | "prepare" | "drill" | "research" | "ddpm";
+type Tab = "explore" | "wave" | "prepare" | "drill" | "research" | "ddpm";
 
 /** Device wall clock formatted for Bangkok (UTC+7); not an atomic time feed. */
 function Clock() {
@@ -73,6 +74,7 @@ function tabFromHash(): Tab {
   if (hash.startsWith("ddpm-")) return "ddpm";
   if (hash.startsWith("research-") || hash.startsWith("tech-") || hash.startsWith("source-R") || hash === "satellite") return "research";
   switch (hash) {
+    case "wave":
     case "prepare":
     case "drill":
     case "research":
@@ -121,6 +123,7 @@ function App() {
     query.addEventListener('change', resize);
     return () => query.removeEventListener('change', resize);
   }, []);
+  const compactNav = compactResults; // the phone banner has no DDPM button; Research leads to it
   const [manualOpen, setManualOpen] = useState(false);
   const [language, setLanguage] = useState(()=>manualLanguage(location.search,navigator.language));
   useEffect(()=>{document.documentElement.lang=language;},[language]);
@@ -155,46 +158,9 @@ function App() {
               </h4>
               <p className="place-desc">{placeText.description}</p>
             </div>
-            <div className="place-stats"><span className="stat-pill">{t('Local route and refuge validation pending','ยังไม่ยืนยันเส้นทางและจุดอพยพในพื้นที่')}</span></div>
           </div>
 
-          {/* 3 Empirical Evacuation Axioms from Research (Trumikaborworn et al., 2026) */}
-          <div className="evacuation-route-waypoints">
-            <div className="waypoint-item start">
-              <span className="wp-badge">01</span>
-              <div>
-                <strong>{t('Plan an accessible departure','วางแผนการออกเดินทางที่ทุกคนใช้ได้')}</strong>
-                <small>{t('Follow local evacuation instructions and natural warnings. Plan assistance for people who cannot walk.','ปฏิบัติตามคำแนะนำและสัญญาณจากทางการ วางแผนช่วยคนที่เดินไม่ไหว')}</small>
-              </div>
-            </div>
-            <div className="waypoint-item walk">
-              <span className="wp-badge">02</span>
-              <div>
-                <strong>{t('Walk and verify the route','เดินและตรวจสอบเส้นทาง')}</strong>
-                <small>{t('Confirm crossings, gates, signs and a backup with the local authority.','ยืนยันทางข้าม ประตู ป้าย และทางสำรองกับทางการท้องถิ่น')}</small>
-              </div>
-            </div>
-            <div className="waypoint-item destination">
-              <span className="wp-badge">03</span>
-              <div>
-                <strong>{t('Refuge','ที่หลบภัย')}</strong>
-                <small>{placeText.refugeStrategy}</small>
-              </div>
-            </div>
-          </div>
-
-          {/* Actionable Directive & Spatial Context */}
-          <div className="action-directive">
-            <strong>{t('Actionable directive','คำแนะนำที่ปฏิบัติได้')}</strong>
-            <span>{placeText.actionableDirective}</span>
-          </div>
-
-          {place.spatialContext && (
-            <div className="gridlock-warning-bar">
-              <strong>{t('Topographic & Bottleneck Context','บริบทภูมิประเทศและคอขวด')}</strong>
-              <span>{placeText.spatialContext}</span>
-            </div>
-          )}
+          <p><strong>{t('Not checked on site. Confirm the route and safe place with the local authority.','ยังไม่ได้ตรวจสอบในพื้นที่ โปรดยืนยันเส้นทางและจุดปลอดภัยกับหน่วยงานท้องถิ่น')}</strong></p>
 
           <div className="directive-footer">
             <button
@@ -217,18 +183,16 @@ function App() {
         >
           <div>
             <h2>{t('Follow official routes to high ground or inland.','อพยพไปที่สูงหรือพื้นที่ด้านในตามเส้นทางทางการ')}</h2>
+            <a href="tel:1784" className="call-btn">
+              {t('Call DDPM 1784 Now','โทร 1784 ตอนนี้')}
+            </a>
             <p>
               {t('Natural signs: strong shaking, sea recession, roaring ocean. Move immediately when safe. Follow official guidance and assist others.','สัญญาณจากธรรมชาติ: แผ่นดินไหวรุนแรง น้ำทะเลลดระดับ หรือเสียงคำรามจากทะเล อพยพทันทีเมื่อปลอดภัย ปฏิบัติตามคำแนะนำจากทางการและช่วยเหลือผู้อื่น')}</p>
-            <p lang="th">
-              {t('หากรู้สึกถึงแผ่นดินไหวรุนแรง น้ำทะเลลดระดับอย่างรวดเร็ว หรือได้ยินเสียงคำรามจากทะเล ให้อพยพไปยังพื้นที่สูงหรือพื้นที่ด้านในตามเส้นทางที่ทางการกำหนด และช่วยเหลือผู้ที่ต้องการความช่วยเหลือ','หากรู้สึกถึงแผ่นดินไหวรุนแรง น้ำทะเลลดระดับอย่างรวดเร็ว หรือได้ยินเสียงคำรามจากทะเล ให้อพยพไปยังพื้นที่สูงหรือพื้นที่ด้านในตามเส้นทางที่ทางการกำหนด และช่วยเหลือผู้ที่ต้องการความช่วยเหลือ')}</p>
           </div>
           <div>
             <p>
               <strong>{t('Hotline: DDPM Thailand · 1784 (24/7)','สายด่วน: DDPM ไทย · 1784 (24 ชม.)')}</strong>
             </p>
-            <a href="tel:1784" className="call-btn">
-              {t('Call DDPM 1784 Now','โทร 1784 ตอนนี้')}
-            </a>
             <div className="emergency-links">
               <a
                 href="https://www.tmd.go.th/en/CAP"
@@ -299,7 +263,8 @@ function App() {
 
         {/* Section console: each glyph opens the real contents of its section */}
         <NavConsole
-          active={tab}
+          active={compactNav && tab === "ddpm" ? "research" : tab}
+          thai={language === "th"}
           onNavigate={key => navigate(key)}
           manual={
             <button className="manual-trigger" aria-label="Manual / คู่มือ" title="Manual / คู่มือ" aria-haspopup="dialog" onClick={() => setManualOpen(true)}>
@@ -318,7 +283,7 @@ function App() {
         <div className="masthead-status">{language==='th'?'งานวิจัยและฝึกซ้อม · ไม่มีคำเตือนสด':'Research & practice · no live warning'}</div>
         <div className="masthead-clock-wrap"><Clock /></div>
         <div className="masthead-action-group">
-          <ReadingDialog title="Warning guidance / คำเตือน" triggerLabel="1784" className="emergency-pill-btn">{emergencyGuidance}</ReadingDialog>
+          <ReadingDialog compact title={t('Tsunami warning','เมื่อมีคำเตือนสึนามิ')} triggerLabel="1784" className="emergency-pill-btn">{emergencyGuidance}</ReadingDialog>
         </div>
       </header>
 
@@ -371,7 +336,6 @@ function App() {
             <section hidden={modelView!=="manga"} className="geography-pane manga-pane" aria-labelledby="manga-pane-title">
               <div className="pane-header">
                 <div className="pane-titles">
-                  <span className="pane-badge">{t('03 / STREET LINEWORK (INK)','03 / ลายเส้นผังเมือง (มังงะ)')}</span>
                   <h2 id="manga-pane-title">{t('Bang Niang street recognition','จดจำเค้าโครงถนนบางเนียง')}</h2>
                   <span className="terrain-tier">{t('High-contrast architectural line-work for ground-level route & landmark recognition without satellite glare · buildings without source heights stay flat ink outlines · flat ground, sea not drawn · not for navigation','ลายเส้นสไตล์มังงะคอนทราสต์สูง ช่วยจดจำผังถนนและจุดสังเกตระดับสายตาโดยไม่มีแสงสะท้อนจากดาวเทียม · อาคารที่ไม่มีความสูงจากแหล่งข้อมูลวาดเป็นเส้นขอบแบน · ไม่ระบุความสูงหรือระดับน้ำ · ไม่ใช้สำหรับนำทาง')}</span>
                 </div>
@@ -391,7 +355,6 @@ function App() {
             <section hidden={modelView!=="evidence"} className="evidence-pane" aria-labelledby="model-pane-title">
               <div className="pane-header">
                 <div className="pane-titles">
-                  <span className="pane-badge">{t('02 / MODELING & MITIGATION','02 / แบบจำลองและการลดผลกระทบ')}</span>
                   <div className="results-title-line">
                     <h2 id="model-pane-title">{t('Published Khao Lak model','แบบจำลองเขาหลักที่รายงาน')}</h2>
                     <TechnicalData language={language} />
@@ -441,7 +404,7 @@ function App() {
                           <span className="reduction-pct">
                             −{reduction(step, condition).toFixed(0)}%
                           </span>
-                          <span className="reduction-sub">{t('Relative reduction vs baseline','ลดสัมพัทธ์เทียบกรณีฐาน')}</span>
+                          <span className="reduction-sub">{t('fewer than with no measures','น้อยลงเมื่อเทียบกับไม่มีมาตรการ')}</span>
                         </div>
                       ) : (
                         <div className="hud-baseline-badge">
@@ -511,6 +474,13 @@ function App() {
           </div>
         ) : null}
 
+        {visitedTabs.has("wave") && <div hidden={tab !== "wave"}>
+          <TerrainLoadBoundary language={language}>
+            <Suspense fallback={<p role="status">{t("Loading the 2004 wave…", "กำลังโหลดคลื่นปี 2547…")}</p>}>
+              <Wave2004 active={tab === "wave"} />
+            </Suspense>
+          </TerrainLoadBoundary>
+        </div>}
         {visitedTabs.has("research") && <div hidden={tab !== "research"}>
           <PagedFlow label={t("Research", "งานวิจัย")}>
             <Suspense fallback={<p role="status">{t("Loading research…", "กำลังโหลดงานวิจัย…")}</p>}>
@@ -543,7 +513,7 @@ function App() {
         </div>}
       </main>
 
-      <SourceFooter language={language} onResearch={()=>navigate("research")} />
+      <SourceFooter language={language} research={tab==="research"} onResearch={()=>navigate("research")} />
     </>
   );
 }

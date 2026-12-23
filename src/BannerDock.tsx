@@ -27,6 +27,6 @@ export function BannerDock({context,onDock,scene}:{context:ReactNode;onDock:(nod
   },[]);
   const controls=<><div className="banner-context">{context}</div><div className="banner-scene" ref={onDock} hidden={!scene}/></>;
   if(wide)return <div className="banner-dock">{controls}</div>;
-  if(medium)return <div className="banner-dock"><div className="banner-context">{context}</div><span hidden={!scene}><ReadingDialog compact title="Map controls / เครื่องมือแผนที่" triggerLabel="⋯" className="banner-overflow"><div className="banner-scene" ref={onDock} hidden={!scene}/></ReadingDialog></span></div>;
-  return <ReadingDialog compact title="Map controls / เครื่องมือแผนที่" triggerLabel="⋯" className="banner-overflow">{controls}</ReadingDialog>;
+  if(medium)return <div className="banner-dock"><div className="banner-context">{context}</div><span hidden={!scene}><ReadingDialog compact title={document.documentElement.lang==='th'?'เครื่องมือแผนที่':'Map controls'} triggerLabel="⋯" className="banner-overflow"><div className="banner-scene" ref={onDock} hidden={!scene}/></ReadingDialog></span></div>;
+  return <ReadingDialog compact title={document.documentElement.lang==='th'?'เครื่องมือแผนที่':'Map controls'} triggerLabel="⋯" className="banner-overflow">{controls}</ReadingDialog>;
 }

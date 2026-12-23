@@ -1,4 +1,4 @@
-export type ManualPage = 'explore' | 'satellite' | 'prepare' | 'drill' | 'research' | 'ddpm';
+export type ManualPage = 'explore' | 'wave' | 'satellite' | 'prepare' | 'drill' | 'research' | 'ddpm';
 export type ManualLanguage = 'en' | 'th';
 const both = (en: string, th: string) => ({ en, th });
 
@@ -15,6 +15,14 @@ export const manualTopics = {
       both('Set People, Pace, Delay and Route. Start begins an exercise warning clock; Resume continues, Pause holds the frame, and Replay returns to the start. Drag the time slider to inspect a moment, change Rate to replay faster, or Reset to return to the start. Pause before opening this guide if you want to hold the frame.', 'ตั้งค่า People (จำนวนคน), Pace (ความเร็ว), Delay (เวลาเตรียมตัว) และ Route (เส้นทาง) Start เริ่มนาฬิกาคำเตือนของแบบฝึก เล่นต่อเพื่อเดินหน้าต่อ หยุดชั่วคราวเพื่อคงภาพ และเล่นใหม่เพื่อกลับจุดเริ่ม เลื่อนแถบเวลาเพื่อดูช่วงที่ต้องการ เปลี่ยน Rate เพื่อเล่นเร็วขึ้น หรือ Reset เพื่อกลับจุดเริ่ม หากต้องการคงภาพเดิม ให้กด Pause ก่อนเปิดคู่มือ'),
     ],
     note: both('Route arrows point toward an unapproved exercise endpoint. Dots are modeled people; queued totals are at network nodes, not a physical crowd footprint. The default Water level and animated rise are illustrations, not wave forecasts. Imported research frames are an unverified model replay; water does not change agent movement. Open Sources, assumptions, settings & coverage for capacity, water-rise and local research-file controls.', 'ลูกศรชี้ไปยังปลายทางแบบฝึกที่ยังไม่ได้รับอนุมัติ จุดแทนคนในแบบจำลอง ยอดคิวอยู่ที่จุดบนโครงข่าย ไม่ใช่ขอบเขตฝูงชนจริง Water level และภาพน้ำสูงขึ้นตามค่าตั้งเริ่มต้นเป็นภาพประกอบ ไม่ใช่การพยากรณ์คลื่น ส่วนเฟรมวิจัยที่นำเข้าเป็นการเล่นซ้ำแบบจำลองที่ยังไม่ได้ตรวจสอบ และน้ำไม่เปลี่ยนการเคลื่อนที่ของตัวแทน เปิด Sources, assumptions, settings & coverage เพื่อดูค่าความจุ ภาพน้ำสูงขึ้น และการอ่านไฟล์วิจัยในอุปกรณ์'),
+  },
+  wave: {
+    name: both('2004 · the wave and the official plan', 'ปี 2547 · คลื่นกับแผนอพยพ'),
+    steps: [
+      both('Play runs 26 December 2004 at Bang Niang and Khuk Khak, one minute of the event each second. Drag along the sea-level line to any moment. Moving the map pauses it.', 'กดเล่นเพื่อดูเหตุการณ์ 26 ธันวาคม 2547 ที่บางเนียงและคึกคัก หนึ่งวินาทีเท่ากับหนึ่งนาทีจริง ลากบนเส้นระดับน้ำเพื่อเลือกเวลา เมื่อเลื่อนแผนที่ ภาพจะหยุด'),
+      both('Numbered marks are the evacuation sites on DDPM sheets PG_6 and PG_7. Amber arrows are DDPM’s; white lines are our shortest mapped walks between them. Amber dots walk those lines from the moment you choose. A dot stops and turns dark where the modelled water reaches it.', 'หมายเลขคือจุดอพยพบนแผนที่ ปภ. PG_6 และ PG_7 ลูกศรสีเหลืองเป็นของ ปภ. เส้นขาวคือทางเดินสั้นที่สุดบนแผนที่ซึ่งเราคำนวณ จุดสีเหลืองเดินตามเส้นนั้นตั้งแต่เวลาที่คุณเลือก จุดจะหยุดและเปลี่ยนเป็นสีเข้มเมื่อน้ำในแบบจำลองมาถึง'),
+    ],
+    note: both('A reconstruction of one past event, about a quarter lower than the heights measured after it. It does not show that a site or route is safe. Sources and limits gives the method.', 'เป็นการจำลองเหตุการณ์ในอดีตครั้งเดียว ต่ำกว่าระดับที่วัดได้ราวหนึ่งในสี่ ไม่ได้ยืนยันว่าจุดหรือเส้นทางใดปลอดภัย ดูวิธีคำนวณได้ที่ ที่มาและข้อจำกัด'),
   },
   prepare: {
     name: both('Plan · make your own record', 'แผน · บันทึกข้อมูลของคุณ'),
@@ -48,7 +56,7 @@ export const manualTopics = {
     note: both('A missing or disconnected feed is a data gap, not an all-clear. Follow official warnings independently of this website.', 'ข้อมูลที่ขาดหรือยังไม่ได้เชื่อมต่อคือช่องว่างของข้อมูล ไม่ใช่สัญญาณว่าปลอดภัย ให้ติดตามคำเตือนของทางการแยกจากเว็บไซต์นี้'),
   },
   ddpm: {
-    name: both('DDPM tsunami-risk evidence · ข้อมูลเสี่ยงสึนามิ DDPM', 'ข้อมูลเสี่ยงสึนามิ DDPM · หลักฐาน'),
+    name: both('DDPM tsunami-risk evidence', 'ข้อมูลเสี่ยงสึนามิ DDPM · หลักฐาน'),
     steps: [
       both('Each row is one village-level record from the DDPM tsunami-risk dataset with source-supplied coordinates of unverified method and accuracy. Treat as historical risk evidence only — not an inundation zone, evacuation route, or shelter designation.', 'แต่ละแถวเป็นข้อมูลระดับหมู่บ้านจากชุดข้อมูลเสี่ยงสึนามิของ DDPM พิกัดจากต้นทางที่ยังไม่ยืนยันวิธีหรือความแม่นยำ ถือเป็นหลักฐานความเสี่ยงย้อนหลังเท่านั้น ไม่ใช่เขตน้ำท่วม เส้นทางอพยพ หรือที่หลบภัย'),
       both('The Height field meaning is undocumented by source — do not interpret as flood depth. Full-file Risk codes are 1–4; their interpretation is not verified here. Catalog-stated data update: 30 January 2024; currency unknown.', 'ความหมายของฟิลด์ Height ยังไม่มีเอกสารระบุจากต้นฉบับ — อย่าตีความเป็นความลึกน้ำท่วม รหัส Risk ในไฟล์ทั้งหมดมีค่า 1–4 แต่ยังไม่ยืนยันความหมาย ข้อมูลปรับปรุงล่าสุด 30 มกราคม 2567; ความทันสมัยไม่ทราบ'),
@@ -58,7 +66,7 @@ export const manualTopics = {
   },
 } satisfies Record<ManualPage, { name: ReturnType<typeof both>; steps: ReturnType<typeof both>[]; note: ReturnType<typeof both> }>;
 
-export const manualOrder: ManualPage[] = ['explore','prepare','drill','research','satellite','ddpm'];
+export const manualOrder: ManualPage[] = ['explore','wave','prepare','drill','research','satellite','ddpm'];
 
 export function manualLanguage(search: string, browserLanguage: string): ManualLanguage {
   const value = new URLSearchParams(search).get('lang');

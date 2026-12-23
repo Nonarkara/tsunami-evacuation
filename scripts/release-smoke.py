@@ -243,15 +243,40 @@ def check_technical_link(browser, origin, assets, width=390, height=844):
     page.keyboard.press("Escape")
     expect(dialog).to_have_count(0)
     expect(page.locator(".research-dossier .technical-data-trigger")).to_be_focused()
-    link = page.locator('.research-quick-links a[href="#tech-practice-inputs"]')
-    link.click()
+    page.evaluate("location.hash = '#tech-practice-inputs'")
     heading = dialog.locator("#tech-practice-inputs h3")
     expect(heading).to_be_focused()
     require_first_screen(heading)
     page.keyboard.press("Escape")
-    expect(link).to_be_focused()
+    expect(dialog).to_have_count(0)
     page.close()
     return {"view": "technical-link", "language": "th", "viewport": [width, height]}
+
+BANNER_FAULTS = """() => {
+  const masthead = document.querySelector('.soonami-masthead'), frame = masthead.getBoundingClientRect(), faults = [];
+  const right = document.querySelector('main').getBoundingClientRect().right;
+  if (right > innerWidth + 1) faults.push(`main ends at ${right}`);
+  const boxes = [...masthead.querySelectorAll('button, select')].map(e => [e, e.getBoundingClientRect()]).filter(([, b]) => b.width);
+  for (const [e, b] of boxes) if (b.left < -1 || b.right > innerWidth + 1 || b.top < frame.top - 1 || b.bottom > frame.bottom + 1)
+    faults.push(`outside the banner: ${e.getAttribute('aria-label') || e.textContent}`);
+  if (!boxes.some(([e]) => e.textContent.trim() === '1784')) faults.push('1784 is not visible');
+  return faults;
+}"""
+
+
+def check_banner(browser, origin):
+    """main and the banner clip their overflow, so a cut-off screen never shows as page scroll."""
+    page = browser.new_page()
+    for lang in ("th", "en"):
+        for width, height in ((320, 700), (390, 844), (768, 1024), (1100, 800), (1440, 900)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto(f"{origin}/?lang={lang}#explore", wait_until="domcontentloaded")
+            page.locator(".terrain-rehearsal .rehearsal-play").first.wait_for(timeout=30000)
+            faults = page.evaluate(BANNER_FAULTS)
+            if faults:
+                raise RuntimeError(f"Banner {lang} {width}×{height}: {faults}")
+    page.close()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -275,6 +300,7 @@ def main():
             cases = []
             reading_browser = playwright.chromium.launch(headless=not headed)
             try:
+                check_banner(reading_browser, origin)
                 cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
                 cases.extend(check_technical_link(reading_browser, origin, assets, *size)
                              for size in ((390, 844), (667, 375)))

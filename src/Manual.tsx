@@ -1,7 +1,6 @@
 import { cycleDialogFocus } from './dialog-focus';
 import { PagedFlow } from './PagedFlow';
 import { useEffect, useRef, useState } from 'react';
-import { NavSymbol } from './NavSymbol';
 import { manualOrder, manualTopics, manualLanguage, type ManualLanguage, type ManualPage } from './manual-content';
 
 export function Manual({ open, page, onClose, onNavigate }: { open: boolean; page: ManualPage; onClose: () => void; onNavigate: (page: ManualPage) => void }) {
@@ -60,7 +59,7 @@ export function Manual({ open, page, onClose, onNavigate }: { open: boolean; pag
       {[page, ...manualOrder.filter(id=>id !== page)].map(id=>{
         const topic = manualTopics[id];
         return <details key={id}>
-          <summary><NavSymbol name={id}/><span>{topic.name[language]}</span></summary>
+          <summary><span>{topic.name[language]}</span></summary>
           <ol>{topic.steps.map((step,i)=><li key={i}>{step[language]}</li>)}</ol>
           <p className="manual-note">{topic.note[language]}</p>
           <button className="manual-go" onClick={()=>onNavigate(id)}>{t('Open this section', 'เปิดส่วนนี้')} →</button>

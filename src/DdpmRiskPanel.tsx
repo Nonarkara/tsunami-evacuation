@@ -14,9 +14,9 @@ export function DdpmRiskPanel({ language, onResearch }: { language: ManualLangua
   return <section className="ddpm-panel" lang={language} aria-label={t('DDPM source inspection','ตรวจข้อมูลต้นทาง ปภ.')}>
     <header className="ddpm-head">
       <button className="ddpm-back" onClick={onResearch}>← {t('Research','งานวิจัย')}</button>
-      <h2>{t('DDPM · full CSV inspection','ปภ. · ผลตรวจ CSV ทั้งไฟล์')}</h2>
-      <p className="ddpm-facts"><strong>{data.rows.toLocaleString()} {t('rows','แถว')}</strong> · <strong>{data.provinces.length} {t('provinces','จังหวัด')}</strong> · {t('Includes Phang Nga and Phuket','รวมพังงาและภูเก็ต')}</p>
-      <p>{t('Dated CSV audit; records are not mapped or used by the rehearsal.', 'ผลตรวจต้นทาง ณ วันที่ระบุ ยังไม่ได้นำระเบียนเหล่านี้ลงแผนที่หรือเชื่อมกับแบบฝึก')}</p>
+      <h2>{t('Villages listed at tsunami risk','หมู่บ้านในบัญชีเสี่ยงสึนามิ')}</h2>
+      <p className="ddpm-facts"><strong>{data.rows.toLocaleString()} {t('DDPM records','รายการของ ปภ.')}</strong> · <strong>{data.provinces.length} {t('provinces','จังหวัด')}</strong> · {t('Includes Phang Nga and Phuket','รวมพังงาและภูเก็ต')}</p>
+      <p>{t('What the file contains and what it cannot tell you. The rehearsal does not use it.', 'ไฟล์นี้มีอะไรและบอกอะไรไม่ได้ แบบฝึกไม่ได้ใช้ข้อมูลนี้')}</p>
     </header>
 
     <section className="ddpm-fields" id="ddpm-fields">
@@ -34,15 +34,17 @@ export function DdpmRiskPanel({ language, onResearch }: { language: ManualLangua
     </section>
 
     <section className="ddpm-source" id="ddpm-source">
-      <h3>{t('Source and inspection receipt','แหล่งข้อมูลและหลักฐานการตรวจ')}</h3>
+      <h3>{t('Source','แหล่งข้อมูล')}</h3>
       <p><a href={data.csvUrl}>{t('Download original CSV','ดาวน์โหลด CSV ต้นฉบับ')}</a> · <a href={data.datasetUrl}>{t('DDPM catalog','บัญชีข้อมูล ปภ.')}</a></p>
       <ProvenancePanel compact language={language} showLimitations={false} evidence={{...ddpmDatasetEvidence,limitations:limits}} />
+      <details><summary>{t('File details','รายละเอียดไฟล์')}</summary>
       <dl className="ddpm-dates">
         <div><dt>{t('Stated data update','วันที่ปรับปรุงข้อมูลที่ระบุ')}</dt><dd>{data.statedDataUpdated}</dd></div>
         <div><dt>{t('CSV resource modified','วันที่แก้ไขทรัพยากร CSV')}</dt><dd>{data.resourceModified.slice(0,10)}</dd></div>
         <div><dt>{t('Catalog metadata modified','วันที่แก้ไขคำอธิบายบัญชี')}</dt><dd>{data.catalogModified.slice(0,10)}</dd></div>
       </dl>
       <p className="ddpm-hash">SHA-256 · CSV <code>{data.csvSha256}</code></p>
+      </details>
       <p>{t('Catalog licence label: Creative Commons Attributions; version and licence URL are not supplied.', 'บัญชีระบุสัญญาอนุญาต Creative Commons Attributions แต่ไม่ระบุรุ่นหรือลิงก์สัญญาอนุญาต')}</p>
     <p className="ddpm-summary">{t('Inspection is reproducible from the original CSV and catalog metadata. A source inventory is separate from a validated local evacuation plan.', 'ตรวจซ้ำได้จาก CSV ต้นฉบับและคำอธิบายบัญชีข้อมูล บัญชีต้นทางเป็นคนละส่วนกับแผนอพยพในพื้นที่ที่ผ่านการยืนยัน')}</p>
     </section>

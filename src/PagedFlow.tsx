@@ -1,3 +1,4 @@
+import {manualLanguage} from './manual-content';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 /** Off-page columns still have layout rectangles; hidden tasks and closed topics do not. */
@@ -109,6 +110,7 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
     if(target&&target.getClientRects().length)reveal(target);
   // Re-evaluate a deep link after columns are measured, not after each page turn.
   },[total,stride]);
+  const th=manualLanguage(location.search,navigator.language)==='th';
   return <div className={`paged-flow ${className}`} data-pages={total} aria-label={label}>
     <div className="flow-window" ref={host} onFocusCapture={e=>reveal(e.target)} onClickCapture={e=>{
       const anchor=(e.target as Element).closest('a[href^="#"]');
@@ -118,13 +120,13 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
       <div className="flow-content" ref={content} style={{transform:`translateX(${-page*stride}px)`}}>{children}</div>
     </div>
     <nav className="page-turner" aria-label={`${label} navigation`}>
-      <button disabled={page===0} onClick={()=>setPage(p=>p-1)} aria-label="Previous page / หน้าก่อน">← <span>Previous / ก่อน</span></button>
+      <button disabled={page===0} onClick={()=>setPage(p=>p-1)} aria-label="Previous page / หน้าก่อน">← <span>{th?'ก่อนหน้า':'Previous'}</span></button>
       {outline.length>1&&<select className="page-jump" aria-label={`${label}: jump to section`} value="" onChange={e=>{
         const target=content.current?flowHeadings(content.current)[Number(e.target.value)]:undefined;
         if(target){reveal(target);target.setAttribute('tabindex','-1');(target as HTMLElement).focus({preventScroll:true});}
-      }}><option value="">Sections / หัวข้อ</option>{outline.map((title,i)=><option key={i} value={i}>{title}</option>)}</select>}
+      }}><option value="">{th?'หัวข้อ':'Sections'}</option>{outline.map((title,i)=><option key={i} value={i}>{title}</option>)}</select>}
       <span aria-live="polite">{page+1} / {total}</span>
-      <button disabled={page>=total-1} onClick={()=>setPage(p=>p+1)} aria-label="Next page / หน้าถัดไป"><span>Next / ถัดไป</span> →</button>
+      <button disabled={page>=total-1} onClick={()=>setPage(p=>p+1)} aria-label="Next page / หน้าถัดไป"><span>{th?'ถัดไป':'Next'}</span> →</button>
     </nav>
   </div>;
 }

@@ -64,8 +64,8 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
   const moments = [
     { id: 'start', label: t('Start points', 'จุดเริ่ม'), short: undefined, detail: t('The mapped routes begin here', 'เส้นทางที่แสดงบนแผนที่เริ่มต้นที่นี่'), seconds: timeline.departure, focus: 'routes' as const },
     ...(timeline.firstQueue !== undefined ? [
-      { id: 'first-wait', label: t('First wait at pinch', 'เริ่มรอที่คอขวด'), short: t('First wait', 'เริ่มรอ'), detail: t('The first moment people wait at the pinch', 'ช่วงแรกที่คนเริ่มรอที่คอขวด'), seconds: timeline.firstQueue, focus: 'junction' as const },
-      { id: 'peak', label: t('Peak at pinch', 'คอขวดสูงสุด'), short: undefined, detail: t('The pinch point where the most people wait', 'คอขวดที่คนรอมากที่สุด'), seconds: timeline.peak.seconds, focus: 'junction' as const },
+      { id: 'first-wait', label: t('Queue starts', 'เริ่มมีคิว'), short: undefined, detail: t('The first moment people wait at the pinch', 'ช่วงแรกที่คนเริ่มรอที่คอขวด'), seconds: timeline.firstQueue, focus: 'junction' as const },
+      { id: 'peak', label: t('Longest queue', 'คิวยาวสุด'), short: undefined, detail: t('The pinch point where the most people wait', 'คอขวดที่คนรอมากที่สุด'), seconds: timeline.peak.seconds, focus: 'junction' as const },
     ] : []),
     { id: 'last', label: t('Last arrival', 'ถึงคนสุดท้าย'), short: undefined, detail: t('The last person reaches the practice endpoint', 'คนสุดท้ายมาถึงปลายทางฝึก'), seconds: lastArrival, focus: 'end' as const },
   ];
@@ -104,7 +104,7 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
     </div>
     <div className="classroom-measures">
       <span className="classroom-metrics">
-        <span>{t('Exercise endpoint', 'ปลายทางฝึก')} <strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></span>
+        <span>{t('Arrived', 'ถึงแล้ว')} <strong>{arrived.toLocaleString(language)} / {model.people.length.toLocaleString(language)}</strong></span>
         <span className="classroom-queue" title={t("Waiting where the routes narrow", "รอที่จุดทางแคบสมมติ")}><strong>{queued.toLocaleString(language)}</strong> {t("waiting", "รอคิว")}</span>
       </span>
       <span className="classroom-actions">

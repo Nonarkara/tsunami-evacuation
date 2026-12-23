@@ -22,7 +22,6 @@
 .stepdown .series-b { fill: none; stroke: var(--series-b); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .stepdown .dot-a { fill: var(--companion); }
 .stepdown .dot-b { fill: var(--panel); stroke: var(--series-b); stroke-width: 1.5; }
-.stepdown .val-a, .stepdown .val-b { fill: var(--ink); font-weight: 600; }
 .stepdown .viz-select { fill: var(--active-bg); }
 .stepdown-axis { display: grid; border-top: 1px solid var(--line-2); }
 .stepdown-axis > * { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 3px 2px; min-height: 32px; background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; color: var(--ink); cursor: default; }
@@ -95,7 +94,6 @@
 .paceruler .mark-run circle { stroke: var(--segment-victims); }
 
 /* ProfileQueue */
-.profilequeue .profile-area { fill: var(--active-bg); }
 .profilequeue .profile-line { fill: none; stroke: var(--companion); stroke-width: 1.5; }
 .profilequeue .queue-rect { fill: var(--segment-victims); }
 .profilequeue .viz-playhead { stroke: var(--accent); stroke-width: 2; }
@@ -122,7 +120,7 @@
 .drill-task-grid { display: flex; flex-direction: column; gap: 12px; }
 .drill-task-grid > .drill-guide { order: -1; }
 .drill-guide .evacuation-guide ol { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.drill-guide .evacuation-guide li { counter-increment: step; border-top: 2px solid var(--companion); padding-top: 4px; }
+.drill-guide .evacuation-guide li { counter-increment: step; border-top: 1px solid var(--line); padding-top: 4px; }
 .drill-guide .evacuation-guide li strong::before { content: counter(step) ' · '; color: var(--ink-2); }
 .drill-guide .evacuation-guide li p { margin: 2px 0 0; font-size: var(--fs-micro); line-height: 1.4; }
 /* The protocol is a sequence to walk, not five panels to compare. Five equal
@@ -309,9 +307,7 @@
 .measure-ladder li { counter-increment: m; border-bottom: 1px solid var(--line); }
 .measure-ladder button { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; align-items: baseline; gap: 8px; width: 100%; min-height: 32px; padding: 5px 6px 5px 0; font: inherit; font-size: var(--fs-body); text-align: left; color: var(--ink-2); background: none; border: 0; border-left: 3px solid transparent; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
 .measure-ladder button::before { content: counter(m); padding-left: 6px; font-size: var(--fs-micro); font-variant-numeric: tabular-nums; }
-.measure-ladder li:first-child button::before { content: '·'; }
 .measure-ladder [data-state=applied] button { color: var(--ink); }
-.measure-ladder [data-state=applied] button::before { content: '✓'; }
 .measure-ladder [data-state=current] button { color: var(--ink); border-left-color: var(--accent); background: var(--active-bg); }
 .measure-ladder .ladder-val { font-variant-numeric: tabular-nums; }
 
@@ -321,7 +317,7 @@
 #main .plan-actions button { font-size: var(--fs-body); min-height: 32px; padding: 4px 10px; }
 #main .planning-grid .plan-aside h3 { margin-top: 14px; }
 /* The checklist moves whole to the next page rather than splitting under its legend. */
-.flow-content .checklist-block, .flow-content .measure-ladder, .flow-content .pkg-metrics-grid { break-inside: avoid; }
+.flow-content .drill-history, .flow-content .checklist-block, .flow-content .measure-ladder, .flow-content .pkg-metrics-grid { break-inside: avoid; }
 .plan-aside .axioms-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
 .planning-grid .calc-block > .label { font-size: var(--fs-title); font-weight: 600; }
 /* Results: the people column (dots, ladder, details) leads; the chart column takes the rest. */
@@ -392,3 +388,17 @@
   .reading-dialog .route-profile .route-cue { margin: 0; font-size: var(--fs-micro); line-height: 14px; }
   .reading-dialog .route-profile .profile-scale { line-height: 14px; }
 }
+
+.last-arrival { margin: 0; font-size: var(--fs-body); line-height: 1.2; }
+.last-arrival strong { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.classroom-start > div > span { font-size: var(--fs-micro); color: var(--ink-2); }
+.maplibregl-ctrl-group, .maplibregl-ctrl-group:not(:empty) { border-radius: 0; box-shadow: none; }
+#main .evidence-pane .result-hud, #main .hud-reduction-badge, #main .hud-baseline-badge { border: 0; background: none; padding-inline: 0; }
+#main .reduction-sub { text-transform: none; letter-spacing: 0; }
+.reading-dialog .console-section { border-left: 0; }
+.reading-dialog:has(.emergency-panel) { width: min(480px, calc(100vw - 24px)); }
+.emergency-panel .call-btn { display: inline-flex; align-items: center; min-height: 44px; }
+#main .local-checks h2 { font-size: var(--fs-title); }
+#main .plan-actions .link-button { border: 0; background: none; text-decoration: underline; color: var(--ink-2); }
+.stepdown .val-a, .stepdown .val-b { fill: var(--ink); font-weight: 600; }
+@media print { .paceruler { display: none; } } /* the estimate is printed above it */

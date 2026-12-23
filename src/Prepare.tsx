@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { PaceRuler } from './charts';
-import { ReadingDialog } from './ReadingDialog';
 import type { ManualLanguage } from './manual-content';
 import { walkingMinutes, blankPlan, validatePlan, checklist, type Plan } from './research';
 import { checklistThai } from './research-ledger';
@@ -21,7 +20,8 @@ export function Prepare({language}:{language:ManualLanguage}) {
   const [plan, setPlan] = useState<Plan>(structuredClone(blankPlan)),
     [message, setMessage] = useState(""),
     [distance, setDistance] = useState("1000"),
-    [speed, setSpeed] = useState("0.8");
+    [speed, setSpeed] = useState("0.8"),
+    [saved, setSaved] = useState(() => { try { return localStorage.getItem(planStorageKey) !== null; } catch { return false; } });
   const minutes = walkingMinutes(Number(distance), Number(speed));
 
   function field(key: keyof Omit<Plan, "checked">, value: string) {
@@ -32,6 +32,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
   function save() {
     try {
       localStorage.setItem(planStorageKey, JSON.stringify(plan));
+      setSaved(true);
       setMessage(t("Saved on this device. Use Load saved plan when you return.","บันทึกในอุปกรณ์นี้แล้ว เมื่อกลับมาให้เลือกโหลดแผนที่บันทึกไว้"));
     } catch {
       setMessage(t("Device storage unavailable. Download or print your plan instead.","พื้นที่จัดเก็บไม่พร้อม ให้ดาวน์โหลดหรือพิมพ์แผนแทน"));
@@ -58,6 +59,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
     if (!window.confirm(t("Remove the saved plan from this device? Your open draft stays available.","ลบแผนที่บันทึกไว้จากอุปกรณ์นี้หรือไม่ แบบร่างที่เปิดอยู่จะยังอยู่"))) return;
     try {
       localStorage.removeItem(planStorageKey);
+      setSaved(false);
       setMessage(t("Saved copy removed. Your open draft is still here.","ลบแผนที่บันทึกไว้แล้ว แบบร่างที่เปิดอยู่ยังอยู่"));
     } catch {
       setMessage(t("Could not remove the saved plan.","ลบแผนที่บันทึกไว้ไม่ได้"));
@@ -68,7 +70,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
     <div className="planning-grid">
       <section className="plan-form" id="plan-form">
         <div className="section-head-compact">
-          <h1>{t('My evacuation plan','แผนอพยพของฉัน')}</h1>
+          <h1>{t('My evacuation plan','แผนอพยพส่วนตัว')}</h1>
           <span className="meta">{t('Private, on this device · practical steps','ส่วนตัวบนอุปกรณ์นี้ · คำแนะนำที่ปฏิบัติได้')}</span>
         </div>
         <p>
@@ -127,9 +129,10 @@ export function Prepare({language}:{language:ManualLanguage}) {
           </button>
           <button onClick={load}>{t('Load saved plan','โหลดแผนที่บันทึกไว้')}</button>
           <button onClick={() => download("soonami-evacuation-plan.json", JSON.stringify(plan, null, 2), "application/json")}>
-            {t("Export JSON","ส่งออก JSON")}
+            {t("Download a copy","ดาวน์โหลดสำเนา")}
           </button>
           <button onClick={() => window.print()}>{t('Print plan','พิมพ์แผน')}</button>
+          {saved && <button type="button" className="link-button" onClick={removeSavedPlan}>{t("Delete saved plan","ลบแผนที่บันทึกไว้")}</button>}
         </div>
 
         {message && (
@@ -138,29 +141,10 @@ export function Prepare({language}:{language:ManualLanguage}) {
           </div>
         )}
 
-        <fieldset className="checklist-block">
-          <legend>{t("Readiness checklist","รายการเตรียมพร้อม")} <span className="check-count">{plan.checked.filter(Boolean).length}/{checklist.length}{plan.checked.every(Boolean) ? ' ✓' : ''}</span></legend>
-          {checklist.map((item, i) => (
-            <label key={item} className="checkbox-label">
-              <input
-                type="checkbox"
-                checked={plan.checked[i]}
-                onChange={(e) => {
-                  const copy = [...plan.checked];
-                  copy[i] = e.target.checked;
-                  setPlan((p) => ({ ...p, checked: copy }));
-                  setMessage(t("Unsaved changes.","ยังไม่ได้บันทึกการเปลี่ยนแปลง"));
-                }}
-              />
-              <span>{language === "th" ? checklistThai[i] : item}</span>
-            </label>
-          ))}
-        </fieldset>
 
       </section>
 
       <aside className="plan-aside">
-        <button type="button" className="inline-action" onClick={removeSavedPlan}>{t("Remove saved plan from this device","ลบแผนที่บันทึกไว้ออกจากอุปกรณ์นี้")}</button>
         <div className="calc-block">
           <span className="label">{t("Walking time","ประมาณเวลาเดิน")}</span>
           <div className="calc-inputs">
@@ -203,7 +187,25 @@ export function Prepare({language}:{language:ManualLanguage}) {
             ariaLabel={t(`Walking time for ${distance} m: ${[0.5, 0.8, 1.0].map(v => `${v} m/s ${walkingMinutes(Number(distance), v)} min`).join(', ')}`,`เวลาเดินสำหรับระยะ ${distance} เมตร: ${[0.5,0.8,1.0].map(v=>`${v} ม./วิ ${walkingMinutes(Number(distance),v)} นาที`).join(', ')}`)}
             marks={[0.5, 0.8, 1.0].map(v => ({ label: `${v} → ${walkingMinutes(Number(distance), v)}′`, minutes: walkingMinutes(Number(distance), v)!, kind: Number(speed) === v ? 'own' : 'walk' }))} />}
         </div>
-        <ReadingDialog language={language} title={t('Four local checks','สิ่งที่ต้องยืนยันในพื้นที่ 4 ข้อ')}>
+        <fieldset className="checklist-block">
+          <legend>{t("Readiness checklist","รายการเตรียมพร้อม")} <span className="check-count">{plan.checked.filter(Boolean).length}/{checklist.length}{plan.checked.every(Boolean) ? ' ✓' : ''}</span></legend>
+          {checklist.map((item, i) => (
+            <label key={item} className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={plan.checked[i]}
+                onChange={(e) => {
+                  const copy = [...plan.checked];
+                  copy[i] = e.target.checked;
+                  setPlan((p) => ({ ...p, checked: copy }));
+                  setMessage(t("Unsaved changes.","ยังไม่ได้บันทึกการเปลี่ยนแปลง"));
+                }}
+              />
+              <span>{language === "th" ? checklistThai[i] : item}</span>
+            </label>
+          ))}
+        </fieldset>
+        <section className="local-checks"><h2>{t('Four local checks','สิ่งที่ต้องยืนยันในพื้นที่ 4 ข้อ')}</h2>
           <ul className="axioms-list">
             <li>
               <strong>{t('1. Plan for congestion:','1. วางแผนรับความแออัด:')}</strong> {t('Confirm an accessible departure plan and designated routes with local emergency managers.','ยืนยันแผนการออกเดินทางและเส้นทางที่กำหนดกับผู้จัดการฉุกเฉินในพื้นที่')}
@@ -218,7 +220,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
               <strong>{t('4. Help dependents first:','4. ช่วยผู้ต้องพึ่งพิงก่อน:')}</strong> {t('Assign specific buddies for elderly, children, and visitors.','มอบหมายผู้ช่วยเฉพาะคนสำหรับผู้สูงอายุ เด็ก และนักท่องเที่ยว')}
             </li>
           </ul>
-        </ReadingDialog>
+        </section>
       </aside>
     </div>
   );

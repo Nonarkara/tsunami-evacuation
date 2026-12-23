@@ -110,7 +110,7 @@ export function PaceRuler({ marks, target, targetLabel, ariaLabel, unitLabel }: 
   const ticks = [0, max / 4, max / 2, (3 * max) / 4, max];
   return <div className="viz paceruler" ref={ref}>
     <div className="viz-legend">{unitLabel}</div>
-    <svg width={w} height={50} role="img" aria-label={ariaLabel}>
+    <svg width={w} height={50} viewBox={`0 0 ${w} 50`} role="img" aria-label={ariaLabel}>
       <line className="viz-axis" x1={pad} x2={w - pad} y1={axisY} y2={axisY} />
       {ticks.map(t => <g key={t}><line className="viz-axis" x1={x(t)} x2={x(t)} y1={axisY} y2={axisY + 4} /><text className="viz-tick" x={x(t)} y={axisY + 14} textAnchor="middle">{Math.round(t)}{t === max ? '′' : ''}</text></g>)}
       {target !== undefined && <g className="viz-target"><line x1={x(target)} x2={x(target)} y1={axisY - 8} y2={axisY + 4} /></g>}

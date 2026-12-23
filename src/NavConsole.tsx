@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { NavSymbol } from "./NavSymbol";
 
-export type ConsoleKey = "explore" | "satellite" | "prepare" | "drill" | "research" | "ddpm";
+export type ConsoleKey = "explore" | "wave" | "satellite" | "prepare" | "drill" | "research" | "ddpm";
 
 type ConsoleItem = {
   label: string;
@@ -29,6 +29,13 @@ const CONSOLE: ConsoleEntry[] = [
       { label: "Rehearsal controls", target: "rehearsal-controls", hint: "people, pace, surge" },
       { label: "Sources, settings & coverage", target: "exercise-console", hint: "method, data, limits" },
     ],
+  },
+  {
+    key: "wave",
+    label: "2004",
+    thai: "คลื่นปี 2547",
+    note: "The 2004 wave on real ground, with the official evacuation plan",
+    items: [{ label: "2004 wave and evacuation plan", target: "main", hint: "reconstruction" }],
   },
   {
     key: "prepare",
@@ -83,10 +90,12 @@ const CONSOLE: ConsoleEntry[] = [
  */
 export function NavConsole({
   active,
+  thai,
   onNavigate,
   manual,
 }: {
   active: ConsoleKey;
+  thai: boolean;
   onNavigate: (key: ConsoleKey) => void;
   manual: ReactNode;
 }) {
@@ -99,7 +108,7 @@ export function NavConsole({
         <button
           key={entry.key}
           type="button"
-          className="console-trigger"
+          className="console-trigger" data-key={entry.key}
           aria-label={`${entry.label} / ${entry.thai}`}
           aria-description={
             entry.items
@@ -115,7 +124,7 @@ export function NavConsole({
           aria-current={active === entry.key ? 'page' : undefined}
           onClick={() => onNavigate(entry.key)}
         >
-          <NavSymbol name={entry.key} /><span className="nav-caption">{entry.label}</span>
+          <NavSymbol name={entry.key} /><span className="nav-caption">{thai ? entry.thai : entry.label}</span>
         </button>
       ))}
       {manual}

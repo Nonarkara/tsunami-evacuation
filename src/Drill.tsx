@@ -109,7 +109,7 @@ export function Drill({language}:{language:ManualLanguage}) {
     }
   }
   return <article className="drill-workspace" lang={language}>
-    <header className="task-heading"><span className="eyebrow">{t('Practice / record / improve','ซ้อม / บันทึก / ปรับปรุง')}</span><h1>{t('Review an evacuation drill','ทบทวนการซ้อมอพยพ')}</h1><p>{t('Record what happened on a locally agreed route. Reconcile people before comparing times.','บันทึกสิ่งที่เกิดขึ้นบนเส้นทางที่ตกลงในพื้นที่ ตรวจนับคนให้ครบก่อนเปรียบเทียบเวลา')}</p></header>
+    <header className="task-heading"><h1>{t('Review an evacuation drill','ทบทวนการซ้อมอพยพ')}</h1><p>{t('Record what happened on a locally agreed route. Reconcile people before comparing times.','บันทึกสิ่งที่เกิดขึ้นบนเส้นทางที่ตกลงในพื้นที่ ตรวจนับคนให้ครบก่อนเปรียบเทียบเวลา')}</p></header>
     <div className="drill-task-grid">
       <section className="drill-form" id="drill-form" aria-labelledby="drill-record-title">
         <h2 id="drill-record-title">{t('1 / Record observed counts','1 / บันทึกจำนวนที่สังเกตจริง')}</h2>

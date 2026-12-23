@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-23T07:59:40Z",
-  "commit": "2aafbbcde548ccf20b661f3bd2664605eafc815c",
+  "capturedAt": "2026-12-23T09:38:22Z",
+  "commit": "1c2f9b50acb917bc82576bb238a35f1a47c761e5",
   "origin": "http://127.0.0.1:4191",
   "viewports": [
     "390x844",
@@ -18,17 +18,17 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "ba4cd04e7a305fb2a782582874011f8efce0bbbff88425cc7e662e2baeb61d7c"
+      "sha256": "341ffe3244eebafa34825e5afda41504fc62087a83a1b0423b2cea74d3d1a89b"
     },
     {
-      "path": "/assets/index-B2iLZ1s6.js",
-      "bytes": 376543,
-      "sha256": "5f6341d291895edfd83c74f8ab9bc6746cf9642522710e0225fcbc1a135fd944"
+      "path": "/assets/index-C4kfF7Tk.js",
+      "bytes": 376657,
+      "sha256": "14dae65932b3fb71f6cf11abc95640b920dc335d6390bde5b121cbe6e1c34040"
     },
     {
-      "path": "/assets/index-DfsK_4Sg.css",
-      "bytes": 153747,
-      "sha256": "bfb3a985a318263326c48d11f203955af4addb3fef5e2f2efc026c333c678773"
+      "path": "/assets/index-CzIx6Q-6.css",
+      "bytes": 137728,
+      "sha256": "fcfa6466e744e2d89bd709ca9224bc3624e4df6509b9d1fc616ccfaa30a5bebd"
     },
     {
       "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
@@ -56,7 +56,7 @@
       "label": "Personal plan",
       "pageOffset": 0,
       "stride": 398,
-      "page": "2",
+      "page": "3",
       "slice": {
         "w": 374,
         "h": 732
@@ -65,7 +65,9 @@
       "tallestVoidPx": 152,
       "tallestVoidPct": 20.8,
       "voidPosition": "tail",
-      "splitBlocks": [],
+      "splitBlocks": [
+        "local-checks"
+      ],
       "section": "prepare",
       "viewport": [
         390,
@@ -79,22 +81,49 @@
       "label": "Personal plan",
       "pageOffset": 398,
       "stride": 398,
-      "page": "2",
+      "page": "3",
       "slice": {
         "w": 374,
         "h": 732
       },
-      "fillPct": 79.1,
-      "tallestVoidPx": 96,
-      "tallestVoidPct": 13.1,
+      "fillPct": 87.9,
+      "tallestVoidPx": 32,
+      "tallestVoidPct": 4.4,
       "voidPosition": "tail",
-      "splitBlocks": [],
+      "splitBlocks": [
+        "local-checks"
+      ],
       "section": "prepare",
       "viewport": [
         390,
         844
       ],
       "pageIndex": 2,
+      "flowIndex": 0,
+      "lastPage": false
+    },
+    {
+      "label": "Personal plan",
+      "pageOffset": 796,
+      "stride": 398,
+      "page": "3",
+      "slice": {
+        "w": 374,
+        "h": 732
+      },
+      "fillPct": 12.1,
+      "tallestVoidPx": 640,
+      "tallestVoidPct": 87.4,
+      "voidPosition": "tail",
+      "splitBlocks": [
+        "local-checks"
+      ],
+      "section": "prepare",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageIndex": 3,
       "flowIndex": 0,
       "lastPage": true
     },
@@ -107,13 +136,14 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 95.6,
+      "fillPct": 97.8,
       "tallestVoidPx": 8,
       "tallestVoidPct": 1.1,
       "voidPosition": "interior",
       "splitBlocks": [
         "evacuation-guide ",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "drill",
       "viewport": [
@@ -133,13 +163,14 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 84.6,
-      "tallestVoidPx": 112,
-      "tallestVoidPct": 15.3,
+      "fillPct": 79.1,
+      "tallestVoidPx": 152,
+      "tallestVoidPct": 20.8,
       "voidPosition": "tail",
       "splitBlocks": [
         "evacuation-guide ",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "drill",
       "viewport": [
@@ -159,17 +190,17 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 94.5,
-      "tallestVoidPx": 16,
-      "tallestVoidPct": 2.2,
-      "voidPosition": "interior",
+      "fillPct": 90.1,
+      "tallestVoidPx": 24,
+      "tallestVoidPct": 3.3,
+      "voidPosition": "tail",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -189,7 +220,7 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 89,
+      "fillPct": 91.2,
       "tallestVoidPx": 32,
       "tallestVoidPct": 4.4,
       "voidPosition": "interior",
@@ -198,8 +229,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -219,7 +250,7 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 92.3,
+      "fillPct": 91.2,
       "tallestVoidPx": 24,
       "tallestVoidPct": 3.3,
       "voidPosition": "interior",
@@ -228,8 +259,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -249,17 +280,17 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 96.7,
-      "tallestVoidPx": 8,
-      "tallestVoidPct": 1.1,
-      "voidPosition": "head",
+      "fillPct": 100,
+      "tallestVoidPx": 0,
+      "tallestVoidPct": 0,
+      "voidPosition": "none",
       "splitBlocks": [
         "SECTION",
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -288,8 +319,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -318,8 +349,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -348,8 +379,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -378,8 +409,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -408,8 +439,8 @@
         "research-results-figure",
         "research-method-pair",
         "DIV",
-        "P",
-        "LI"
+        "LI",
+        "P"
       ],
       "section": "research",
       "viewport": [
@@ -429,9 +460,9 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 72.5,
-      "tallestVoidPx": 160,
-      "tallestVoidPct": 21.9,
+      "fillPct": 75.8,
+      "tallestVoidPx": 120,
+      "tallestVoidPct": 16.4,
       "voidPosition": "tail",
       "splitBlocks": [
         "ddpm-panel"
@@ -454,9 +485,9 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 73.6,
-      "tallestVoidPx": 184,
-      "tallestVoidPct": 25.1,
+      "fillPct": 60.4,
+      "tallestVoidPx": 280,
+      "tallestVoidPct": 38.3,
       "voidPosition": "tail",
       "splitBlocks": [
         "ddpm-panel"
@@ -499,19 +530,16 @@
       "label": "Rehearsal controls and guide",
       "pageOffset": 0,
       "stride": 321,
-      "page": "4",
+      "page": "3",
       "slice": {
         "w": 297,
-        "h": 424
+        "h": 395
       },
-      "fillPct": 75,
-      "tallestVoidPx": 56,
-      "tallestVoidPct": 13.2,
+      "fillPct": 67.3,
+      "tallestVoidPx": 72,
+      "tallestVoidPct": 18.2,
       "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
+      "splitBlocks": [],
       "section": "explore",
       "viewport": [
         1024,
@@ -525,19 +553,16 @@
       "label": "Rehearsal controls and guide",
       "pageOffset": 321,
       "stride": 321,
-      "page": "4",
+      "page": "3",
       "slice": {
         "w": 297,
-        "h": 424
+        "h": 395
       },
-      "fillPct": 69.2,
-      "tallestVoidPx": 88,
-      "tallestVoidPct": 20.8,
+      "fillPct": 73.5,
+      "tallestVoidPx": 64,
+      "tallestVoidPct": 16.2,
       "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
+      "splitBlocks": [],
       "section": "explore",
       "viewport": [
         1024,
@@ -551,51 +576,22 @@
       "label": "Rehearsal controls and guide",
       "pageOffset": 642,
       "stride": 321,
-      "page": "4",
+      "page": "3",
       "slice": {
         "w": 297,
-        "h": 424
+        "h": 395
       },
-      "fillPct": 61.5,
-      "tallestVoidPx": 152,
-      "tallestVoidPct": 35.9,
+      "fillPct": 93.9,
+      "tallestVoidPx": 16,
+      "tallestVoidPct": 4,
       "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
+      "splitBlocks": [],
       "section": "explore",
       "viewport": [
         1024,
         768
       ],
       "pageIndex": 3,
-      "flowIndex": 0,
-      "lastPage": false
-    },
-    {
-      "label": "Rehearsal controls and guide",
-      "pageOffset": 963,
-      "stride": 321,
-      "page": "4",
-      "slice": {
-        "w": 297,
-        "h": 424
-      },
-      "fillPct": 34.6,
-      "tallestVoidPx": 264,
-      "tallestVoidPct": 62.3,
-      "voidPosition": "tail",
-      "splitBlocks": [
-        "terrain-secondary crowd",
-        "terrain-analysis-row"
-      ],
-      "section": "explore",
-      "viewport": [
-        1024,
-        768
-      ],
-      "pageIndex": 4,
       "flowIndex": 0,
       "lastPage": true
     },
@@ -608,9 +604,9 @@
         "w": 1000,
         "h": 688
       },
-      "fillPct": 79.1,
-      "tallestVoidPx": 128,
-      "tallestVoidPct": 18.6,
+      "fillPct": 90.7,
+      "tallestVoidPx": 48,
+      "tallestVoidPct": 7,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "prepare",
@@ -626,15 +622,15 @@
       "label": "Drill record and walkthrough",
       "pageOffset": 0,
       "stride": 1024,
-      "page": "2",
+      "page": "1",
       "slice": {
         "w": 1000,
-        "h": 648
+        "h": 688
       },
-      "fillPct": 95.1,
-      "tallestVoidPx": 8,
-      "tallestVoidPct": 1.2,
-      "voidPosition": "interior",
+      "fillPct": 100,
+      "tallestVoidPx": 0,
+      "tallestVoidPct": 0,
+      "voidPosition": "none",
       "splitBlocks": [],
       "section": "drill",
       "viewport": [
@@ -642,29 +638,6 @@
         768
       ],
       "pageIndex": 1,
-      "flowIndex": 0,
-      "lastPage": false
-    },
-    {
-      "label": "Drill record and walkthrough",
-      "pageOffset": 1024,
-      "stride": 1024,
-      "page": "2",
-      "slice": {
-        "w": 1000,
-        "h": 648
-      },
-      "fillPct": 96.3,
-      "tallestVoidPx": 24,
-      "tallestVoidPct": 3.7,
-      "voidPosition": "tail",
-      "splitBlocks": [],
-      "section": "drill",
-      "viewport": [
-        1024,
-        768
-      ],
-      "pageIndex": 2,
       "flowIndex": 0,
       "lastPage": true
     },
@@ -677,7 +650,7 @@
         "w": 1000,
         "h": 648
       },
-      "fillPct": 92.6,
+      "fillPct": 91.4,
       "tallestVoidPx": 32,
       "tallestVoidPct": 4.9,
       "voidPosition": "tail",
@@ -823,11 +796,11 @@
       "page": "2",
       "slice": {
         "w": 400,
-        "h": 618
+        "h": 605
       },
-      "fillPct": 75.3,
-      "tallestVoidPx": 104,
-      "tallestVoidPct": 16.8,
+      "fillPct": 70.7,
+      "tallestVoidPx": 120,
+      "tallestVoidPct": 19.8,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
@@ -846,11 +819,11 @@
       "page": "2",
       "slice": {
         "w": 400,
-        "h": 618
+        "h": 605
       },
-      "fillPct": 83.1,
-      "tallestVoidPx": 64,
-      "tallestVoidPct": 10.4,
+      "fillPct": 78.7,
+      "tallestVoidPx": 96,
+      "tallestVoidPct": 15.9,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
@@ -871,9 +844,9 @@
         "w": 1416,
         "h": 820
       },
-      "fillPct": 89.2,
-      "tallestVoidPx": 32,
-      "tallestVoidPct": 3.9,
+      "fillPct": 73.5,
+      "tallestVoidPx": 200,
+      "tallestVoidPct": 24.4,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "prepare",
@@ -894,9 +867,9 @@
         "w": 1416,
         "h": 820
       },
-      "fillPct": 88.2,
-      "tallestVoidPx": 96,
-      "tallestVoidPct": 11.7,
+      "fillPct": 85.3,
+      "tallestVoidPx": 120,
+      "tallestVoidPct": 14.6,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "drill",
@@ -917,10 +890,10 @@
         "w": 1416,
         "h": 780
       },
-      "fillPct": 100,
-      "tallestVoidPx": 0,
-      "tallestVoidPct": 0,
-      "voidPosition": "none",
+      "fillPct": 99,
+      "tallestVoidPx": 8,
+      "tallestVoidPct": 1,
+      "voidPosition": "tail",
       "splitBlocks": [
         "SECTION"
       ],
@@ -967,10 +940,10 @@
         "w": 1416,
         "h": 780
       },
-      "fillPct": 93.8,
-      "tallestVoidPx": 48,
-      "tallestVoidPct": 6.2,
-      "voidPosition": "tail",
+      "fillPct": 100,
+      "tallestVoidPx": 0,
+      "tallestVoidPct": 0,
+      "voidPosition": "none",
       "splitBlocks": [
         "SECTION"
       ],
@@ -992,10 +965,10 @@
         "w": 1416,
         "h": 780
       },
-      "fillPct": 94.8,
-      "tallestVoidPx": 16,
-      "tallestVoidPct": 2.1,
-      "voidPosition": "interior",
+      "fillPct": 79.4,
+      "tallestVoidPx": 128,
+      "tallestVoidPct": 16.4,
+      "voidPosition": "tail",
       "splitBlocks": [
         "SECTION"
       ],
@@ -1052,8 +1025,8 @@
       "flows": [
         {
           "label": "Personal plan",
-          "reported": 2,
-          "expected": 2,
+          "reported": 3,
+          "expected": 3,
           "height": 732
         }
       ]
@@ -1116,9 +1089,9 @@
       "flows": [
         {
           "label": "Rehearsal controls and guide",
-          "reported": 4,
-          "expected": 4,
-          "height": 424
+          "reported": 3,
+          "expected": 3,
+          "height": 395
         }
       ]
     },
@@ -1148,9 +1121,9 @@
       "flows": [
         {
           "label": "Drill record and walkthrough",
-          "reported": 2,
-          "expected": 2,
-          "height": 648
+          "reported": 1,
+          "expected": 1,
+          "height": 688
         }
       ]
     },
@@ -1198,7 +1171,7 @@
           "label": "Rehearsal controls and guide",
           "reported": 2,
           "expected": 2,
-          "height": 618
+          "height": 605
         }
       ]
     },

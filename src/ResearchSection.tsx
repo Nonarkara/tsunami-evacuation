@@ -26,7 +26,7 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
   ] as const;
   return <article className="research-dossier" lang={language} aria-labelledby="research-title">
     <header className="research-heading">
-      <div><span className="eyebrow">{t('Research / Khao Lak', 'งานวิจัย / เขาหลัก')}</span><h1 id="research-title">{t('Evidence, methods & limits', 'หลักฐาน วิธีวิจัย และข้อจำกัด')}</h1></div>
+      <div><h1 id="research-title">{t('Evidence, methods & limits', 'หลักฐาน วิธีวิจัย และข้อจำกัด')}</h1></div>
       <div className="research-language" role="group" aria-label="Research language / ภาษางานวิจัย">
         <button lang="th" aria-pressed={language === 'th'} onClick={() => changeLanguage('th')}>ไทย</button><button lang="en" aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>English</button>
       </div>
@@ -35,16 +35,9 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
     <nav className="research-index" aria-label={t('Research sections','หัวข้องานวิจัย')}>{[
       ['results',t('Results','ผลการศึกษา')],['methods',t('Methods','วิธีวิจัย')],['sources',t('Sources','แหล่งข้อมูล')],['validation',t('Validation','แผนตรวจสอบ')],['reproduce',t('Reproduce & cite','ทำซ้ำและอ้างอิง')],
     ].map(([id,label])=><a key={id} href={`#research-${id}`}>{label}</a>)}<TechnicalData language={language} deepLinks /><button className="link-button" onClick={onDdpm}>{t('DDPM CSV audit','ตรวจ CSV ปภ.')} →</button></nav>
-    <nav className="research-quick-links" aria-label={t('Quick links to technical sections','ลิงก์ด่วนไปยังส่วนข้อมูลเทคนิค')}>
-      <a href="#tech-reported-results">{t('Reported results','ผลรายงาน')}</a>
-      <a href="#tech-practice-inputs">{t('Practice inputs','ข้อมูลแบบฝึก')}</a>
-      <a href="#tech-ddpm">{t('DDPM inventory','บัญชี ปภ.')}</a>
-      <a href="#tech-replay-water">{t('Replay & water','เล่นซ้ำและน้ำ')}</a>
-      <a href="#tech-sources">{t('Sources','แหล่งที่มา')}</a>
-    </nav>
 
     <section id="research-results" aria-labelledby="results-title">
-      <div className="research-section-head"><h2 id="results-title">{t('01 / Reported scenario results','01 / ผลลัพธ์ของฉากทัศน์ที่รายงาน')}</h2><a href="#source-R1" onClick={e=>{ e.preventDefault(); setFilter("all"); requestAnimationFrame(()=>{ document.getElementById("source-R1")?.focus({preventScroll:true}); history.replaceState(null,"","#source-R1"); }); }}>{t('Source [R1] · §4.1–4.5','แหล่ง [R1] · หัวข้อ 4.1–4.5')}</a></div>
+      <div className="research-section-head"><h2 id="results-title">{t('Reported scenario results','ผลลัพธ์ของฉากทัศน์ที่รายงาน')}</h2><a href="#source-R1" onClick={e=>{ e.preventDefault(); setFilter("all"); requestAnimationFrame(()=>{ document.getElementById("source-R1")?.focus({preventScroll:true}); history.replaceState(null,"","#source-R1"); }); }}>{t('Source [R1] · §4.1–4.5','แหล่ง [R1] · หัวข้อ 4.1–4.5')}</a></div>
 
       <figure className="research-results-figure">
         <figcaption>{t('Modeled victim share (%) · cumulative packages','ผู้ประสบภัยตามเกณฑ์แบบจำลอง (%) · มาตรการสะสม')}</figcaption>
@@ -79,7 +72,7 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
     </section>
 
     <section id="research-methods" aria-labelledby="methods-title">
-      <h2 id="methods-title">{t('02 / Two models, different purposes','02 / แบบจำลองสองชุด วัตถุประสงค์ต่างกัน')}</h2>
+      <h2 id="methods-title">{t('Two models, different purposes','แบบจำลองสองชุด วัตถุประสงค์ต่างกัน')}</h2>
       <div className="research-method-pair">
         <div><h3>{t('Published Unity ABMS [R1]','แบบจำลอง Unity ABMS ในบทความ [R1]')}</h3><p>{t('Environment + synthetic population → departure and mode choice → road/refuge movement → inundation-based outcome. The source estimates 39,041 people from 8,707 building units digitized from 2019 imagery and occupancy assumptions (Table 1, §3.2.1). Hazard cells are 30 × 30 m, updated every minute.', 'สภาพแวดล้อมและประชากรสังเคราะห์ → เวลาออกเดินทางและวิธีเดินทาง → การเคลื่อนที่ตามถนนและจุดอพยพ → ผลลัพธ์ตามน้ำท่วม ต้นฉบับประมาณประชากร 39,041 รายจากอาคาร 8,707 หน่วยที่ดิจิไทซ์จากภาพปี 2019 และสมมติฐานการใช้พื้นที่ (ตาราง 1 หัวข้อ 3.2.1) กริดน้ำท่วมมีขนาด 30 × 30 เมตร อัปเดตทุกนาที')}</p></div>
         <div><h3>{t('Browser point-queue rehearsal','แบบฝึกคิวบนโครงข่ายในเบราว์เซอร์')}</h3><p>{t('OSM paths + selected population, walking, running and slower paces, slope, width and preparation delay → first-in, first-out admission at each node with free-flow links → route-following points and node totals. It has no physical crowd storage, collision, spillback or water interaction. It does not reproduce the published victim rates.', 'เส้นทาง OSM และค่าจำนวนคน ความเร็วเดิน วิ่ง และเดินช้า ความชัน ความกว้าง และเวลาเตรียมตัวที่เลือก → การเข้าช่วงทางแบบเข้าก่อนออกก่อนที่แต่ละจุดเชื่อม โดยช่วงทางเป็นการเคลื่อนที่อิสระ → จุดเคลื่อนที่ตามทางและยอดรวมที่จุดคิว ไม่มีพื้นที่เก็บฝูงชนจริง การชน คิวล้นย้อนกลับ หรือปฏิสัมพันธ์กับน้ำ และไม่ได้คำนวณสัดส่วนผู้ประสบภัยของบทความซ้ำ')}</p></div>
@@ -96,14 +89,14 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
       <details><summary>{t('Uncertainty, repeatability and interpretation','ความไม่แน่นอน การรันซ้ำ และการตีความ')}</summary><p>{t('The baseline was run 15 times. Reported SD/mean is 0.31% for evacuated agents and 0.44% for victims; subsequent scenarios use single runs (§4.1). This is repeatability under fixed settings, not external validation or uncertainty across earthquake sources, terrain, occupancy and behavior. Confidence intervals for the full scenario ensemble are not available in this browser. Cumulative packages do not identify each measure’s independent causal effect.', 'กรณีฐานรัน 15 ครั้ง ค่า SD/ค่าเฉลี่ยที่รายงานคือ 0.31% สำหรับผู้ที่อพยพได้ และ 0.44% สำหรับผู้ประสบภัย ส่วนฉากทัศน์ถัดไปใช้การรันครั้งเดียว (หัวข้อ 4.1) ข้อมูลนี้แสดงความคงเส้นคงวาภายใต้ค่าตั้งเดียวกัน ไม่ใช่การตรวจสอบกับข้อมูลอิสระหรือความไม่แน่นอนจากแหล่งกำเนิดแผ่นดินไหว ภูมิประเทศ การใช้อาคาร และพฤติกรรม เบราว์เซอร์นี้ไม่มีช่วงความเชื่อมั่นของชุดฉากทัศน์ทั้งหมด และมาตรการสะสมไม่สามารถแยกผลเชิงสาเหตุของแต่ละมาตรการได้')}</p></details>
     </section>
 
-    <section id="research-sources" aria-labelledby="sources-title"><div className="research-section-head"><h2 id="sources-title">{t('03 / Evidence & data ledger','03 / บัญชีหลักฐานและข้อมูล')}</h2><label>{t('Show','แสดง')} <select aria-label={t('Filter research sources','กรองแหล่งข้อมูลวิจัย')} value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">{t('All sources','ทุกแหล่ง')}</option><option value="used">{t('Used here','ที่ใช้ในระบบ')}</option><option value="candidate">{t('Candidates','ที่เสนอเพิ่มเติม')}</option><option value="method">{t('Reporting method','แนวทางรายงาน')}</option></select></label></div>
+    <section id="research-sources" aria-labelledby="sources-title"><div className="research-section-head"><h2 id="sources-title">{t('Evidence & data ledger','บัญชีหลักฐานและข้อมูล')}</h2><label>{t('Show','แสดง')} <select aria-label={t('Filter research sources','กรองแหล่งข้อมูลวิจัย')} value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">{t('All sources','ทุกแหล่ง')}</option><option value="used">{t('Used here','ที่ใช้ในระบบ')}</option><option value="candidate">{t('Candidates','ที่เสนอเพิ่มเติม')}</option><option value="method">{t('Reporting method','แนวทางรายงาน')}</option></select></label></div>
       <p>{t('Review and snapshot dates are recorded per source. A reference check is not the acquisition date of every underlying measurement. No listed source provides a connected live warning in this system.', 'ระบุวันที่ทบทวนและวันที่เก็บภาพข้อมูลแยกตามแหล่ง วันที่ตรวจเอกสารไม่ใช่วันที่เก็บข้อมูลทุกชุดที่อยู่เบื้องหลัง ไม่มีแหล่งใดในรายการที่เชื่อมเป็นคำเตือนสดในระบบนี้')}</p>
       <ol className="research-ledger">{sourceRows.filter(s=>filter==='all'||s.kind===filter).map(s=><li key={s.id} id={`source-${s.id}`} tabIndex={-1}><div><a href={s.url} target="_blank" rel="noreferrer">[{s.id}] {s.name[language]}</a><span>{s.locator[language]}</span></div><div><strong>{s.status[language]}</strong><p>{s.use[language]}</p>{s.id==='R3'&&<a href="https://www.esri.com/en-us/legal/terms/data-attributions" target="_blank" rel="noreferrer">{t('Esri imagery attribution','ที่มาภาพ Esri')}</a>}</div></li>)}</ol>
       {filter!=='all'&&<p>{t('Showing a filtered ledger. Choose All sources to resolve every reference ID.','กำลังแสดงรายการที่กรอง เลือกทุกแหล่งเพื่อดูรหัสอ้างอิงทั้งหมด')}</p>}
       <SensorRows language={language} />
     </section>
 
-    <section id="research-validation" aria-labelledby="validation-title"><h2 id="validation-title">{t('04 / Validation agenda · proposed, not completed','04 / แผนตรวจสอบ · ข้อเสนอที่ยังไม่เสร็จสิ้น')}</h2>
+    <section id="research-validation" aria-labelledby="validation-title"><h2 id="validation-title">{t('Validation agenda · proposed, not completed','แผนตรวจสอบ · ข้อเสนอที่ยังไม่เสร็จสิ้น')}</h2>
       <ol className="research-validation">{[
         [bi('Reproduce the source model','ทำซ้ำแบบจำลองต้นฉบับ'),bi('Obtain versioned code, parameter files, hazard grids, random seeds and run logs. Reproduce reported outcomes and document unresolved discrepancies before claiming equivalence.','ขอโค้ดที่ระบุรุ่น ไฟล์พารามิเตอร์ กริดภัย ค่าเริ่มต้นการสุ่ม และบันทึกการรัน ทำซ้ำผลที่รายงานและบันทึกความคลาดเคลื่อนก่อนอ้างว่าเทียบเท่าต้นฉบับ')],
         [bi('Hindcast the physical hazard','ทดสอบภัยกับเหตุการณ์ในอดีต'),bi('Reconcile horizontal/vertical datums, tide and time origins. Compare withheld gauge series, arrival times, runup and inundation extents; report bias, error and missing-data coverage. Agree acceptance criteria before calibration.','ปรับระบบพิกัด ระบบอ้างอิงความสูง น้ำขึ้นลง และจุดเริ่มเวลาให้ตรงกัน เปรียบเทียบกับอนุกรมสถานีวัด เวลาถึง ระดับน้ำขึ้นฝั่ง และขอบเขตน้ำท่วมที่กันไว้ทดสอบ รายงานอคติ ค่าคลาดเคลื่อน และข้อมูลที่ขาด กำหนดเกณฑ์ยอมรับก่อนปรับเทียบ')],
@@ -114,7 +107,7 @@ export function ResearchSection({ onExplore, onDdpm, onLanguageChange }: { onExp
       <p>{t('Our interpretation: the study motivates testing a combined mitigation package locally. It does not prove that the same percentages will transfer to another beach. New observations or an independent replication that changes the ranking would require revising this interpretation.', 'ข้อสังเคราะห์ของระบบ: งานวิจัยสนับสนุนให้ทดสอบมาตรการร่วมกันในพื้นที่ ไม่ได้พิสูจน์ว่าร้อยละเดียวกันใช้ได้กับหาดอื่น หากข้อมูลสังเกตใหม่หรือการทำซ้ำโดยอิสระเปลี่ยนลำดับผลของมาตรการ ต้องปรับข้อสังเคราะห์นี้')}</p>
     </section>
 
-    <section id="research-reproduce" aria-labelledby="reproduce-title"><h2 id="reproduce-title">{t('05 / Reproduce, inspect & cite','05 / ทำซ้ำ ตรวจสอบ และอ้างอิง')}</h2>
+    <section id="research-reproduce" aria-labelledby="reproduce-title"><h2 id="reproduce-title">{t('Reproduce, inspect & cite','ทำซ้ำ ตรวจสอบ และอ้างอิง')}</h2>
       <p>{t('The browser code, tests and snapshot provenance are public. Passing software tests verifies selected implementation properties; it does not validate evacuation safety. No survey participants’ personal records are published.', 'โค้ดเบราว์เซอร์ ชุดทดสอบ และที่มาของข้อมูลที่เก็บไว้เปิดให้ตรวจสอบ การผ่านชุดทดสอบยืนยันการทำงานเฉพาะส่วน ไม่ได้ยืนยันความปลอดภัยในการอพยพ และไม่เผยแพร่ข้อมูลส่วนบุคคลของผู้ตอบแบบสำรวจ')}</p>
       <ResearchDownloads language={language} />
       <a href="/data/hazard-replay.schema.json">{t('Replay JSON schema','โครงสร้าง JSON สำหรับเล่นซ้ำ')}</a>
