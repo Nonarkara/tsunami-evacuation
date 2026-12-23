@@ -67,6 +67,15 @@ Left open from that review:
 - Exercise caption lines overlap by 6 px in large text, and the credits are clipped by 2–4 px at 844×390.
 - Small links: footer 22 px, sources 24 px, map credits 16–20 px and the scene link 14 px high.
 
+A second independent review, of Worker `de1e782a`, also returned REVISE. The footer was clean on seven routes, seven sizes, both languages and both text sizes, and no page scrolled. It found these in the 2004 view, all left open:
+
+- Upright phones in large text: the result headline and choices show, but the sentence under them (`.wave-count`) is 29% visible at 390×600 and, in Thai, 39% at 320×700. On sideways phones in large text it is not visible. Scrolling the panel reaches it.
+- The "Sources and limits" button starts below the safety line on short phones and needs a 56–80 px panel scroll. Nothing but the sliced text shows that the panel scrolls.
+- In large text the official sites table shows no whole row at first at 390×600, 667×375 and 844×390. It scrolls.
+- Sites 4 and 5 are in the table but outside the opening map view on phones.
+
+`release-smoke.py` checks the headline and the choices, not that sentence, the button or the table.
+
 ## Limits
 
 - At 390×600 in large text the exercise map is 262 px of a 540 px work area, slightly under half.
