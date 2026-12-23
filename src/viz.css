@@ -9,8 +9,6 @@
 .viz-legend { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; font-size: var(--fs-micro); color: var(--ink-2); line-height: 16px; }
 /* The profile chart carries its key inside its own box, so a page break can
    never leave the key alone above or below the drawing it explains. */
-.viz.profilequeue { position: relative; }
-.viz.profilequeue .viz-legend { position: absolute; left: 0; right: 0; bottom: 0; }
 .viz-legend .viz-unit { margin-left: auto; }
 .viz-legend span::before { content: ''; display: inline-block; width: 14px; vertical-align: middle; margin-right: 4px; }
 .viz-legend .viz-unit::before { display: none; }
@@ -103,7 +101,7 @@
 .profilequeue .viz-playhead { stroke: var(--accent); stroke-width: 2; }
 
 /* Model panel: finding first, then a compact control grid */
-.panel-finding { display: grid; gap: 2px; padding: 0 0 6px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.panel-finding { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 0 0 6px; border-bottom: 1px solid var(--line); break-inside: avoid; }
 .finding-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .finding-head strong { font-size: var(--fs-body); }
 .panel-finding > small { font-size: var(--fs-micro); color: var(--ink-2); }
@@ -258,7 +256,9 @@
   #main .terrain-rehearsal,
   #main .terrain-rehearsal[data-camera=walk]:not([data-state=flat]),
   #main .terrain-rehearsal:not([data-camera=walk]) { grid-template-columns: minmax(0, 1fr) clamp(264px, 29vw, 300px); }
-  #main .terrain-operations .rehearsal-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Four across on two rows, as on a wide screen; the third row pushed the crowd state to the next page. */
+  #main .terrain-operations .rehearsal-controls { column-gap: 6px; }
+  #main .terrain-operations .rehearsal-controls select { padding-inline: 2px 14px; background-position-x: right 0; }
   #main .terrain-operations .rehearsal-timeline { grid-template-columns: auto 1fr auto; }
   #main .terrain-operations .rehearsal-timeline .timeline-label { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -353,4 +353,42 @@
   /* Owner ruling 2026-11-15, keep: landscape-only 30px rows (5 x 31 + 1 = 156px) so the ladder fits a 159px column.
      Below the 32px house floor, above the 24px WCAG floor; each row is ~380px wide. */
   .measure-ladder button { min-height: 30px; padding-block: 3px; }
+}
+
+/* Whole-run history shares the bar's legend and colours; people share the profile's distance axis. */
+.stackhistory { margin: 2px 0 4px; }
+.stackhistory .band-pending { fill: var(--line-2); }
+.stackhistory .band-walking { fill: var(--companion); }
+.stackhistory .band-queued { fill: var(--ink); }
+.stackhistory .band-arrived { fill: var(--series-b); }
+.stackhistory path { stroke: var(--panel); stroke-width: 1; }
+.stackhistory .viz-playhead { stroke: var(--accent); stroke-width: 2; }
+.stackhistory-scale { display: flex; justify-content: space-between; font-size: var(--fs-micro); line-height: 14px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.profilequeue .people-rect { fill: var(--companion); }
+#main .terrain-operations .rehearsal-readout { display: block; break-inside: avoid; }
+#main .terrain-operations .rehearsal-readout > span { display: block; margin-top: 4px; }
+/* The phone sheet holds the same eight settings as the side panel: two even columns, nothing cut off. */
+.reading-dialog .rehearsal-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.reading-dialog .rehearsal-controls .control-group { display: contents; }
+.reading-dialog .rehearsal-controls .control-group-label { display: none; }
+.reading-dialog .rehearsal-controls label { justify-content: space-between; min-width: 0; }
+.reading-dialog .rehearsal-controls select { min-width: 0; width: 96px; }
+.reading-dialog .rehearsal-readout { display: block; break-inside: avoid; }
+.reading-dialog .rehearsal-readout > span { display: block; margin-top: 2px; }
+.reading-dialog .route-profile > strong, .reading-dialog .route-profile > span { break-after: avoid; }
+.reading-dialog .escape-timing-head .target-time { flex-direction: row; align-items: center; gap: 4px; white-space: nowrap; }
+.reading-dialog .route-profile .profile-scale { break-before: avoid; }
+.reading-dialog .rehearsal-controls label { white-space: nowrap; }
+.reading-dialog .rehearsal-controls label select { flex: 0 1 96px; }
+/* A heading and its target choice stay with the ruler they control. */
+.flow-content .escape-timing { display: block; break-inside: avoid; }
+.elevation-notice { flex-wrap: nowrap; justify-content: space-between; }
+.elevation-notice button { flex: none; }
+.reading-dialog .profilequeue .viz-legend, .reading-dialog .route-profile .profile-scale { flex-wrap: wrap; gap: 2px 8px; }
+.reading-dialog .route-profile .profilequeue .viz-legend span, .reading-dialog .route-profile .profile-scale span { font-size: var(--fs-micro); white-space: nowrap; }
+@media (max-height: 400px) {
+  .reading-dialog .rehearsal-readout { padding-block: 2px; }
+  .reading-dialog .profilequeue { margin-block: 0; }
+  .reading-dialog .route-profile .route-cue { margin: 0; font-size: var(--fs-micro); line-height: 14px; }
+  .reading-dialog .route-profile .profile-scale { line-height: 14px; }
 }

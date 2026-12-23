@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-13T10:03:40Z",
-  "commit": "c893d5f3866246d1361d5c2441dd5a6b4e958ab6",
-  "origin": "https://tsunami.nonarkara.org",
+  "capturedAt": "2026-12-23T06:21:59Z",
+  "commit": "1cbcd7c17532d7fb8831755d3c7b230b31867ffb",
+  "origin": "http://127.0.0.1:4191",
   "viewports": [
     "390x844",
     "1024x768",
@@ -18,52 +18,17 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
+      "sha256": "ba4cd04e7a305fb2a782582874011f8efce0bbbff88425cc7e662e2baeb61d7c"
     },
     {
-      "path": "/assets/Drill-BBni7dHv.js",
-      "bytes": 14045,
-      "sha256": "f0719b61360b3d097c9b84c290685061a313aa62b9b434182f8de485ae099efd"
+      "path": "/assets/index-B2iLZ1s6.js",
+      "bytes": 376543,
+      "sha256": "5f6341d291895edfd83c74f8ab9bc6746cf9642522710e0225fcbc1a135fd944"
     },
     {
-      "path": "/assets/EvacuationGuide-C0ZUrtsJ.js",
-      "bytes": 5919,
-      "sha256": "fd309175fb982d548c45567385fbc8eecc6a734098b8df8055629cf803a7817b"
-    },
-    {
-      "path": "/assets/Prepare-Dt_demqz.js",
-      "bytes": 11215,
-      "sha256": "e19fb9fa5e0c822ae82cdc9d2e8b59e41df7cd5d22766014ea28c39155eca4cd"
-    },
-    {
-      "path": "/assets/ResearchSection-DFY1qi_O.js",
-      "bytes": 41229,
-      "sha256": "85855211eaedf6045351f380aaad31de0de466e5b274c6cd2d757ec8eb0147f5"
-    },
-    {
-      "path": "/assets/TerrainRehearsal-C2ET0ifz.css",
-      "bytes": 86433,
-      "sha256": "c0e278cfc5342dfb762bd8ada427b172c74d47122355c28b58bf03678fff5aa1"
-    },
-    {
-      "path": "/assets/TerrainRehearsal-D-1sUbZc.js",
-      "bytes": 1427095,
-      "sha256": "853fe6a8007d8bec00c967ee84d531d36fea56448279ae392c56ff34c0c3c999"
-    },
-    {
-      "path": "/assets/index-dvWKCv-z.js",
-      "bytes": 374590,
-      "sha256": "ab670e3c59d8a939e32fa9dc42ba631c0dc3017162164872ea43201ebb8abb12"
-    },
-    {
-      "path": "/assets/index-oGgOuspk.css",
-      "bytes": 151727,
-      "sha256": "926515a452321bd75e846ece3ad1df853f6fc79d4814198ae35469b1b6353bcc"
-    },
-    {
-      "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
-      "bytes": 523961,
-      "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
+      "path": "/assets/index-DfsK_4Sg.css",
+      "bytes": 153747,
+      "sha256": "bfb3a985a318263326c48d11f203955af4addb3fef5e2f2efc026c333c678773"
     },
     {
       "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
@@ -254,7 +219,7 @@
         "w": 374,
         "h": 732
       },
-      "fillPct": 90.1,
+      "fillPct": 92.3,
       "tallestVoidPx": 24,
       "tallestVoidPct": 3.3,
       "voidPosition": "interior",
@@ -534,16 +499,19 @@
       "label": "Rehearsal controls and guide",
       "pageOffset": 0,
       "stride": 321,
-      "page": "3",
+      "page": "4",
       "slice": {
         "w": 297,
         "h": 424
       },
-      "fillPct": 67.3,
-      "tallestVoidPx": 120,
-      "tallestVoidPct": 28.3,
+      "fillPct": 75,
+      "tallestVoidPx": 56,
+      "tallestVoidPct": 13.2,
       "voidPosition": "tail",
-      "splitBlocks": [],
+      "splitBlocks": [
+        "terrain-secondary crowd",
+        "terrain-analysis-row"
+      ],
       "section": "explore",
       "viewport": [
         1024,
@@ -557,16 +525,19 @@
       "label": "Rehearsal controls and guide",
       "pageOffset": 321,
       "stride": 321,
-      "page": "3",
+      "page": "4",
       "slice": {
         "w": 297,
         "h": 424
       },
       "fillPct": 69.2,
-      "tallestVoidPx": 80,
-      "tallestVoidPct": 18.9,
+      "tallestVoidPx": 88,
+      "tallestVoidPct": 20.8,
       "voidPosition": "tail",
-      "splitBlocks": [],
+      "splitBlocks": [
+        "terrain-secondary crowd",
+        "terrain-analysis-row"
+      ],
       "section": "explore",
       "viewport": [
         1024,
@@ -580,22 +551,51 @@
       "label": "Rehearsal controls and guide",
       "pageOffset": 642,
       "stride": 321,
-      "page": "3",
+      "page": "4",
       "slice": {
         "w": 297,
         "h": 424
       },
-      "fillPct": 92.3,
-      "tallestVoidPx": 16,
-      "tallestVoidPct": 3.8,
+      "fillPct": 61.5,
+      "tallestVoidPx": 152,
+      "tallestVoidPct": 35.9,
       "voidPosition": "tail",
-      "splitBlocks": [],
+      "splitBlocks": [
+        "terrain-secondary crowd",
+        "terrain-analysis-row"
+      ],
       "section": "explore",
       "viewport": [
         1024,
         768
       ],
       "pageIndex": 3,
+      "flowIndex": 0,
+      "lastPage": false
+    },
+    {
+      "label": "Rehearsal controls and guide",
+      "pageOffset": 963,
+      "stride": 321,
+      "page": "4",
+      "slice": {
+        "w": 297,
+        "h": 424
+      },
+      "fillPct": 34.6,
+      "tallestVoidPx": 264,
+      "tallestVoidPct": 62.3,
+      "voidPosition": "tail",
+      "splitBlocks": [
+        "terrain-secondary crowd",
+        "terrain-analysis-row"
+      ],
+      "section": "explore",
+      "viewport": [
+        1024,
+        768
+      ],
+      "pageIndex": 4,
       "flowIndex": 0,
       "lastPage": true
     },
@@ -825,9 +825,9 @@
         "w": 400,
         "h": 618
       },
-      "fillPct": 71.4,
-      "tallestVoidPx": 160,
-      "tallestVoidPct": 25.9,
+      "fillPct": 75.3,
+      "tallestVoidPx": 104,
+      "tallestVoidPct": 16.8,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
@@ -848,9 +848,9 @@
         "w": 400,
         "h": 618
       },
-      "fillPct": 77.9,
-      "tallestVoidPx": 88,
-      "tallestVoidPct": 14.2,
+      "fillPct": 83.1,
+      "tallestVoidPx": 64,
+      "tallestVoidPct": 10.4,
       "voidPosition": "tail",
       "splitBlocks": [],
       "section": "explore",
@@ -1116,8 +1116,8 @@
       "flows": [
         {
           "label": "Rehearsal controls and guide",
-          "reported": 3,
-          "expected": 3,
+          "reported": 4,
+          "expected": 4,
           "height": 424
         }
       ]

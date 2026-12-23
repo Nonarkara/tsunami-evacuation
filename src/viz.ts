@@ -45,6 +45,18 @@ export function profileRuns(chainage: number[], heights: (number | null)[]): { d
   return runs;
 }
 
+/** Stacked band outlines, bottom band first. Each column sums to the same total, so the bands
+ * always fill the plot and can never show more or fewer people than the group. */
+export function stackBands(columns: number[][], width: number, height: number): string[] {
+  const x = (i: number) => (width * i / Math.max(1, columns.length - 1)).toFixed(1);
+  const y = (column: number[], through: number) => {
+    const total = column.reduce((a, b) => a + b, 0);
+    return (height * (1 - column.slice(0, through).reduce((a, b) => a + b, 0) / (total || 1))).toFixed(1);
+  };
+  return (columns[0] ?? []).map((_, band) =>
+    `M${columns.map((c, i) => `${x(i)},${y(c, band + 1)}`).join('L')}L${columns.map((c, i) => `${x(i)},${y(c, band)}`).reverse().join('L')}Z`);
+}
+
 /** A "nice" axis ceiling: 1, 2, 2.5 or 5 × 10^n at or above `v`. */
 export function niceCeil(v: number): number {
   if (!(v > 0)) return 1;

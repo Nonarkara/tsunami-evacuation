@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { largestRemainder, stackShares, niceCeil, reconciledShares, waitClock, profileRuns } from './viz';
+import { largestRemainder, stackShares, niceCeil, reconciledShares, waitClock, profileRuns, stackBands } from './viz';
 import { outcomes, scenarios } from './research';
 
 test('dot grid always draws exactly 100 people for every fully reported outcome', () => {
@@ -53,4 +53,10 @@ test('terrain profile keeps negative heights and breaks at unavailable samples',
     [{distance:30,height:8},{distance:40,height:9}],
   ]);
   assert.deepEqual(profileRuns([0, 10], [null, null]), []);
+});
+
+test('stacked bands fill the plot and start where the band below ends', () => {
+  const [low, high] = stackBands([[1, 3], [4, 0]], 10, 8);
+  assert.equal(low, 'M0.0,6.0L10.0,0.0L10.0,8.0L0.0,8.0Z');
+  assert.equal(high, 'M0.0,0.0L10.0,0.0L10.0,0.0L0.0,6.0Z');
 });

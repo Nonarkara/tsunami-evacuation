@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { classroom, classroomFromSearch, classroomLink, classroomTimeline, eventsThrough, journeyTimes } from './classroom';
+import { classroom, classroomFromSearch, classroomLink, classroomRunCode, classroomRunV1, classroomTimeline, eventsThrough, journeyTimes } from './classroom';
 import { admissionRate, distance, frame, parseExerciseRoutes, parseTerrainGrid, simulate, type RouteData } from './crowd';
 
 const routes: RouteData = JSON.parse(readFileSync(new URL('../public/data/rehearsal-routes.json', import.meta.url), 'utf8'));
@@ -71,13 +71,19 @@ test('classroom reference moments preserve the exact schedule and population', (
 });
 
 test('modified run links round trip only supported settings and versions', () => {
-  const settings = { count: 500, walk: 2.4, width: 1, runShare: 0.1, delay: 60, route: 2 };
-  for (const page of ['explore', 'drill'] as const) {
+  const old = { count: 500, walk: 2.4, width: 1, runShare: 0.1, slowShare: 0, delay: 60, hills: false, route: 2 };
+  for (const settings of [old, { ...old, hills: true }, { ...old, slowShare: 0.25 }]) for (const page of ['explore', 'drill'] as const) {
     const url = new URL(classroomLink('th', page, settings), 'https://example.com/');
     assert.equal(url.hash, '#' + page);
-    assert.deepEqual(classroomFromSearch(url.search), { guided: true, run: settings, invalid: false });
+    assert.deepEqual(classroomFromSearch(url.search), { guided: true, run: settings, invalid: false, settings });
   }
-  for (const code of ['500,2.4,0.1,0,60,2', '500,,0.1,1,60,2', '500,2.4,0.1,1,60,2,0', '500,2.4,0.1,1,60,3']) {
+  // A link shared before slopes and slower walkers opens the level-ground schedule it was made with.
+  assert.deepEqual(classroomFromSearch('?lesson=bang-niang-v1').settings, classroomRunV1);
+  assert.equal(classroomRunCode(old), '500,2.4,0.1,1,60,2');
+  assert.match(classroomLink('en', 'explore', old), /lesson=bang-niang-v1&run=500/);
+  assert.match(classroomLink('en', 'explore', classroomRunV1), /lesson=bang-niang-v1#/);
+  assert.match(classroomLink('en', 'explore'), /lesson=bang-niang-v2#/);
+  for (const code of ['500,2.4,0.1,0,60,2', '500,,0.1,1,60,2', '500,2.4,0.1,1,60,2,0', '500,2.4,0.1,1,60,3', '500,2.4,0.1,1,60,2,0.3,1', '500,0.8,0.1,1,60,2,0.1,1', '500,2.4,0.1,1,60,2,0,2']) {
     assert.equal(classroomFromSearch('?lesson=bang-niang-v1&run=' + code).invalid, true);
   }
   assert.equal(classroomFromSearch('?lesson=bang-niang-v9').invalid, true);

@@ -1,4 +1,4 @@
-import { classroomFromSearch, classroomId, classroomLink, classroomRunCode } from './classroom';
+import { classroomFromSearch, classroomScenario, classroomLink, classroomRunCode } from './classroom';
 import { useState } from 'react';
 import { validateDrill } from './research';
 import { parseDrillArchive, type DrillRecord } from './drill-log';
@@ -32,7 +32,7 @@ export function Drill({language}:{language:ManualLanguage}) {
   function record(): DrillRecord {
     return {
       ...counts, route, review, recordedAt: new Date().toISOString(),
-      ...(classroomDrill ? { scenario: classroomId } : {}),
+      ...(classroomDrill ? { scenario: classroomScenario(reference.settings) } : {}),
       ...(classroomDrill && reference.run ? { scenarioRun: classroomRunCode(reference.run) } : {}),
       ...(owner.trim() ? { owner: owner.trim() } : {}),
       ...(retest ? { retest } : {}),
@@ -43,8 +43,8 @@ export function Drill({language}:{language:ManualLanguage}) {
     const lines = [
       'Drill debrief / สรุปผลการซ้อม',
       drill.scenario ? `Classroom reference / บทเรียนอ้างอิง · ${drill.scenario}` : '',
-      classroomDrill && reference.run ? `Modeled settings / ค่าจำลอง · ${reference.run.count} people · ${reference.run.walk} m/s · ${reference.run.runShare * 100}% run · ${reference.run.width} m · +${reference.run.delay} s · approach ${reference.run.route + 1}` : '',
-      classroomDrill ? `Replay reference / เปิดแบบฝึกอ้างอิง · ${new URL(classroomLink(language,'explore',reference.run),location.href)}` : '',
+      classroomDrill && reference.run ? `Modeled settings / ค่าจำลอง · ${reference.run.count} people · ${reference.run.walk} m/s · ${reference.run.runShare * 100}% run · ${reference.run.slowShare * 100}% slower · slopes ${reference.run.hills ? 'on' : 'off'} · ${reference.run.width} m · +${reference.run.delay} s · approach ${reference.run.route + 1}` : '',
+      classroomDrill ? `Replay reference / เปิดแบบฝึกอ้างอิง · ${new URL(classroomLink(language,'explore',reference.settings),location.href)}` : '',
       `Route / เส้นทาง · ${drill.route || '—'}`,
       `Counted / ตรวจนับ · ${drill.reached}/${drill.participants}`,
       `Outstanding / ยังนับไม่ครบ · ${drill.participants - drill.reached}`,
@@ -113,10 +113,10 @@ export function Drill({language}:{language:ManualLanguage}) {
     <div className="drill-task-grid">
       <section className="drill-form" id="drill-form" aria-labelledby="drill-record-title">
         <h2 id="drill-record-title">{t('1 / Record observed counts','1 / บันทึกจำนวนที่สังเกตจริง')}</h2>
-        {classroomDrill && <p className="field-note"><a href={classroomLink(language,'explore',reference.run)}>{reference.run
+        {classroomDrill && <p className="field-note"><a href={classroomLink(language,'explore',reference.settings)}>{reference.run
           ? t('Model reference: modified Bang Niang run', 'แบบจำลองอ้างอิง: บางเนียงที่ปรับค่า')
-          : t('Classroom reference: Bang Niang v1', 'บทเรียนอ้างอิง: บางเนียง รุ่น 1')}</a></p>}
-        {reference.invalid && <p className="field-note">{t('The exercise reference is unavailable.', 'ใช้แบบฝึกอ้างอิงจากลิงก์นี้ไม่ได้')} <a href={classroomLink(language,'drill')}>{t('Use Bang Niang v1', 'ใช้บางเนียง รุ่น 1')}</a></p>}
+          : reference.settings.hills ? t('Classroom reference: Bang Niang v2', 'บทเรียนอ้างอิง: บางเนียง รุ่น 2') : t('Classroom reference: Bang Niang v1', 'บทเรียนอ้างอิง: บางเนียง รุ่น 1')}</a></p>}
+        {reference.invalid && <p className="field-note">{t('The exercise reference is unavailable.', 'ใช้แบบฝึกอ้างอิงจากลิงก์นี้ไม่ได้')} <a href={classroomLink(language,'drill')}>{t('Use Bang Niang v2', 'ใช้บางเนียง รุ่น 2')}</a></p>}
         <label className="drill-route">{t('Route / meeting point (optional)','เส้นทาง / จุดนัดหมาย (ถ้ามี)')}<input maxLength={300} value={route} onChange={e=>setRoute(e.target.value)}/><span className="print-value">{route || t('Not entered','ยังไม่ได้กรอก')}</span></label>
         <div className="drill-counter-grid">{([
           ['participants',t('Participants','ผู้เข้าร่วม')],['reached',t('Counted at meeting point','นับได้ที่จุดนัดหมาย')],['assisted',t('People assisted','ผู้ได้รับความช่วยเหลือ')],['minutes',t('Elapsed minutes','เวลาที่ใช้ (นาที)')],

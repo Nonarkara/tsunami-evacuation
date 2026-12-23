@@ -19,3 +19,5 @@ Canonical deployment: Cloudflare Worker Static Assets at https://tsunami.nonarka
 Escape learning view (3November2026): see docs/ESCAPE-AUDIT-2026-11-03.md for the current scientific and visual contract. Illustration-only water never classifies the walker as overtaken/safe; imported replay remains separate. Preserve persistent Pause, sourced warning→action cues and selected-walker finish/own waits. Direct learning entry uses ?lesson=escape, paused1×. The earlier escape-scenario spec’s race, height-gap and2004reference-level assumptions are superseded.
 
 Current geographic contract (4November2026): only explicit OSM height tags extrude. Unknown and floor-derived source estimates remain flat; older3m visual-massing permission is superseded. See STYLE.md and docs/ORCHESTRATION-2026-11-04.md.
+
+Exercise model v2 (23December2026): slopes and a slower-walker share are part of the classroom preset. v1 links, run codes and drill records must keep their level-ground schedule exactly. Elevation loading is bounded at 8 seconds and never removes a running exercise. See docs/ROUND-SEVEN-2026-12-23.md.

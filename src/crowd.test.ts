@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { simulate, frame, waterScreen, elevation, type RouteData, type TerrainGrid } from './crowd';
+import { simulate, frame, distance, arrivalBy, crowdAlong, crowdAlongPeak, crowdHistory, paceFactors, slopePace, waterScreen, elevation, type RouteData, type TerrainGrid } from './crowd';
 const routes: RouteData = JSON.parse(readFileSync(new URL('../public/data/rehearsal-routes.json', import.meta.url), 'utf8'));
 test('crowd counts are conserved across release, queues, movement and completion', () => {
   const model = simulate(routes, 120, 1.4, 1);
@@ -153,4 +153,87 @@ test('the frame marks which moving agents are running', () => {
   assert.ok(moving.length > 0);
   assert.equal(moving.filter(p => p.properties?.run === true).length, f.running);
   assert.equal(moving.filter(p => p.properties?.run !== true).length, f.walking - f.running);
+});
+
+const grid: TerrainGrid = JSON.parse(readFileSync(new URL('../public/data/terrain.json', import.meta.url), 'utf8'));
+const group = { slow: { count: 150, speed: .8 }, terrain: grid };
+test('slope pace is level at zero, slower uphill, never faster than level, and shared by routes', () => {
+  assert.equal(slopePace(0), 1);
+  assert.equal(slopePace(-.05), 1);
+  assert.ok(Math.abs(slopePace(.1) - Math.exp(-.35)) < 1e-12);
+  assert.ok(slopePace(-.3) < 1);
+  // A plane that climbs 1 m in 10 m to the east: one straight eastward link keeps exp(-0.35) of its pace.
+  const metres = distance([98, 0], [98.01, 0]);
+  const plane: TerrainGrid = { w: 2, h: 2, west: 98, east: 98.01, north: .01, south: -.01, source: 't', accessed: 't', heights: [0, metres / 10, 0, metres / 10] };
+  const line: RouteData = { source: 't', accessed: 't', destination: [98.009, 0], routes: [{ name: 'a', nodeIds: ['1', '2'], coordinates: [[98.001, 0], [98.009, 0]], osmWays: ['1'] }] };
+  assert.ok(Math.abs(paceFactors(line, plane).get('1')! - Math.exp(-.35)) < 1e-9);
+  assert.equal(paceFactors(line, { ...plane, west: 99, east: 100 }).get('1'), 1);
+  // The order of the approaches must not change a shared link.
+  const turned = { ...routes, routes: [...routes.routes].reverse() };
+  const a = paceFactors(routes, grid), b = paceFactors(turned, grid);
+  for (const [edge, factor] of a) assert.ok(Math.abs(factor - b.get(edge)!) < 1e-6, edge);
+});
+test('climbs delay arrivals and leave the schedule conserved', () => {
+  const level = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 });
+  const model = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 }, undefined, group);
+  assert.ok(model.duration > level.duration);
+  for (const t of [0, 30, 1500, 3000, 5000, model.duration]) {
+    const f = frame(model, t);
+    assert.equal(f.arrived + f.queued + f.walking + f.pending, 1500);
+  }
+});
+test('slower walkers are an exact share of walkers and never replace a runner', () => {
+  const plain = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 });
+  const model = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 }, undefined, group);
+  assert.equal(model.people.filter(p => p.slow).length, 150);
+  assert.ok(model.people.every(p => !(p.slow && p.run) && p.speed === (p.run ? 3 : p.slow ? .8 : 1.4)));
+  assert.deepEqual(model.people.map(p => p.run), plain.people.map(p => p.run));
+  assert.deepEqual(routes.routes.map((_, i) => model.people.filter(p => p.slow && p.route === i).length), [50, 50, 50]);
+  // Changing one person's pace leaves everyone else as they were.
+  const twin = simulate(routes, 1500, 1.4, 2, 0, { count: 375, speed: 3 }, 1, group);
+  assert.deepEqual(twin.people.filter(p => p.id !== 1).map(p => p.speed), model.people.filter(p => p.id !== 1).map(p => p.speed));
+  assert.throws(() => simulate(routes, 100, .8, 2, 0, undefined, undefined, { slow: { count: 10, speed: .8 } }), /Slower pace/);
+});
+test('the whole-run history matches the frame at every sample', () => {
+  const model = simulate(routes, 500, 1.4, 1, 60, { count: 125, speed: 3 }, undefined, { slow: { count: 50, speed: .8 }, terrain: grid });
+  for (const s of crowdHistory(model, 60)) {
+    const f = frame(model, s.seconds);
+    assert.deepEqual([s.pending, s.walking, s.queued, s.arrived], [f.pending, f.walking, f.queued, f.arrived], String(s.seconds));
+  }
+});
+test('people along a path are counted once, on that path only', () => {
+  const model = simulate(routes, 500, 1.4, 1);
+  const f = frame(model, 1500), route = routes.routes[1];
+  const chainage = [0]; route.coordinates.slice(1).forEach((p, i) => chainage.push(chainage[i] + distance(route.coordinates[i], p)));
+  const expected = f.features.filter(x => route.nodeIds.includes(x.properties!.edge) && x.properties!.status !== 'pending').reduce((n, x) => n + x.properties!.count, 0);
+  assert.equal(crowdAlong(f.features, route, chainage, 45).reduce((a, b) => a + b, 0), expected);
+});
+
+test('approaches that merge near the end agree on the shared slope in any order', () => {
+  // East approach is flat; west approach climbs 100 m to the merge; the shared tail is about 110 m.
+  const heights = [0, 100, 100, 0, 100, 100];
+  const steep: TerrainGrid = { w: 3, h: 2, west: 98, east: 98.02, north: .01, south: -.01, source: 't', accessed: 't', heights };
+  const tail = { nodeIds: ['m', 'e'], coordinates: [[98.01, 0], [98.01, .001]] as [number, number][] };
+  const make = (id: string, from: number) => ({ name: id, nodeIds: [id, ...tail.nodeIds], coordinates: [[from, 0], ...tail.coordinates] as [number, number][], osmWays: ['1'] });
+  const [a, b] = [make('w', 98.001), make('x', 98.019)];
+  const base = { source: 't', accessed: 't', destination: [98.01, .001] as [number, number] };
+  assert.ok(paceFactors({ ...base, routes: [a, b] }, steep).get('w')! < 1);
+  assert.equal(paceFactors({ ...base, routes: [a, b] }, steep).get('m'), paceFactors({ ...base, routes: [b, a] }, steep).get('m'));
+});
+test('the people-per-100 m scale is never below what the chart can show', () => {
+  for (const [count, walk, width] of [[1500, 1.4, 2], [5000, 2.4, 6]]) {
+    const model = simulate(routes, count, walk, width, 0, { count: count / 4, speed: 3 }, undefined, { slow: { count: count / 10, speed: .8 }, terrain: grid });
+    for (const route of routes.routes) {
+      const chainage = [0]; route.coordinates.slice(1).forEach((p, i) => chainage.push(chainage[i] + distance(route.coordinates[i], p)));
+      const bins = Math.round(chainage.at(-1)! / 100), peak = crowdAlongPeak(model, route, chainage, bins);
+      let seen = 0;
+      for (let i = 0; i <= 400; i++) seen = Math.max(seen, ...crowdAlong(frame(model, model.duration * i / 400).features, route, chainage, bins));
+      assert.ok(peak >= seen && peak <= seen * 1.25, `${count} ${route.name}: ${peak} against ${seen}`);
+    }
+  }
+});
+test('a narrower pinch delays most of the group even when a slower walker is last', () => {
+  const at = (width: number) => simulate(routes, 1500, 1.4, width, 0, { count: 375, speed: 3 }, undefined, group).people;
+  assert.ok(arrivalBy(at(1), .9) > arrivalBy(at(2), .9) + 120);
+  assert.equal(Math.round(arrivalBy(at(1), 1)), Math.round(arrivalBy(at(2), 1)));
 });

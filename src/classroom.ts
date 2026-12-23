@@ -1,8 +1,12 @@
 import type { Person, Rehearsal } from './crowd';
 
-export const classroomId = 'bang-niang-classroom-v1';
-export const classroomQuery = 'bang-niang-v1';
-export const classroom = { count: 1500, walk: 1.4, run: 3, runShare: 0.25, width: 2, delay: 0 };
+/** v1 is the level-ground group. v2 adds slope pace and slower walkers. Both stay readable:
+ * a v1 link, code or drill record keeps the exact schedule it was shared with. */
+export const classroomId = 'bang-niang-classroom-v2';
+export const classroomIdV1 = 'bang-niang-classroom-v1';
+export const classroomQuery = 'bang-niang-v2';
+export const classroomQueryV1 = 'bang-niang-v1';
+export const classroom = { count: 1500, walk: 1.4, run: 3, slow: 0.8, runShare: 0.25, slowShare: 0.1, width: 2, delay: 0, hills: true };
 
 export function journeyTimes(person: Person) {
   const release = person.legs[0].arrival;
@@ -40,29 +44,36 @@ export function classroomTimeline(model: Rehearsal) {
   };
 }
 
-export type ClassroomRun = Pick<typeof classroom, 'count' | 'walk' | 'runShare' | 'width' | 'delay'> & { route: number };
+export type ClassroomRun = Pick<typeof classroom, 'count' | 'walk' | 'runShare' | 'slowShare' | 'width' | 'delay' | 'hills'> & { route: number };
 export const defaultClassroomRun: ClassroomRun = { count: classroom.count, walk: classroom.walk,
-  runShare: classroom.runShare, width: classroom.width, delay: classroom.delay, route: 1 };
+  runShare: classroom.runShare, slowShare: classroom.slowShare, width: classroom.width, delay: classroom.delay, hills: classroom.hills, route: 1 };
+export const classroomRunV1: ClassroomRun = { ...defaultClassroomRun, slowShare: 0, hills: false };
+const isV1 = (run: ClassroomRun) => !run.slowShare && !run.hills;
 
 export function parseClassroomRun(value: string): ClassroomRun | undefined {
   if (value.length > 40) return;
   const fields = value.split(',');
-  if (fields.length !== 6 || !fields.every(field => /^\d+(?:\.\d+)?$/.test(field))) return;
-  const [count, walk, runShare, width, delay, route] = fields.map(Number);
+  if ((fields.length !== 6 && fields.length !== 8) || !fields.every(field => /^\d+(?:\.\d+)?$/.test(field))) return;
+  const [count, walk, runShare, width, delay, route, slowShare = 0, hills = 0] = fields.map(Number);
   if (![500, 1500, 5000].includes(count) || ![0.8, 1.4, 2.4].includes(walk)
       || ![0, 0.1, 0.25, 0.5].includes(runShare) || ![1, 2, 6].includes(width)
-      || ![0, 60, 300].includes(delay) || ![0, 1, 2].includes(route)) return;
-  return { count, walk, runShare, width, delay, route };
+      || ![0, 60, 300].includes(delay) || ![0, 1, 2].includes(route)
+      || ![0, 0.1, 0.25].includes(slowShare) || ![0, 1].includes(hills) || (slowShare > 0 && walk <= classroom.slow)) return;
+  return { count, walk, runShare, slowShare, width, delay, hills: hills === 1, route };
 }
 
-export function classroomRunCode({ count, walk, runShare, width, delay, route }: ClassroomRun) {
-  return [count, walk, runShare, width, delay, route].join(',');
+export function classroomRunCode(run: ClassroomRun) {
+  const code = [run.count, run.walk, run.runShare, run.width, run.delay, run.route];
+  return (isV1(run) ? code : [...code, run.slowShare, run.hills ? 1 : 0]).join(',');
 }
+export function isPresetRun(run: ClassroomRun) {
+  return classroomRunCode(run) === classroomRunCode(isV1(run) ? classroomRunV1 : defaultClassroomRun);
+}
+export function classroomScenario(run: ClassroomRun) { return isV1(run) ? classroomIdV1 : classroomId; }
 
 export function classroomLink(language: 'en' | 'th', page: 'explore' | 'drill', run = defaultClassroomRun) {
-  const code = classroomRunCode(run);
-  const params = new URLSearchParams({ lang: language, lesson: classroomQuery });
-  if (code !== classroomRunCode(defaultClassroomRun)) params.set('run', code);
+  const params = new URLSearchParams({ lang: language, lesson: isV1(run) ? classroomQueryV1 : classroomQuery });
+  if (!isPresetRun(run)) params.set('run', classroomRunCode(run));
   return `?${params}#${page}`;
 }
 
@@ -70,10 +81,12 @@ export function classroomFromSearch(search: string) {
   const params = new URLSearchParams(search);
   const lesson = params.get('lesson');
   const code = params.get('run');
-  const guided = lesson === classroomQuery;
+  const guided = lesson === classroomQuery || lesson === classroomQueryV1;
   const run = guided && code !== null ? parseClassroomRun(code) : undefined;
   const invalid = guided ? code !== null && !run : !!lesson?.startsWith('bang-niang-') || code !== null;
-  return { guided, run, invalid };
+  /** What the link opens: its own settings, or the preset of the version it names. */
+  const settings = run ?? (lesson === classroomQueryV1 ? classroomRunV1 : defaultClassroomRun);
+  return { guided, run, invalid, settings };
 }
 
 export function eventsThrough(times: number[], seconds: number) {

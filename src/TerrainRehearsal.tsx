@@ -1,5 +1,5 @@
 import { ClassroomLesson } from './ClassroomLesson';
-import { classroom, classroomFromSearch, classroomLink, defaultClassroomRun, type ClassroomRun } from './classroom';
+import { classroom, classroomFromSearch, classroomLink, type ClassroomRun } from './classroom';
 import { DockControls } from './BannerDock';
 import { ReadingDialog } from './ReadingDialog';
 import { ExerciseMethod } from './ExerciseMethod';
@@ -28,10 +28,10 @@ import { manualLanguage } from './manual-content';
 import { SunIndicator } from './SunIndicator';
 import type { CoastalRegion } from './research';
 import { areaPacks, alongRoute, bearing, routeChainage, walkerProgress, walkerSchedule, nextTurn, routeArrows, demonstrationLevel, parseHazardReplay, type HazardReplay } from './rehearsal';
-import { simulate, frame, elevation, parseExerciseRoutes, parseTerrainGrid, type RouteData, type TerrainGrid, type Coord } from './crowd';
+import { simulate, frame, arrivalBy, crowdAlong, crowdAlongPeak, crowdHistory, elevation, parseExerciseRoutes, parseTerrainGrid, type RouteData, type TerrainGrid, type Coord } from './crowd';
 import { paceLines, segmentWaits, speedForSeconds, bottleneckSummaries } from './escape-timing';
 import { waitClock } from './viz';
-import { PaceRuler, ProfileQueue, StackBar } from './charts';
+import { PaceRuler, ProfileQueue, StackBar, StackHistory } from './charts';
 import { EscapeGuide, EscapeMethod, EscapePlayback, type EscapeGuideProps } from './EscapeGuide';
 import { WarningLesson } from './WarningLesson';
 import { rokehanScene, sceneTimeOfDay } from './scene-reference';
@@ -110,7 +110,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const areaPack = areaPacks[region.id];
   const isStudy = !!areaPack?.routesUrl && (areaPack.placeIndex === undefined || areaPack.placeIndex === selected);
   const [classroomEntry] = useState(() => classroomFromSearch(location.search));
-  const initialRun = classroomEntry.run ?? defaultClassroomRun;
+  const initialRun = classroomEntry.settings;
   const initialLesson = isStudy && new URLSearchParams(location.search).get('lesson') === 'escape';
   const waterLayer = useRef<ReplayWaterLayer | null>(null);
   const [waterSurfaceError, setWaterSurfaceError] = useState('');
@@ -128,6 +128,12 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const [count, setCount] = useState(initialRun.count), [speed, setSpeed] = useState(initialRun.walk), [width, setWidth] = useState(initialRun.width);
   const [runShare, setRunShare] = useState(initialLesson ? 0 : initialRun.runShare), [targetMinutes, setTargetMinutes] = useState(30);
   const runCount = Math.round(count * runShare);
+  const [slowChoice, setSlowShare] = useState(initialLesson ? 0 : initialRun.slowShare), [hills, setHills] = useState(initialRun.hills);
+  const slowShare = speed > classroom.slow ? slowChoice : 0;
+  const slope = hills && !!grid;
+  // Set when the exercise gave up waiting for elevation and went on with level ground.
+  const [levelFallback, setLevelFallback] = useState(false);
+  const plan = useMemo(() => ({ slow: { count: Math.round(count * slowShare), speed: classroom.slow }, terrain: slope ? grid : undefined }), [count, slowShare, slope, grid]);
 
   const [mode, setMode] = useState<'crowd' | 'water' | 'escape'>(initialLesson?'escape':'crowd');
   const [started, setStarted] = useState(false), [preparation, setPreparation] = useState(initialRun.delay);
@@ -136,7 +142,23 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
 
   // Compute model and duration early for the playback hook
   const activeHazard = mode === 'escape' ? undefined : hazard;
-  const model = useMemo(() => data && isStudy ? simulate(data, count, speed, width, preparation, { count: runCount, speed: RUN_PACE }) : undefined, [data, count, speed, width, preparation, runCount, isStudy]);
+  // Wait for the elevation grid rather than show level-ground times first and change them. The wait
+  // is bounded: a failed or slow grid turns slopes off, so a later retry never removes a running exercise.
+  const waitingForGrid = !!data && isStudy && hills && !grid, gridFailed = !!dataFailures.grid;
+  useEffect(() => {
+    if (!waitingForGrid) return;
+    const id = setTimeout(() => { setHills(false); setLevelFallback(true); }, gridFailed ? 0 : 8000);
+    return () => clearTimeout(id);
+  }, [waitingForGrid, gridFailed]);
+  // Elevation that arrives before anyone starts restores the exercise that was asked for.
+  // Once someone has started, only they turn slopes on: a reset must not change a second setting.
+  const everStarted = useRef(false);
+  useEffect(() => {
+    if (started) everStarted.current = true;
+    if (grid && levelFallback && !everStarted.current) { setHills(true); setLevelFallback(false); }
+  }, [grid, levelFallback, started]);
+  const modelReady = !!data && isStudy && !waitingForGrid;
+  const model = useMemo(() => data && modelReady ? simulate(data, count, speed, width, preparation, { count: runCount, speed: RUN_PACE }, undefined, plan) : undefined, [data, count, speed, width, preparation, runCount, modelReady, plan]);
   const duration = Math.max(model?.duration ?? 0, activeHazard?.frames.at(-1)?.seconds ?? 0, animateWater ? riseMinutes * 60 : 0);
 
   const alignCamera = useRef<((time: number) => void) | null>(null);
@@ -288,10 +310,10 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     if (!hazard) void read(areaPack.hazardUrl, 'replay', value => parseHazardReplay(value, region.id), setHazard);
     return () => abort.abort();
   }, [areaPack, dataAttempt]);
-  const compareModel = useMemo(() => data && isStudy && walkCompare === 'compare' ? simulate(data, count, speed, width, 0, { count: runCount, speed: RUN_PACE }) : undefined, [data, count, speed, width, runCount, walkCompare, isStudy]);
+  const compareModel = useMemo(() => data && isStudy && walkCompare === 'compare' ? simulate(data, count, speed, width, 0, { count: runCount, speed: RUN_PACE }, undefined, plan) : undefined, [data, count, speed, width, runCount, walkCompare, isStudy, plan]);
   const current = useMemo(() => model ? frame(model, started ? seconds : -1) : undefined, [model, seconds, started]);
   const compareCurrent = useMemo(() => compareModel ? frame(compareModel, started ? seconds : -1) : undefined, [compareModel, seconds, started]);
-  useEffect(() => { pause(); seek(0); setStarted(false); setQueueFocus(undefined); }, [count, speed, width, preparation, runShare, region.id, selected]);
+  useEffect(() => { pause(); seek(0); setStarted(false); setQueueFocus(undefined); }, [count, speed, width, preparation, runShare, slowShare, slope, region.id, selected]);
   const shownWaterLevel = animateWater ? demonstrationLevel(waterSeconds, peak, riseMinutes * 60) : water;
   useEffect(() => {
     if (flat || !host.current) { setReady(false); return; }
@@ -370,10 +392,15 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       m.addLayer({ id: 'route-casing', type: 'line', source: 'routes', paint: { 'line-color': '#12354e', 'line-width': 8 } });
       m.addLayer({ id: 'routes', type: 'line', source: 'routes', paint: { 'line-color': ['match', ['get', 'route'], 0, '#fafaf7', 1, '#f59e0b', '#b9ddf0'], 'line-width': 3 } });
       m.addLayer({id:'ddpm-villages',type:'circle',source:'ddpm-villages',paint:{'circle-radius':4,'circle-color':riskPoint.fill,'circle-stroke-color':riskPoint.stroke,'circle-stroke-width':riskPoint.strokeWidth}});
-      m.addLayer({ id: 'people', type: 'circle', source: 'people', filter: ['all', ['==', ['get', 'status'], 'walking'], ['!=', ['get', 'run'], true]], paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.6, 15, 4.5, 17, 6, 19, 9], 'circle-color': ['match', ['get', 'status'], 'queued', '#f59e0b', 'pending', '#9ba39a', '#fafaf7'], 'circle-stroke-color': '#12354e', 'circle-stroke-width': 1 } });
+      // The outline sits under every dot, so a dense group reads as one pale band with an
+      // edge instead of a stack of dark rims.
+      m.addLayer({ id: 'people-outline', type: 'circle', source: 'people', filter: ['all', ['==', ['get', 'status'], 'walking'], ['!=', ['get', 'run'], true]], paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3.8, 15, 5, 17, 6, 19, 9], 'circle-color': '#12354e' } });
+      m.addLayer({ id: 'people', type: 'circle', source: 'people', filter: ['all', ['==', ['get', 'status'], 'walking'], ['!=', ['get', 'run'], true]], paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.6, 15, 3.7, 17, 4.6, 19, 7.5], 'circle-color': '#fafaf7' } });
       // Runners are drawn as hollow rings: a shape difference, never a colour that
       // would read as safer or safer-looking.
       m.addLayer({ id: 'runners', type: 'circle', source: 'people', filter: ['all', ['==', ['get', 'status'], 'walking'], ['==', ['get', 'run'], true]], paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3.8, 15, 6, 17, 8, 19, 11], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#12354e', 'circle-stroke-width': 2 } });
+      // Slower walkers carry a dark centre: shape again, not a colour that ranks people.
+      m.addLayer({ id: 'slower', type: 'circle', source: 'people', filter: ['all', ['==', ['get', 'status'], 'walking'], ['==', ['get', 'slow'], true]], paint: { 'circle-pitch-scale':'viewport', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 1.2, 15, 2, 17, 2.8, 19, 4], 'circle-color': '#12354e' } });
       m.addLayer({ id: 'tracked-person', type: 'circle', source: 'people',
         filter: ['==', ['get', 'person'], -1],
         paint: { 'circle-pitch-scale': 'viewport', 'circle-radius': 6, 'circle-opacity': 0,
@@ -518,8 +545,8 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   }, [trackedId, ready]);
   const runnerTwin = useMemo(() => {
     if (!data || !isStudy || selectedPersonId === undefined || camera !== 'walk' || operationView !== 'guide') return undefined;
-    return simulate(data, count, speed, width, preparation, { count: runCount, speed: RUN_PACE }, selectedPersonId).people[selectedPersonId];
-  }, [data, isStudy, selectedPersonId, count, speed, width, preparation, runCount, camera, operationView]);
+    return simulate(data, count, speed, width, preparation, { count: runCount, speed: RUN_PACE }, selectedPersonId, plan).people[selectedPersonId];
+  }, [data, isStudy, selectedPersonId, count, speed, width, preparation, runCount, camera, operationView, plan]);
   const runnerProgress = runnerTwin && active ? walkerProgress(runnerTwin, active, started ? seconds : -1, chainage) : undefined;
   const selectedCompareWalker = compareModel?.people.find(p => p.route === route);
   const compareProgress = selectedCompareWalker && active ? walkerProgress(selectedCompareWalker, active, started ? seconds : -1, chainage) : undefined;
@@ -773,7 +800,10 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   const routeNamesTh:Record<string,string>={'North approach':'เส้นทางเหนือ','Central approach':'เส้นทางกลาง','South approach':'เส้นทางใต้'};
   const routeName = active ? t(active.name,routeNamesTh[active.name]??active.name) : t('Practice route','เส้นทางฝึก');
   const progressLabel = progress ? {preparing:t('preparing','เตรียมในแบบฝึก'),moving:t('moving','กำลังเดิน'),queued:t('queued','รอคิว'),arrived:t('arrived','ถึงปลายทาง')}[progress.state] : '';
-  const lastArrival = useMemo(() => model?.people.reduce((last, person) => Math.max(last, person.finish), 0), [model]);
+  const [halfArrived, mostArrived] = useMemo(() => [.5, .9].map(share => model ? arrivalBy(model.people, share) : 0), [model]);
+  // Undefined without a model: water playback has no crowd to finish.
+  const lastArrival = useMemo(() => model && arrivalBy(model.people, 1), [model]);
+  const history = useMemo(() => model && crowdHistory(model).map(s => [s.arrived, s.queued, s.walking, s.pending]), [model]);
   const crowdFinished = lastArrival !== undefined && seconds >= lastArrival;
   const playbackAction = isPlaying ? t('Pause','หยุด') : crowdFinished
     ? t('Replay','เล่นใหม่') : started ? t('Resume','เล่นต่อ') : t('Start','เริ่ม');
@@ -857,6 +887,10 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     label.hidden = waiting === 0;
     label.textContent = waiting.toLocaleString(language);
   }, [queues, model, language, mode, ready]);
+  const pathBins = Math.max(1, Math.round((chainage.at(-1) ?? 0) / 100));
+  const along = useMemo(() => active && current ? crowdAlong(current.features, active, chainage, pathBins) : undefined, [active, current, chainage, pathBins]);
+  // One scale for the whole run, so a bar that shrinks means fewer people, not a new axis.
+  const alongMax = useMemo(() => active && model ? 100 * Math.ceil(.01 * crowdAlongPeak(model, active, chainage, pathBins)) : 0, [active, model, chainage, pathBins]);
   const profile = useMemo(() => active && grid ? active.coordinates.map(p => elevation(grid, p)) : [], [active, grid]);
   const knownHeights = profile.filter((h): h is number => h !== null && Number.isFinite(h));
   const heightText = (h: number | null | undefined) => h == null ? t('unknown','ไม่ทราบ') : `≈ ${Math.round(h)} m`;
@@ -883,6 +917,15 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   }
   const showClassroom = mode === 'crowd' && operationView === 'operate' && isStudy && !!model && !!data;
   const compactReading = compactLesson && showClassroom;
+  /* Takes the route-cue line, not a line of its own: on a phone anything below the console is out of reach. */
+  const elevationNotice = isStudy && (levelFallback || dataFailures.grid) && <div className="dataset-status elevation-notice">
+    <span role="status">{levelFallback
+      ? grid ? t('Elevation loaded. This run is level ground.','โหลดความสูงแล้ว แต่รอบนี้คิดทางราบ') : t('No elevation data: level-ground times.','ไม่มีข้อมูลความสูง คิดเวลาทางราบ')
+      : t('No elevation data: profile and water off.','ไม่มีข้อมูลความสูง ปิดกราฟและภาพน้ำ')}</span>
+    {levelFallback && grid
+      ? <button onClick={() => { setHills(true); setLevelFallback(false); }}>{t('Use slopes','คิดทางชัน')}</button>
+      : <button onClick={() => setDataAttempt(value => value + 1)}>{t('Retry','โหลดใหม่')}</button>}
+  </div>;
   const stallNotice = stalled && <div className="dataset-status playback-recovery">
     <span role="status">{t('Playback paused after slow frames.', 'หยุดเล่นชั่วคราวเพราะภาพกระตุก')}</span>
     {ready && !flat && dimension === '3d' && <button onClick={event => {
@@ -929,20 +972,22 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       </div>
       <WarningLesson language={language}/>
     </>}
-    {!model && (hazard || animateWater) && <div className="imported-replay-controls"><button onClick={startExercise}>{isPlaying ? 'Pause' : started ? 'Run' : 'Start warning'}</button><label>Warning +{minutes(seconds)}<TimeScrubber label="Imported scenario time" duration={duration} value={seconds} onChange={value => { setStarted(true); seek(value); pause(); }} /></label><span>{waterFrame ? `Imported research frame \u00b7 ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m deep` : 'No model frame at this time'}</span></div>}
+    {!model && !waitingForGrid && (hazard || animateWater) && <div className="imported-replay-controls"><button onClick={startExercise}>{isPlaying ? 'Pause' : started ? 'Run' : 'Start warning'}</button><label>Warning +{minutes(seconds)}<TimeScrubber label="Imported scenario time" duration={duration} value={seconds} onChange={value => { setStarted(true); seek(value); pause(); }} /></label><span>{waterFrame ? `Imported research frame \u00b7 ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m deep` : 'No model frame at this time'}</span></div>}
     {isStudy && model && data && <>
       <div className="rehearsal-panel" hidden={mode !== 'crowd'}>
       <div className="rehearsal-controls" id="rehearsal-controls">
         <div className="control-group"><span className="control-group-label">{t('Group','กลุ่ม')}</span>
           <label>{t('People','ผู้คน')}<select aria-label={t('People','ผู้คน')} value={count} onChange={e => setCount(Number(e.target.value))}><option value={500}>500</option><option value={1500}>1,500</option><option value={5000}>5,000</option></select></label>
           <label title={t('Assumed running pace: 3 m/s','ความเร็ววิ่งสมมติ 3 ม./วินาที')}>{t('Runners','ผู้วิ่ง')}<select aria-label={t('Share of the group moving at a run pace','สัดส่วนผู้ใช้ความเร็ววิ่ง')} value={runShare} onChange={e => setRunShare(Number(e.target.value))}><option value={0}>{t('None','ไม่มี')}</option><option value={0.1}>10%</option><option value={0.25}>25%</option><option value={0.5}>50%</option></select></label>
+          <label title={t(`Assumed slower pace: ${classroom.slow} m/s, for people who need more time`,`ความเร็วสมมติของผู้เดินช้า ${classroom.slow} ม./วินาที`)}>{t('Slower','เดินช้า')}<select aria-label={t('Share of the group walking slower','สัดส่วนผู้เดินช้า')} disabled={speed <= classroom.slow} value={slowShare} onChange={e => setSlowShare(Number(e.target.value))}><option value={0}>{t('None','ไม่มี')}</option><option value={0.1}>10%</option><option value={0.25}>25%</option></select></label>
         </div>
         <div className="control-group"><span className="control-group-label">{t('Movement','การเคลื่อนที่')}</span>
           <label title={t('Walking pace of the group. An assumed exercise parameter.','จังหวะเดินของกลุ่ม เป็นค่าตั้งสมมติของแบบฝึก')}>{t('Pace','จังหวะ')}<select aria-label="Walking pace" value={speed} onChange={e => setSpeed(Number(e.target.value))}><option value={0.8}>0.8 m/s</option><option value={1.4}>1.4 m/s</option><option value={2.4}>2.4 m/s</option></select></label>
           <label>{t('Delay','เวลาเตรียม')}<select aria-label={t('Preparation delay','เวลาเตรียม')} value={preparation} onChange={e => setPreparation(Number(e.target.value))}><option value={0}>0 s</option><option value={60}>1 min</option><option value={300}>5 min</option></select></label>
+          <label title={t('Climbs slow everyone, from coarse elevation data','ทางขึ้นทำให้ทุกคนช้าลง คำนวณจากข้อมูลความสูงแบบหยาบ')}>{t('Slopes','ทางชัน')}<select aria-label={t('Slopes change pace','ให้ความชันมีผลต่อความเร็ว')} disabled={!grid} value={slope ? 1 : 0} onChange={e => { setHills(e.target.value === '1'); setLevelFallback(false); }}><option value={1}>{t('On','คิด')}</option><option value={0}>{t('Off','ไม่คิด')}</option></select></label>
         </div>
         <div className="control-group"><span className="control-group-label">{t('Scenario','สถานการณ์')}</span>
-          <label>{t('Route','เส้นทาง')}<select aria-label={t('Route','เส้นทาง')} value={route} onChange={e => { pause(); setRoute(Number(e.target.value)); }}>{data.routes.map((r, i) => <option value={i} key={r.name}>{t(r.name.replace(" approach", ""), routeNamesTh[r.name] ?? r.name)}</option>)}</select></label>
+          <label>{t('Route','เส้นทาง')}<select aria-label={t('Route','เส้นทาง')} value={route} onChange={e => { pause(); setRoute(Number(e.target.value)); }}>{data.routes.map((r, i) => <option value={i} key={r.name}>{t(r.name.replace(" approach", ""), (routeNamesTh[r.name] ?? r.name).replace("เส้นทาง", ""))}</option>)}</select></label>
           <label title={t('Illustrative water level','ระดับน้ำเพื่อการสาธิต')}>{t('Water','น้ำ')}<select aria-label={t('Illustrative water level','ระดับน้ำเพื่อการสาธิต')} disabled={!!hazard || flat || !grid} value={animateWater ? peak : 0} onChange={e => {
             const val = Number(e.target.value);
             if (val === 0) {
@@ -963,8 +1008,11 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
           { kind: 'walking', label: t('moving','กำลังเคลื่อนที่'), value: current?.walking ?? 0 },
           { kind: 'queued', label: t('queued','รอที่จุด'), value: current?.queued ?? 0 },
           { kind: 'arrived', label: t('at end','ถึงปลายทาง'), value: current?.arrived ?? 0 },
-        ]} />
-        <span>{t('Last arrival','มาถึงล่าสุด')} <strong>{minutes(lastArrival ?? model.duration)}</strong> · {t('max wait','รอนานสุด')} <strong>{minutes(model.maxQueueWait)}</strong></span>
+        ]}>
+          {history && <StackHistory kinds={['arrived','queued','walking','pending']} columns={history} duration={model.duration} position={started ? seconds : 0}
+            label={t(`Crowd state over the whole run, 0:00 to ${minutes(model.duration)}. Half have arrived by ${minutes(halfArrived)}, 90% by ${minutes(mostArrived)}.`,`สถานะกลุ่มคนตลอดแบบฝึก 0:00 ถึง ${minutes(model.duration)} ถึงปลายทางครึ่งหนึ่งภายใน ${minutes(halfArrived)} และ 90% ภายใน ${minutes(mostArrived)}`)} />}
+        </StackBar>
+        <span>{t('90% arrive by','ถึง 90% ใน')} <strong>{minutes(mostArrived)}</strong> · {t('last','สุดท้าย')} <strong>{minutes(lastArrival ?? model.duration)}</strong> · {t('max wait','รอนานสุด')} <strong>{minutes(model.maxQueueWait)}</strong></span>
         {runCount > 0 && <span className="runner-count"><strong>{current?.running.toLocaleString(language)}</strong> / {runCount.toLocaleString(language)} {t("running now · included in moving","กำลังวิ่ง · รวมในผู้เคลื่อนที่")}</span>}
       </div>
       {finding}
@@ -978,8 +1026,8 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
             unitLabel={t('Pace m/s → free-flow minutes','จังหวะ ม./วิ → เวลาเมื่อไม่มีคิว (นาที)')}
             marks={paceLadder.map(line => ({ label: `${line.run ? '▸' : ''}${line.pace}→${Math.round(line.seconds / 60)}′`, minutes: line.seconds / 60, kind: line.run ? 'run' : line.pace === speed ? 'own' : 'walk' }))}
             target={targetMinutes}
-            targetLabel={t(`${targetMinutes} min needs ${speedForSeconds(active, targetMinutes * 60).toFixed(1)} m/s`,`${targetMinutes} นาที ต้อง ${speedForSeconds(active, targetMinutes * 60).toFixed(1)} ม./วิ`)}
-            ariaLabel={t(`Free-flow time to the exercise end: ${paceLadder.map(l => `${l.label} ${minutes(l.seconds)}`).join(', ')}. ${targetMinutes} minutes needs ${speedForSeconds(active, targetMinutes * 60).toFixed(1)} m/s without queueing.`,`เวลาถึงปลายทางเมื่อไม่มีคิว: ${paceLadder.map(l => `${l.pace} ม./วิ ${minutes(l.seconds)}`).join(', ')}`)} />
+            targetLabel={t(`${targetMinutes} min needs ${speedForSeconds(active, targetMinutes * 60, model.paceFactors).toFixed(1)} m/s`,`${targetMinutes} นาที ต้อง ${speedForSeconds(active, targetMinutes * 60, model.paceFactors).toFixed(1)} ม./วิ`)}
+            ariaLabel={t(`Free-flow time to the exercise end: ${paceLadder.map(l => `${l.label} ${minutes(l.seconds)}`).join(', ')}. ${targetMinutes} minutes needs ${speedForSeconds(active, targetMinutes * 60, model.paceFactors).toFixed(1)} m/s without queueing.`,`เวลาถึงปลายทางเมื่อไม่มีคิว: ${paceLadder.map(l => `${l.pace} ม./วิ ${minutes(l.seconds)}`).join(', ')}`)} />
           <p className="field-note">{t('Free flow, no queueing. Exercise times, not wave-arrival margins or advice.','ไม่มีคิว เป็นเวลาแบบฝึก ไม่ใช่เวลาก่อนคลื่นมาถึงหรือคำแนะนำ')}</p>
         </div>
       )}
@@ -1011,6 +1059,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       <div className="terrain-analysis-row">
         <div className="route-profile"><strong>{t(areaPack?.label??region.places[selected].name,region.places[selected].thaiName)}: {routeName}{mode === 'escape' ? '' : ` · ${((model.distance[route] ?? 0) / 1000).toFixed(2)} km`}</strong><span>{progress ? (mode === 'escape' ? progressLabel : `${(Math.max(0, progress.total - progress.metres) / 1000).toFixed(2)} km ${t('to practice end','ถึงปลายทางฝึก')} · ${progressLabel}`) : t('Approximate DEM profile','ระดับภูมิประเทศแบบหยาบ')}</span>
           <ProfileQueue chainage={chainage} profile={profile} waits={waits} position={started && progress ? progress.metres : undefined}
+            people={along} peopleMax={alongMax} peopleLabel={t('People per 100 m now','จำนวนคนต่อ 100 ม. ขณะนี้')}
             profileLabel={t('DEM m · gaps = missing','DEM ม. · เว้นข้อมูลที่ขาด')}
             queueLabel={t('Wait per segment','รอต่อช่วง')} queueMaxLabel={t('max per segment','สูงสุดต่อช่วง')}
             ariaLabel={t(`Terrain elevation profile ${heightRange}, gaps are missing data. Modelled queue wait per segment on the same distance axis; longest ${waits.length ? Math.floor(Math.max(...waits.map(w => w.waitSeconds))) : 0} s. Not a safety classification.`,`ระดับภูมิประเทศ ${heightRange} ช่องว่างคือไม่มีข้อมูล เวลารอคิวจำลองต่อช่วงทางบนแกนระยะทางเดียวกัน ไม่ใช่การจัดระดับความปลอดภัย`)} />
@@ -1085,7 +1134,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     </div>}
     <div className="terrain-caption"><div className="caption-top">
       <span>{villagePick ? `${villagePick.Village} \u00b7 DDPM ${villagePick.OBJECTID} \u00b7 ${t('inventory only','\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19')}` : showRiskVillages&&mode!=='escape'&&riskVillages ? `DDPM \u00b7 ${riskVillages.featureCount} \u00b7 ${t('inventory, not refuges','\u0e1a\u0e31\u0e0d\u0e0a\u0e35 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}` : queueFocus ? `${queueCount.toLocaleString()} ${queueFocus.status === 'queued' ? t('queued','รอคิว') : t('awaiting release','รอปล่อยตัว')} · ${t('model node, no crowd footprint','จุดโครงข่าย ไม่จำลองพื้นที่ฝูงชน')}` : point ? `${point.coord[1].toFixed(5)}, ${point.coord[0].toFixed(5)} · ${point.elevation === null ? t('height unavailable','ไม่มีข้อมูลความสูง') : `DEM ≈ ${Math.round(point.elevation)} m · ${t('not a safety test','ไม่ยืนยันความปลอดภัย')}`}` : <>{`${camera === 'walk' && !flat ? '' : `${t(region.places[selected]?.name,region.places[selected]?.thaiName ?? region.places[selected]?.name)} · `}${flat ? (isStudy ? t('2D rehearsal','แบบฝึก 2 มิติ') : t('basic 2D reference','แผนที่อ้างอิง 2D')) : dimension === '2d' ? t('2D replay','เล่นซ้ำ 2D') : camera === 'walk' ? `${eyeViewReady ? t('1.65m eye','สายตา 1.65m') : t('Ground view loading','กำลังโหลดมุมมองพื้น')} · DEM${buildingsEnabled && buildings ? ` · ${t('unknown heights flat','ไม่ทราบความสูง: แบน')}` : ''}` : activeHazard && waterFrame ? `${t('depth','ความลึก')} ${depthRange(waterFrame.depthM).min.toFixed(1)}\u2013${depthRange(waterFrame.depthM).max.toFixed(1)} m` : buildingsEnabled && buildings ? `${buildings.counts.heightTag} ${t('tagged heights; others flat','ระบุความสูง ส่วนอื่นแบน')}` : terrainLoaded && draped ? t('1× relief','ความสูง 1 เท่า') : t('terrain loading','กำลังโหลดภูมิประเทศ')}`} <span className="nowrap">({t('practice only','ฝึกเท่านั้น')})</span></>}</span>
-      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy ? t('Open circles: coastal starts. Square: unapproved practice end. Chevrons: direction. Amber point: assumed pinch point. White points move; hollow rings use the model run pace. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','วงกลมโปร่ง: จุดเริ่มริมฝั่ง สี่เหลี่ยม: ปลายทางฝึกที่ยังไม่รับรอง ลูกศร: ทิศทาง จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
+      <ReadingDialog language={language} className="terrain-map-key" title={t('Map key','คำอธิบายแผนที่')} triggerLabel="ⓘ"><p>{isStudy ? t('Open circles: coastal starts. Square: unapproved practice end. Chevrons: direction. Amber point: assumed pinch point. White points move; hollow rings use the model run pace; a dark centre marks a slower walker. Amber/gray counts wait at exact model nodes, not physical crowd footprints.','วงกลมโปร่ง: จุดเริ่มริมฝั่ง สี่เหลี่ยม: ปลายทางฝึกที่ยังไม่รับรอง ลูกศร: ทิศทาง จุดอำพัน: คอขวดสมมติ จุดขาวเคลื่อนที่ วงโปร่งใช้ความเร็ววิ่งของแบบจำลอง จุดที่มีแกนเข้มคือผู้เดินช้า จำนวนอำพัน/เทารอที่จุดโครงข่าย ไม่ใช่พื้นที่ฝูงชนจริง') : t('Geographic reference; no crowd or route layers here.','อ้างอิงภูมิศาสตร์ ไม่มีชั้นฝูงชนหรือเส้นทางในมุมมองนี้')} {t('Place labels anchor mapped street nodes near each place, not beach centres, entrances or refuges. Click terrain for approximate DEM height; no height establishes safety.','ป้ายสถานที่ยึดจุดถนน OSM ใกล้พื้นที่ ไม่ใช่ใจกลางหาด ทางเข้า หรือจุดอพยพ คลิกภูมิประเทศดู DEM โดยประมาณ ความสูงไม่ยืนยันความปลอดภัย')}</p>{showRiskVillages&&mode!=='escape'&&riskVillages&&<p>{t('DDPM inventory rings: one symbol for every Risk code; source snapshot','\u0e27\u0e07\u0e08\u0e38\u0e14\u0e1a\u0e31\u0e0d\u0e0a\u0e35 DDPM: \u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e17\u0e38\u0e01\u0e23\u0e2b\u0e31\u0e2a Risk \u0e20\u0e32\u0e1e\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25')} {riskVillages.reviewedAt}. {t('Not people, inundation depth, routes or refuges.','\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e19 \u0e04\u0e27\u0e32\u0e21\u0e25\u0e36\u0e01\u0e19\u0e49\u0e33 \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 \u0e2b\u0e23\u0e37\u0e2d\u0e08\u0e38\u0e14\u0e2d\u0e1e\u0e22\u0e1e')}</p>}{mode==='escape'&&bottlenecks.length>0&&<p><span className="choke-legend"><span className="choke-legend-swatch" aria-hidden="true"/><span className="choke-legend-label">⚠ 1–3</span></span> {t('Choke points ranked by modeled wait (tap to inspect)','คอขวดเรียงตามเวลารอจำลอง (แตะเพื่อตรวจสอบ)')}</p>}<p>{t('Walk-through opens paused at 1×. Start explicitly; 5×/30×/120× compress exercise time. Manual input, changing task or leaving the page pauses playback. Rendering stalls do not jump the clock ahead. Images and coarse DEM remain source-limited; requesting 2 pixels per CSS pixel does not create street detail.','มุมมองเดินเริ่มหยุดที่ 1× กดเริ่มเอง ความเร็ว 5×/30×/120× ย่อเวลาแบบฝึก การควบคุมด้วยตนเอง เปลี่ยนงาน หรือออกจากหน้าจะหยุดเล่น การสะดุดไม่กระโดดเวลา ภาพและ DEM หยาบจำกัดตามต้นทาง การขอ 2 พิกเซลต่อพิกเซล CSS ไม่ได้เพิ่มรายละเอียดถนน')}</p><p>{t('Buildings retain OSM footprints. Only explicit source heights extrude; missing heights and floor-derived estimates remain flat. No entrance, walkability or refuge suitability is established. Imagery: Esri/contributors; terrain: Mapzen/credited elevation sources; paths: OSM contributors.','เก็บรูปอาคาร OSM ไว้ อาคารสามมิติใช้เฉพาะความสูงที่ต้นทางระบุ ส่วนที่ไม่ทราบหรือประมาณจากชั้นแสดงแบน ไม่ยืนยันทางเข้า การเดินผ่าน หรือความเหมาะสมเป็นที่อพยพ ภาพ: Esri/ผู้ร่วมสร้าง ภูมิประเทศ: Mapzen/แหล่งความสูงที่อ้างอิง ทาง: ผู้ร่วมสร้าง OSM')}</p>
 {(mode === 'water' || animateWater || activeHazard) && <p><WaterLegend maxDepth={activeHazard ? fileDepthScale(activeHazard.frames ?? []) : animateWater ? peak : 0} language={language} /> <span className="water-legend-title">{activeHazard ? t('Imported replay depth scale', 'สเกลความลึกไฟล์เล่นซ้ำ') : t('Illustrative water depth scale', 'สเกลความลึกน้ำสาธิต')}</span></p>}
 {roofs && roofs.size > 0 && <p>{t(`Ridge lines: the roof's ridge for buildings that have a roof reading — ${roofCounts.gables} gables here (${roofCounts.stated} stated by the source snapshot, ${roofCounts.judged} read from the aerial image). The ridge runs along the footprint's long edge, because the source gives the roof shape and not its direction. These buildings have no known height, so the roof is drawn in plan, not in three dimensions. ${roofCounts.total} of ${buildings?.features.length ?? 0} buildings in this area have a roof reading; the rest are not judged.`,`เส้นหลังคา: แนวหลังคาของอาคารที่มีข้อมูลรูปหลังคา — หลังคาจั่ว ${roofCounts.gables} หลังในพื้นที่นี้ (${roofCounts.stated} ระบุจากแหล่งข้อมูล ${roofCounts.judged} อ่านจากภาพถ่ายทางอากาศ) เส้นวางตามด้านยาวของอาคาร เพราะแหล่งข้อมูลระบุรูปหลังคาแต่ไม่ระบุทิศของหลังคา อาคารเหล่านี้ไม่มีความสูงที่ทราบ จึงแสดงหลังคาในแบบผัง ไม่ใช่ในสามมิติ มีข้อมูลรูปหลังคา ${roofCounts.total} จาก ${buildings?.features.length ?? 0} อาคารในพื้นที่นี้ ที่เหลือไม่ได้ประเมิน`)}</p>}{activeHazard && <p>{t(`Water shade: the depth the model gives for each cell \u2014 pale is shallow, dark is deep, on one scale for the whole file (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} m), so the water darkens as it deepens and one moment can be compared with the next. A cell the model gives no depth for is not shaded at all: unknown, never safe.`,`การลงสีน้ำ: ความลึกที่แบบจำลองให้ในแต่ละเซลล์ \u2014 สีอ่อนคือตื้น สีเข้มคือลึก โดยใช้สเกลเดียวกันทั้งไฟล์ (0\u2013${fileDepthScale(activeHazard?.frames ?? []).toFixed(1)} เมตร) น้ำจึงเข้มขึ้นเมื่อลึกขึ้น และเปรียบเทียบช่วงเวลาต่าง ๆ ได้ เซลล์ที่แบบจำลองไม่ให้ความลึกจะไม่ถูกลงสีเลย: ไม่ทราบ ไม่ใช่ปลอดภัย`)}</p>}{scene && <p>{t('Rokehan scene ↗ opens an external tool that draws this place from OpenStreetMap and elevation as a manga-style 3D scene, at the sourced OSM camera node, with this place’s approximate light and the current view’s scale. It estimates the heights and details this project does not have, so it is an illustration — not a survey, a street photograph or a verified evacuation path. It opens in a new tab: the tool only permits framing on its own site. Rokehan / Location Scout is by MIYADAIKU / おやすみゲーム開発部; free to use with attribution. Camera node:','ฉาก Rokehan ↗ เปิดเครื่องมือภายนอกที่วาดสถานที่นี้จาก OpenStreetMap และข้อมูลความสูงเป็นฉาก 3 มิติสไตล์มังงะ ที่จุด OSM ที่อ้างอิง พร้อมแสงโดยประมาณของสถานที่และระยะของมุมมองปัจจุบัน เครื่องมือประมาณความสูงและรายละเอียดที่โครงการนี้ยังไม่มี จึงเป็นภาพประกอบ ไม่ใช่งานสำรวจ ไม่ใช่ภาพถ่ายระดับถนน และไม่ใช่เส้นทางอพยพที่ยืนยันแล้ว เปิดในแท็บใหม่ เพราะเครื่องมืออนุญาตให้ฝังเฟรมเฉพาะบนเว็บของผู้พัฒนาเท่านั้น Rokehan / Location Scout โดย MIYADAIKU / おやすみゲーム開発部 ใช้ฟรีโดยต้องให้เครดิต จุดกล้อง:')} <a href={`https://www.openstreetmap.org/${scene.node}`} target="_blank" rel="noreferrer">{scene.node}</a>.</p>}</ReadingDialog>
       {region.id==='khao-lak'&&<DdpmMaps language={language} snapshot={riskVillages} shown={showRiskVillages&&mode!=='escape'} onShown={value=>{setShowRiskVillages(value);pause();if(value){manualCamera.current=true;setMode('crowd');setCamera('overview');map.current?.stop();}}} error={riskError} onShowPoint={showListedPoint}/>}
@@ -1104,16 +1153,16 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
 {mode === 'escape' && operationView === 'operate' && escapeProps && <EscapePlayback {...escapeProps}/>}
       {showClassroom && model && data && (
         <section className="classroom-console" aria-label={t('Evacuation exercise','แบบฝึกอพยพ')}>
-          {stallNotice || (started
+          {stallNotice || elevationNotice || (started
             ? <p className="classroom-cue" role="status">{classroomStatus}</p>
             : <p className="classroom-cue classroom-key-line"><span className="classroom-key">{routeKey}</span></p>)}
           <div className="classroom-start">
-            <span title={t(`Walking ${speed} m/s · running ${RUN_PACE} m/s in the model`, `แบบจำลองเดิน ${speed} ม./วิ · วิ่ง ${RUN_PACE} ม./วิ`)}>{count.toLocaleString(language)} {t('people','คน')}{runCount > 0 && <> · {runCount.toLocaleString(language)} {t('runners','คนวิ่ง')}</>}</span>
+            <span title={t(`Walking ${speed} m/s · running ${RUN_PACE} m/s in the model`, `แบบจำลองเดิน ${speed} ม./วิ · วิ่ง ${RUN_PACE} ม./วิ`)}>{count.toLocaleString(language)} {t('people','คน')}{runCount > 0 && <> · {runCount.toLocaleString(language)} {t('run','วิ่ง')}</>}{model.slowCount > 0 && <> · {model.slowCount.toLocaleString(language)} {t('slow','เดินช้า')}</>}</span>
             <button className="rehearsal-play" aria-label={actionName} onClick={startExercise}>{playbackAction}</button>
           </div>
           {classroomEntry.invalid && <p className="classroom-cue" role="status">{t('Exercise link settings unavailable.','ใช้การตั้งค่าจากลิงก์นี้ไม่ได้')} <a href={classroomLink(language, 'explore')}>{t('Open classroom preset','เปิดค่าตั้งต้นชั้นเรียน')}</a></p>}
           <ClassroomLesson language={language} data={data} model={model} person={selectedWalker}
-            settings={{ count, walk: speed, runShare, width, delay: preparation, route }}
+            settings={{ count, walk: speed, runShare, slowShare, width, delay: preparation, hills: slope, route }}
             seconds={seconds} arrived={current?.arrived ?? 0} started={started} onJump={jumpToEvent} onReview={onReview}
             settingsControl={compactReading && <ReadingDialog language={language} className="classroom-settings"
               title={t('Exercise settings and results','การตั้งค่าและผลแบบฝึก')} triggerLabel={t('Settings & charts','ตั้งค่าและกราฟ')}>{operationsContent}</ReadingDialog>} />
@@ -1121,12 +1170,12 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
         </section>
       )}
       {!showClassroom && stallNotice}
-      {isStudy && (dataFailures.routes || dataFailures.grid || dataFailures.replay) && <div className="dataset-status">
+      {!showClassroom && elevationNotice}
+      {isStudy && !model && !dataFailures.routes && <p className="classroom-cue" role="status">{data ? t('Loading elevation for the exercise…','กำลังโหลดข้อมูลความสูงสำหรับแบบฝึก…') : t('Loading exercise routes…','กำลังโหลดเส้นทางฝึก…')}</p>}
+      {isStudy && (dataFailures.routes || dataFailures.replay) && <div className="dataset-status">
         <span role="status">{dataFailures.routes
           ? t('Practice routes unavailable.', 'เส้นทางฝึกยังโหลดไม่ได้')
-          : dataFailures.grid
-            ? t('Elevation profile and water illustration unavailable.', 'ยังไม่มีกราฟความสูงและภาพสาธิตน้ำ')
-            : t('Water replay unavailable.', 'ยังเล่นซ้ำข้อมูลน้ำไม่ได้')}</span>
+          : t('Water replay unavailable.', 'ยังเล่นซ้ำข้อมูลน้ำไม่ได้')}</span>
         <button onClick={() => setDataAttempt(value => value + 1)}>{t('Retry data', 'ลองโหลดข้อมูลใหม่')}</button>
       </div>}
       {!compactReading && <PagedFlow label="Rehearsal controls and guide" className="operations-pages">{operationsContent}</PagedFlow>}
@@ -1134,7 +1183,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       <DockControls target={bannerDock}><div className="exercise-console" id="exercise-console"><TechnicalData language={language} symbol /><ReadingDialog language={language} triggerLabel={t('Sources','แหล่งข้อมูล')} title={t('Sources, assumptions, settings & coverage','แหล่งข้อมูล สมมติฐาน การตั้งค่า และพื้นที่ครอบคลุม')}><div className="console-sections">
       {isStudy && model && data && <section className="console-section" id="console-method">
         <h3>{t('Sources and assumptions','แหล่งข้อมูลและสมมติฐาน')}</h3>
-      <ExerciseMethod language={language} speed={speed} preparation={preparation} width={width} accessed={data.accessed} terrainAccessed={grid?.accessed}/>
+      <ExerciseMethod language={language} speed={speed} preparation={preparation} width={width} accessed={data.accessed} terrainAccessed={grid?.accessed} slope={slope} slower={model.slowCount}/>
       </section>}
       <details className="console-section" id="console-settings">
         <summary>{t('Scenario settings, data and coverage','การตั้งค่าฉากทัศน์ ข้อมูล และพื้นที่ครอบคลุม')}</summary>

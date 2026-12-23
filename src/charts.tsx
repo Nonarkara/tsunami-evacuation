@@ -1,7 +1,7 @@
 /** Small inline-SVG chart kit. Charts draw in CSS pixels (measured width), so type stays on the
  * shared 11/13 px tokens at every panel width. Every chart states its unit and range. */
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { largestRemainder, niceCeil, profileRuns, reconciledShares, waitClock } from './viz';
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { largestRemainder, niceCeil, profileRuns, reconciledShares, stackBands, waitClock } from './viz';
 
 function useWidth<T extends HTMLElement>(fallback = 320) {
   const ref = useRef<T>(null);
@@ -67,7 +67,7 @@ export function DotGrid({ parts, caption }: { parts: Part[]; caption: ReactNode 
 }
 
 /* ── StackBar: one bar that always sums to its total ── */
-export function StackBar({ parts, total, label }: { parts: Part[]; total: number; label: string }) {
+export function StackBar({ parts, total, label, children }: { parts: Part[]; total: number; label: string; children?: ReactNode }) {
   const shares = reconciledShares(parts.map(p => p.value), total);
   // Below ten people the midpoint tick is sub-person: naming it would label
   // 50% with (nearly) the total itself. The ticks stay; the name goes.
@@ -77,7 +77,22 @@ export function StackBar({ parts, total, label }: { parts: Part[]; total: number
     {shares === null ? <p role="status">{label}: counts do not reconcile / จำนวนไม่ตรงกัน</p> : <><div className="stack-track" role="img" aria-label={`${label}: ${parts.map(p => `${p.label} ${Math.round(p.value).toLocaleString()}`).join(', ')} / ${total.toLocaleString()}`}>
       {parts.map((p, i) => shares[i] > 0 && <span key={p.kind} className={`seg-${p.kind}`} style={{ width: `${shares[i]}%` }} />)}
     </div><div className="stack-scale" aria-hidden="true">{[0, 25, 50, 75, 100].map(t => <i key={t} style={{ left: `calc(${t}% - ${t === 100 ? 1 : 0}px)` }} />)}<span className="stack-scale-start">0</span>{showMid && <span className="stack-scale-mid">{mid.toLocaleString()}</span>}<span className="stack-scale-end">{Math.round(total).toLocaleString()}</span></div></>}
+    {children}
     <dl className="stack-legend" style={{ '--stack-cols': Math.min(parts.length, 4), '--stack-cols-narrow': Math.min(parts.length, 2) } as CSSProperties}>{parts.map(p => <div key={p.kind}><dt><i className={`seg-${p.kind}`} aria-hidden="true" />{p.label}</dt><dd>{Math.round(p.value).toLocaleString()}</dd></div>)}</dl>
+  </div>;
+}
+
+/* ── StackHistory: the same states over the whole run, under the bar that shows them now ── */
+export function StackHistory({ kinds, columns, duration, position, label }: { kinds: string[]; columns: number[][]; duration: number; position: number; label: string }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const height = 36, bands = useMemo(() => stackBands(columns, w, height), [columns, w]);
+  const x = w * Math.min(1, Math.max(0, position / duration));
+  return <div className="viz stackhistory" ref={ref}>
+    <svg width={w} height={height} role="img" aria-label={label}>
+      {bands.map((d, i) => <path key={kinds[i]} className={`band-${kinds[i]}`} d={d} />)}
+      <line className="viz-playhead" x1={x} x2={x} y1={0} y2={height} />
+    </svg>
+    <div className="stackhistory-scale" aria-hidden="true"><span>0:00</span><span>{waitClock(duration / 2)}</span><span>{waitClock(duration)}</span></div>
   </div>;
 }
 
@@ -85,7 +100,7 @@ export function StackBar({ parts, total, label }: { parts: Part[]; total: number
 export type PaceMark = { label: string; minutes: number; kind?: string };
 export function PaceRuler({ marks, target, targetLabel, ariaLabel, unitLabel }: { marks: PaceMark[]; target?: number; targetLabel?: string; ariaLabel: string; unitLabel: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
-  const max = niceCeil(Math.max(...marks.map(m => m.minutes), target ?? 0));
+  const max = Math.max(1, Math.ceil(Math.max(...marks.map(m => m.minutes), target ?? 0) / 60)) * 60;
   const pad = 14, axisY = 34, x = (m: number) => pad + (w - pad * 2) * (m / max);
   // Greedy two-row label placement so close times never overprint.
   // Width-aware greedy two-row placement (≈6.5 px per glyph at 11 px) so close times never overprint.
@@ -108,26 +123,35 @@ export function PaceRuler({ marks, target, targetLabel, ariaLabel, unitLabel }: 
 }
 
 /* ── ProfileQueue: terrain profile and queue waits on one chainage axis ── */
-export function ProfileQueue({ chainage, profile, waits, position, ariaLabel, queueLabel, queueMaxLabel = 'max wait', profileLabel = 'DEM m' }: {
+export function ProfileQueue({ chainage, profile, waits, position, ariaLabel, queueLabel, queueMaxLabel = 'max wait', profileLabel = 'DEM m', people, peopleMax = 0, peopleLabel = '' }: {
   chainage: number[]; profile: (number | null)[]; waits: { chainageM: number; waitSeconds: number }[]; position?: number; ariaLabel: string; queueLabel: string; queueMaxLabel?: string; profileLabel?: string;
+  /** People on this path now, in equal bins from start to end. */
+  people?: number[]; peopleMax?: number; peopleLabel?: string;
 }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const heights = profile.filter((h): h is number => h !== null && Number.isFinite(h));
   const len = Math.max(1, chainage.at(-1) ?? 1), hMax = niceCeil(Math.max(20, ...heights)), hMin = Math.min(0, ...heights), wMax = Math.max(0, ...waits.map(q => q.waitSeconds));
   const left = 38, right = 6, pw = w - left - right, X = (m: number) => left + pw * (m / len);
-  const pTop = 6, pH = 50, qTop = pTop + pH + 12, qH = 24, axis = qTop + qH;
+  const pTop = 6, pH = 42, cTop = pTop + pH + 14, cH = people ? 20 : 0, qTop = pTop + pH + 12 + (people ? cH + 16 : 0), qH = 20, axis = qTop + qH;
   const Y = (h: number) => pTop + pH * (1 - (h - hMin) / (hMax - hMin));
   const runs = profileRuns(chainage, profile);
   const sortedWaits = [...waits].sort((a, b) => a.chainageM - b.chainageM);
   // The key sits inside the chart's own box: a chart that carries its key can
   // never be split from it by a page break.
   return <div className="viz profilequeue" ref={ref}>
-    <svg width={w} height={axis + 32} role="img" aria-label={ariaLabel}>
+    <svg width={w} height={axis + 16} role="img" aria-label={ariaLabel}>
       <line className="viz-grid" x1={left} x2={w - right} y1={pTop} y2={pTop} />
       <text className="viz-tick" x={left - 4} y={pTop + 4} textAnchor="end">{hMax} m</text>
       <text className="viz-tick" x={left - 4} y={pTop + pH} textAnchor="end">{hMin}</text>
       {runs.map((run, i) => <polyline key={i} className="profile-line" points={run.map(p => `${X(p.distance).toFixed(1)},${Y(p.height).toFixed(1)}`).join(' ')} />)}
       <line className="viz-axis" x1={left} x2={w - right} y1={pTop + pH} y2={pTop + pH} />
+      {people && <>
+        <text className="viz-tick" x={left} y={cTop - 3}>{peopleLabel}</text>
+        <text className="viz-tick" x={left - 4} y={cTop + 8} textAnchor="end">{peopleMax.toLocaleString()}</text>
+        {people.map((n, i) => { const h = cH * n / (peopleMax || 1), bin = pw / people.length;
+          return n > 0 && <rect key={i} className="people-rect" x={left + bin * i} y={cTop + cH - h} width={Math.max(1, bin - 1)} height={h} />; })}
+        <line className="viz-axis" x1={left} x2={w - right} y1={cTop + cH} y2={cTop + cH} />
+      </>}
       <text className="viz-tick" x={left} y={qTop - 3}>{queueMaxLabel} {waitClock(wMax)}</text>
       {sortedWaits.map((q, i) => { const x0 = X(q.chainageM), x1 = X(sortedWaits[i + 1]?.chainageM ?? len), h = qH * (q.waitSeconds / (wMax || 1));
         return h > 0 && <rect key={i} className="queue-rect" x={x0} y={axis - h} width={Math.max(3, x1 - x0 - 1)} height={h}><title>{`${(q.chainageM / 1000).toFixed(2)} km · ${Math.round(q.waitSeconds)} s`}</title></rect>; })}

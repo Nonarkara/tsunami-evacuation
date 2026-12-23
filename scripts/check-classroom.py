@@ -186,7 +186,7 @@ with sync_playwright() as playwright:
     with page.expect_download() as pending_download:
         click_visible(download_file)
     exercise = json.loads(pending_download.value.path().read_text())
-    assert exercise["settings"] == {"count": 500, "walk": 1.4, "runShare": .25, "width": 6, "delay": 60, "route": 1}
+    assert exercise["settings"] == {"count": 500, "walk": 1.4, "runShare": .25, "slowShare": 0, "width": 6, "delay": 60, "hills": False, "route": 1}
     assert exercise["results"]["participants"] == 500
     link = dialog.get_by_role("link", name="Record a campus drill")
     turn_until(dialog, link)
@@ -251,6 +251,80 @@ with sync_playwright() as playwright:
                          "continuedIn2D": True, "areaSheets": lang == "en"})
         page.close()
 
+    # The v2 exercise needs elevation for slopes. Held, failed and retried elevation must never leave
+    # the learner without an exercise, or change a run that has started.
+    elevation = []
+    for state in ("late", "failed"):
+        page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        observe_assets(page, args.origin, observed)
+        held_routes, mode = [], [state]
+        def elevation_route(route):
+            if mode[0] == "failed": route.fulfill(status=503, body="")
+            elif mode[0] == "open": route.continue_()
+            else: held_routes.append(route)
+        page.route("**/data/terrain.json*", elevation_route)
+        page.goto(f"{args.origin}/?lang=en#explore", wait_until="domcontentloaded")
+        slopes = page.get_by_label("Slopes change pace", exact=True)
+        play = page.locator(".classroom-start .rehearsal-play")
+        if state == "late":
+            expect(page.get_by_text("Loading elevation for the exercise…")).to_be_visible(timeout=20000)
+        expect(play).to_be_visible(timeout=25000)
+        expect(page.get_by_text("No elevation data: level-ground times.")).to_be_visible()
+        if state == "late":
+            for route in held_routes: route.continue_()
+            expect(slopes).to_have_value("1", timeout=20000)
+            expect(page.locator(".classroom-console")).to_contain_text("115:21")
+        else:
+            expect(slopes).to_have_value("0")
+            play.click()
+            page.wait_for_function("Number(document.querySelector('.terrain-rehearsal').dataset.exerciseSeconds) > 0")
+            play.click()
+            before_retry = page.locator(".terrain-rehearsal").get_attribute("data-exercise-seconds")
+            mode[0] = "held"
+            page.get_by_role("button", name="Retry", exact=True).click()
+            expect(play).to_be_visible()
+            page.wait_for_timeout(500)
+            assert held_routes, "Retry did not request elevation again"
+            expect(play).to_be_visible()
+            for route in held_routes: route.continue_()
+            expect(page.get_by_text("Elevation loaded. This run is level ground.")).to_be_visible(timeout=20000)
+            assert page.locator(".terrain-rehearsal").get_attribute("data-exercise-seconds") == before_retry
+            page.get_by_role("button", name="Use slopes").click()
+            expect(slopes).to_have_value("1")
+            expect(page.locator(".classroom-console")).to_contain_text("115:21")
+        elevation.append({"elevation": state, "exercise": "pass"})
+        page.close()
+
+    # On a phone the notice and Retry must be on screen, above the footer.
+    page = browser.new_page(viewport={"width": 320, "height": 700}, reduced_motion="reduce")
+    observe_assets(page, args.origin, observed)
+    page.route("**/data/terrain.json*", lambda route: route.fulfill(status=503, body=""))
+    for lang in ("en", "th"):
+        page.goto(f"{args.origin}/?lang={lang}#explore", wait_until="domcontentloaded")
+        page.locator(".elevation-notice button").wait_for(timeout=25000)
+        assert page.evaluate("""() => [...document.querySelectorAll('.elevation-notice span, .elevation-notice button, .classroom-console .rehearsal-play')].every(el => {
+            const b = el.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+            return b.right <= innerWidth && el.contains(hit);
+        })"""), f"Elevation notice is covered or off screen in {lang}"
+    page.close()
+    # Without a mapped exercise, water playback resumes where it was scrubbed to.
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    observe_assets(page, args.origin, observed)
+    page.goto(f"{args.origin}/?lang=en#explore", wait_until="domcontentloaded")
+    page.locator(".classroom-start .rehearsal-play").wait_for(timeout=25000)
+    page.get_by_label("Select coastal area", exact=True).select_option("1")
+    page.get_by_role("button", name="Sources, assumptions, settings & coverage", exact=True).click()
+    page.locator("dialog[open] summary").first.click()
+    page.get_by_role("checkbox", name="Animate illustrative water rise").check()
+    page.keyboard.press("Escape")
+    clock = page.get_by_label("Imported scenario time", exact=True)
+    clock.fill("300")
+    page.locator(".imported-replay-controls button").first.click()
+    page.wait_for_timeout(400)
+    resumed = float(page.locator(".terrain-rehearsal").get_attribute("data-exercise-seconds"))
+    assert resumed >= 299, f"Water playback restarted at {resumed}"
+    page.close()
+
     profiles = []
     if args.profile:
         for renderer in ("3d", "leaflet"):
@@ -294,7 +368,7 @@ with sync_playwright() as playwright:
                     play.click()
                 page.close()
     browser.close()
-    result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "recovery": recovery, "profiles": profiles}
+    result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "recovery": recovery, "elevation": elevation, "profiles": profiles}
     if capture_source:
         result.update(commit=capture_source, capturedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       receipts=finish_assets(args.origin, before, observed))
