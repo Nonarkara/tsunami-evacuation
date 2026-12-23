@@ -306,13 +306,16 @@ def check_wave_safety(browser, origin):
 TIMELINE_CUT = """() => {
   const t = document.querySelector('.rehearsal-timeline').getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect();
   const s = document.querySelector('.terrain-stage').getBoundingClientRect(), page = document.documentElement.scrollHeight;
-  return !t.height || t.bottom > m.bottom + 1 || page > innerHeight || s.height < m.height * .45
+  return !t.height || t.bottom > m.bottom + 1 || page > innerHeight || s.height < m.height * (innerHeight < 650 ? .48 : .52)
     ? `timeline ${t.top}-${t.bottom}, main ends ${m.bottom}, page ${page}, map ${s.height} of ${m.height}` : '';
 }"""
 
 
 def check_timeline(browser, origin):
-    """main clips its overflow, so a task panel taller than its row silently loses the clock and speed."""
+    """main clips its overflow, so a task panel taller than its row silently loses the clock and speed.
+
+    The map floor is half the work area. This browser draws no 3D scene, whose caption takes one more line
+    (14 px at 320 x 700), so the limit here is .52. A 600 px screen in large text only reaches .48."""
     for text in ("", "&text=large"):
         for lang in ("th", "en"):
             page = browser.new_page()

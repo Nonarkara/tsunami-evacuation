@@ -295,6 +295,11 @@
 @media (max-width: 760px) and (orientation: portrait) {
   #main .terrain-rehearsal:has(> .terrain-operations > .classroom-console) { grid-template-rows: minmax(0, 60dvh) auto minmax(min-content, 1fr); }
 }
+/* Short phones: spare spacing in the panel goes to the map, which keeps at least half the work area at 320 x 700. */
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 719px) {
+  #main .classroom-console .classroom-cue { margin-block: 0; }
+  #main .classroom-console .rehearsal-timeline { height: 36px; }
+}
 @media (min-width: 761px) and (max-height: 500px) {
   html[data-text-size=large] #main .classroom-cue { margin-block: 0; }
   html[data-text-size=large] #main .classroom-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
