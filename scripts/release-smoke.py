@@ -285,15 +285,38 @@ SAFETY_HIDDEN = """() => {
 }"""
 
 
+WAVE_COVERED = """() => {
+  const end = Math.max(...[...document.querySelectorAll('.wave-walk h2, .wave-choices')].map(e => e.getBoundingClientRect().bottom));
+  const safety = document.querySelector('.wave-safety').getBoundingClientRect().top;
+  const [a, b] = [...document.querySelectorAll('.wave-marks span')].map(e => e.getBoundingClientRect());
+  const panel = document.querySelector('.wave-panel').getBoundingClientRect().right;
+  const wide = Math.max(...[...document.querySelectorAll('.wave-choices select')].map(e => e.getBoundingClientRect().right));
+  if (wide > panel + 1) return `a choice ends at ${wide}, panel at ${panel}`;
+  return end > safety + 1 ? `choices end ${end}, safety line starts ${safety}` : a.right > b.left ? `chart labels meet at ${a.right}` : '';
+}"""
+FOOTER_CUT = """() => {
+  const end = Math.max(...[...document.querySelectorAll('.source-footer-row > *')].map(e => e.getBoundingClientRect().bottom));
+  return end > innerHeight + .5 ? `${end} of ${innerHeight}` : '';
+}"""
+
+
 def check_wave_safety(browser, origin):
-    """The 2004 panel scrolls on phones; the line saying it is no forecast must not scroll away with it."""
+    """The 2004 panel scrolls on phones; the line saying it is no forecast must not scroll away with it.
+
+    It must not cover the walking result or its two choices either. Large text on a phone held sideways
+    is the known exception: there the choices still need a scroll.
+    """
     page = browser.new_page()
-    for lang in ("th", "en"):
-        for width, height in ((320, 700), (390, 600), (390, 844), (667, 375), (1440, 900)):
+    sizes = ((320, 700), (360, 740), (390, 600), (390, 844), (667, 375), (844, 390), (1024, 768), (1440, 900))
+    for lang, text in (("th", ""), ("en", ""), ("th", "&text=large"), ("en", "&text=large")):
+        for width, height in sizes:
             page.set_viewport_size({"width": width, "height": height})
             page.goto("about:blank")
-            page.goto(f"{origin}/?lang={lang}#wave", wait_until="domcontentloaded")
+            page.goto(f"{origin}/?lang={lang}{text}#wave", wait_until="domcontentloaded")
             page.locator(".wave-play .primary:enabled").wait_for(timeout=30000)
+            cut = page.evaluate(FOOTER_CUT) or ("" if text and height < 400 else page.evaluate(WAVE_COVERED))
+            if cut:
+                raise RuntimeError(f"2004 view or footer cut off {lang}{text} {width}×{height}: {cut}")
             for face in page.locator(".wave-faces button:visible").all() or [None]:
                 if face:
                     face.click()

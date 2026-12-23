@@ -16,7 +16,8 @@
  #main > div:not([hidden]) { height:100%; min-height:0; }
  [hidden] { display:none !important; }
  .soonami-footer.source-footer { margin:0; padding:2px 12px; height:28px; min-height:0; border-top:1px solid var(--line); }
- .source-footer-row { height:24px; align-items:center; }
+ .source-footer-row { height:24px; align-items:center; flex-wrap:nowrap; }
+ .source-footer .footer-research-link { min-height:22px; line-height:22px; }
  .source-footer-row summary, .source-footer-row button,.source-short-link { min-height:22px; padding-block:0; line-height:22px; font-size:var(--fs-body); }
  .source-credit-text { max-width:none; }
  .explore-grid { display:grid; grid-template-rows:30px minmax(0,1fr); gap:6px; }
@@ -145,7 +146,7 @@
   .masthead-action-group { display:none; }
   .flow-content { column-count:1; }
   .flow-content h1 { font-size:var(--fs-num); }
-  .source-footer.source-footer { height:24px; padding-inline:8px; }
+  .source-footer.source-footer { height:24px; padding:0 8px; }
   .geography-pane { grid-template-rows:28px minmax(0,1fr); }
   .geography-pane h2 { font-size:var(--fs-title); }
   .geography-pane .area-selector select { min-width:135px; width:135px; max-width:135px; font-size:var(--fs-body); }

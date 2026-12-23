@@ -147,7 +147,7 @@ export default function Wave2004({ active }: { active: boolean }) {
     <div className="wave-panel" data-face={face}>
       <header className="wave-clock">
         <b data-rank="1">{story ? localTime(now) : '–:–'}</b>
-        <p><small>{t('26 December 2004, computer reconstruction', '26 ธันวาคม 2547 จำลองด้วยคอมพิวเตอร์')}</small><span data-rank="2">{state}</span></p>
+        <p><small>{t('26 Dec 2004, computer reconstruction', '26 ธันวาคม 2547 จำลองด้วยคอมพิวเตอร์')}</small><span data-rank="2">{state}</span></p>
       </header>
       <div className="wave-play">
         <button type="button" className="primary" onClick={play} disabled={!story}>{clock.isPlaying ? t('Pause', 'หยุด') : t('Play', 'เล่น')}</button>
