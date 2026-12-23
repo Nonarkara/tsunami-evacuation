@@ -28,7 +28,13 @@ npm run preflight
 step='local page geometry'
 npm run verify:pages
 step='recording the current Cloudflare deployment'
-wrangler deployments status --json > output/previous-deployment.json
+# Read-only, so a dropped connection is retried rather than costing the whole preflight.
+tries=1
+until wrangler deployments status --json > output/previous-deployment.json; do
+    [ "$tries" -lt 6 ] || exit 1
+    tries=$((tries + 1))
+    sleep 15
+done
 step='Cloudflare publication'
 wrangler deploy --message "Git $(git rev-parse HEAD)"
 published=true
