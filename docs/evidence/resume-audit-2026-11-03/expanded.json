@@ -11,19 +11,19 @@
     "dialogs": [
       {
         "lang": "",
-        "pages": "1",
-        "title": "Map controls / เครื่องมือแผนที่",
+        "pages": "2",
+        "title": "Map controls",
         "rect": {
           "x": 12,
           "y": 48,
           "w": 366,
-          "h": 288
+          "h": 321
         },
         "scroll": [
-          533,
-          286,
           364,
-          286
+          319,
+          364,
+          319
         ]
       },
       {
@@ -70,8 +70,8 @@
     "dialogs": [
       {
         "lang": "",
-        "pages": "1",
-        "title": "Map controls / เครื่องมือแผนที่",
+        "pages": "2",
+        "title": "Map controls",
         "rect": {
           "x": 12,
           "y": 48,
@@ -87,7 +87,7 @@
       },
       {
         "lang": "en",
-        "pages": "1",
+        "pages": "4",
         "title": "Sources, assumptions, settings & coverage",
         "rect": {
           "x": 12,
@@ -130,7 +130,7 @@
       {
         "lang": "",
         "pages": "1",
-        "title": "Map controls / เครื่องมือแผนที่",
+        "title": "Map controls",
         "rect": {
           "x": 187,
           "y": 48,

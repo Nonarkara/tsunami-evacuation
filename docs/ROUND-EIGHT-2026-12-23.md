@@ -31,8 +31,46 @@ Two independent reviewers rechecked Worker `365ac58e-4d2b-48b7-8095-077e770bf688
 - At 320 px wide, the walker reached by water sat on the map edge, so the opening view is slightly wider. The water-colour key now shows on phones too.
 - Kept on purpose: the phone Map key stays in two pages. One reviewer asked for a shorter box, but the full text is taller than the screen, and the compact version scrolled by 418 px at 320×700.
 
+## Phone exercise panel, 24 December
+
+First live as Worker `9a31ac3f-4627-4e95-9397-b3d6b6eb3531`, source `a2dd743`.
+
+- **Fault.** On small phones the exercise clock and speed control could be cut off with no way to scroll to them: by 13 px at 320×700, and fully out of view at 360×740. `main` clips its overflow, so nothing looked wrong from the page height.
+- **Fix.** The exercise panel now grows to fit its content and the map gives up that height. Other panels keep their fixed row. A first version (`6b2afa7`) applied to every panel and flattened the Escape lesson's map; the pre-publish checks stopped it and it was never live.
+- **Follow-up.** That fix (`9aaf440`, briefly live as Worker `d006698c-ce62-4754-bccb-1104a18ef7df`) left the map at 318 px on 320×700 in large Thai text, under the 320 px floor. Spacing in the panel was trimmed; the map is now 328 px.
+- **Check.** `release-smoke.py` tests the panel at six sizes, two languages and two text sizes, idle and running. It fails on both earlier live builds.
+- `check-classroom.py` no longer passes a string to be evaluated, which the live security policy refuses.
+
+Live results for this version: smoke, evidence, playback and geometry captures, page fill, classroom, print record and `verify:release` pass. The release command itself stopped at its first live smoke, which timed out waiting for the Play button just after publication; the same check passed on the rerun.
+
+Results pagination passed 28 of 28 cases (14 Chromium, 14 WebKit). Firefox did not run.
+
+## Footer and 2004 controls, 24 December
+
+Live: Worker `de1e782a-ceae-4670-8fde-7917fa9de4b2`, source `9398f0a`, assets `index-d51LYXKt.js` and `index-Db__BPif.css`.
+
+An independent review of `a2dd743` returned REVISE, with no blocker.
+
+- **Footer, fixed.** The 32 px research link sat in a wrapping row and pushed the footer 3–4 px below the screen. The row no longer wraps and the link is 22 px high.
+- **2004 view, fixed.** On short phones the walking result and choices were hidden behind the safety line. They now fit above it, and the panel can scroll at every size.
+- **Chart labels, fixed.** The first two labels no longer touch in large text.
+- **Desktop large text, fixed.** The builder's wider check found the 2004 safety line behind the footer at 1440×900.
+- **Check.** `release-smoke.py` tests the footer and the 2004 view at eight sizes, two languages and two text sizes. It fails on the `a2dd743` build and passes on this one.
+
+Live results for this version: smoke, evidence, playback and geometry captures, page fill, classroom, print record and `verify:release` pass. Pagination passed 28 of 28 (14 Chromium, 14 WebKit). The release command still exits with an error because Firefox does not start here.
+
+Left open from that review:
+
+- In large text on a phone held sideways, the 2004 walking choices need a scroll. The check skips this case.
+- The 2004 map takes 45–46% of the work area on upright phones, under half. A taller map would hide the walking controls again.
+- The exercise map is 43% of the work area at 667×375, though 80% of its height.
+- Exercise caption lines overlap by 6 px in large text, and the credits are clipped by 2–4 px at 844×390.
+- Small links: footer 22 px, sources 24 px, map credits 16–20 px and the scene link 14 px high.
+
 ## Limits
 
+- At 390×600 in large text the exercise map is 262 px of a 540 px work area, slightly under half.
+- Firefox does not start under Playwright on this Mac, before any page opens, so it is unchecked this round.
 - No real phone, Safari or screen reader has been used on the new screen.
 - The Thai wording needs a native reader.
 - DDPM has not reviewed the walking lines or this screen.

@@ -31,3 +31,5 @@ Desktop WebKit playback at 1024×768, 5-second samples, two repeats: p95 frame i
 - The slower share and its pace are exercise settings, not a survey. The slope curve is applied to runners as an assumption.
 - The model remains uncalibrated. Its times are not wave-arrival margins or safety advice.
 - Real-handset playback was not measured in this round. Reader sessions in Thai and English remain pending.
+
+This round is live. Later versions and their checks are in `ROUND-EIGHT-2026-12-23.md`.

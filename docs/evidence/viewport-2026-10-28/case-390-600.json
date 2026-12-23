@@ -8,20 +8,20 @@
     "main": {
       "x": 0,
       "y": 36,
-      "width": 390.2890625,
+      "width": 390,
       "height": 540,
       "top": 36,
-      "right": 390.2890625,
+      "right": 390,
       "bottom": 576,
       "left": 0
     },
     "header": {
       "x": 0,
       "y": 0,
-      "width": 390.2890625,
+      "width": 390,
       "height": 36,
       "top": 0,
-      "right": 390.2890625,
+      "right": 390,
       "bottom": 36,
       "left": 0
     },
@@ -31,11 +31,11 @@
         "rect": {
           "x": 8,
           "y": 42,
-          "width": 374.2890625,
-          "height": 264,
+          "width": 374,
+          "height": 270.234375,
           "top": 42,
-          "right": 382.2890625,
-          "bottom": 306,
+          "right": 382,
+          "bottom": 312.234375,
           "left": 8
         }
       },
@@ -43,12 +43,12 @@
         "name": "terrain-caption",
         "rect": {
           "x": 8,
-          "y": 309,
-          "width": 374.2890625,
+          "y": 315.234375,
+          "width": 374,
           "height": 46,
-          "top": 309,
-          "right": 382.2890625,
-          "bottom": 355,
+          "top": 315.234375,
+          "right": 382,
+          "bottom": 361.234375,
           "left": 8
         }
       },
@@ -56,11 +56,11 @@
         "name": "terrain-operations",
         "rect": {
           "x": 8,
-          "y": 358,
-          "width": 374.2890625,
-          "height": 212,
-          "top": 358,
-          "right": 382.2890625,
+          "y": 364.234375,
+          "width": 374,
+          "height": 205.765625,
+          "top": 364.234375,
+          "right": 382,
           "bottom": 570,
           "left": 8
         }
@@ -71,105 +71,118 @@
       {
         "name": null,
         "rect": {
-          "x": 77.15625,
+          "x": 36,
           "y": 3,
-          "width": 96.1328125,
+          "width": 96.140625,
           "height": 28,
           "top": 3,
-          "right": 173.2890625,
+          "right": 132.140625,
           "bottom": 31,
-          "left": 77.15625
+          "left": 36
         }
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 183.2890625,
+          "x": 135.140625,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 210.2890625,
+          "right": 162.140625,
           "bottom": 32,
-          "left": 183.2890625
+          "left": 135.140625
+        }
+      },
+      {
+        "name": "2004 / คลื่นปี 2547",
+        "rect": {
+          "x": 163.140625,
+          "y": 2,
+          "width": 27,
+          "height": 30,
+          "top": 2,
+          "right": 190.140625,
+          "bottom": 32,
+          "left": 163.140625
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 211.2890625,
+          "x": 191.140625,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 238.2890625,
+          "right": 218.140625,
           "bottom": 32,
-          "left": 211.2890625
+          "left": 191.140625
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 239.2890625,
+          "x": 219.140625,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 266.2890625,
+          "right": 246.140625,
           "bottom": 32,
-          "left": 239.2890625
+          "left": 219.140625
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 267.2890625,
+          "x": 247.140625,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 294.2890625,
+          "right": 274.140625,
           "bottom": 32,
-          "left": 267.2890625
-        }
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 295.2890625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 322.2890625,
-          "bottom": 32,
-          "left": 295.2890625
+          "left": 247.140625
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 323.2890625,
+          "x": 275.140625,
           "y": 2,
           "width": 27,
           "height": 30,
           "top": 2,
-          "right": 350.2890625,
+          "right": 302.140625,
           "bottom": 32,
-          "left": 323.2890625
+          "left": 275.140625
         }
       },
       {
-        "name": "Map controls / เครื่องมือแผนที่",
+        "name": "Map controls",
         "rect": {
-          "x": 354.2890625,
+          "x": 305.140625,
           "y": 3,
           "width": 30,
           "height": 28,
           "top": 3,
-          "right": 384.2890625,
+          "right": 335.140625,
           "bottom": 31,
-          "left": 354.2890625
+          "left": 305.140625
+        }
+      },
+      {
+        "name": "Tsunami warning",
+        "rect": {
+          "x": 346.0625,
+          "y": 3,
+          "width": 39.9375,
+          "height": 28,
+          "top": 3,
+          "right": 386,
+          "bottom": 31,
+          "left": 346.0625
         }
       }
     ],
@@ -250,97 +263,110 @@
       {
         "name": null,
         "rect": {
-          "x": 77.15625,
+          "x": 36,
           "y": 3,
-          "width": 96.1328125,
+          "width": 96.140625,
           "height": 28,
           "top": 3,
-          "right": 173.2890625,
+          "right": 132.140625,
           "bottom": 31,
-          "left": 77.15625
+          "left": 36
         }
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 211,
+          "x": 135.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 239,
+          "right": 163.140625,
           "bottom": 32,
-          "left": 211
+          "left": 135.140625
+        }
+      },
+      {
+        "name": "2004 / คลื่นปี 2547",
+        "rect": {
+          "x": 164.140625,
+          "y": 2,
+          "width": 28,
+          "height": 30,
+          "top": 2,
+          "right": 192.140625,
+          "bottom": 32,
+          "left": 164.140625
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 240,
+          "x": 193.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 268,
+          "right": 221.140625,
           "bottom": 32,
-          "left": 240
+          "left": 193.140625
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 269,
+          "x": 222.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 297,
+          "right": 250.140625,
           "bottom": 32,
-          "left": 269
+          "left": 222.140625
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 298,
+          "x": 251.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 326,
+          "right": 279.140625,
           "bottom": 32,
-          "left": 298
-        }
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 327,
-          "y": 2,
-          "width": 28,
-          "height": 30,
-          "top": 2,
-          "right": 355,
-          "bottom": 32,
-          "left": 327
+          "left": 251.140625
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 356,
+          "x": 280.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 384,
+          "right": 308.140625,
           "bottom": 32,
-          "left": 356
+          "left": 280.140625
+        }
+      },
+      {
+        "name": "Tsunami warning",
+        "rect": {
+          "x": 346.0625,
+          "y": 3,
+          "width": 39.9375,
+          "height": 28,
+          "top": 3,
+          "right": 386,
+          "bottom": 31,
+          "left": 346.0625
         }
       }
     ],
     "pages": [
-      "← Previous / ก่อน1 / 4Next / ถัดไป →"
+      "← Previous1 / 4Next →"
     ],
     "failures": [],
     "route": "plan",
@@ -353,7 +379,8 @@
     "terrainState": null,
     "heading": "My evacuation plan",
     "visibleRegions": [
-      "flow-window"
+      "flow-window",
+      "local-checks"
     ]
   },
   {
@@ -415,97 +442,110 @@
       {
         "name": null,
         "rect": {
-          "x": 77.15625,
+          "x": 36,
           "y": 3,
-          "width": 96.1328125,
+          "width": 96.140625,
           "height": 28,
           "top": 3,
-          "right": 173.2890625,
+          "right": 132.140625,
           "bottom": 31,
-          "left": 77.15625
+          "left": 36
         }
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 211,
+          "x": 135.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 239,
+          "right": 163.140625,
           "bottom": 32,
-          "left": 211
+          "left": 135.140625
+        }
+      },
+      {
+        "name": "2004 / คลื่นปี 2547",
+        "rect": {
+          "x": 164.140625,
+          "y": 2,
+          "width": 28,
+          "height": 30,
+          "top": 2,
+          "right": 192.140625,
+          "bottom": 32,
+          "left": 164.140625
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 240,
+          "x": 193.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 268,
+          "right": 221.140625,
           "bottom": 32,
-          "left": 240
+          "left": 193.140625
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 269,
+          "x": 222.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 297,
+          "right": 250.140625,
           "bottom": 32,
-          "left": 269
+          "left": 222.140625
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 298,
+          "x": 251.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 326,
+          "right": 279.140625,
           "bottom": 32,
-          "left": 298
-        }
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 327,
-          "y": 2,
-          "width": 28,
-          "height": 30,
-          "top": 2,
-          "right": 355,
-          "bottom": 32,
-          "left": 327
+          "left": 251.140625
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 356,
+          "x": 280.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 384,
+          "right": 308.140625,
           "bottom": 32,
-          "left": 356
+          "left": 280.140625
+        }
+      },
+      {
+        "name": "Tsunami warning",
+        "rect": {
+          "x": 346.0625,
+          "y": 3,
+          "width": 39.9375,
+          "height": 28,
+          "top": 3,
+          "right": 386,
+          "bottom": 31,
+          "left": 346.0625
         }
       }
     ],
     "pages": [
-      "← Previous / ก่อนSections / หัวข้อ1 / Record observed countsDebrief and retestSaved records (0)Walk the plan, then review itIf warnings are real1 / 3Next / ถัดไป →"
+      "← PreviousSections1 / Record observed countsDebrief and retestSaved records (0)Walk the plan, then review itIf warnings are real1 / 3Next →"
     ],
     "failures": [],
     "route": "drill",
@@ -581,97 +621,110 @@
       {
         "name": null,
         "rect": {
-          "x": 77.15625,
+          "x": 36,
           "y": 3,
-          "width": 96.1328125,
+          "width": 96.140625,
           "height": 28,
           "top": 3,
-          "right": 173.2890625,
+          "right": 132.140625,
           "bottom": 31,
-          "left": 77.15625
+          "left": 36
         }
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 211,
+          "x": 135.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 239,
+          "right": 163.140625,
           "bottom": 32,
-          "left": 211
+          "left": 135.140625
+        }
+      },
+      {
+        "name": "2004 / คลื่นปี 2547",
+        "rect": {
+          "x": 164.140625,
+          "y": 2,
+          "width": 28,
+          "height": 30,
+          "top": 2,
+          "right": 192.140625,
+          "bottom": 32,
+          "left": 164.140625
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 240,
+          "x": 193.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 268,
+          "right": 221.140625,
           "bottom": 32,
-          "left": 240
+          "left": 193.140625
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 269,
+          "x": 222.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 297,
+          "right": 250.140625,
           "bottom": 32,
-          "left": 269
+          "left": 222.140625
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 298,
+          "x": 251.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 326,
+          "right": 279.140625,
           "bottom": 32,
-          "left": 298
-        }
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 327,
-          "y": 2,
-          "width": 28,
-          "height": 30,
-          "top": 2,
-          "right": 355,
-          "bottom": 32,
-          "left": 327
+          "left": 251.140625
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 356,
+          "x": 280.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 384,
+          "right": 308.140625,
           "bottom": 32,
-          "left": 356
+          "left": 280.140625
+        }
+      },
+      {
+        "name": "Tsunami warning",
+        "rect": {
+          "x": 346.0625,
+          "y": 3,
+          "width": 39.9375,
+          "height": 28,
+          "top": 3,
+          "right": 386,
+          "bottom": 31,
+          "left": 346.0625
         }
       }
     ],
     "pages": [
-      "← Previous / ก่อนSections / หัวข้อ01 / Reported scenario resultsWhat the reported comparisons supportRead package definitions and outcome accounting02 / Two models, different purposesPublished Unity ABMS [R1]Browser point-queue rehearsalHow Soonami builds on the researchUncertainty, repeatability and interpretation03 / Evidence & data ledgerSensors & imagery · not connected04 / Validation agenda · proposed, not completedReproduce the source modelHindcast the physical hazardSurvey routes and candidate refugesTest behavior and language in the fieldStress-test and publish the failures05 / Reproduce, inspect & citeReplication record and author questionsThai / English terminology1 / 14Next / ถัดไป →"
+      "← PreviousSectionsReported scenario resultsWhat the reported comparisons supportRead package definitions and outcome accountingTwo models, different purposesPublished Unity ABMS [R1]Browser point-queue rehearsalHow Soonami builds on the researchUncertainty, repeatability and interpretationEvidence & data ledgerSensors & imagery · not connectedValidation agenda · proposed, not completedReproduce the source modelHindcast the physical hazardSurvey routes and candidate refugesTest behavior and language in the fieldStress-test and publish the failuresReproduce, inspect & citeReplication record and author questionsThai / English terminology1 / 14Next →"
     ],
     "failures": [],
     "route": "research",
@@ -751,97 +804,110 @@
       {
         "name": null,
         "rect": {
-          "x": 77.15625,
+          "x": 36,
           "y": 3,
-          "width": 96.1328125,
+          "width": 96.140625,
           "height": 28,
           "top": 3,
-          "right": 173.2890625,
+          "right": 132.140625,
           "bottom": 31,
-          "left": 77.15625
+          "left": 36
         }
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 211,
+          "x": 135.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 239,
+          "right": 163.140625,
           "bottom": 32,
-          "left": 211
+          "left": 135.140625
+        }
+      },
+      {
+        "name": "2004 / คลื่นปี 2547",
+        "rect": {
+          "x": 164.140625,
+          "y": 2,
+          "width": 28,
+          "height": 30,
+          "top": 2,
+          "right": 192.140625,
+          "bottom": 32,
+          "left": 164.140625
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 240,
+          "x": 193.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 268,
+          "right": 221.140625,
           "bottom": 32,
-          "left": 240
+          "left": 193.140625
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 269,
+          "x": 222.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 297,
+          "right": 250.140625,
           "bottom": 32,
-          "left": 269
+          "left": 222.140625
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 298,
+          "x": 251.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 326,
+          "right": 279.140625,
           "bottom": 32,
-          "left": 298
-        }
-      },
-      {
-        "name": "DDPM risk evidence / ข้อมูลเสี่ยงสึนามิ DDPM",
-        "rect": {
-          "x": 327,
-          "y": 2,
-          "width": 28,
-          "height": 30,
-          "top": 2,
-          "right": 355,
-          "bottom": 32,
-          "left": 327
+          "left": 251.140625
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 356,
+          "x": 280.140625,
           "y": 2,
           "width": 28,
           "height": 30,
           "top": 2,
-          "right": 384,
+          "right": 308.140625,
           "bottom": 32,
-          "left": 356
+          "left": 280.140625
+        }
+      },
+      {
+        "name": "Tsunami warning",
+        "rect": {
+          "x": 346.0625,
+          "y": 3,
+          "width": 39.9375,
+          "height": 28,
+          "top": 3,
+          "right": 386,
+          "bottom": 31,
+          "left": 346.0625
         }
       }
     ],
     "pages": [
-      "← Previous / ก่อนSections / หัวข้อDDPM · full CSV inspectionWhat the full file containsHow to interpret itSource and inspection receiptProvince coverage · record counts1 / 6Next / ถัดไป →"
+      "← PreviousSectionsVillages listed at tsunami riskWhat the full file containsHow to interpret itSourceFile detailsProvince coverage · record counts1 / 5Next →"
     ],
     "failures": [],
     "route": "ddpm",
@@ -850,9 +916,9 @@
       600
     ],
     "surface": "ddpm",
-    "navCurrent": "page",
+    "navCurrent": null,
     "terrainState": null,
-    "heading": "DDPM · full CSV inspection",
+    "heading": "Villages listed at tsunami risk",
     "visibleRegions": [
       "flow-window",
       "ddpm-panel",

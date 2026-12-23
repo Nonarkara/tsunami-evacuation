@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "capturedAt": "2026-12-13T10:04:02+00:00",
-  "commit": "c893d5f3866246d1361d5c2441dd5a6b4e958ab6",
+  "capturedAt": "2026-12-23T22:01:41+00:00",
+  "commit": "9398f0a83173129477069a84726c1824e326e8f4",
   "viewportCases": 8,
   "viewportRecords": 40,
   "bannerRows": 60,
@@ -9,52 +9,62 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "e004095125f6b5771a157ff5d1b583af5987534c71bae1e1689303311480e320"
+      "sha256": "8f8bb940548d3f649b5d3ed2f1ceb63c9ac72845e81841f9b06fb97451e0543b"
     },
     {
-      "path": "/assets/Drill-BBni7dHv.js",
-      "bytes": 14045,
-      "sha256": "f0719b61360b3d097c9b84c290685061a313aa62b9b434182f8de485ae099efd"
+      "path": "/assets/Drill-DP_7ORNI.js",
+      "bytes": 14146,
+      "sha256": "690555b358d128833f9a29d7209c93287d88881018eac9be6878ce54b1f1e825"
     },
     {
-      "path": "/assets/EvacuationGuide-C0ZUrtsJ.js",
+      "path": "/assets/EvacuationGuide-Md14iOQh.js",
       "bytes": 5919,
-      "sha256": "fd309175fb982d548c45567385fbc8eecc6a734098b8df8055629cf803a7817b"
+      "sha256": "708ca5e45e40a6a724415f6c3fd783b9ca7bce19ba80fcac66dd32621c347057"
     },
     {
-      "path": "/assets/Prepare-Dt_demqz.js",
-      "bytes": 11215,
-      "sha256": "e19fb9fa5e0c822ae82cdc9d2e8b59e41df7cd5d22766014ea28c39155eca4cd"
+      "path": "/assets/Prepare-COi80lUE.js",
+      "bytes": 11309,
+      "sha256": "71e6bd5ac2209cbaad5ea3dc5f78f114d1bbee9802127fdf71a8b0313a0e090c"
     },
     {
-      "path": "/assets/ResearchSection-DFY1qi_O.js",
-      "bytes": 41229,
-      "sha256": "85855211eaedf6045351f380aaad31de0de466e5b274c6cd2d757ec8eb0147f5"
+      "path": "/assets/ResearchSection-C5JLWS7p.js",
+      "bytes": 40258,
+      "sha256": "59d72a410eb6120609dca13ba9927fb2105f80c6c6ab25aacd55177d644c266c"
     },
     {
-      "path": "/assets/TerrainRehearsal-C2ET0ifz.css",
-      "bytes": 86433,
-      "sha256": "c0e278cfc5342dfb762bd8ada427b172c74d47122355c28b58bf03678fff5aa1"
+      "path": "/assets/TerrainRehearsal-Do-hXweQ.js",
+      "bytes": 329055,
+      "sha256": "2e435a907c3c8f2092bac7f33fd437b4bc7bda365459d5b3e04554a5c88841b1"
     },
     {
-      "path": "/assets/TerrainRehearsal-D-1sUbZc.js",
-      "bytes": 1427095,
-      "sha256": "853fe6a8007d8bec00c967ee84d531d36fea56448279ae392c56ff34c0c3c999"
+      "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
+      "bytes": 15095,
+      "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/index-dvWKCv-z.js",
-      "bytes": 374590,
-      "sha256": "ab670e3c59d8a939e32fa9dc42ba631c0dc3017162164872ea43201ebb8abb12"
+      "path": "/assets/index-Db__BPif.css",
+      "bytes": 138500,
+      "sha256": "12842084feb8fcab52e72185743df2f912de4c06654c231eb8f43fa021319854"
     },
     {
-      "path": "/assets/index-oGgOuspk.css",
-      "bytes": 151727,
-      "sha256": "926515a452321bd75e846ece3ad1df853f6fc79d4814198ae35469b1b6353bcc"
+      "path": "/assets/index-d51LYXKt.js",
+      "bytes": 376657,
+      "sha256": "e9bd1901c2e302e48c925dbc102442c8ae6a51e722abe66b733b7c0c148c28b7"
     },
     {
       "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
       "bytes": 523961,
       "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
+    },
+    {
+      "path": "/assets/rehearsal-L2_utP99.js",
+      "bytes": 1109894,
+      "sha256": "16aa31998fc53c43e5e14f0aa1c866ee4f9679b066b0e90f5034c9161b9fb3d7"
+    },
+    {
+      "path": "/assets/rehearsal-qvkd0SPb.css",
+      "bytes": 71339,
+      "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
     },
     {
       "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
@@ -131,47 +141,47 @@
     {
       "path": "docs/evidence/banner-2026-10-28/cases.json",
       "rows": 60,
-      "sha256": "c6cc8ed9755efb293babb9276d03ad7832ae2e1cf56465880b2933d3d08802c9"
+      "sha256": "5001df72bbc2b3eb48ba9ae8f70671925cba6bd721d5f8317c0a860837a285af"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-1024-768.json",
       "rows": 5,
-      "sha256": "d91b0aba86162656219e017917452af54d7c6fa906054d0bbcf235932f6e693e"
+      "sha256": "0c0f12729d26cb4dbd9ab981459f125d4d8f039ac66eedc772cb08eba81cb5a6"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-1169-674.json",
       "rows": 5,
-      "sha256": "3e785989d77c612f06bcae873f1b99056f8636ea9a933ba6bab2729d74df8dde"
+      "sha256": "ca601d452e8f8d797c2c605ae62a8b3b3bb505f1f0cd0fad297bda66bd786629"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-1280-720.json",
       "rows": 5,
-      "sha256": "8a019078d119fb410fe3c1ba770c25f358720fa85fa8a52e20b16f2128a6ebf4"
+      "sha256": "16d684fa351aef20383f42d92d0689ec33876d006884d8b0aa8e864eaeee170d"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-1440-900.json",
       "rows": 5,
-      "sha256": "d7739aefe82646155c20407c0253d055fcd4fb29800f77f03de108ab50f25b47"
+      "sha256": "36ccd6f7bc196eb8405a8ca01d519a1cf869defcb61917e78b9def00b9bca9ca"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-320-700.json",
       "rows": 5,
-      "sha256": "92d64805baa2cd2f09ac30012dbcd90463f66c3dc2e7a0ec73cd56a51611929a"
+      "sha256": "0a6b185944a26e3fbd0cb5d099a35110b2106f90f193e9fe0d86ba0dfbb0f3b2"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-390-600.json",
       "rows": 5,
-      "sha256": "8f6e1d228d3269b0b376fea83ce661d55d26812f4d6b4efd7af2fec2285cb0fa"
+      "sha256": "0ecf28511182732e7af7983a19ab0fd5834cfe5cc137348384a47668bd21550a"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-390-844.json",
       "rows": 5,
-      "sha256": "a50b50b351d941cefc7f1bea2d5f910619e667c0c61f4d301bb42e4ff69f8eca"
+      "sha256": "53796dc7b7d685660ec8a416309cfaa22607c41c8dddd53230c10d12c4a36323"
     },
     {
       "path": "docs/evidence/viewport-2026-10-28/case-667-375.json",
       "rows": 5,
-      "sha256": "2f889c407a4597599184826436a30659097f054e55c049890a1247bfd8ad6d9a"
+      "sha256": "feded643bf32da378fad86f6bca58975c95b08421dbe0bb32d07242d9541bf43"
     }
   ]
 }
