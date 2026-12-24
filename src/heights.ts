@@ -13,10 +13,10 @@ export function heightTile(ground: Ground, z: number, x: number, y: number) {
   const b = ground === 'khaolak' && LOCAL[z];
   return b && x >= b[0] && x <= b[1] && y >= b[2] && y <= b[3] ? `/data/dem/${z}/${x}/${y}.png` : `${PUBLIC}/${z}/${x}/${y}.png`;
 }
-/** Metres between lines, finest first. The 5 m line is kept only near the shore of Khao Lak, where the
+/** Metres between lines, finest first. The 5 and 10 m lines are drawn from further out near the shore of Khao Lak, where the
  * ground data has trees and roofs taken out; on the hills it would be drawing the canopy. */
 export function contourLevels(ground: Ground, zoom: number) {
-  return zoom < 12 ? [100, 500] : zoom < 13 ? [50, 250] : zoom < 14 ? [20, 100] : ground === 'khaolak' ? [5, 10, 50] : [10, 50];
+  return zoom < 12 ? [100, 500] : ground === 'khaolak' ? zoom < 14 ? [5, 20, 100] : [5, 10, 50] : zoom < 13 ? [50, 250] : zoom < 14 ? [20, 100] : [10, 50];
 }
 let registered = false;
 export function registerHeights() {
@@ -42,7 +42,7 @@ export function registerHeights() {
   });
 }
 const shown = (ground: Ground): maplibregl.FilterSpecification => ground === 'khaolak'
-  ? ['all', ['>', ['get', 'ele'], 0], ['any', ['>', ['get', 'level'], 0], ['<=', ['get', 'ele'], 5], ['<', ['zoom'], 14]]] : ['>', ['get', 'ele'], 0];
+  ? ['all', ['>', ['get', 'ele'], 0], ['any', ['>', ['get', 'level'], 0], ['<=', ['get', 'ele'], 10], ['==', ['%', ['get', 'ele'], 100], 0]]] : ['>', ['get', 'ele'], 0];
 
 /** Adds the lines and their heights below `before`. With terrain on they drape over the 3D ground. */
 export function addContours(map: LibreMap, ground: Ground, before?: string) {

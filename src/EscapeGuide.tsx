@@ -50,7 +50,7 @@ export function EscapeGuide(p:EscapeGuideProps) {
       </div>
       <div className="escape-ground-elev">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 8-15 5 8 3-4 5 11Z"/></svg>
-        <b>{p.groundElevation===null?'—':`≈${Math.round(p.groundElevation)} m`}</b> <span>{t('coarse DEM','DEM หยาบ')}</span>
+        <b>{p.groundElevation===null?'—':`≈${Math.round(p.groundElevation)} m`}</b> <span>{t('30 m height data','ข้อมูลความสูงช่องละ 30 ม.')}</span>
       </div>
     </div>
     {p.method}

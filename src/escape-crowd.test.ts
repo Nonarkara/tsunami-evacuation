@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ARRIVED, MET, WALKING, crowdAt, crowdPace, crowdRule, escape, shareOut, type Streets } from './escape-crowd';
-import { decodeWave, DRY, type Wave } from './wave-data';
+import { decodeWave, DRY, type Plan, type Wave } from './wave-data';
 
 const raw = gunzipSync(readFileSync('public/data/khao-lak-2004-wave.bin'));
 const wave = decodeWave(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer);
 const streets = JSON.parse(readFileSync('public/data/khao-lak-crowd.json', 'utf8')) as Streets;
+const sites = (JSON.parse(readFileSync('public/data/khao-lak-plan.json', 'utf8')) as Plan).sites;
 const dry: Wave = { ...wave, surface: new Int8Array(wave.surface.length).fill(DRY) };
 
 test('every street node leads downhill in distance to a site, with no loops', () => {
@@ -17,9 +18,9 @@ test('every street node leads downhill in distance to a site, with no loops', ()
 });
 test('people are shared exactly and nobody is lost at any moment', () => {
   assert.equal(shareOut(1000, [3, 3, 1, 0]).reduce((a, b) => a + b, 0), 1000);
-  const e = escape(streets, wave, 8600, 1.4);
+  const e = escape(streets, wave, 8600, 1.4, crowdRule.people, sites.map(s => s.at));
   for (const c of e.counts) assert.equal(c.arrived + c.walking + c.met + c.inside, crowdRule.people);
-  for (let f = 1; f < e.counts.length; f++) assert.ok(e.counts[f].arrived >= e.counts[f - 1].arrived && e.counts[f].met >= e.counts[f - 1].met);
+  for (let f = 1; f < e.counts.length; f++) assert.ok(e.counts[f].arrived + e.counts[f].atSite >= e.counts[f - 1].arrived + e.counts[f - 1].atSite && e.counts[f].met >= e.counts[f - 1].met);
   for (let p = 0; p < e.people; p += 7) for (let f = 1; f < e.times.length; f++) assert.ok(e.left[f * e.people + p] <= e.left[(f - 1) * e.people + p] + .01, 'nobody walks backwards');
 });
 test('without water everyone arrives, no faster than their own pace', () => {
@@ -35,6 +36,14 @@ test('leaving later or walking slower never helps, and late crowds meet the wave
   assert.equal(met(6700, 1.4) <= met(9000, 1.4), true);
   assert.ok(met(9000, 1.4) <= met(9000, .8));
   assert.ok(met(9400, .8) > 200);
+});
+test('people waiting at a site that floods are counted as reached', () => {
+  const early = (at: [number, number][]) => escape(streets, wave, 6700, 1.4, crowdRule.people, at).counts.at(-1)!;
+  const school = sites.findIndex(s => s.id === 'school'), all = early(sites.map(s => s.at));
+  assert.ok(sites[school].waterM[0] >= .1); assert.equal(early([]).atSite, 0);
+  assert.ok(all.atSite > 1000 && all.met >= all.atSite, JSON.stringify(all));
+  // Only the site that floods in the published table may take anyone.
+  assert.equal(early(sites.map((s, i): [number, number] => i === school ? [0, 0] : s.at)).atSite, 0);
 });
 test('a full street slows the crowd and holds back the one behind it', () => {
   assert.equal(crowdPace(.1), 1); assert.ok(crowdPace(2) < .75 && crowdPace(4) < .25);

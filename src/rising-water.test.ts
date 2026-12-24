@@ -19,5 +19,5 @@ test('the Khao Lak ground floods more land at each higher level and never below 
 test('height tiles stay local at Khao Lak only, and contour steps get finer with zoom', () => {
   assert.equal(heightTile('khaolak', 13, 6331, 3896), '/data/dem/13/6331/3896.png');
   assert.match(heightTile('khaolak', 13, 6400, 3896), /^https:/); assert.match(heightTile('world', 13, 6331, 3896), /^https:/);
-  assert.ok([11, 12, 13, 14].map(z => contourLevels('khaolak', z)[0]).every((v, i, a) => !i || v < a[i - 1]));
+  assert.ok([11, 12, 13, 14].map(z => contourLevels('khaolak', z)[0]).every((v, i, a) => !i || v <= a[i - 1]));
 });
