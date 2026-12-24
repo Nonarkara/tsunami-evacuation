@@ -28,10 +28,10 @@
   "dependencies": {
     "@fontsource/jost": "^5.3.1",
     "@fontsource/prompt": "^5.3.1",
-    "earcut": "^3.2.4",
+    "earcut": "^3.2.5",
     "leaflet": "^1.9.4",
     "maplibre-contour": "^0.2.0",
-    "maplibre-gl": "^6.21.0",
+    "maplibre-gl": "^6.23.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "suncalc": "^2.1.1",
@@ -39,14 +39,14 @@
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.23",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "tsx": "^4.20.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
-    "wrangler": "^4.171.1"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
   }
 }
