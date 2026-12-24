@@ -944,7 +944,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
       : <button onClick={() => setDataAttempt(value => value + 1)}>{t('Retry','โหลดใหม่')}</button>}
   </div>;
   const stallNotice = stalled && <div className="dataset-status playback-recovery">
-    <span role="status">{t('Playback paused after slow frames.', 'หยุดเล่นชั่วคราวเพราะภาพกระตุก')}</span>
+    <span role="status">{t('Paused: slow frames.', 'หยุดเพราะภาพกระตุก')}</span>
     {ready && !flat && dimension === '3d' && <button onClick={event => {
       const resume = event.currentTarget.closest('.terrain-operations')
         ?.querySelector<HTMLButtonElement>('.classroom-start .rehearsal-play, .escape-playback .primary, .guide-playback button');

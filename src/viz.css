@@ -394,8 +394,9 @@
 .reading-dialog .rehearsal-controls label select { flex: 0 1 96px; }
 /* A heading and its target choice stay with the ruler they control. */
 .flow-content .escape-timing { display: block; break-inside: avoid; }
-.elevation-notice { flex-wrap: nowrap; justify-content: space-between; }
-.elevation-notice button { flex: none; }
+/* These notices replace the route-cue line, so they may not be taller: the 28px button overhangs the line instead. */
+.elevation-notice,.playback-recovery { flex-wrap: nowrap; justify-content: space-between; align-items: center; }
+.elevation-notice button,.playback-recovery button { flex: none; margin-block: -6px; }
 .reading-dialog .profilequeue .viz-legend, .reading-dialog .route-profile .profile-scale { flex-wrap: wrap; gap: 2px 8px; }
 .reading-dialog .route-profile .profilequeue .viz-legend span, .reading-dialog .route-profile .profile-scale span { font-size: var(--fs-micro); white-space: nowrap; }
 @media (max-height: 400px) {
@@ -418,3 +419,5 @@
 #main .plan-actions .link-button { border: 0; background: none; text-decoration: underline; color: var(--ink-2); }
 .stepdown .val-a, .stepdown .val-b { fill: var(--ink); font-weight: 600; }
 @media print { .paceruler { display: none; } } /* the estimate is printed above it */
+/* "Resume" is wider than "Pause"; on a sideways phone the extra width wrapped the people line and cut off the timeline. */
+@media (max-height: 500px) { #main .classroom-start .rehearsal-play { padding-inline: 6px; } }

@@ -375,6 +375,13 @@ TIMELINE_CUT = """() => {
 }"""
 
 
+SLOW_FRAMES = """() => new Promise(done => {
+  let left = 8;
+  const slow = () => { const end = performance.now() + 300; while (performance.now() < end); --left ? requestAnimationFrame(slow) : done(); };
+  requestAnimationFrame(slow);
+})"""
+
+
 def check_timeline(browser, origin):
     """main clips its overflow, so a task panel taller than its row silently loses the clock and speed.
 
@@ -389,10 +396,15 @@ def check_timeline(browser, origin):
                 page.goto(f"{origin}/?lang={lang}{text}#explore", wait_until="domcontentloaded")
                 play = page.locator(".terrain-rehearsal .rehearsal-play").first
                 play.wait_for(timeout=30000)
-                for state in ("idle", "running"):
+                for state in ("idle", "running", "paused after slow frames"):
                     if state == "running":
                         play.click()
                         page.wait_for_timeout(1200)
+                    elif state != "idle":
+                        # The slow-frame notice takes the place of the route cue. Slow frames used to come only by chance.
+                        if not page.locator(".playback-recovery").count():
+                            page.evaluate(SLOW_FRAMES)
+                        page.locator(".playback-recovery").wait_for(timeout=10000)
                     cut = page.evaluate(TIMELINE_CUT)
                     if cut:
                         raise RuntimeError(f"Timeline cut off {lang}{text} {width}×{height} {state}: {cut}")

@@ -28,3 +28,7 @@ Owner's request: real contour lines, contours on the 3D ground, a better rising-
 - With 5,000 people the streets hardly fill, so jams have little effect at this size.
 - "Reached" means 10 cm of modelled water. It is not a death count, and arriving is not the same as being safe: sites can flood.
 - The classroom exercise keeps its own v1 and v2 schedules unchanged.
+
+## Fault found while publishing
+
+The release gate failed at 390×600 in one run and had passed the same case shortly before. When frames are slow the exercise pauses itself and shows a notice; that notice was taller than the route cue it replaces and cut off the timeline on small phones. The live version before this release (`9398f0a`) fails the same check, so the fault is older than this work. "Resume" being wider than "Pause" did the same on sideways phones in large text. Both are fixed, and `check_timeline` now forces the slow-frame pause at every size instead of meeting it by chance.
