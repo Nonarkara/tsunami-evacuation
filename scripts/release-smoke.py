@@ -285,6 +285,17 @@ SAFETY_HIDDEN = """() => {
 }"""
 
 
+WAVE_COUNT = """() => {
+  const end = document.querySelector('.wave-count').getBoundingClientRect().bottom, safety = document.querySelector('.wave-safety').getBoundingClientRect().top;
+  return end > safety + 1 ? `the sentence under the result ends ${end}, safety line starts ${safety}` : '';
+}"""
+WAVE_SITES = """() => {
+  const map = document.querySelector('.wave-map').getBoundingClientRect(), safety = document.querySelector('.wave-safety').getBoundingClientRect().top;
+  const row = document.querySelector('.wave-sites tbody tr').getBoundingClientRect(), source = document.querySelector('.wave-faces .wave-sources')?.getBoundingClientRect();
+  const out = [...document.querySelectorAll('.wave-site')].filter(e => { const r = e.getBoundingClientRect(); return r.left < map.left || r.right > map.right || r.top < map.top || r.bottom > map.bottom; });
+  if (out.length) return `sites ${out.map(e => e.textContent)} are off the map`;
+  return row.bottom > safety + 1 ? `first site row ends ${row.bottom}, safety line starts ${safety}` : !source?.height || source.bottom > safety ? 'the sources button is covered' : '';
+}"""
 WAVE_COVERED = """() => {
   const end = Math.max(...[...document.querySelectorAll('.wave-walk h2, .wave-choices')].map(e => e.getBoundingClientRect().bottom));
   const safety = document.querySelector('.wave-safety').getBoundingClientRect().top;
@@ -300,29 +311,43 @@ FOOTER_CUT = """() => {
 }"""
 
 
-def check_wave_safety(browser, origin):
+WAVE_CASES = (("th", ""), ("en", ""), ("th", "&text=large"), ("en", "&text=large"))
+
+
+def check_wave_safety(browser, origin, cases=WAVE_CASES):
     """The 2004 panel scrolls on phones; the line saying it is no forecast must not scroll away with it.
 
     It must not cover the walking result or its two choices either. Large text on a phone held sideways
-    is the known exception: there the choices still need a scroll.
+    is the known exception: there the choices still need a scroll. The sentence under the result also needs one
+    in large text at 390×600. The sites tab must show every numbered site on the map.
     """
-    page = browser.new_page()
+    page = browser.new_page(reduced_motion="reduce")
     sizes = ((320, 700), (360, 740), (390, 600), (390, 844), (667, 375), (844, 390), (1024, 768), (1440, 900))
-    for lang, text in (("th", ""), ("en", ""), ("th", "&text=large"), ("en", "&text=large")):
+    for lang, text in cases:
         for width, height in sizes:
             page.set_viewport_size({"width": width, "height": height})
             page.goto("about:blank")
             page.goto(f"{origin}/?lang={lang}{text}#wave", wait_until="domcontentloaded")
-            page.locator(".wave-play .primary:enabled").wait_for(timeout=30000)
+            page.locator(".wave-view[data-ready=true] .wave-play .primary:enabled").wait_for(timeout=30000)
             cut = page.evaluate(FOOTER_CUT) or ("" if text and height < 400 else page.evaluate(WAVE_COVERED))
+            if not cut and not (text and height <= 600):
+                cut = page.evaluate(WAVE_COUNT)
             if cut:
                 raise RuntimeError(f"2004 view or footer cut off {lang}{text} {width}×{height}: {cut}")
-            for face in page.locator(".wave-faces button:visible").all() or [None]:
+            for face in page.locator(".wave-faces button[aria-pressed]:visible").all() or [None]:
                 if face:
                     face.click()
                 hidden = page.evaluate(SAFETY_HIDDEN)
                 if hidden:
                     raise RuntimeError(f"2004 safety line hidden {lang} {width}×{height}: {hidden}")
+            if page.locator(".wave-faces").is_visible():
+                for _ in range(20):
+                    cut = page.evaluate(WAVE_SITES)
+                    if not cut:
+                        break
+                    page.wait_for_timeout(250)
+                else:
+                    raise RuntimeError(f"2004 sites tab {lang}{text} {width}×{height}: {cut}")
     page.close()
 
 

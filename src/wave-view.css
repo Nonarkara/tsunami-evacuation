@@ -56,6 +56,9 @@
  .wave-faces { display:flex; }
  .wave-panel[data-face=wave] .wave-sites,.wave-panel[data-face=sites] .wave-walk { display:none; }
  .wave-panel { gap:8px; }
+ /* The tab already names the table. */
+ .wave-panel .wave-sites h2,.wave-panel footer .wave-sources { display:none; }
+ .wave-faces .wave-sources { margin-left:auto; text-decoration:underline; }
 }
 @media(max-width:760px) {
  .wave-view { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(46%,1fr) minmax(0,auto); gap:8px; }
@@ -65,15 +68,19 @@
  .wave-clock span { min-height:0; }
  .wave-panel footer { gap:0; }
 }
-@media(max-height:560px) { .wave-panel { overflow-y:auto; } .wave-tide { --h:34px; } .wave-play .primary { min-height:36px; } .wave-clock b { font-size:32px; } .wave-clock span { min-height:0; font-size:var(--fs-body); } .wave-panel h2 { font-size:var(--fs-body); } .wave-panel footer { gap:0; } .wave-view { grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:none; } .wave-panel { gap:6px; } }
+@media(max-height:560px) { .wave-panel { overflow-y:auto; } .wave-tide { --h:34px; } .wave-play .primary { min-height:36px; } .wave-clock b { font-size:32px; } .wave-clock span { min-height:0; font-size:var(--fs-body); } .wave-panel h2 { font-size:var(--fs-body); } .wave-panel footer { gap:0; } .wave-view { grid-template-columns:minmax(0,1fr) clamp(300px,42vw,360px); grid-template-rows:none; } .wave-panel { gap:6px; } }
+/* Site readings do not change with the clock, so small screens give them its room. */
+@media(max-width:760px),(max-height:560px) { .wave-panel[data-face=sites] .wave-play { display:none; } }
+@media(max-width:760px) and (min-height:761px) { html[data-text-size=large] .wave-tide { --h:52px; } }
 @media(max-width:760px) and (max-height:720px) { .wave-tide { --h:40px; } .wave-play .primary { min-height:44px; } }
 
 /* Short screens: the walking result and both choices clear the pinned safety line. */
 @media(max-width:760px) and (max-height:760px),(max-height:560px) {
  .wave-panel { gap:4px; }
- .wave-tide { --h:28px; }
+ .wave-tide { --h:24px; }
+ .wave-safety { padding-block:2px; }
  .wave-clock span { font-size:var(--fs-body); }
- .wave-walk { gap:4px; }
+ .wave-walk { gap:3px; }
  .wave-choices { gap:2px 8px; }
  .wave-view .wave-choices label { gap:4px; }
  .wave-view .wave-choices select { min-height:28px; height:28px; padding:0 18px 0 4px; }

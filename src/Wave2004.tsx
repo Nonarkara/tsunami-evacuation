@@ -131,12 +131,23 @@ export default function Wave2004({ active }: { active: boolean }) {
     : now < story.falls ? t('The sea is at its usual level.', 'ทะเลอยู่ที่ระดับปกติ')
     : now < story.lands && now > story.turns ? t('The wave is coming in.', 'คลื่นกำลังเข้าฝั่ง')
     : now < story.lands ? t(`The sea is drawing back, ${Math.abs(sea).toFixed(1)} m below its usual level.`, `ทะเลกำลังลดลง ต่ำกว่าปกติ ${Math.abs(sea).toFixed(1)} ม.`)
-    : t(`${land.toFixed(1)} km² of land is under water.`, `น้ำท่วมแผ่นดิน ${land.toFixed(1)} ตร.กม.`);
+    : t(`${land.toFixed(1)} km² of land flooded.`, `น้ำท่วมแผ่นดิน ${land.toFixed(1)} ตร.กม.`);
   const play = () => { if (clock.isPlaying) return clock.pause(); if (!begun.current) { begun.current = true; clock.seek(0); } clock.start(); };
   const W = 300, H = 60, y = (v: number) => H * (7.5 - v) / 14.5, x = (s: number) => W * (s - start) / Math.max(1, duration);
   const range = ([a, b]: [number, number]) => a === b ? a.toFixed(b ? 1 : 0) : `${a.toFixed(a ? 1 : 0)}–${b.toFixed(1)}`;
 
   const key = <p className="wave-key"><span className="wave-ramp" style={{ background: `linear-gradient(90deg,${RAMP.map(([, c]) => c).join(',')})` }} aria-hidden="true" /><span>{t('Water height −3 to 8 m', 'ระดับน้ำ −3 ถึง 8 ม.')}</span></p>;
+  const sources = (label: string) => <ReadingDialog language={language} title={t('Sources and limits', 'ที่มาและข้อจำกัด')} triggerLabel={label} className="wave-sources">{key}<Method th={th} /></ReadingDialog>;
+  // Site readings are for the whole event, so this tab needs no clock running, but it does need every numbered site on the map.
+  const showSites = () => {
+    setFace('sites'); clock.pause();
+    const m = map.current, at = plan?.sites.map(s => s.at) ?? [];
+    if (!m || !at.length) return;
+    const { clientWidth: w, clientHeight: h } = m.getContainer();
+    if (at.every(p => { const q = m.project(p); return q.x > 24 && q.x < w - 24 && q.y > 24 && q.y < h - 24; })) return;
+    const lng = at.map(p => p[0]), lat = at.map(p => p[1]);
+    m.fitBounds([[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]], { padding: { top: h * .4, bottom: 40, left: 28, right: 52 }, bearing: m.getBearing(), pitch: m.getPitch() });
+  };
 
   return <section className="wave-view" lang={language} aria-label={t('The 2004 tsunami at Khao Lak and the DDPM evacuation plan', 'สึนามิปี 2547 ที่เขาหลัก กับแผนอพยพของ ปภ.')} data-ready={ready} data-hierarchy>
     <div className="wave-stage">
@@ -147,7 +158,7 @@ export default function Wave2004({ active }: { active: boolean }) {
     <div className="wave-panel" data-face={face}>
       <header className="wave-clock">
         <b data-rank="1">{story ? localTime(now) : '–:–'}</b>
-        <p><small>{t('26 Dec 2004, computer reconstruction', '26 ธันวาคม 2547 จำลองด้วยคอมพิวเตอร์')}</small><span data-rank="2">{state}</span></p>
+        <p><small>{t('26 Dec 2004, computer model', '26 ธ.ค. 2547 แบบจำลอง')}</small><span data-rank="2">{state}</span></p>
       </header>
       <div className="wave-play">
         <button type="button" className="primary" onClick={play} disabled={!story}>{clock.isPlaying ? t('Pause', 'หยุด') : t('Play', 'เล่น')}</button>
@@ -163,7 +174,8 @@ export default function Wave2004({ active }: { active: boolean }) {
       </div>
       <div className="wave-faces" role="group" aria-label={t('Panel', 'ข้อมูล')}>
         <button type="button" aria-pressed={face === 'wave'} onClick={() => setFace('wave')}>{t('Walking', 'เดินอพยพ')}</button>
-        <button type="button" aria-pressed={face === 'sites'} onClick={() => setFace('sites')}>{t('Official sites', 'จุดของ ปภ.')}</button>
+        <button type="button" aria-pressed={face === 'sites'} onClick={showSites}>{t('Official sites', 'จุดของ ปภ.')}</button>
+        {sources(t('Sources', 'ที่มา'))}
       </div>
       <div className="wave-walk">
         <h2>{story && t(`Water reaches ${met} of ${walks.length} walkers on the way.`, `น้ำถึงคนเดินกลางทาง ${met} จาก ${walks.length} เส้นทาง`)}</h2>
@@ -171,18 +183,18 @@ export default function Wave2004({ active }: { active: boolean }) {
           <label>{t('Leave', 'ออกเดิน')} <select value={leave} onChange={e => setLeave(Number(e.target.value))}>{LEAVE.map(v => <option key={v} value={v}>{v ? t(`${v} min after`, `ช้าไป ${v} นาที`) : t('as the sea falls', 'ทันทีที่น้ำลด')}</option>)}</select></label>
           <label>{t('Pace', 'ความเร็ว')} <select value={pace} onChange={e => setPace(Number(e.target.value))}>{PACES.map(v => <option key={v} value={v}>{v} {t('m/s', 'ม./วิ')}{v === classroom.slow ? t(' slower', ' ช้า') : ''}</option>)}</select></label>
         </div>
-        <p className="wave-count">{story && t(`Without water, the last would arrive at ${localTime(last)}. Water is on land at ${localTime(story.lands)}. The model runs low.${met ? '' : ' Sites can still flood.'}`, `ถ้าไม่มีน้ำ คนสุดท้ายจะถึงเวลา ${localTime(last)} น้ำขึ้นฝั่งเวลา ${localTime(story.lands)} แบบจำลองให้ค่าต่ำกว่าจริง${met ? '' : ' จุดอพยพยังอาจมีน้ำท่วม'}`)}</p>
+        <p className="wave-count">{story && t(`Without water, the last would arrive at ${localTime(last)}. The model runs low.${met ? '' : ' Sites can still flood.'}`, `ถ้าไม่มีน้ำ คนสุดท้ายจะถึงเวลา ${localTime(last)} แบบจำลองให้ค่าต่ำกว่าจริง${met ? '' : ' จุดอพยพยังอาจมีน้ำท่วม'}`)}</p>
       </div>
       <div className="wave-sites">
         <h2>{t('Water at the official sites', 'น้ำที่จุดอพยพของ ปภ.')}</h2>
-        <table><thead><tr><th scope="col">{t('Metres above ground', 'เมตรเหนือพื้นดิน')}</th><th scope="col">{t('At site', 'ที่จุด')}</th><th scope="col">{t('Within 60 m', 'ในระยะ 60 ม.')}</th></tr></thead>
+        <table aria-label={t('Water at the official sites', 'น้ำที่จุดอพยพของ ปภ.')}><thead><tr><th scope="col">{t('Metres above ground', 'เมตรเหนือพื้นดิน')}</th><th scope="col">{t('At site', 'ที่จุด')}</th><th scope="col">{t('Within 60 m', 'ในระยะ 60 ม.')}</th></tr></thead>
           <tbody>{plan?.sites.map((s, i) => <tr key={s.id}><th scope="row"><i data-kind={s.kind} aria-hidden="true">{i + 1}</i>{th ? s.th : s.en}</th><td>{range(s.waterM)}</td><td>{range(s.within60M)}</td></tr>)}</tbody></table>
         <p>{t('Published earthquake source, then the same source raised by a third. Neither is a maximum.', 'ค่าจากแหล่งกำเนิดตามงานวิจัย และเมื่อเพิ่มขนาดแหล่งกำเนิดอีกหนึ่งในสาม ไม่ใช่ค่าสูงสุดทั้งคู่')}</p>
       </div>
       <footer>
         <p className="wave-lines"><span data-line="arrow">{t('DDPM arrow', 'ลูกศร ปภ.')}</span><span data-line="path">{t('our route', 'เส้นทางที่เราคำนวณ')}</span><span data-line="zone">{t('DDPM risk area', 'พื้นที่เสี่ยง ปภ.')}</span><span data-line="walker">{t('walker', 'คนเดิน')}</span><span data-line="met">{t('reached by water', 'น้ำถึงตัว')}</span></p>
         {key}
-        <ReadingDialog language={language} title={t('How this was made', 'ที่มาและข้อจำกัด')} triggerLabel={t('Sources and limits', 'ที่มาและข้อจำกัด')} className="wave-sources">{key}<Method th={th} /></ReadingDialog>
+        {sources(t('Sources and limits', 'ที่มาและข้อจำกัด'))}
       </footer>
       <p className="wave-safety">{t('Not a forecast, a warning or a safety limit. If the sea draws back or the ground shakes, go high and inland. DDPM 1784.', 'ไม่ใช่คำพยากรณ์ คำเตือน หรือเส้นเขตปลอดภัย ถ้าน้ำทะเลลดหรือแผ่นดินไหว ให้ขึ้นที่สูงและออกห่างทะเล ปภ. โทร 1784')}</p>
     </div>
