@@ -48,7 +48,7 @@ export function levelsAt(w: Wave, cell: number) {
   return Array.from(w.times, (_, f) => { const s = w.surface[f * w.rows * w.cols + cell]; return s === DRY ? w.ground[cell] : s / 10; });
 }
 /** Whole decimetres of water above ground. Both are stored as whole decimetres; subtracting the metres loses exact 0.1 m depths. */
-const depthDm = (surface: number, groundM: number) => surface - Math.round(groundM * 10);
+export const depthDm = (surface: number, groundM: number) => surface - Math.round(groundM * 10);
 /** Land under at least 10 cm of water, square kilometres, for every frame. */
 export function floodedKm2(w: Wave) {
   const n = w.rows * w.cols, dy = w.step * 111.195;
@@ -68,24 +68,3 @@ export const localTime = (seconds: number) => {
 
 export type PlanSite = { id: string; th: string; en: string; kind: 'site' | 'building'; at: [number, number]; groundM: number; waterM: [number, number]; within60M: [number, number] };
 export type Plan = { sites: PlanSite[]; arrows: [number, number][][]; routes: { site: string; lengthM: number; path: [number, number][] }[]; zone: [number, number][][] };
-/** A walker's place on a path after walking `metres`, held at the end. */
-export function along(path: [number, number][], metres: number): [number, number] {
-  let left = Math.max(0, metres);
-  for (let i = 1; i < path.length; i++) {
-    const [a, b] = [path[i - 1], path[i]], d = Math.hypot((b[0] - a[0]) * 109990, (b[1] - a[1]) * 111195);
-    if (left <= d && d > 0) return [a[0] + (b[0] - a[0]) * left / d, a[1] + (b[1] - a[1]) * left / d];
-    left -= d;
-  }
-  return path[path.length - 1];
-}
-/** Water above ground at a place and moment, metres, from the nearest frame. */
-export function depthAt(w: Wave, at: [number, number], seconds: number) {
-  const cell = cellAt(w, ...at), { a, b, t } = between(w, seconds);
-  if (cell === null) return 0;
-  const s = w.surface[(t < .5 ? a : b) * w.rows * w.cols + cell];
-  return s === DRY ? 0 : Math.max(0, depthDm(s, w.ground[cell]) / 10);
-}
-/** When a walker first stands in 10 cm of modelled water before the end of the path; undefined if never. Not a safety result. */
-export function meetsWater(w: Wave, path: [number, number][], lengthM: number, start: number, pace: number) {
-  for (let s = 0; s * pace < lengthM; s += 5) if (depthAt(w, along(path, s * pace), start + s) >= .1) return start + s;
-}

@@ -51,6 +51,7 @@
 .wave-lines [data-line=zone]::before { border-top:2px dashed var(--panel); background:var(--ink); outline:2px solid var(--ink); }
 .wave-lines [data-line=walker]::before,.wave-lines [data-line=met]::before { width:10px; height:10px; border:2px solid var(--ink); border-radius:50%; background:var(--accent); }
 .wave-lines [data-line=met]::before { background:var(--ink); border-color:var(--panel); outline:1px solid var(--ink); }
+.wave-lines [data-line=contour]::before { border-top:1.5px solid var(--ink-2); }
 @media(min-width:761px) and (min-height:780px) { .wave-tide { --h:150px; } html[data-text-size=large] .wave-tide { --h:52px; } html[data-text-size=large] .wave-panel { gap:8px; } html[data-text-size=large] .wave-clock span { min-height:0; font-size:var(--fs-body); } }
 @media(max-width:760px),(max-height:779px) {
  .wave-faces { display:flex; }

@@ -546,7 +546,7 @@ export const satelliteToolkits: SatelliteFeed[] = [
   { id:"sentinel-1", name:"Sentinel-1 SAR imagery", type:"sar-radar", agency:"ESA / Copernicus reference", updateFreq:"Acquisition-dependent; not connected", status:"NOT_CONNECTED", value:"Not connected",
     significance:"Candidate imagery for flood mapping after acquisition and validation. Acquisition timing, processing and local conditions constrain use; no daily image or current flood extent is promised.", sourceUrl:"https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1" },
   { id:"dem-elevation", name:"Copernicus DEM candidate", type:"dem-elevation", agency:"Copernicus reference", updateFreq:"Static dataset; not ingested", status:"NOT_CONNECTED", value:"Not connected",
-    significance:"Candidate terrain data. This browser currently uses Mapzen terrain; it does not use this candidate DEM. Elevation alone does not establish safe routes or refuge suitability.", sourceUrl:"https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model" },
+    significance:"Candidate terrain data. The Khao Lak 3D ground and contour lines use the 30 m version above 10 m; everything else uses Mapzen terrain. Elevation alone does not establish safe routes or refuge suitability.", sourceUrl:"https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model" },
 ];
 
 /* ── §4 Plan & Drill Validation (Preserved strict boundaries) ─ */

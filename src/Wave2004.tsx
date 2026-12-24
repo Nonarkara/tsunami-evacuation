@@ -1,32 +1,22 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import mapWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import type { GeoJSONSource, Map as LibreMap } from 'maplibre-gl';
+import type { Map as LibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { usePlaybackClock } from './hooks/usePlaybackClock';
 import { ReadingDialog } from './ReadingDialog';
 import { manualLanguage } from './manual-content';
 import { bearing } from './rehearsal';
+import { ContourControl, addContours, registerHeights, showContourGround } from './heights';
+import { CrowdLayer } from './CrowdLayer';
+import { crowdAt, crowdRule, escape, type Streets } from './escape-crowd';
 import { classroom } from './classroom';
 import { RAMP, WaveSurfaceLayer } from './WaveSurfaceLayer';
-import { BANG_NIANG, along, between, cellAt, floodedKm2, levelsAt, loadWave, localTime, meetsWater, type Plan, type Wave } from './wave-data';
+import { BANG_NIANG, between, cellAt, floodedKm2, levelsAt, loadWave, localTime, type Plan, type Wave } from './wave-data';
 import './wave-view.css';
 
 maplibregl.setWorkerUrl(mapWorker);
 
-/** Local 30 m heights near Khao Lak, the public tile everywhere else. Bounds are those of the baked tiles. */
-const LOCAL: Record<string, [number, number, number, number]> = { 10: [791, 791, 486, 487], 11: [1582, 1583, 973, 975], 12: [3165, 3166, 1947, 1950], 13: [6330, 6333, 3895, 3900] };
-let heights = false;
-function registerHeights() {
-  if (heights) return; heights = true;
-  maplibregl.addProtocol('khaolak', async ({ url }, abort) => {
-    const [z, x, y] = url.slice(10).split('/').map(Number), b = LOCAL[z];
-    const local = b && x >= b[0] && x <= b[1] && y >= b[2] && y <= b[3];
-    const r = await fetch(local ? `/data/dem/${z}/${x}/${y}.png` : `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`, { signal: abort.signal });
-    if (!r.ok) throw new Error('Height tile unavailable');
-    return { data: await r.arrayBuffer() };
-  });
-}
 const RATE = 60, LEAVE = [0, 10, 20], PACES = [classroom.slow, classroom.walk];
 const line = (coordinates: [number, number][]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates } });
 const collect = <T extends GeoJSON.Geometry>(features: GeoJSON.Feature<T>[]) => ({ type: 'FeatureCollection' as const, features });
@@ -34,16 +24,17 @@ const collect = <T extends GeoJSON.Geometry>(features: GeoJSON.Feature<T>[]) => 
 export default function Wave2004({ active }: { active: boolean }) {
   const language = manualLanguage(location.search, navigator.language), th = language === 'th';
   const t = (en: string, thai: string) => th ? thai : en;
-  const [wave, setWave] = useState<Wave>(), [plan, setPlan] = useState<Plan>(), [failed, setFailed] = useState<'data' | 'map'>();
+  const [wave, setWave] = useState<Wave>(), [plan, setPlan] = useState<Plan>(), [streets, setStreets] = useState<Streets>(), [failed, setFailed] = useState<'data' | 'map'>();
   const [attempt, setAttempt] = useState(0), [ready, setReady] = useState(false);
   const [leave, setLeave] = useState(0), [pace, setPace] = useState(PACES[0]), [face, setFace] = useState<'wave' | 'sites'>('wave');
-  const host = useRef<HTMLDivElement>(null), map = useRef<LibreMap | null>(null), layer = useRef<WaveSurfaceLayer | null>(null);
+  const host = useRef<HTMLDivElement>(null), map = useRef<LibreMap | null>(null), layer = useRef<WaveSurfaceLayer | null>(null), crowd = useRef<CrowdLayer | null>(null);
   const begun = useRef(false);
 
   useEffect(() => {
     const abort = new AbortController(); setFailed(undefined);
-    Promise.all([loadWave('/data/khao-lak-2004-wave.bin', abort.signal), fetch('/data/khao-lak-plan.json', { signal: abort.signal }).then(r => { if (!r.ok) throw new Error('Plan unavailable'); return r.json() as Promise<Plan>; })])
-      .then(([w, p]) => { setWave(w); setPlan(p); }).catch(() => { if (!abort.signal.aborted) setFailed('data'); });
+    const read = <T,>(url: string) => fetch(url, { signal: abort.signal }).then(r => { if (!r.ok) throw new Error('File unavailable'); return r.json() as Promise<T>; });
+    Promise.all([loadWave('/data/khao-lak-2004-wave.bin', abort.signal), read<Plan>('/data/khao-lak-plan.json'), read<Streets>('/data/khao-lak-crowd.json')])
+      .then(([w, p, s]) => { setWave(w); setPlan(p); setStreets(s); }).catch(() => { if (!abort.signal.aborted) setFailed('data'); });
     return () => abort.abort();
   }, [attempt]);
 
@@ -55,11 +46,16 @@ export default function Wave2004({ active }: { active: boolean }) {
     return { sea, land, turns: at(sea.slice(0, lands).reduce((last, v, i) => v < low + .1 ? i : last, 0)), falls: at(sea.findIndex(v => v < -.1)), lands: at(lands), widest: at(land.indexOf(most)), most, start: wave.times[0], end: wave.times[wave.times.length - 1] };
   }, [wave]);
   const start = story?.start ?? 0, duration = story ? story.end - story.start : 0;
-  const clock = usePlaybackClock({ rate: RATE, duration, updateWater: false, drawCamera: s => layer.current?.show(start + s) });
+  const setOff = (story?.falls ?? 0) + leave * 60;
+  // A person stops where the modelled water reaches them. Arriving is not the same as being safe: sites flood too.
+  const group = useMemo(() => wave && streets && story ? escape(streets, wave, setOff, pace) : undefined, [wave, streets, story, setOff, pace]);
+  const places = useRef(new Float64Array(crowdRule.people * 3));
+  const draw = (at: number) => { layer.current?.show(at); if (group && streets) crowd.current?.show(crowdAt(group, streets, at, places.current)); };
+  const clock = usePlaybackClock({ rate: RATE, duration, updateWater: false, drawCamera: s => draw(start + s) });
   const now = start + clock.seconds;
   // Open on the widest flood: the still picture already answers the question.
   useEffect(() => { if (story && !begun.current) clock.seek(story.widest - story.start); }, [story]);
-  useEffect(() => { layer.current?.show(now); }, [now, ready]);
+  useEffect(() => { draw(now); }, [now, ready, group]);
   useEffect(() => {
     if (!active) clock.pause();
     const stop = () => { if (document.hidden || document.querySelector('dialog[open]')) clock.pause(); };
@@ -77,7 +73,7 @@ export default function Wave2004({ active }: { active: boolean }) {
       m = new maplibregl.Map({ container: host.current, ...view, minZoom: 10, maxZoom: 17, maxPitch: 75, renderWorldCopies: false, attributionControl: false,
         style: { version: 8, sources: {
           aerial: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 },
-          dem: { type: 'raster-dem', tiles: ['khaolak://{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 256, minzoom: 5, maxzoom: 13 } },
+          dem: { type: 'raster-dem', tiles: ['heights://khaolak/{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 256, minzoom: 5, maxzoom: 13 } },
           layers: [{ id: 'ground', type: 'background', paint: { 'background-color': '#a3ab97' } }, { id: 'relief', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': .5, 'hillshade-shadow-color': '#70776b', 'hillshade-highlight-color': '#e9e9df', 'hillshade-accent-color': '#8f978a' } }, { id: 'aerial', type: 'raster', source: 'aerial', paint: { 'raster-saturation': -.45, 'raster-brightness-min': .12 } }],
           sky: { 'sky-color': '#dfe6e4', 'horizon-color': '#f1f2ec', 'fog-color': '#f1f2ec', 'fog-ground-blend': .7, 'horizon-fog-blend': .7 },
           terrain: { source: 'dem', exaggeration: 1 } } });
@@ -85,6 +81,7 @@ export default function Wave2004({ active }: { active: boolean }) {
     map.current = m;
     m.scrollZoom.disable();
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+    m.addControl(new ContourControl(t('Contour map or photograph', 'แผนที่เส้นชั้นความสูงหรือภาพถ่าย'), plain => showContourGround(m, plain)), 'top-right');
     m.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
     const markers = plan.sites.map((site, i) => {
       const el = document.createElement('span'); el.className = 'wave-site'; el.dataset.kind = site.kind; el.textContent = String(i + 1);
@@ -100,29 +97,23 @@ export default function Wave2004({ active }: { active: boolean }) {
       m.addSource('zone', { type: 'geojson', data: collect(plan.zone.map(line)) });
       m.addSource('paths', { type: 'geojson', data: collect(plan.routes.map(r => line(r.path))) });
       m.addSource('arrows', { type: 'geojson', data: collect(plan.arrows.map(([a, b]) => ({ type: 'Feature' as const, properties: { heading: bearing(a, b) }, geometry: { type: 'Point' as const, coordinates: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] } }))) });
-      m.addSource('walkers', { type: 'geojson', data: collect([]) });
+      addContours(m, 'khaolak');
       const surface = new WaveSurfaceLayer(wave, () => setFailed('map')); m.addLayer(surface); layer.current = surface;
       m.addLayer({ id: 'zone', type: 'line', source: 'zone', paint: { 'line-color': '#fafaf7', 'line-width': 1.6, 'line-dasharray': [3, 2.5] } });
       m.addLayer({ id: 'path-edge', type: 'line', source: 'paths', paint: { 'line-color': '#181c1c', 'line-width': 5 } });
       m.addLayer({ id: 'paths', type: 'line', source: 'paths', paint: { 'line-color': '#fafaf7', 'line-width': 2.4 } });
       m.addLayer({ id: 'arrows', type: 'symbol', source: 'arrows', layout: { 'icon-image': 'ddpm-arrow', 'icon-size': .85, 'icon-rotate': ['get', 'heading'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true } });
-      m.addLayer({ id: 'walkers', type: 'circle', source: 'walkers', paint: { 'circle-radius': 5, 'circle-color': ['case', ['get', 'met'], '#181c1c', '#f59e0b'], 'circle-stroke-color': ['case', ['get', 'met'], '#fafaf7', '#181c1c'], 'circle-stroke-width': 2, 'circle-pitch-scale': 'viewport' } });
+      const people = new CrowdLayer(wave); m.addLayer(people); crowd.current = people;
       setReady(true);
     });
     m.on('dragstart', clock.pause);
     m.getCanvas().addEventListener('webglcontextlost', () => { clock.pause(); setFailed('map'); });
     const size = new ResizeObserver(() => m.resize()); size.observe(host.current);
-    return () => { size.disconnect(); markers.forEach(k => k.remove()); m.remove(); map.current = null; layer.current = null; };
+    return () => { size.disconnect(); markers.forEach(k => k.remove()); m.remove(); map.current = null; layer.current = null; crowd.current = null; };
   }, [wave, plan, attempt]);
 
-  const setOff = (story?.falls ?? 0) + leave * 60;
-  // A walker stops where the modelled water reaches them. Arriving is not the same as being safe: sites flood too.
-  const walks = useMemo(() => wave && plan ? plan.routes.map(r => ({ ...r, ends: setOff + r.lengthM / pace, met: meetsWater(wave, r.path, r.lengthM, setOff, pace) })) : [], [wave, plan, setOff, pace]);
-  const met = walks.filter(w => w.met !== undefined).length, last = Math.max(0, ...walks.map(w => w.ends));
-  useEffect(() => {
-    if (!ready) return;
-    (map.current?.getSource('walkers') as GeoJSONSource | undefined)?.setData(collect(walks.map(w => ({ type: 'Feature' as const, properties: { met: w.met !== undefined && now >= w.met }, geometry: { type: 'Point' as const, coordinates: along(w.path, (Math.min(now, w.met ?? now) - setOff) * pace) } }))));
-  }, [ready, walks, now, setOff, pace]);
+  const end = group?.counts.at(-1), live = group?.counts[Math.max(0, Math.min(group.counts.length - 1, Math.floor((now - start) / crowdRule.snap)))];
+  const n = (v = 0) => v.toLocaleString('en');
 
   if (failed === 'data') return <div className="wave-view"><p role="alert">{t('The 2004 reconstruction did not load.', 'โหลดแบบจำลองปี 2547 ไม่สำเร็จ')} <button type="button" onClick={() => setAttempt(n => n + 1)}>{t('Try again', 'ลองใหม่')}</button></p></div>;
   const frame = wave && between(wave, now), read = (v: number[]) => frame ? v[frame.a] + (v[frame.b] - v[frame.a]) * frame.t : 0;
@@ -178,12 +169,12 @@ export default function Wave2004({ active }: { active: boolean }) {
         {sources(t('Sources', 'ที่มา'))}
       </div>
       <div className="wave-walk">
-        <h2>{story && t(`Water reaches ${met} of ${walks.length} walkers on the way.`, `น้ำถึงคนเดินกลางทาง ${met} จาก ${walks.length} เส้นทาง`)}</h2>
+        <h2>{end && t(`Water reaches ${n(end.met)} of ${n(crowdRule.people)} people first.`, `น้ำถึงตัวก่อน ${n(end.met)} จาก ${n(crowdRule.people)} คน`)}</h2>
         <div className="wave-choices">
           <label>{t('Leave', 'ออกเดิน')} <select value={leave} onChange={e => setLeave(Number(e.target.value))}>{LEAVE.map(v => <option key={v} value={v}>{v ? t(`${v} min after`, `ช้าไป ${v} นาที`) : t('as the sea falls', 'ทันทีที่น้ำลด')}</option>)}</select></label>
           <label>{t('Pace', 'ความเร็ว')} <select value={pace} onChange={e => setPace(Number(e.target.value))}>{PACES.map(v => <option key={v} value={v}>{v} {t('m/s', 'ม./วิ')}{v === classroom.slow ? t(' slower', ' ช้า') : ''}</option>)}</select></label>
         </div>
-        <p className="wave-count">{story && t(`Without water, the last would arrive at ${localTime(last)}. The model runs low.${met ? '' : ' Sites can still flood.'}`, `ถ้าไม่มีน้ำ คนสุดท้ายจะถึงเวลา ${localTime(last)} แบบจำลองให้ค่าต่ำกว่าจริง${met ? '' : ' จุดอพยพยังอาจมีน้ำท่วม'}`)}</p>
+        <p className="wave-count">{live && t(`Now ${n(live.arrived)} at sites, ${n(live.walking)} walking, ${n(live.inside)} inside, ${n(live.met)} reached. Sites can still flood.`, `ขณะนี้ ถึงจุด ${n(live.arrived)} เดิน ${n(live.walking)} ยังไม่ออก ${n(live.inside)} น้ำถึง ${n(live.met)} คน จุดอพยพอาจท่วม`)}</p>
       </div>
       <div className="wave-sites">
         <h2>{t('Water at the official sites', 'น้ำที่จุดอพยพของ ปภ.')}</h2>
@@ -192,7 +183,7 @@ export default function Wave2004({ active }: { active: boolean }) {
         <p>{t('Published earthquake source, then the same source raised by a third. Neither is a maximum.', 'ค่าจากแหล่งกำเนิดตามงานวิจัย และเมื่อเพิ่มขนาดแหล่งกำเนิดอีกหนึ่งในสาม ไม่ใช่ค่าสูงสุดทั้งคู่')}</p>
       </div>
       <footer>
-        <p className="wave-lines"><span data-line="arrow">{t('DDPM arrow', 'ลูกศร ปภ.')}</span><span data-line="path">{t('our route', 'เส้นทางที่เราคำนวณ')}</span><span data-line="zone">{t('DDPM risk area', 'พื้นที่เสี่ยง ปภ.')}</span><span data-line="walker">{t('walker', 'คนเดิน')}</span><span data-line="met">{t('reached by water', 'น้ำถึงตัว')}</span></p>
+        <p className="wave-lines"><span data-line="arrow">{t('DDPM arrow', 'ลูกศร ปภ.')}</span><span data-line="path">{t('our route', 'เส้นทางที่เราคำนวณ')}</span><span data-line="zone">{t('DDPM risk area', 'พื้นที่เสี่ยง ปภ.')}</span><span data-line="walker">{t('one person', 'หนึ่งคน')}</span><span data-line="met">{t('reached by water', 'น้ำถึงตัว')}</span><span data-line="contour">{t('ground height, contour', 'เส้นชั้นความสูง')}</span></p>
         {key}
         {sources(t('Sources and limits', 'ที่มาและข้อจำกัด'))}
       </footer>
@@ -206,16 +197,16 @@ function Method({ th }: { th: boolean }) {
   return th ? <div lang="th">
     <h3>คลื่น</h3><p>คำนวณการไหลของน้ำจากแผ่นดินไหวถึงชายฝั่งด้วยสมการคลื่นน้ำตื้น ใช้แหล่งกำเนิดห้าส่วนของ Grilli และคณะ (2007) ตาม{link('https://www.dhigroup.com/upload/publications/mike21/Luger_2010.pdf', 'ตารางของ Luger และ Harris')} เวลาเริ่มของแต่ละส่วนและการวัดความลึกจากกึ่งกลางรอยเลื่อนเป็นข้อสมมติ</p>
     <h3>ตรวจกับของจริง</h3><p>เทียบกับระดับน้ำที่วัดได้หลังเหตุการณ์ 32 จุดจาก{link('https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/runup-search', 'ฐานข้อมูล NOAA')} แบบจำลองต่ำกว่าค่าที่วัดได้โดยเฉลี่ยราวหนึ่งในสี่ อีก 12 จุดไม่มีน้ำในแบบจำลองอยู่ใกล้ จึงไม่ได้นับรวม เวลาคลื่นถึงฝั่งยังไม่ได้ตรวจยืนยัน ที่ภูเก็ตเครื่องวัดเริ่มขยับนาทีที่ 116 โดยน้ำลดก่อน แต่แบบจำลองมีน้ำขึ้น 10 ซม. นาทีที่ 66 จุดที่สูงมากเฉพาะที่ เช่น 15.8 ม. ที่บ้านน้ำเค็ม แบบจำลองไม่ถึง</p>
-    <h3>ภูมิประเทศ</h3><p>พื้นดินต่ำกว่า 10 ม. จาก {link('https://doi.org/10.4121/21997565', 'DeltaDTM')} ซึ่งหักความสูงต้นไม้และอาคารแล้ว ที่สูงกว่านั้นจาก Copernicus GLO-30 พื้นทะเลจาก NOAA ใกล้ฝั่งค่อนข้างหยาบ ความสูงบนแผนที่ไม่ได้ขยาย</p>
+    <h3>ภูมิประเทศ</h3><p>พื้นดินต่ำกว่า 10 ม. จาก {link('https://doi.org/10.4121/21997565', 'DeltaDTM')} ซึ่งหักความสูงต้นไม้และอาคารแล้ว ที่สูงกว่านั้นจาก Copernicus GLO-30 พื้นทะเลจาก NOAA ใกล้ฝั่งค่อนข้างหยาบ ความสูงบนแผนที่ไม่ได้ขยาย เส้นชั้นความสูงตัดจากข้อมูลชุดเดียวกันนี้ ช่องละ 30 ม. จึงไม่ใช่ผลสำรวจ เหนือ 10 ม. อาจรวมความสูงของยอดไม้</p>
     <h3>แผนอพยพ</h3><p>จุดอพยพ ลูกศร และพื้นที่เสี่ยง อ่านจากแผนที่ ปภ. PG_6 และ PG_7 (สร้าง 9 พฤษภาคม 2568) เส้นทางสีขาวเป็นทางเดินสั้นที่สุดบน OpenStreetMap จากลูกศรส่วนใหญ่ไปยังจุดที่ใกล้ที่สุด ปภ. พิมพ์เฉพาะลูกศร ไม่ได้พิมพ์เส้นเหล่านี้ และยังไม่มีการสำรวจภาคสนาม ลูกศรสามอันไม่มีเส้น</p>
-    <h3>คนเดิน</h3><p>“ทันทีที่น้ำลด” คือเริ่มเดินเมื่อน้ำในแบบจำลองนอกบางเนียงต่ำกว่าปกติ 10 ซม. ซึ่งคนจริงอาจไม่สังเกตเห็น จึงควรดูกรณีออกช้าด้วย นับว่าน้ำถึงตัวเมื่อน้ำลึก 10 ซม.</p>
-    <h3>สิ่งที่ไม่ได้รวม</h3><p>น้ำขึ้นน้ำลงของวันนั้น สิ่งปลูกสร้างและต้นไม้ในปี 2547 เศษซาก ฝูงชน และการจราจร ภาพนี้คือเหตุการณ์เดียวในอดีต ครั้งต่อไปอาจสูงกว่าหรือมาเร็วกว่า</p>
+    <h3>คนหนีน้ำ</h3><p>5,000 คนเป็นจำนวนสมมติ ไม่ใช่จำนวนประชากร แบ่งตามพื้นที่อาคาร 1,676 หลังบน OpenStreetMap ในเขตเสี่ยงของ ปภ. ทุกคนออกภายใน 10 นาที แล้วเดินทางสั้นที่สุดไปยังจุดที่ใกล้ที่สุดโดยไม่เปลี่ยนใจ ถนนกว้าง 1.5–8 ม. ตามประเภทถนน ซึ่งเป็นค่าสมมติ รับคนได้ 4 คนต่อตารางเมตร ยิ่งแน่นยิ่งเดินช้าตามสูตรของ Weidmann (1993) และคนข้างหลังต้องรอ ทางเดินที่คำนวณไปทางเดียวกับลูกศร ปภ. 16 จาก 22 อัน “ทันทีที่น้ำลด” คือเมื่อน้ำในแบบจำลองนอกบางเนียงต่ำกว่าปกติ 10 ซม. ซึ่งคนจริงอาจไม่สังเกตเห็น นับว่าน้ำถึงตัวเมื่อน้ำลึก 10 ซม. ไม่ได้หมายความว่าเสียชีวิต</p>
+    <h3>สิ่งที่ไม่ได้รวม</h3><p>น้ำขึ้นน้ำลงของวันนั้น สิ่งปลูกสร้างและต้นไม้ในปี 2547 เศษซาก และการจราจร ภาพนี้คือเหตุการณ์เดียวในอดีต ครั้งต่อไปอาจสูงกว่าหรือมาเร็วกว่า</p>
   </div> : <div>
     <h3>The wave</h3><p>Water flow computed from the earthquake to the shore with the shallow-water equations. The earthquake is the five-part source of Grilli and others (2007), as {link('https://www.dhigroup.com/upload/publications/mike21/Luger_2010.pdf', 'tabulated by Luger and Harris')}. The start time of each part, and measuring depth at the middle of the fault, are assumptions.</p>
     <h3>Checked against 2004</h3><p>Compared with 32 water heights measured after the event, from the {link('https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/runup-search', 'NOAA database')}. The model is about a quarter lower on average. Another 12 places had no modelled water nearby and are not counted. Arrival time is not confirmed: the Phuket tide gauge first moved at 116 minutes, downward; the model first shows a 10 cm rise there at 66. It misses very high local readings, such as 15.8 m at Ban Nam Khem.</p>
-    <h3>The ground</h3><p>Below 10 m, {link('https://doi.org/10.4121/21997565', 'DeltaDTM')}, which removes trees and buildings. Higher ground is Copernicus GLO-30. The seabed is NOAA’s and is coarse close to shore. Heights on the map are not exaggerated.</p>
+    <h3>The ground</h3><p>Below 10 m, {link('https://doi.org/10.4121/21997565', 'DeltaDTM')}, which removes trees and buildings. Higher ground is Copernicus GLO-30. The seabed is NOAA’s and is coarse close to shore. Heights on the map are not exaggerated. The contour lines are cut from this same 30 m data, so they are not a survey, and above 10 m they can follow the treetops.</p>
     <h3>The plan</h3><p>Sites, arrows and the risk area are read from DDPM sheets PG_6 and PG_7, created 9 May 2025. White lines are the shortest mapped walks on OpenStreetMap from most of the arrows to the nearest site. DDPM prints the arrows, not these lines, and nobody has surveyed them. Three arrows have no line.</p>
-    <h3>The walkers</h3><p>“As the sea falls” starts the walk when the modelled sea off Bang Niang is 10 cm below normal. People may not notice that, so later departures matter. A walker counts as reached at 10 cm of modelled water.</p>
-    <h3>Left out</h3><p>That day’s tide, the buildings and trees of 2004, debris, crowds and traffic. This is one past event. The next could be higher or faster.</p>
+    <h3>The people</h3><p>5,000 is an assumed number, not a population. They are shared between 1,676 OpenStreetMap buildings in the DDPM risk area by footprint. Everyone leaves within 10 minutes and takes the shortest mapped walk to the nearest site, without changing their mind. Street widths of 1.5 to 8 m are assumed from the road type. A street holds 4 people per square metre; people slow as it fills (Weidmann, 1993) and those behind wait. These walks go the same way as 16 of the 22 DDPM arrows. “As the sea falls” is when the modelled sea off Bang Niang is 10 cm below normal, which people may not notice. Reached means 10 cm of modelled water. It does not mean a death.</p>
+    <h3>Left out</h3><p>That day’s tide, the buildings and trees of 2004, debris and traffic. This is one past event. The next could be higher or faster.</p>
   </div>;
 }

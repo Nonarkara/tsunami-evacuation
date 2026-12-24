@@ -1265,6 +1265,8 @@ textarea {
 .water-experiment input[type=range] { flex: 1; width: auto; min-width: 70px; }
 .water-experiment small { font-size: var(--fs-body); line-height: 1.4; color: var(--ink-2); }
 .maplibregl-ctrl button { min-height: 29px; padding: 0; }
+.maplibregl-ctrl .contour-toggle { display:grid; place-items:center; color:var(--ink); }
+.maplibregl-ctrl-group button.contour-toggle[aria-pressed=true],.maplibregl-ctrl-group button.contour-toggle[aria-pressed=true]:hover { background:var(--ink); color:var(--paper); }
 .maplibregl-ctrl-attrib { font-size: var(--fs-micro); }
 @media (max-width: 680px) {
   .geography-pane, .evidence-pane { padding: 8px; }

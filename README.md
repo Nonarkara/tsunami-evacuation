@@ -12,6 +12,7 @@ The application translates the supplied preprint into planning views and a separ
 
 ## What works
 
+- **Contours, water and crowd (24 Dec 2026):** contour lines cut in the browser from the same height tiles as the 3D ground; still water that rises over 30 m ground and floods only land open to the sea; and, in the 2004 view, an assumed 5,000 people walking mapped streets from mapped buildings to the DDPM sites while the modelled wave moves. Data builders: `scripts/khao-lak-2004/`.
 - **Terrain and rehearsal:** genuine 3D relief, mountain fly-by, route-follow camera, approximate elevation profiles and a 500–5,000-person queue exercise on three OSM approaches. Change pace/pinch width and scrub or play the timeline. A separate static water-level experiment explores connected low terrain; it is not tsunami inundation. The original Leaflet 2D geographic map remains available. [Method and limits](docs/TERRAIN-REHEARSAL.md).
 - **Compare:** five cumulative intervention packages under baseline and delayed conditions. Reported victim shares, same-condition relative reduction, source references and outcome-category explanation. Expanded package details give a practical next step.
 - **My plan:** destination, backup, route, assistance and contact fields; readiness checklist; explicit on-device save/load/remove; JSON export and printable full notes. Unsaved entries survive in-app tab changes. A simple distance/speed estimate supports rehearsal, without a tsunami deadline or safety score.

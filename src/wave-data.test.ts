@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { meetsWater, depthAt, BANG_NIANG, along, between, cellAt, decodeWave, floodedKm2, levelsAt, localTime, type Plan } from './wave-data';
+import { BANG_NIANG, between, cellAt, decodeWave, floodedKm2, levelsAt, localTime, type Plan } from './wave-data';
 
 const raw = gunzipSync(readFileSync('public/data/khao-lak-2004-wave.bin'));
 const wave = decodeWave(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer);
@@ -23,11 +23,10 @@ test('frames are in order and water never lies below its own ground on land', ()
   assert.ok(below / wave.surface.length < .001, `${below} cells`);
   assert.throws(() => decodeWave(new ArrayBuffer(40)));
 });
-test('time lookup and walkers stay inside their data', () => {
+test('time lookup stays inside its data', () => {
   assert.deepEqual(between(wave, -5), { a: 0, b: 1, t: 0 });
   assert.equal(between(wave, 1e9).t, 1);
   assert.equal(localTime(156 * 60), '10:35');
-  assert.deepEqual(along([[98, 8], [98.001, 8]], 1e6), [98.001, 8]);
   assert.equal(cellAt(wave, 0, 0), null);
 });
 test('every official site and route in the plan is inside the wave area, and routes end at their site', () => {
@@ -38,14 +37,4 @@ test('every official site and route in the plan is inside the wave area, and rou
     const length = r.path.slice(1).reduce((d, p, i) => d + Math.hypot((p[0] - r.path[i][0]) * 109990, (p[1] - r.path[i][1]) * 111195), 0);
     assert.ok(Math.abs(length / r.lengthM - 1) < .05, `${r.site} ${length} ${r.lengthM}`);
   }
-});
-test('a slow, late walk meets modelled water, and a walk before the wave does not', () => {
-  const met = (start: number, pace: number) => plan.routes.map(r => meetsWater(wave, r.path, r.lengthM, start, pace));
-  assert.ok(met(110 * 60, 1.4).every(t => t === undefined));
-  const falls = wave.times[levelsAt(wave, cellAt(wave, ...BANG_NIANG)!).findIndex(v => v < -.1)];
-  assert.equal(met(falls + 1200, .8).filter(v => v !== undefined).length, 4, 'a depth of exactly 0.1 m counts');
-  const late = met(140 * 60, .8), i = late.findIndex(t => t !== undefined);
-  assert.ok(i >= 0, 'nobody met the water');
-  const r = plan.routes[i], at = along(r.path, (late[i]! - 140 * 60) * .8);
-  assert.ok(depthAt(wave, at, late[i]!) >= .1 && depthAt(wave, at, late[i]! - 60) <= depthAt(wave, at, late[i]!) + .5);
 });

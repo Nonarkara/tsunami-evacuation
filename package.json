@@ -30,6 +30,7 @@
     "@fontsource/prompt": "^5.3.1",
     "earcut": "^3.2.4",
     "leaflet": "^1.9.4",
+    "maplibre-contour": "^0.2.0",
     "maplibre-gl": "^6.21.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

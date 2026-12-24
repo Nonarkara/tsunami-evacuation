@@ -314,6 +314,14 @@ FOOTER_CUT = """() => {
 WAVE_CASES = (("th", ""), ("en", ""), ("th", "&text=large"), ("en", "&text=large"))
 
 
+# Contours must really be drawn, and the crowd's four live counts must always add up to everyone.
+WAVE_CROWD = r"""() => {
+  const lines = +(document.querySelector('.wave-map').dataset.contours || 0), text = document.querySelector('.wave-count').textContent;
+  const people = (text.match(/\d[\d,]*/g) || []).slice(0, 4).reduce((a, v) => a + +v.replace(/,/g, ''), 0);
+  return lines < 10 ? `${lines} contour lines` : people !== 5000 ? `${people} people in: ${text}` : '';
+}"""
+
+
 def check_wave_safety(browser, origin, cases=WAVE_CASES):
     """The 2004 panel scrolls on phones; the line saying it is no forecast must not scroll away with it.
 
@@ -334,6 +342,14 @@ def check_wave_safety(browser, origin, cases=WAVE_CASES):
                 cut = page.evaluate(WAVE_COUNT)
             if cut:
                 raise RuntimeError(f"2004 view or footer cut off {lang}{text} {width}×{height}: {cut}")
+            if (width, height) in ((390, 844), (1440, 900)):
+                for _ in range(60):
+                    cut = page.evaluate(WAVE_CROWD)
+                    if not cut:
+                        break
+                    page.wait_for_timeout(500)
+                else:
+                    raise RuntimeError(f"2004 view {lang}{text} {width}×{height}: {cut}")
             for face in page.locator(".wave-faces button[aria-pressed]:visible").all() or [None]:
                 if face:
                     face.click()
