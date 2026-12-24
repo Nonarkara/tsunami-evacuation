@@ -410,7 +410,11 @@
 .last-arrival strong { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .classroom-start > div > span { font-size: var(--fs-micro); color: var(--ink-2); }
 .maplibregl-ctrl-group, .maplibregl-ctrl-group:not(:empty) { border-radius: 0; box-shadow: none; }
-#main .evidence-pane .result-hud, #main .hud-reduction-badge, #main .hud-baseline-badge { border: 0; background: none; padding-inline: 0; }
+/* Nested frames stay off. The HUD keeps its inline padding: without it the
+   baseline labels unwrap, the block shrinks, and the measure ladder jumps
+   onto the previous Results page at 393×659. */
+#main .evidence-pane .result-hud, #main .hud-reduction-badge, #main .hud-baseline-badge { border: 0; background: none; }
+#main .hud-reduction-badge, #main .hud-baseline-badge { padding-inline: 0; }
 #main .reduction-sub { text-transform: none; letter-spacing: 0; }
 .reading-dialog .console-section { border-left: 0; }
 .reading-dialog:has(.emergency-panel) { width: min(480px, calc(100vw - 24px)); }
