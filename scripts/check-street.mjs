@@ -1,0 +1,69 @@
+/** Local preview only. Uses playwright-core and the same CHROME setting as Non-Slop. */
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+const origin = new URL(process.argv[2] || 'http://127.0.0.1:4198');
+assert.ok(['localhost','127.0.0.1'].includes(origin.hostname));
+const browser = await chromium.launch({executablePath:process.env.CHROME, args:['--enable-unsafe-swiftshader']});
+try {
+  const page = await browser.newPage({reducedMotion:'reduce'});
+  const failures=[];
+  page.on('pageerror',err=>failures.push(err.message));
+  const buttons=page.locator('.wave-camera button');
+  const visible = () => buttons.evaluateAll(items=>items.every(item=>{
+    const r=item.getBoundingClientRect();
+    return r.top>=0 && r.bottom<=innerHeight && r.right<=innerWidth &&
+      item.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  }));
+  for(const lang of ['en','th']){
+    await page.goto(new URL('/?lang='+lang+'#wave',origin).href,{waitUntil:'domcontentloaded'});
+    await buttons.first().waitFor();
+    assert.ok(await visible());
+    // Restore the original overlap in isolation. The same check must reject it.
+    const bad=await page.addStyleTag({content:'.wave-stage .wave-map{position:absolute;grid-area:auto;inset:0;z-index:5}'});
+    assert.equal(await visible(),false);
+    await bad.evaluate(el=>el.remove());
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('.wave-faces .wave-sources').click();
+    await page.locator('dialog[open] [data-line=arrow]').waitFor();
+    await page.keyboard.press('Escape');
+    await buttons.last().click();
+    const lens=page.locator('.street-eye[data-moving]');
+    await lens.waitFor({timeout:60000});
+    assert.ok(Number(await lens.getAttribute('data-moving'))>0);
+    const slider=page.locator('.wave-tide input');
+    const time=await slider.inputValue();
+    await page.locator('.wave-play button').click();
+    await page.waitForFunction(t=>document.querySelector('.wave-tide input').value!==t,time);
+    await page.locator('.wave-play button').click();
+    const paused=await slider.inputValue();
+    for(const [width,height] of [[320,700],[390,600],[390,844],[667,375],[759,740],[761,740],[768,900],[1024,768],[1099,720],[1101,720],[1169,674],[1280,720],[1440,900],[1920,1080]]){
+      await page.setViewportSize({width,height});
+      assert.ok(await visible(),lang+' '+width+' camera controls');
+      const fit=await page.evaluate(()=>{
+        const box=s=>document.querySelector(s).getBoundingClientRect();
+        const stage=box('.street-eye'), bar=box('.wave-camera');
+        return stage.height>=180 && stage.top<=44 && stage.bottom<=bar.top+1 &&
+          box('.wave-count').bottom<=box('.wave-safety').top+1 &&
+          document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight;
+      });
+      if (width===667 && process.env.STREET_SHOTS) {
+        await page.waitForTimeout(300);
+        await page.screenshot({path:process.env.STREET_SHOTS+'/final-'+lang+width+'.jpg',quality:90,timeout:60000});
+      }
+      console.log(lang,width,height,fit);
+      assert.ok(fit,lang+' '+width+'×'+height+' geometry');
+    }
+    await buttons.nth(1).click();
+    await lens.waitFor();
+    await lens.press('ArrowLeft');
+    await buttons.first().click();
+    assert.equal(await slider.inputValue(),paused);
+    assert.ok(await visible());
+  }
+  await page.evaluate(()=>{location.hash='ddpm';});
+  await page.locator('.ddpm-panel').waitFor();
+  await page.evaluate(()=>{location.hash='wave';});
+  await buttons.first().waitFor();
+  assert.deepEqual(failures,[]);
+  console.log('STREET_PASS: two languages, 14 sizes, playback, switch, overlap mutation');
+}finally{await browser.close();}

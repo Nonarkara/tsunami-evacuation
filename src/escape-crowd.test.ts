@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ARRIVED, MET, WALKING, crowdAt, crowdPace, crowdRule, escape, shareOut, type Streets } from './escape-crowd';
-import { decodeWave, DRY, type Plan, type Wave } from './wave-data';
+import { BANG_NIANG, cellAt, levelsAt, decodeWave, DRY, type Plan, type Wave } from './wave-data';
+
+import { runStreet as street, streetGrid } from './street-frame';
+import { classroom } from './classroom';
 
 const raw = gunzipSync(readFileSync('public/data/khao-lak-2004-wave.bin'));
 const wave = decodeWave(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer);
@@ -58,4 +61,32 @@ test('drawn people stay on their street and match the counts', () => {
   let walking = 0, met = 0;
   for (let p = 0; p < e.people; p++) { walking += +(out[p * 3 + 2] === WALKING); met += +(out[p * 3 + 2] === MET); assert.ok(out[p * 3] > 98.22 && out[p * 3] < 98.29); }
   assert.deepEqual([walking, met], [e.counts[f].walking, e.counts[f].met]);
+});
+
+test('the street cue shows runners on a connected road and advancing modelled water', () => {
+  const grid = streetGrid(wave, streets,street);
+  assert.equal(streets.nodes[street.towards][2],street.eye);
+  assert.equal(streets.nodes[street.eye][3],1);
+  const falls = wave.times[levelsAt(wave,cellAt(wave,...BANG_NIANG)!).findIndex(x=>x<-.1)];
+  const run = escape(streets,wave,falls+street.delayMinutes*60,classroom.run,crowdRule.people,sites.map(s=>s.at));
+  const at = (t:number) => crowdAt(run,streets,t,new Float64Array(run.people*3));
+  const a = at(street.cue), b = at(street.cue+1);
+  let moving=0;
+  for(let i=0;i<a.length;i+=3){
+    const [x,z]=grid.local(a[i],a[i+1]);
+    if(a[i+2]!==WALKING || Math.hypot(x,z)>55 || z>0) continue;
+    const [u,v]=grid.local(b[i],b[i+1]);
+    if(Math.hypot(x-u,z-v)>2) moving++;
+  }
+  assert.ok(moving>=2);
+  const before = Float32Array.from(grid.terrain), after=before.slice();
+  grid.water(street.cue,before);
+  grid.water(street.cue+10,after);
+  assert.ok(after.some((y,i)=>i%3===1 && Math.hypot(after[i-1],after[i+1])<105 &&
+    y>grid.terrain[i] && y>before[i]));
+  for(let i=0;i<grid.terrain.length;i+=3){
+    const [x,y,z]=grid.terrain.slice(i,i+3);
+    assert.ok(Math.abs(grid.height(x,z)-y)<1e-6);
+  }
+  for(const c of run.counts) assert.equal(c.arrived+c.inside+c.met+c.walking,5000);
 });

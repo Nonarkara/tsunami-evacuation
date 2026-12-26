@@ -95,13 +95,18 @@ export function escape(streets: Streets, wave: Wave, setOff: number, pace: numbe
   return { times, cost, people, node, left, state: states, counts };
 }
 /** Writes [lng, lat, state] for each person at one moment. Between snapshots people move along the street, never across it. */
-export function crowdAt(e: Escape, streets: Streets, seconds: number, out: Float64Array) {
+export function crowdAt(e: Escape, streets: Streets, seconds: number, out: Float64Array, stride?: Float32Array) {
   const f = Math.max(0, Math.min(e.times.length - 1, (seconds - e.times[0]) / crowdRule.snap)), a = Math.floor(f), b = Math.min(a + 1, e.times.length - 1), t = f - a;
   for (let p = 0; p < e.people; p++) {
     const from = a * e.people + p, to = b * e.people + p, left = e.left[from] + (e.left[to] - e.left[from]) * t;
     let i = e.node[from];
     while (streets.nodes[i][2] >= 0 && e.cost[streets.nodes[i][2]] >= left) i = streets.nodes[i][2];
     const here = streets.nodes[i], on = here[2] < 0 ? here : streets.nodes[here[2]], span = e.cost[i] - (here[2] < 0 ? e.cost[i] : e.cost[here[2]]), k = span > 0 ? Math.max(0, Math.min(1, (e.cost[i] - left) / span)) : 0;
+    // Street figures turn with their edge and plant their feet when progress stops.
+    if (stride && e.state[from] === WALKING) {
+      stride[p*2] = Math.atan2((on[0]-here[0])*109990, (here[1]-on[1])*111195);
+      stride[p*2+1] = e.left[p] - left;
+    }
     out[p * 3] = here[0] + (on[0] - here[0]) * k; out[p * 3 + 1] = here[1] + (on[1] - here[1]) * k; out[p * 3 + 2] = e.state[from];
   }
   return out;

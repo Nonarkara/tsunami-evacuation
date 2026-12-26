@@ -490,9 +490,9 @@ function App() {
         </div>}
 
         {/* Tab: DDPM tsunami-risk evidence (provenance-first demonstrator) */}
-        <div hidden={tab !== "ddpm"}>
+        {visitedTabs.has("ddpm") && <div hidden={tab !== "ddpm"}>
           <PagedFlow label="DDPM tsunami-risk evidence" className="ddpm-pages"><DdpmRiskPanel language={language} onResearch={()=>navigate("research")} /></PagedFlow>
-        </div>
+        </div>}
 
         {/* Tab: My Plan */}
         {visitedTabs.has("prepare") && <div hidden={tab !== "prepare"}>

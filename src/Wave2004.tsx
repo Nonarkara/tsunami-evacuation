@@ -13,11 +13,12 @@ import { crowdAt, crowdRule, escape, type Streets } from './escape-crowd';
 import { classroom } from './classroom';
 import { RAMP, WaveSurfaceLayer } from './WaveSurfaceLayer';
 import { BANG_NIANG, between, cellAt, floodedKm2, levelsAt, loadWave, localTime, type Plan, type Wave } from './wave-data';
+import { street, runStreet } from './street-frame';
 import './wave-view.css';
 
 maplibregl.setWorkerUrl(mapWorker);
 
-const RATE = 60, LEAVE = [0, 10, 20], PACES = [classroom.slow, classroom.walk];
+const RATE = 60, LEAVE = [0, 10, 20, street.delayMinutes], PACES = [classroom.slow, classroom.walk, classroom.run];
 const line = (coordinates: [number, number][]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates } });
 const collect = <T extends GeoJSON.Geometry>(features: GeoJSON.Feature<T>[]) => ({ type: 'FeatureCollection' as const, features });
 
@@ -28,6 +29,10 @@ export default function Wave2004({ active }: { active: boolean }) {
   const [attempt, setAttempt] = useState(0), [ready, setReady] = useState(false);
   const [leave, setLeave] = useState(0), [pace, setPace] = useState(PACES[0]), [face, setFace] = useState<'wave' | 'sites'>('wave');
   const host = useRef<HTMLDivElement>(null), map = useRef<LibreMap | null>(null), layer = useRef<WaveSurfaceLayer | null>(null), crowd = useRef<CrowdLayer | null>(null);
+  const [streetView,setStreetView] = useState(false), [streetError,setStreetError] = useState(false);
+  const [view,setView] = useState(street);
+  const lens = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<ReturnType<typeof import('./street-scene').createStreet> | null>(null);
   const begun = useRef(false);
 
   useEffect(() => {
@@ -49,13 +54,49 @@ export default function Wave2004({ active }: { active: boolean }) {
   const setOff = (story?.falls ?? 0) + leave * 60;
   // Water can reach people on the way or at a site: arriving is not the same as being safe.
   const group = useMemo(() => wave && streets && story ? escape(streets, wave, setOff, pace, crowdRule.people, plan?.sites.map(s => s.at)) : undefined, [wave, streets, plan, story, setOff, pace]);
-  const places = useRef(new Float64Array(crowdRule.people * 3));
-  const draw = (at: number) => { layer.current?.show(at); if (group && streets) crowd.current?.show(crowdAt(group, streets, at, places.current)); };
-  const clock = usePlaybackClock({ rate: RATE, duration, updateWater: false, drawCamera: s => draw(start + s) });
+  const places = useMemo(() => new Float64Array(crowdRule.people * 3), []);
+  const stride = useMemo(() => new Float32Array(crowdRule.people * 2), []);
+  const draw = (at: number) => {
+    if (!group || !streets) return;
+    const people = crowdAt(group, streets, at, places, streetView ? stride : undefined);
+    if (streetView) scene.current?.draw(at, people, pace, stride);
+    else { layer.current?.show(at); crowd.current?.show(people); }
+  };
+  const clock = usePlaybackClock({ rate: streetView ? 1 : RATE, duration, updateWater: false, drawCamera: s => draw(start + s) });
   const now = start + clock.seconds;
   // Open on the widest flood: the still picture already answers the question.
   useEffect(() => { if (story && !begun.current) clock.seek(story.widest - story.start); }, [story]);
-  useEffect(() => { draw(now); }, [now, ready, group]);
+  const redraw = useRef(() => draw(now));
+  redraw.current = () => draw(now);
+  useEffect(() => { if (!clock.isPlaying) draw(now); }, [now, ready, group, streetView, clock.isPlaying]);
+  useEffect(() => {
+    const canvas = lens.current;
+    if (!streetView || !wave || !streets || !canvas) return;
+    let closed = false;
+    const fail = () => {
+      if (closed) return;
+      clock.pause(); setStreetView(false); setStreetError(true);
+    };
+    canvas.addEventListener('webglcontextlost', fail);
+    import('./street-scene').then(({createStreet}) => {
+      if (closed) return;
+      scene.current = createStreet(canvas,wave,streets,view);
+      redraw.current();
+    }).catch(fail);
+    return () => {
+      closed = true; canvas.removeEventListener('webglcontextlost',fail);
+      scene.current?.dispose(); scene.current = null;
+    };
+  }, [streetView,wave,streets,view]);
+  const switchView = (run = false) => {
+    clock.pause(); setStreetError(false);
+    if (streetView && !run) { setStreetView(false); return; }
+    setFace('wave');
+    if (run) { setView(runStreet); setLeave(street.delayMinutes); setPace(classroom.run); }
+    if (!begun.current || run) clock.seek((run ? runStreet : view).cue - start);
+    begun.current = true;
+    setStreetView(true);
+  };
   useEffect(() => {
     if (!active) clock.pause();
     const stop = () => { if (document.hidden || document.querySelector('dialog[open]')) clock.pause(); };
@@ -128,10 +169,11 @@ export default function Wave2004({ active }: { active: boolean }) {
   const range = ([a, b]: [number, number]) => a === b ? a.toFixed(b ? 1 : 0) : `${a.toFixed(a ? 1 : 0)}–${b.toFixed(1)}`;
 
   const key = <p className="wave-key"><span className="wave-ramp" style={{ background: `linear-gradient(90deg,${RAMP.map(([, c]) => c).join(',')})` }} aria-hidden="true" /><span>{t('Water height −3 to 8 m', 'ระดับน้ำ −3 ถึง 8 ม.')}</span></p>;
-  const sources = (label: string) => <ReadingDialog language={language} title={t('Sources and limits', 'ที่มาและข้อจำกัด')} triggerLabel={label} className="wave-sources">{key}<Method th={th} /></ReadingDialog>;
+  const legend = <p className="wave-lines"><span data-line="arrow">{t('DDPM arrow', 'ลูกศร ปภ.')}</span><span data-line="path">{t('our route', 'เส้นทางที่เราคำนวณ')}</span><span data-line="zone">{t('DDPM risk area', 'พื้นที่เสี่ยง ปภ.')}</span><span data-line="contour">{t('ground height, contour', 'เส้นชั้นความสูง')}</span></p>;
+  const sources = (label: string) => <ReadingDialog language={language} title={t('Sources and limits', 'ที่มาและข้อจำกัด')} triggerLabel={label} className="wave-sources">{legend}{key}<Method th={th} /></ReadingDialog>;
   // Site readings are for the whole event, so this tab needs no clock running, but it does need every numbered site on the map.
   const showSites = () => {
-    setFace('sites'); clock.pause();
+    setFace('sites'); setStreetView(false); clock.pause();
     const m = map.current, at = plan?.sites.map(s => s.at) ?? [];
     if (!m || !at.length) return;
     const { clientWidth: w, clientHeight: h } = m.getContainer();
@@ -142,9 +184,25 @@ export default function Wave2004({ active }: { active: boolean }) {
 
   return <section className="wave-view" lang={language} aria-label={t('The 2004 tsunami at Khao Lak and the DDPM evacuation plan', 'สึนามิปี 2547 ที่เขาหลัก กับแผนอพยพของ ปภ.')} data-ready={ready} data-hierarchy>
     <div className="wave-stage">
-      <div className="wave-map" ref={host} role="application" aria-label={t('3D map of Bang Niang and Khuk Khak', 'แผนที่สามมิติ บางเนียงและคึกคัก')} />
-      <p className="wave-credit">© Esri, © OpenStreetMap, {t('DDPM', 'ปภ.')}</p>
-      {failed === 'map' && <p className="wave-nomap" role="alert">{t('This device cannot draw the 3D map. The times and site readings still work.', 'อุปกรณ์นี้แสดงแผนที่สามมิติไม่ได้ แต่ยังดูเวลาและค่าของแต่ละจุดได้')}</p>}
+      <div className="wave-map" style={{visibility: streetView ? 'hidden' : 'visible'}} ref={host} role="application" aria-label={t('3D map of Bang Niang and Khuk Khak', 'แผนที่สามมิติ บางเนียงและคึกคัก')} />
+      {streetView && <canvas key={view.eye} ref={lens} className="street-eye" tabIndex={0}
+        aria-label={t('Modelled street at eye level. Drag or use left and right arrows to turn.', 'ถนนจำลองระดับสายตา ลากหรือกดลูกศรซ้ายขวาเพื่อหันมอง')}
+        onPointerDown={e => e.currentTarget.setPointerCapture(e.pointerId)}
+        onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) scene.current?.turn(e.movementX*.006); }}
+        onKeyDown={e => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); scene.current?.turn(e.key === 'ArrowLeft' ? .15 : -.15); }
+        }} />}
+      <div className="wave-camera">
+        <button type="button" disabled={!group} onClick={() => switchView()}>{streetView ? t('Map','แผนที่') : t('Street view','ระดับถนน')}</button>
+        {streetView && <button type="button" aria-label={t('Switch street towards site ', 'เปลี่ยนถนนไปจุดที่ ') + (view === street ? 2 : 5)} onClick={() => {
+          clock.pause(); setView(view === street ? runStreet : street);
+        }}>{t('To site','ไปจุด')} {view === street ? 5 : 2} ⇄</button>}
+        <button type="button" disabled={!group} onClick={() => switchView(true)}
+          title={t('Leave 30 minutes after the sea falls at 3 m/s', 'ออกหลังน้ำลด 30 นาที ที่ 3 ม./วิ')}>{t('Run demo','ลองวิ่ง')}</button>
+        <span>{streetView ? <>{t('1× · Drag','1× · ลาก')} · © OSM</> : '© Esri, OSM, DDPM'}</span>
+      </div>
+      {streetError && <p role="alert" className="wave-nomap">{t('Street view unavailable. Try again or use the map.', 'เปิดภาพถนนไม่ได้ ลองอีกครั้งหรือใช้แผนที่')}</p>}
+      {!streetView && failed === 'map' && <p className="wave-nomap" role="alert">{t('This device cannot draw the 3D map. The times and site readings still work.', 'อุปกรณ์นี้แสดงแผนที่สามมิติไม่ได้ แต่ยังดูเวลาและค่าของแต่ละจุดได้')}</p>}
     </div>
     <div className="wave-panel" data-face={face}>
       <header className="wave-clock">
@@ -158,23 +216,23 @@ export default function Wave2004({ active }: { active: boolean }) {
             <line x1="0" x2={W} y1={y(0)} y2={y(0)} />
             {story && wave && <path d={story.sea.map((v, i) => `${i ? 'L' : 'M'}${x(wave.times[i]).toFixed(1)} ${y(v).toFixed(1)}`).join('')} />}
           </svg>
-          <input type="range" min={0} max={duration} step={10} value={clock.seconds} disabled={!story} aria-label={t('Time', 'เวลา')} aria-valuetext={`${localTime(now)}. ${state}`}
+          <input type="range" min={0} max={duration} step={1} value={clock.seconds} disabled={!story} aria-label={t('Time', 'เวลา')} aria-valuetext={`${localTime(now)}. ${state}`}
             onChange={e => { begun.current = true; clock.pause(); clock.seek(Number(e.target.value)); }} />
           {story && <p className="wave-marks" aria-hidden="true"><span style={{ left: `${x(story.falls) / 3}%` }}>{localTime(story.falls)} {t('sea falls', 'น้ำลด')}</span><span style={{ left: `${x(story.lands) / 3}%` }}>{localTime(story.lands)} {t('on land', 'ขึ้นฝั่ง')}</span></p>}
         </div>
       </div>
       <div className="wave-faces" role="group" aria-label={t('Panel', 'ข้อมูล')}>
-        <button type="button" aria-pressed={face === 'wave'} onClick={() => setFace('wave')}>{t('Walking', 'เดินอพยพ')}</button>
+        <button type="button" aria-pressed={face === 'wave'} onClick={() => setFace('wave')}>{t('People', 'อพยพ')}</button>
         <button type="button" aria-pressed={face === 'sites'} onClick={showSites}>{t('Official sites', 'จุดของ ปภ.')}</button>
-        {sources(t('Sources', 'ที่มา'))}
+        {sources(t('Key & sources', 'สัญลักษณ์และที่มา'))}
       </div>
       <div className="wave-walk">
-        <h2>{end && t(`Water reaches ${n(end.met)} of ${n(crowdRule.people)} people${end.atSite ? `, ${n(end.atSite)} at a site` : ''}.`, `น้ำถึงตัว ${n(end.met)} จาก ${n(crowdRule.people)} คน${end.atSite ? ` อยู่ที่จุดอพยพ ${n(end.atSite)}` : ''}`)}</h2>
+        <h2>{end && t(`By the end, water reaches ${n(end.met)} of ${n(crowdRule.people)}${end.atSite ? `, ${n(end.atSite)} at a site` : ''}.`, `เมื่อจบ น้ำถึง ${n(end.met)} จาก ${n(crowdRule.people)} คน${end.atSite ? ` อยู่ที่จุดอพยพ ${n(end.atSite)}` : ''}`)}</h2>
         <div className="wave-choices">
-          <label>{t('Leave', 'ออกเดิน')} <select value={leave} onChange={e => setLeave(Number(e.target.value))}>{LEAVE.map(v => <option key={v} value={v}>{v ? t(`${v} min after`, `ช้าไป ${v} นาที`) : t('as the sea falls', 'ทันทีที่น้ำลด')}</option>)}</select></label>
-          <label>{t('Pace', 'ความเร็ว')} <select value={pace} onChange={e => setPace(Number(e.target.value))}>{PACES.map(v => <option key={v} value={v}>{v} {t('m/s', 'ม./วิ')}{v === classroom.slow ? t(' slower', ' ช้า') : ''}</option>)}</select></label>
+          <label>{t('Leave', 'ออกเดิน')} <select value={leave} onChange={e => { clock.pause(); setLeave(Number(e.target.value)); }}>{LEAVE.map(v => <option key={v} value={v}>{v ? t(`${v} min after`, `ช้าไป ${v} นาที`) : t('as the sea falls', 'ทันทีที่น้ำลด')}</option>)}</select></label>
+          <label>{t('Pace', 'ความเร็ว')} <select value={pace} onChange={e => { clock.pause(); setPace(Number(e.target.value)); }}>{PACES.map(v => <option key={v} value={v}>{v} {t('m/s', 'ม./วิ')}{v === classroom.run ? t(' run',' วิ่ง') : v === classroom.slow ? t(' slower', ' ช้า') : ''}</option>)}</select></label>
         </div>
-        <p className="wave-count wave-lines">{live && ([['inside', live.inside, t('not left', 'ยังไม่ออก')], ['walker', live.walking, t('walking', 'เดินอยู่')], ['arrived', live.arrived, t('at a site', 'ถึงจุด')], ['met', live.met, t('in water', 'น้ำถึงตัว')]] as const).map(([state, count, label]) => <span key={state} data-line={state}>{n(count)} {label}</span>)}</p>
+        <p className="wave-count wave-lines"><strong>{t('Now','ขณะนี้')}</strong>{live && ([['inside', live.inside, t('not left', 'ยังไม่ออก')], ['walker', live.walking, pace === classroom.run ? t('moving','วิ่งอยู่') : t('walking', 'เดินอยู่')], ['arrived', live.arrived, t('at a site', 'ถึงจุด')], ['met', live.met, t('in water', 'น้ำถึงตัว')]] as const).map(([state, count, label]) => <span key={state} data-line={state}>{n(count)} {label}</span>)}</p>
       </div>
       <div className="wave-sites">
         <h2>{t('Water at the official sites', 'น้ำที่จุดอพยพของ ปภ.')}</h2>
@@ -183,8 +241,9 @@ export default function Wave2004({ active }: { active: boolean }) {
         <p>{t('Published earthquake source, then the same source raised by a third. Neither is a maximum.', 'ค่าจากแหล่งกำเนิดตามงานวิจัย และเมื่อเพิ่มขนาดแหล่งกำเนิดอีกหนึ่งในสาม ไม่ใช่ค่าสูงสุดทั้งคู่')}</p>
       </div>
       <footer>
-        <p className="wave-lines"><span data-line="arrow">{t('DDPM arrow', 'ลูกศร ปภ.')}</span><span data-line="path">{t('our route', 'เส้นทางที่เราคำนวณ')}</span><span data-line="zone">{t('DDPM risk area', 'พื้นที่เสี่ยง ปภ.')}</span><span data-line="contour">{t('ground height, contour', 'เส้นชั้นความสูง')}</span></p>
-        {key}
+        {streetView ? <p className="street-credit">{t('Eye level 1.65 m · Moving figures only · © OpenStreetMap contributors', 'ระดับสายตา 1.65 ม. · เฉพาะคนที่เคลื่อนที่ · © OpenStreetMap')}</p> : <>
+        {legend}
+        {key}</>}
         {sources(t('Sources and limits', 'ที่มาและข้อจำกัด'))}
       </footer>
       <p className="wave-safety">{t('Not a forecast, a warning or a safety limit. If the sea draws back or the ground shakes, go high and inland. DDPM 1784.', 'ไม่ใช่คำพยากรณ์ คำเตือน หรือเส้นเขตปลอดภัย ถ้าน้ำทะเลลดหรือแผ่นดินไหว ให้ขึ้นที่สูงและออกห่างทะเล ปภ. โทร 1784')}</p>
@@ -199,6 +258,7 @@ function Method({ th }: { th: boolean }) {
     <h3>ตรวจกับของจริง</h3><p>เทียบกับระดับน้ำที่วัดได้หลังเหตุการณ์ 32 จุดจาก{link('https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/runup-search', 'ฐานข้อมูล NOAA')} แบบจำลองต่ำกว่าค่าที่วัดได้โดยเฉลี่ยราวหนึ่งในสี่ อีก 12 จุดไม่มีน้ำในแบบจำลองอยู่ใกล้ จึงไม่ได้นับรวม เวลาคลื่นถึงฝั่งยังไม่ได้ตรวจยืนยัน ที่ภูเก็ตเครื่องวัดเริ่มขยับนาทีที่ 116 โดยน้ำลดก่อน แต่แบบจำลองมีน้ำขึ้น 10 ซม. นาทีที่ 66 จุดที่สูงมากเฉพาะที่ เช่น 15.8 ม. ที่บ้านน้ำเค็ม แบบจำลองไม่ถึง</p>
     <h3>ภูมิประเทศ</h3><p>พื้นดินต่ำกว่า 10 ม. จาก {link('https://doi.org/10.4121/21997565', 'DeltaDTM')} ซึ่งหักความสูงต้นไม้และอาคารแล้ว ที่สูงกว่านั้นจาก Copernicus GLO-30 พื้นทะเลจาก NOAA ใกล้ฝั่งค่อนข้างหยาบ ความสูงบนแผนที่ไม่ได้ขยาย เส้นชั้นความสูงตัดจากข้อมูลชุดเดียวกันนี้ ช่องละ 30 ม. จึงไม่ใช่ผลสำรวจ เหนือ 10 ม. อาจรวมความสูงของยอดไม้</p>
     <h3>แผนอพยพ</h3><p>จุดอพยพ ลูกศร และพื้นที่เสี่ยง อ่านจากแผนที่ ปภ. PG_6 และ PG_7 (สร้าง 9 พฤษภาคม 2568) เส้นทางสีขาวเป็นทางเดินสั้นที่สุดบน OpenStreetMap จากลูกศรส่วนใหญ่ไปยังจุดที่ใกล้ที่สุด ปภ. พิมพ์เฉพาะลูกศร ไม่ได้พิมพ์เส้นเหล่านี้ และยังไม่มีการสำรวจภาคสนาม ลูกศรสามอันไม่มีเส้น</p>
+    <h3>ระดับถนน</h3><p>จากระดับสายตา 1.65 ม. (© OpenStreetMap) มองย้อนตามถนนไปหาคนที่กำลังเคลื่อนที่ ตัวอย่างวิ่งสมมติความเร็ว 3 ม./วิ ออกหลังน้ำลด 30 นาที บนถนนไปจุดที่ 2 ผิวน้ำคำนวณระหว่างกริด 30 ม. ภาพแสดงเฉพาะคนที่เคลื่อนที่ ใช้อ่านความลึกเฉพาะจุดหรือผลของแต่ละคนไม่ได้</p>
     <h3>คนหนีน้ำ</h3><p>5,000 คนเป็นจำนวนสมมติ ไม่ใช่จำนวนประชากร แบ่งตามพื้นที่อาคาร 1,676 หลังบน OpenStreetMap ในเขตเสี่ยงของ ปภ. จุดบนแผนที่คือถนนใกล้อาคาร ไม่ใช่ตัวอาคาร คนทยอยออกในช่วง 10 นาที บวกเวลาเดินถึงถนน แล้วเดินทางสั้นที่สุดไปยังถนนที่ใกล้จุดอพยพที่ใกล้ที่สุดโดยไม่เปลี่ยนใจ คนที่ไปถึงแล้วนับว่าน้ำถึงตัวด้วยถ้าพื้นที่จุดนั้นท่วม ถนนกว้าง 1.5–8 ม. ตามประเภทถนน ซึ่งเป็นค่าสมมติ รับคนได้ 4 คนต่อตารางเมตร ยิ่งแน่นยิ่งเดินช้าตามสูตรของ Weidmann (1993) และคนข้างหลังต้องรอ ทางเดินที่คำนวณไปทางเดียวกับลูกศร ปภ. 16 จาก 22 อัน “ทันทีที่น้ำลด” คือเมื่อน้ำในแบบจำลองนอกบางเนียงต่ำกว่าปกติ 10 ซม. ซึ่งคนจริงอาจไม่สังเกตเห็น นับว่าน้ำถึงตัวเมื่อน้ำลึก 10 ซม. ไม่ได้หมายความว่าเสียชีวิต</p>
     <h3>สิ่งที่ไม่ได้รวม</h3><p>น้ำขึ้นน้ำลงของวันนั้น สิ่งปลูกสร้างและต้นไม้ในปี 2547 เศษซาก และการจราจร ภาพนี้คือเหตุการณ์เดียวในอดีต ครั้งต่อไปอาจสูงกว่าหรือมาเร็วกว่า</p>
   </div> : <div>
@@ -206,6 +266,7 @@ function Method({ th }: { th: boolean }) {
     <h3>Checked against 2004</h3><p>Compared with 32 water heights measured after the event, from the {link('https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/runup-search', 'NOAA database')}. The model is about a quarter lower on average. Another 12 places had no modelled water nearby and are not counted. Arrival time is not confirmed: the Phuket tide gauge first moved at 116 minutes, downward; the model first shows a 10 cm rise there at 66. It misses very high local readings, such as 15.8 m at Ban Nam Khem.</p>
     <h3>The ground</h3><p>Below 10 m, {link('https://doi.org/10.4121/21997565', 'DeltaDTM')}, which removes trees and buildings. Higher ground is Copernicus GLO-30. The seabed is NOAA’s and is coarse close to shore. Heights on the map are not exaggerated. The contour lines are cut from this same 30 m data, so they are not a survey, and above 10 m they can follow the treetops.</p>
     <h3>The plan</h3><p>Sites, arrows and the risk area are read from DDPM sheets PG_6 and PG_7, created 9 May 2025. White lines are the shortest mapped walks on OpenStreetMap from most of the arrows to the nearest site. DDPM prints the arrows, not these lines, and nobody has surveyed them. Three arrows have no line.</p>
+    <h3>Street view</h3><p>The camera is 1.65 m above the mapped road (© OpenStreetMap contributors) and looks back along a mapped road towards people approaching it. Run demo uses an assumed 3 m/s pace and a 30-minute delay after drawdown, on the road to site 2. The surface is interpolated between 30 m grid cells. Figures show moving people only. Local depth and individual outcomes cannot be read from this illustration.</p>
     <h3>The people</h3><p>5,000 is an assumed number, not a population. They are shared between 1,676 OpenStreetMap buildings in the DDPM risk area by footprint. Dots stand on the street by the building, not inside it. People set off over 10 minutes, plus the walk to the street, and take the shortest mapped walk to the street beside the nearest site, without changing their mind. People already there count as reached if the ground at that site floods. Street widths of 1.5 to 8 m are assumed from the road type. A street holds 4 people per square metre; people slow as it fills (Weidmann, 1993) and those behind wait. These walks go the same way as 16 of the 22 DDPM arrows. “As the sea falls” is when the modelled sea off Bang Niang is 10 cm below normal, which people may not notice. Reached means 10 cm of modelled water. It does not mean a death.</p>
     <h3>Left out</h3><p>That day’s tide, the buildings and trees of 2004, debris and traffic. This is one past event. The next could be higher or faster.</p>
   </div>;
