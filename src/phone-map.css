@@ -1,0 +1,137 @@
+.region-compact,.moment-toggle,.nav-mark { display: none; }
+.page-turner button span.turn-arrow { display: inline; }
+.terrain-caption p.terrain-credits { margin: 0; font: inherit; color: inherit; }
+
+@media screen and (max-width:760px) and (orientation:portrait) {
+  #root:has(.geography-pane:not([hidden]) .classroom-console) { grid-template-rows: 36px minmax(0,1fr) var(--foot,44px); }
+  #root #main[data-page=explore]:has(.classroom-console) { padding: 8px 0 0; }
+  #root #main .terrain-rehearsal:has(> .terrain-operations > .classroom-console) { grid-template-rows: minmax(70px,1fr) auto auto; gap: 0; }
+  #main .terrain-rehearsal:has(.classroom-console) > :is(.terrain-caption,.terrain-operations) { padding: 0 8px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption { display: grid; grid-template-columns: minmax(0,1fr) auto auto auto; grid-template-rows: auto auto; gap: 0 3px; align-items: center; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption :is(.caption-top,.caption-bottom) { display: contents; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top>span:first-child { grid-area: 1/1; white-space: normal; line-height: 1.2; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-credits { grid-area: 2/1; margin: 0; line-height: 16px; font-size: var(--fs-micro); white-space: normal; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .scene-link { grid-area: 1/2/3; display: flex; align-items: center; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-map-key { grid-area: 1/3/3; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .ddpm-maps-trigger { grid-column: 4; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top > button,#main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .scene-link { min-height: 44px; min-width: 44px; justify-content: center; }
+  #main .classroom-start .rehearsal-play { min-height: 44px; }
+  #main .classroom-console .classroom-events { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2px; }
+  #main .classroom-events button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 44px; line-height: 1.25; padding: 1px; border-block: 1px solid var(--line); }
+  #main .classroom-events button b { display: block; margin: 0; font-variant-numeric: tabular-nums; }
+  #main .classroom-measures { display: flex; align-items: center; flex-wrap: nowrap; justify-content: space-between; gap: 2px; }
+  #main .classroom-metrics { display: flex; flex-direction: column; gap: 0; line-height: 1.15; }
+
+  #main .classroom-actions button { min-height: 44px; min-width: 44px; }
+  #main .classroom-console .rehearsal-timeline :is(select,input,button) { min-width: 44px; min-height: 44px; }
+  #root:has(.geography-pane:not([hidden]) .classroom-console) .source-footer :is(button,a) { display: inline-flex; align-items: center; min-height: var(--foot,44px); min-width: 44px; }
+  #main .terrain-rehearsal:has(.classroom-console) .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  #root:has(.geography-pane:not([hidden]) .classroom-console) :is(.source-footer,.source-footer-row) { height: var(--foot,44px); padding-block: 0; border: 0; }
+  #root:has(.geography-pane:not([hidden]) .classroom-console) .source-footer { box-shadow: inset 0 1px var(--line); }
+  #main .classroom-events button span { white-space: normal; line-height: 1.22; }
+  #main .classroom-console .rehearsal-timeline { padding-block: 0; height: auto; min-height: 44px; }
+  #main .classroom-console .rehearsal-timeline .time-scrubber { height: 44px; }
+  #main .classroom-console .rehearsal-timeline input[type=range] { height: 44px; margin: 0; padding-bottom: 12px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-map-key:not(.ddpm-maps-trigger) { font-size: 19px; }
+  #main .classroom-console .classroom-cue { margin: 0; min-height: 0; }
+  #main .classroom-console .classroom-metrics strong { font-size: var(--fs-body); }
+  #main .classroom-console .classroom-metrics { font-size: var(--fs-micro); gap: 2px; }
+  #main .classroom-console .classroom-actions { gap: 5px; flex-shrink: 0; align-items: center; }
+  #root:has(.geography-pane:not([hidden]) .classroom-console) .skip { min-height: 44px; }
+  /* The lower eight pixels of each hit area use the clear strip above the map. */
+  #root > header[data-page=explore] { position: relative; z-index: 1; padding: 0; gap: 0; overflow: visible; align-items: flex-start; }
+  #root > header[data-page=explore] :is(.masthead-brand-group,.masthead-nav,.masthead-action-group,.region-picker-wrap) { height: 36px; margin: 0; gap: 0; padding: 0; overflow: visible; align-items: flex-start; }
+  #root > header[data-page=explore] .masthead-nav { flex: 1; min-width: 0; }
+  #root > header[data-page=explore] :is(.masthead-nav button,.soonami-brand,.region-select,.reading-trigger) { box-sizing: border-box; min-height: 44px; height: 44px; padding: 0 1px 8px; border: 0; background-clip: content-box; margin: 0; min-width: 0; box-shadow: none; justify-content: center; }
+  #root > header[data-page=explore] .masthead-nav button { flex: 1 1 0; width: 0; min-width: 0; }
+  #root > header[data-page=explore] .masthead-action-group button { width: 44px; }
+  #root > header[data-page=explore] .banner-overflow { width: clamp(32px,calc(100vw - 352px),44px); }
+  #root > header[data-page=explore] .region-picker-wrap select { width: clamp(44px,calc(100vw - 352px),100px); padding-right: 12px; font-size: var(--fs-micro); }
+  #root > header[data-page=explore] .soonami-brand { width: 44px; }
+  #root > header[data-page=explore] .masthead-nav button[aria-current] .nav-symbol { color: var(--accent); }
+  #root #main[data-page=explore] { padding-top: 8px; }
+  #root > header[data-page=explore] :is(.masthead-action-group,.masthead-nav) button { padding: 0 1px 8px; background-clip: content-box; border: 0; }
+  #root > header[data-page=explore] .region-picker-wrap { position: relative; display: flex; align-items: flex-start; }
+  #root > header[data-page=explore] .region-compact { display: flex; pointer-events: none; position: absolute; inset: 0 0 2px; color: var(--paper,#fff); font-size: 12px; line-height: 14px; text-align: center; align-items: center; justify-content: center; background: #234967; }
+  #root > header[data-page=explore] .region-compact::after { content: '▾'; margin-inline: 1px; font-size: 10px; }
+  #root > header[data-page=explore] .region-select { appearance: none; color: transparent; background: transparent; position: relative; }
+  #root > header[data-page=explore] .region-select option { color: var(--ink); background: white; }
+  #root > header[data-page=explore] .region-picker-wrap:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-credits a { padding: 2px 1px; display: inline; white-space: nowrap; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .sun-indicator { grid-column: 1/-1; }
+  #main .classroom-console .classroom-actions button { padding-inline: 2px; }
+  #main .classroom-start .last-arrival { line-height: 1.12; }
+  #main .classroom-console .classroom-actions .moment-toggle { background: none; border: 0; color: var(--ink); font: inherit; font-size: var(--fs-body); }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top > button { align-self: stretch; }
+  #main .classroom-console .classroom-start .rehearsal-play { padding-inline: 6px; }
+  #root > header[data-page=explore] .masthead-action-group .reading-trigger { padding: 0 1px 8px; background-clip: content-box; }
+}
+
+@media screen and (max-width:495px) and (orientation:portrait) {
+  #root > header[data-page=explore] .soonami-brand { display: none; }
+  #root > header[data-page=explore] .nav-mark { display: inline; font-size: 12px; color: var(--paper,#fff); }
+  #root > header[data-page=explore] [data-key=explore] .nav-symbol { width: 17px; }
+}
+
+@media screen and (max-width:359px) and (orientation:portrait) {
+  #main .classroom-console .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; }
+  #main .classroom-start .last-arrival strong { font-size: 18px; }
+}
+
+@media screen and (max-width:760px) and (orientation:portrait) and (max-height:819px) {
+  #main .classroom-console .classroom-actions .moment-toggle { display: block; text-decoration: underline; }
+  #main .classroom-lesson[data-moments=false] .classroom-events { display: none; }
+  #main .classroom-console .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; }
+  #root:has(.geography-pane:not([hidden]) .classroom-console) { --foot: 36px; }
+}
+
+@media screen and (max-width:760px) and (orientation:portrait) and (max-height:690px) {
+  #main .classroom-console .classroom-actions button,#main .classroom-start .rehearsal-play, #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top > button,#main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .scene-link { min-height: 36px; }
+  #main .classroom-start .last-arrival strong { font-size: 18px; }
+}
+
+@media screen and (max-width:369px) and (orientation:portrait) {
+  #main .classroom-console .classroom-actions { gap: 2px; }
+  #main .classroom-console .classroom-actions .classroom-settings { font-size: 0; min-width: 46px; }
+  #main .classroom-console .classroom-actions .classroom-settings::before { content: "Settings"; font-size: var(--fs-body); }
+  #main .classroom-lesson[lang=th] .classroom-actions .classroom-settings::before { content: "ตั้งค่า"; }
+}
+
+@media screen and (max-width:372px) and (orientation:portrait) {
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption { grid-template-columns: minmax(0,1fr) 44px 60px; gap: 0 2px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top .terrain-map-key:not(.ddpm-maps-trigger) { grid-area: 1/2/3; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top .ddpm-maps-trigger { grid-area: 1/3; min-height: 24px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-bottom .scene-link { grid-area: 2/3; min-height: 24px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-credits { letter-spacing: normal; }
+  #root:has(.geography-pane:not([hidden]) .classroom-console) { --foot: 32px; }
+  #main .classroom-console .classroom-actions button { min-height: 40px; }
+}
+
+@media screen and (max-width:760px) and (max-height:690px) and (orientation:portrait) {
+  #root:has(.geography-pane:not([hidden]) .classroom-console) { --foot: 28px; }
+  #main .classroom-console .classroom-actions button { min-height: 32px; }
+  #main .classroom-console .rehearsal-timeline, #main .classroom-console .rehearsal-timeline :is(button,input[type=range],select,.time-scrubber) { height: 36px; min-height: 36px; }
+  #main .classroom-console .rehearsal-timeline input[type=range] { padding-bottom: 4px; }
+  #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-credits { line-height: 15px; }
+}
+
+@media screen and (min-width:1000px) and (min-height:650px) and (max-width:1439px) {
+  #root #main:has(.classroom-console) { padding-inline: 0 8px; }
+  #root #main .terrain-rehearsal:has(.classroom-console) { grid-template-columns: minmax(0,1fr) clamp(268px,calc(40vw - 170px),400px); column-gap: 8px; }
+}
+
+@media screen and (max-width:760px) and (orientation:portrait) and (max-height:880px) {
+  html[data-text-size=large] #main .classroom-console .moment-toggle { display: block; text-decoration: underline; }
+  html[data-text-size=large] #main .classroom-lesson[data-moments=false] .classroom-events { display: none; }
+  html[data-text-size=large] #main .classroom-console .classroom-calculation { --trigger-font: 0; --trigger-mark: '∑'; }
+}
+@media screen and (max-width:960px) {
+  html[data-text-size=large] #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-credits a { display:inline-block; padding:0 1px; line-height:1.35; }
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  html[data-text-size=large] #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption { grid-template-columns:minmax(0,1fr) 44px auto; }
+  html[data-text-size=large] #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .terrain-credits { grid-area:2/1/3/3; line-height:1.35; }
+  html[data-text-size=large] #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top .terrain-map-key:not(.ddpm-maps-trigger) { grid-area:1/2; min-height:32px; }
+  html[data-text-size=large] #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-top .ddpm-maps-trigger { grid-area:1/3; min-height:32px; }
+  html[data-text-size=large] #main .terrain-rehearsal:has(.classroom-console) > .terrain-caption .caption-bottom .scene-link { grid-area:2/3; min-height:24px; }
+}

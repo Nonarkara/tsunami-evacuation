@@ -11,6 +11,7 @@ import "./style.css";
 import "./viewport.css";
 import "./banner.css";
 import "./viz.css";
+import "./phone-map.css";
 import { PagedFlow } from "./PagedFlow";
 import { ReadingDialog } from "./ReadingDialog";
 import { BannerDock } from "./BannerDock";
@@ -248,8 +249,9 @@ function App() {
 
           {/* Whole Country Coastal Region Selector */}
           <div className="region-picker-wrap">
+            <span aria-hidden="true" className="region-compact">{t(["Khao Lak","Phuket","Krabi","Satun/ Trang","Ranong","Gulf"][regionIdx],["เขาหลัก","ภูเก็ต","กระบี่","สตูล/ ตรัง","ระนอง","อ่าวไทย"][regionIdx])}</span>
             <label htmlFor="region-select" className="sr-only">
-              Select Coastal Region
+              {t('Select Coastal Region','เลือกภูมิภาคชายฝั่ง')}
             </label>
             <select
               id="region-select"
@@ -301,7 +303,7 @@ function App() {
           <div className="explore-grid" data-view={modelView}>
 
             {/* Section 01: 3D Aerial Topography & Water Inundation Simulator */}
-            <section hidden={modelView!=="terrain"} className="geography-pane" id="geography-pane" aria-labelledby="map-pane-title">
+            <div role="region" hidden={modelView!=="terrain"} className="geography-pane" id="geography-pane" aria-labelledby="map-pane-title">
               <div className="pane-header">
                 <div className="pane-titles">
                   <span className="pane-badge">01 / TERRAIN & CROWD REHEARSAL</span>
@@ -336,7 +338,7 @@ function App() {
               />
                 </Suspense>
               </TerrainLoadBoundary>
-            </section>
+            </div>
 
             {/* Section 01b: Manga street model — the owner's miaoshen engine over the Bang Niang bake */}
             <section hidden={modelView!=="manga"} className="geography-pane manga-pane" aria-labelledby="manga-pane-title">
@@ -358,7 +360,7 @@ function App() {
 
 
             {/* Section 02: Published evidence and intervention details */}
-            <section hidden={modelView!=="evidence"} className="evidence-pane" aria-labelledby="model-pane-title">
+            <div role="region" hidden={modelView!=="evidence"} className="evidence-pane" aria-labelledby="model-pane-title">
               <div className="pane-header">
                 <div className="pane-titles">
                   <div className="results-title-line">
@@ -476,7 +478,7 @@ function App() {
               </div>
 
 
-            </PagedFlow></section>
+            </PagedFlow></div>
           </div>
         ) : null}
 

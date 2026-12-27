@@ -95,8 +95,16 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
   const lesson = language === 'th'
     ? { lang: 'th', 'aria-label': 'บทเรียนอพยพ' }
     : { lang: 'en', 'aria-label': 'Evacuation lesson' };
-  return <section className="classroom-lesson" {...lesson}>
-    <div className="classroom-events" aria-label={t('Key moments — jump to an event', 'จุดสำคัญ — ไปยังเหตุการณ์')}>
+  const [showMoments, setShowMoments] = useState(false);
+  return <div role="group" className="classroom-lesson" {...lesson} data-moments={showMoments}
+    onKeyDown={event => {
+      if (event.key !== 'Escape' || !showMoments || event.target instanceof Element && event.target.closest('dialog')) return;
+      const toggle = event.currentTarget.querySelector<HTMLButtonElement>('.moment-toggle');
+      if (!toggle?.offsetWidth) return;
+      setShowMoments(false);
+      toggle.focus({preventScroll:true});
+    }}>
+    <div className="classroom-events" id="exercise-moments" aria-label={t('Key moments — jump to an event', 'จุดสำคัญ — ไปยังเหตุการณ์')}>
       {moments.map(moment => <button key={moment.id} onClick={() => onJump(moment.seconds, moment.focus)}
         aria-label={`${moment.label} ${waitClock(moment.seconds)}`}
         title={`${moment.label} ${waitClock(moment.seconds)} — ${moment.detail}`}>
@@ -111,6 +119,13 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
         <span className="classroom-queue" title={t("Waiting where the routes narrow", "รอที่จุดทางแคบสมมติ")}><strong>{queued.toLocaleString(language)}</strong> {t("waiting", "รอคิว")}</span>
       </span>
       <span className="classroom-actions">
+      <button type="button" className="moment-toggle" aria-expanded={showMoments} aria-controls="exercise-moments"
+        onClick={event => {
+          if (!showMoments && event.detail === 0) {
+            requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('#exercise-moments button')?.focus({preventScroll:true}));
+          }
+          setShowMoments(open => !open);
+        }}>{t('Moments','จุดสำคัญ')}</button>
       <ReadingDialog language={language} className="classroom-calculation" title={t('How evacuation time is calculated', 'วิธีคำนวณเวลาอพยพ')} triggerLabel={t('Calculation', 'การคำนวณ')}>
         <section className="classroom-calculation-overview">
           <h3>{t('Arrivals after the exercise warning', 'จำนวนถึงปลายทางหลังคำเตือนในการฝึก')}</h3>
@@ -177,5 +192,5 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
       {settingsControl}
       </span>
     </div>
-  </section>;
+  </div>;
 }

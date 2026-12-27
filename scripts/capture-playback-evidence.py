@@ -42,7 +42,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from release_evidence import asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
+from release_evidence import open_chromium, asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "docs" / "evidence" / "playback-data-2026-11-12"
@@ -298,7 +298,7 @@ def main() -> int:
     try:
         with sync_playwright() as p:
             headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
-            browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+            browser = open_chromium(p.chromium, headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
             page = browser.new_page()
             observe_assets(page, base, observed)
             cases_done = 0
@@ -318,7 +318,7 @@ def main() -> int:
                 except Exception:
                     pass
                 browser.close()
-                browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+                browser = open_chromium(p.chromium, headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
                 page = browser.new_page()
                 observe_assets(page, base, observed)
 

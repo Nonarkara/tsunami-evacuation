@@ -120,13 +120,13 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
       <div className="flow-content" ref={content} style={{transform:`translateX(${-page*stride}px)`}}>{children}</div>
     </div>
     <nav className="page-turner" aria-label={`${label} navigation`}>
-      <button disabled={page===0} onClick={()=>setPage(p=>p-1)} aria-label="Previous page / หน้าก่อน">← <span>{th?'ก่อนหน้า':'Previous'}</span></button>
+      <button disabled={page===0} onClick={()=>setPage(p=>p-1)} aria-label="Previous page / หน้าก่อน"><span className="turn-arrow" aria-hidden="true">←</span> <span>{th?'ก่อนหน้า':'Previous'}</span></button>
       {outline.length>1&&<select className="page-jump" aria-label={`${label}: jump to section`} value="" onChange={e=>{
         const target=content.current?flowHeadings(content.current)[Number(e.target.value)]:undefined;
         if(target){reveal(target);target.setAttribute('tabindex','-1');(target as HTMLElement).focus({preventScroll:true});}
       }}><option value="">{th?'หัวข้อ':'Sections'}</option>{outline.map((title,i)=><option key={JSON.stringify([title, outline.slice(0,i).filter(name=>name===title).length])} value={i}>{title}</option>)}</select>}
       <span aria-live="polite">{page+1} / {total}</span>
-      <button disabled={page>=total-1} onClick={()=>setPage(p=>p+1)} aria-label="Next page / หน้าถัดไป"><span>{th?'ถัดไป':'Next'}</span> →</button>
+      <button disabled={page>=total-1} onClick={()=>setPage(p=>p+1)} aria-label="Next page / หน้าถัดไป"><span>{th?'ถัดไป':'Next'}</span> <span className="turn-arrow" aria-hidden="true">→</span></button>
     </nav>
   </div>;
 }

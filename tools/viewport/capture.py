@@ -31,7 +31,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from release_evidence import asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
+from release_evidence import open_chromium, asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
 
 EVIDENCE = ROOT / "docs" / "evidence"
 VIEWPORT_DIR = EVIDENCE / "viewport-2026-10-28"
@@ -358,7 +358,7 @@ def main() -> int:
 
     with sync_playwright() as pw:
         headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
-        browser = pw.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else LAUNCH_ARGS)
+        browser = open_chromium(pw.chromium, headless=not headed, args=["--use-gl=angle"] if headed else LAUNCH_ARGS)
         for width, height in sizes:
             context = browser.new_context(
                 viewport={"width": width, "height": height},

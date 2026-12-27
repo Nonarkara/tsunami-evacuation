@@ -11,6 +11,7 @@ import gzip
 import hashlib
 
 from playwright.sync_api import expect, sync_playwright
+from release_evidence import open_chromium
 
 capture = run_path(str(Path(__file__).with_name("capture-playback-evidence.py")))
 
@@ -257,8 +258,19 @@ BANNER_FAULTS = """() => {
   const right = document.querySelector('main').getBoundingClientRect().right;
   if (right > innerWidth + 1) faults.push(`main ends at ${right}`);
   const boxes = [...masthead.querySelectorAll('button, select')].map(e => [e, e.getBoundingClientRect()]).filter(([, b]) => b.width);
-  for (const [e, b] of boxes) if (b.left < -1 || b.right > innerWidth + 1 || b.top < frame.top - 1 || b.bottom > frame.bottom + 1)
-    faults.push(`outside the banner: ${e.getAttribute('aria-label') || e.textContent}`);
+  const map = document.querySelector('.terrain-stage,.map-wrap')?.getBoundingClientRect();
+  if (frame.height > 36.5) faults.push('masthead taller than 36px');
+  for (const [e,b] of boxes) {
+    // Only transparent touch padding may extend into the strip before the map.
+    const style = getComputedStyle(e);
+    const strip = b.bottom > frame.bottom + 1;
+    const clear = !strip || (map && b.bottom <= Math.min(map.top,44) + .5 &&
+      b.bottom - parseFloat(style.paddingBottom) <= frame.bottom + .5 &&
+      (style.backgroundClip === 'content-box' || style.backgroundColor === 'rgba(0, 0, 0, 0)') &&
+      e.contains(document.elementFromPoint(b.x + b.width/2,b.bottom - 1)));
+    if (!clear || b.left < -1 || b.right > innerWidth + 1 || b.top < frame.top - 1)
+      faults.push(`outside the banner: ${e.getAttribute('aria-label') || e.textContent}`);
+  }
   if (!boxes.some(([e]) => e.textContent.trim() === '1784')) faults.push('1784 is not visible');
   return faults;
 }"""
@@ -451,7 +463,7 @@ def main():
                     assets.add(url.path)
 
             cases = []
-            reading_browser = playwright.chromium.launch(headless=not headed)
+            reading_browser = open_chromium(playwright.chromium, headless=not headed)
             try:
                 check_banner(reading_browser, origin)
                 check_wave_safety(reading_browser, origin, falsify=args.falsify)
@@ -461,7 +473,7 @@ def main():
                              for size in ((390, 844), (667, 375)))
             finally:
                 reading_browser.close()
-            browser = playwright.chromium.launch(headless=not headed, args=browser_args)
+            browser = open_chromium(playwright.chromium, headless=not headed, args=browser_args)
             for lang, size, large in (("th", (390, 844), False), ("th", (390, 600), True),
                                       ("th", (320, 700), True), ("en", (1440, 900), False)):
                 page = browser.new_page()

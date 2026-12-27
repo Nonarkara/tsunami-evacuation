@@ -21,7 +21,7 @@ export function DdpmMaps({ snapshot, shown, onShown, error, onShowPoint, languag
   const evidence=snapshot?riskVillageEvidence(snapshot):null;
   const chosen=villages.find(feature=>String(villageHit(feature.properties)!.OBJECTID)===selectedId)??villages[0];
   return <ReadingDialog language={language} className="terrain-map-key ddpm-maps-trigger" title={t('DDPM evacuation maps','แผนที่อพยพ ปภ.')} triggerLabel={t('DDPM maps','แผนที่ ปภ.')}>
-    <section className="ddpm-maps-content" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })}>
+    <div className="ddpm-maps-content" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })}>
       <div hidden={inventoryOpen}>
       <p><strong>{DDPM_MAP_CREDIT[language]}</strong></p>
       <p>{t('Files open on DDPM’s site. These published sheets are separate from the practice lines drawn here; current access and local instructions need confirmation.','เปิดไฟล์บนเว็บไซต์ ปภ. แผ่นเผยแพร่เหล่านี้แยกจากเส้นแบบฝึกที่วาดในระบบ ต้องยืนยันการเข้าถึงปัจจุบันและคำสั่งในพื้นที่')}</p>
@@ -42,6 +42,6 @@ export function DdpmMaps({ snapshot, shown, onShown, error, onShowPoint, languag
           <div className="ddpm-village-choice"><label>{t('Listed village','หมู่บ้านในบัญชี')}<select value={chosen?String(villageHit(chosen.properties)!.OBJECTID):''} onChange={event=>setSelectedId(event.target.value)}>{!villages.length&&<option value="">{t('No matching records','ไม่พบระเบียน')}</option>}{villages.map(feature=>{const hit=villageHit(feature.properties)!;return <option key={hit.OBJECTID} value={String(hit.OBJECTID)}>{villageSummary(hit,language)}</option>;})}</select></label><button type="button" disabled={!chosen} onClick={event=>{if(chosen)onShowPoint(chosen);event.currentTarget.closest('dialog')?.close();}}>{t('Locate','ดูจุด')}</button></div>
         </>}
       </details>
-    </section>
+    </div>
   </ReadingDialog>;
 }

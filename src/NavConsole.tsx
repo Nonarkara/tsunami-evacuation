@@ -124,6 +124,7 @@ export function NavConsole({
           aria-current={active === entry.key ? 'page' : undefined}
           onClick={() => onNavigate(entry.key)}
         >
+          {entry.key === 'explore' && <span className="nav-mark" lang="th" aria-hidden="true">สู้</span>}
           <NavSymbol name={entry.key} /><span className="nav-caption">{thai ? entry.thai : entry.label}</span>
         </button>
       ))}

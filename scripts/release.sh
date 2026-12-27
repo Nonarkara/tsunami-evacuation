@@ -40,6 +40,8 @@ wrangler deploy --message "Git $(git rev-parse HEAD)"
 published=true
 step="public HTML and bundle propagation"
 node scripts/release-ready.mjs "$origin"
+step='public phone map, keyboard and touch targets'
+node scripts/check-phone-map.mjs "$origin"
 step='public Escape interaction and asset verification'
 npm run smoke:release -- --origin "$origin" --out output/release-smoke-live.json
 step='public viewport evidence'
