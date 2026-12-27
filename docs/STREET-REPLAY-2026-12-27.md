@@ -72,3 +72,11 @@ Open Street view or Run demo and choose Walk to face along the road and start mo
 The camera uses a 1.65 m eye height and a small gait movement disabled by reduced motion. Its position depends on elapsed model time. The ground reading rounds the interpolated height to a metre. The surrounding terrain extends to the edge of the original 245 × 310 reconstruction grid, retaining each elevation in metres at 1× vertical scale. The 1 arc-second cells span roughly 30 m. They cannot resolve a curb or a staircase. See scripts/khao-lak-2004/merge.py and README.md for the DeltaDTM and Copernicus source selection. The visibility of details also depends on the direction the viewer faces.
 
 Automated tests sample the four tracks against the triangular water mesh and compare every distant ground vertex to the baked elevation field. The two-language walking check exercises motion, pause, view rotation, return and the rounded ground label. Independent review identified a crossing line at a junction, a shirt clipping the shorts and an ambiguous button label. Removed the redundant road-edge lines, adjusted the garment and renamed the action Exit walk.
+
+## Production follow-up on 27 December
+
+Cloudflare served application commit `e79d8cf` on deployment `33baa6d6-0f82-414a-8ec2-bea98cd13646`. All four HTML requests and 16 generated JS and CSS files matched the build. The release verifier also matched 18 served paths and the captured measurements.
+
+The English and Thai street checks covered 14 viewport sizes each. Both walks advanced, paused, displayed the ground reading and returned to the starting position. At 390 × 844 all 25 measured controls met the 44 px target, superseding the earlier two misses at that size. The 44 px result applies to that viewport only. The design scan scored zero points. Its 12 unscored wording suggestions include disclosures about missing data and unapproved routes.
+
+[WebKit classroom results](evidence/street-2026-12-27/classroom.json) cover route following, the 500-person modified exercise, a run download, English and Thai 2D recovery, and both late and failed elevation requests. The browser checks exercise simulated scenarios. They cannot establish the safety of a route or the accuracy of individual building heights.

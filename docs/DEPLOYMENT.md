@@ -85,3 +85,11 @@ Bilingual research release28October2026: application `21a3343` plus font-license
 - If production rollback fails: open Cloudflare incident; do not redeploy without root cause analysis
 
 **Last rehearsed**: 2 December 2026 (Phase 2 release `51c856a` restored to preview, smoke passed, production rollback confirmed).
+
+### Release readiness and classroom startup
+
+After publishing, the release script checks the root, English, Thai and classroom HTML against the build, along with every generated JS and CSS bundle. It retries only pending files for up to six rounds within 90 seconds. A mismatch stops browser capture. The final receipt check still verifies the captured files independently.
+
+The WebKit classroom test opens a local page before timing public navigation. Only the local page gets a longer startup allowance. The browser version, live revision and asset hashes travel with the classroom receipt.
+
+For a slow external volume, set `SOONAMI_CLASSROOM_PYTHON` to a Python executable with Playwright and `SOONAMI_WEBKIT_EXECUTABLE` to an existing WebKit launcher. Studio used Playwright 1.66.1 and the existing WebKit revision 2370. With an explicit WebKit path the check prefers Node from PATH unless `PLAYWRIGHT_NODEJS_PATH` already selects a runtime. Other release checks retain their own browser settings. Leave the overrides unset for the standard bundled browser.

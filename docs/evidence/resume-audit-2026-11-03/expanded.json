@@ -10,8 +10,8 @@
     ],
     "dialogs": [
       {
-        "lang": "",
-        "pages": "1",
+        "lang": "en",
+        "pages": "2",
         "title": "Map controls",
         "rect": {
           "x": 12,
@@ -69,7 +69,7 @@
     ],
     "dialogs": [
       {
-        "lang": "",
+        "lang": "en",
         "pages": "2",
         "title": "Map controls",
         "rect": {
@@ -128,7 +128,7 @@
     ],
     "dialogs": [
       {
-        "lang": "",
+        "lang": "en",
         "pages": "2",
         "title": "Map controls",
         "rect": {

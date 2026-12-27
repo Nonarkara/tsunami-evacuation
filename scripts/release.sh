@@ -38,6 +38,8 @@ done
 step='Cloudflare publication'
 wrangler deploy --message "Git $(git rev-parse HEAD)"
 published=true
+step="public HTML and bundle propagation"
+node scripts/release-ready.mjs "$origin"
 step='public Escape interaction and asset verification'
 npm run smoke:release -- --origin "$origin" --out output/release-smoke-live.json
 step='public viewport evidence'
@@ -49,7 +51,7 @@ npm run capture:geometry
 step='public page geometry'
 npm run verify:pages:live
 step='public classroom journey'
-python3 scripts/check-classroom.py --origin "$origin" --out output/release-classroom-live.json
+"${SOONAMI_CLASSROOM_PYTHON:-python3}" scripts/check-classroom.py --origin "$origin" --out output/release-classroom-live.json
 step='public Results pagination'
 npm run verify:pagination
 step='public printed drill record'

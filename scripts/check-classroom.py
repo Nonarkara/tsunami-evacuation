@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -97,12 +98,27 @@ def click_visible(locator):
     locator.page.mouse.click(x, y)
 
 
+# External volumes can stall WebKit process creation before the first
+# request. Measure that separately without relaxing live interaction limits.
+if os.environ.get("SOONAMI_WEBKIT_EXECUTABLE"):
+    import shutil
+    node = shutil.which("node")
+    if node:
+        os.environ.setdefault("PLAYWRIGHT_NODEJS_PATH", node)
+started = time.monotonic()
 with sync_playwright() as playwright:
-    browser = playwright.webkit.launch()
+    executable = os.environ.get("SOONAMI_WEBKIT_EXECUTABLE")
+    browser = playwright.webkit.launch(executable_path=executable)
+    print(f"WebKit {browser.version} launched in {time.monotonic()-started:.1f}s", flush=True)
     page = browser.new_page(viewport={"width": 1280, "height": 720}, reduced_motion="no-preference")
+    start_page = time.monotonic()
+    page.goto("data:text/html,<title>WebKit ready</title>", wait_until="domcontentloaded", timeout=180000)
+    print(f"Local page ready in {time.monotonic()-start_page:.1f}s", flush=True)
     observe_assets(page, args.origin, observed)
     url = f"{args.origin}/?lang=en&lesson=bang-niang-v1#explore"
+    navigation = time.monotonic()
     page.goto(url, wait_until="domcontentloaded")
+    print(f"Live lesson DOM ready in {time.monotonic()-navigation:.1f}s", flush=True)
     page.get_by_role("button", name="Walk-through", exact=True).click(timeout=45000)
     expect(page.locator(".terrain-rehearsal")).to_have_attribute("data-camera", "walk")
     expect(page.get_by_role("button", name="Reload page")).to_have_count(0)
@@ -368,7 +384,7 @@ with sync_playwright() as playwright:
                     play.click()
                 page.close()
     browser.close()
-    result = {"origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "recovery": recovery, "elevation": elevation, "profiles": profiles}
+    result = {"browser": "WebKit", "version": browser.version, "origin": args.origin, "follow": samples, "cases": cases, "modifiedRun": "pass", "recovery": recovery, "elevation": elevation, "profiles": profiles}
     if capture_source:
         result.update(commit=capture_source, capturedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       receipts=finish_assets(args.origin, before, observed))

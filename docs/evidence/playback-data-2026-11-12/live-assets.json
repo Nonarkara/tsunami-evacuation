@@ -1,22 +1,22 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "0176c05f1ef087106e6254569b8bd1c909d558fa",
-  "capturedAt": "2026-12-27T06:36:55+00:00",
+  "commit": "e79d8cf757bc70855264d752b0e89c9ac6638ab0",
+  "capturedAt": "2026-12-27T14:32:15+00:00",
   "receipts": [
     {
       "path": "/",
-      "bytes": 1341,
-      "sha256": "51700a0bd1c926147b1070a7b070009d3159a9c59a0908b7b40a556f5bd64030"
+      "bytes": 1488,
+      "sha256": "307dc39889d1739beebbd9c692dd500c971df1ddc6a5902740634881844aa4a3"
     },
     {
-      "path": "/assets/EvacuationGuide-CGLo8F-p.js",
-      "bytes": 5919,
-      "sha256": "a329f55bd8701a20693f7ad162d666bb81318232110f66af23640530e3d07f65"
+      "path": "/assets/EvacuationGuide-l0bjiMs5.js",
+      "bytes": 5948,
+      "sha256": "238570760d722a5e3b955b6ba32ea3862da83838231c3d3ce99d56ebf51b2fbd"
     },
     {
-      "path": "/assets/TerrainRehearsal-D0wmzhnG.js",
-      "bytes": 336237,
-      "sha256": "c99cefb91999e4664e87af87d7e1f8466da1268fb082ff5fb6d4b2b1a054f321"
+      "path": "/assets/TerrainRehearsal-D9FnBNAy.js",
+      "bytes": 333359,
+      "sha256": "e9012bb910701fdff75ed57e7b5e7c82aad2244173fb75ba1f08f4dc3bb7c8e6"
     },
     {
       "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
@@ -24,29 +24,29 @@
       "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/index-C3hJRTix.css",
-      "bytes": 138921,
-      "sha256": "51a1c54dc55346b254cde28e3571d17e808bf4932cfb4e21a0ab933456c05a65"
+      "path": "/assets/buildings-CG7VID3t.js",
+      "bytes": 1147017,
+      "sha256": "edaa0cc68379556113ec9bbf893e3d87a9a0146b3ee56f49549652e7051bcd92"
     },
     {
-      "path": "/assets/index-Dc7MVw-E.js",
-      "bytes": 377077,
-      "sha256": "ac0083fe2f3fe14bc04a4b174fd59b8164c702695989195e20af2944c3eb9a9e"
+      "path": "/assets/buildings-qvkd0SPb.css",
+      "bytes": 71339,
+      "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
+    },
+    {
+      "path": "/assets/index-B-Ts9yHJ.js",
+      "bytes": 377857,
+      "sha256": "46a9a82bc98862323ea72e609a1ebcbcde818e838a64261dd2e27eb4f8272288"
+    },
+    {
+      "path": "/assets/index-wL_WWlG5.css",
+      "bytes": 138840,
+      "sha256": "30c150bed33a69290905bc86514057ba444eec77fc450dfac7126a97fc282d30"
     },
     {
       "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
       "bytes": 523961,
       "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
-    },
-    {
-      "path": "/assets/rehearsal-eHF5pefx.js",
-      "bytes": 1143558,
-      "sha256": "de4bbe861abe2cbcf0664b77852a8ddfebe3860a5acfabbde7464e9b680b148c"
-    },
-    {
-      "path": "/assets/rehearsal-qvkd0SPb.css",
-      "bytes": 71339,
-      "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
     },
     {
       "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",

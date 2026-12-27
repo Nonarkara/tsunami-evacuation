@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "0176c05f1ef087106e6254569b8bd1c909d558fa",
-  "capturedAt": "2026-12-27T06:50:03+00:00",
+  "commit": "e79d8cf757bc70855264d752b0e89c9ac6638ab0",
+  "capturedAt": "2026-12-27T14:36:50+00:00",
   "sections": [
     "orchestration",
     "orchestration-expanded",
@@ -14,33 +14,33 @@
   "bytes": [
     {
       "path": "/",
-      "bytes": 1341,
-      "sha256": "51700a0bd1c926147b1070a7b070009d3159a9c59a0908b7b40a556f5bd64030"
+      "bytes": 1488,
+      "sha256": "307dc39889d1739beebbd9c692dd500c971df1ddc6a5902740634881844aa4a3"
     },
     {
-      "path": "/assets/Drill-BQJ1R7Hx.js",
-      "bytes": 14146,
-      "sha256": "68a5f18d41082df12e59559aedfb757257917f46da8e05e4fdf904a6201a7079"
+      "path": "/assets/Drill-DS6uy5v1.js",
+      "bytes": 14249,
+      "sha256": "cfd21fafe778f593fe6baa1b4a04dc09176d1c5d7e473f3b1101f1fec4582371"
     },
     {
-      "path": "/assets/EvacuationGuide-CGLo8F-p.js",
-      "bytes": 5919,
-      "sha256": "a329f55bd8701a20693f7ad162d666bb81318232110f66af23640530e3d07f65"
+      "path": "/assets/EvacuationGuide-l0bjiMs5.js",
+      "bytes": 5948,
+      "sha256": "238570760d722a5e3b955b6ba32ea3862da83838231c3d3ce99d56ebf51b2fbd"
     },
     {
-      "path": "/assets/Prepare-ss8VjDd5.js",
-      "bytes": 11309,
-      "sha256": "39d02494c742d698f217b0b363e6de0442e24241974bf9d67ed6e175321b1d0b"
+      "path": "/assets/Prepare-BIBbvhn4.js",
+      "bytes": 11345,
+      "sha256": "6a64a2dc106dbc4275474bfa17ca8fe02f821bc31915df2e838b6df0b9ebd410"
     },
     {
-      "path": "/assets/ResearchSection-BwCDkT2G.js",
+      "path": "/assets/ResearchSection-rJBRLuzt.js",
       "bytes": 40371,
-      "sha256": "bed57fcdc8af8105367c40149f293c54b88a1c3097affb76a31cb52a33fa8509"
+      "sha256": "ac898b069d5343902b534fd7d145852248adda571a0382dda12926dd926fd88c"
     },
     {
-      "path": "/assets/TerrainRehearsal-D0wmzhnG.js",
-      "bytes": 336237,
-      "sha256": "c99cefb91999e4664e87af87d7e1f8466da1268fb082ff5fb6d4b2b1a054f321"
+      "path": "/assets/TerrainRehearsal-D9FnBNAy.js",
+      "bytes": 333359,
+      "sha256": "e9012bb910701fdff75ed57e7b5e7c82aad2244173fb75ba1f08f4dc3bb7c8e6"
     },
     {
       "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
@@ -48,14 +48,24 @@
       "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/index-C3hJRTix.css",
-      "bytes": 138921,
-      "sha256": "51a1c54dc55346b254cde28e3571d17e808bf4932cfb4e21a0ab933456c05a65"
+      "path": "/assets/buildings-CG7VID3t.js",
+      "bytes": 1147017,
+      "sha256": "edaa0cc68379556113ec9bbf893e3d87a9a0146b3ee56f49549652e7051bcd92"
     },
     {
-      "path": "/assets/index-Dc7MVw-E.js",
-      "bytes": 377077,
-      "sha256": "ac0083fe2f3fe14bc04a4b174fd59b8164c702695989195e20af2944c3eb9a9e"
+      "path": "/assets/buildings-qvkd0SPb.css",
+      "bytes": 71339,
+      "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
+    },
+    {
+      "path": "/assets/index-B-Ts9yHJ.js",
+      "bytes": 377857,
+      "sha256": "46a9a82bc98862323ea72e609a1ebcbcde818e838a64261dd2e27eb4f8272288"
+    },
+    {
+      "path": "/assets/index-wL_WWlG5.css",
+      "bytes": 138840,
+      "sha256": "30c150bed33a69290905bc86514057ba444eec77fc450dfac7126a97fc282d30"
     },
     {
       "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
@@ -63,24 +73,14 @@
       "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
     },
     {
-      "path": "/assets/model-D4GZnoiG.js",
+      "path": "/assets/model-B4I74TeB.js",
       "bytes": 27336,
-      "sha256": "d9980b72561d891b7e1aea2fc1da128d560b384a2d1cd6e485f447d377e8f506"
+      "sha256": "815aafc596cadae73a6a4b929fd908c7b8b504fc8bfe12f06ba4fede5562bc8b"
     },
     {
-      "path": "/assets/rehearsal-eHF5pefx.js",
-      "bytes": 1143558,
-      "sha256": "de4bbe861abe2cbcf0664b77852a8ddfebe3860a5acfabbde7464e9b680b148c"
-    },
-    {
-      "path": "/assets/rehearsal-qvkd0SPb.css",
-      "bytes": 71339,
-      "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
-    },
-    {
-      "path": "/assets/three.module-DdCqKs4l.js",
-      "bytes": 540136,
-      "sha256": "2c6d0a226e51b97b24e56aa7401b25168dc1c27b8ec016bb97e283cf674ee9b4"
+      "path": "/assets/three.module-BPx_WjiL.js",
+      "bytes": 546870,
+      "sha256": "56eb31d41a1160f3197ac78f7025e5f6875d3dcdc6340cc17d7fd8c65efbd2fc"
     },
     {
       "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
@@ -107,22 +107,22 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/edges.json",
       "rows": 3,
-      "sha256": "97b5a201d0bb474506a3caa98310775a8b6a4c22b2bcdfde18a13337ce74518b"
+      "sha256": "e10f048bb4bb55e9d7fdf54b22619796b2494c4fb10706a74f4d18336c219afd"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/expanded.json",
       "rows": 6,
-      "sha256": "9b1deb65f8342af4ff6a467636e36258bc2e142da1af2c83de2d13060f997701"
+      "sha256": "9cca2e8528f72b99f182ff259ef444865d9dbeae7bd6647e6abcafa5f2b1bacf"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/geometry.json",
       "rows": 12,
-      "sha256": "542d5894ecb8375e12ad8aad03b52bba9e65186b61f919e07bb70ad399a907e2"
+      "sha256": "32e3fc8ad26eeab59bd25d78e3efdecf2754b6700a6ff56b38381654f7ed5ce1"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/large-text.json",
       "rows": 6,
-      "sha256": "601e832116734728bda72d4d8f093ecfabf742c42155e06f6696cfc20183d76b"
+      "sha256": "a0b71c4116b4ae6ff2cde77423a553dfaf71d8e776ffd6d0d44ba5b2d97a5f5a"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/locate-edges.json",
@@ -132,27 +132,27 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/other-workspaces.json",
       "rows": 18,
-      "sha256": "3524145485c570b2c79b99b4bd454329354cfe73b80ab450a25ce14b3c36ae37"
+      "sha256": "c917a0418ccee85450f4eec1f2ee3444ad2b4041f4b6f2fbab3221033dbf8fa0"
     },
     {
       "path": "docs/evidence/recovery-2026-11-05/geometry.json",
       "rows": 16,
-      "sha256": "9ee80ae4dadc6b1a793bedcc3d2430becf3299f8b9e1b4d1dd9e6366e1bfada1"
+      "sha256": "d846819cc7c037708b644e5689ab352406d395f2864e2b0ace36032a0fce6df8"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/edges.json",
       "rows": 11,
-      "sha256": "646dcbf92c34c98af811185e97dd38073cae03daf00fb7f514d58908d0bc5490"
+      "sha256": "cb67c4563e2d773b5bbde6403ab576c93a918b9c557d3a21a53814089d76e767"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/expanded.json",
       "rows": 4,
-      "sha256": "953d9b762505f7d824369ac994a6b760280643ebd7a2a94820939fadc8de77b9"
+      "sha256": "d18410735df57c9faad4cce70ff8841d5581969107e3ad16a9a17058913f7402"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/geometry.json",
       "rows": 36,
-      "sha256": "23d163cb94265df0c4046e60c3ea4941591e9f2825c77d10cc6b46b52299f4c0"
+      "sha256": "2e07fa0a8129ad45cb2135caf287032818c101ea624c2f1850b047d491045115"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/task-visibility.json",
