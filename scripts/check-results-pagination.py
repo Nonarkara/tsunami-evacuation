@@ -14,6 +14,7 @@ It guards four faults found on 15 November 2026, each invisible to a Chromium-on
   - in phone landscape the 160px chart could never sit whole on a 163px page.
 """
 import argparse
+from release_evidence import open_chromium, chromium_args
 import os
 import sys
 from pathlib import Path
@@ -53,8 +54,10 @@ with sync_playwright() as p:
     headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
     for engine in engines:
         launch_args = ["--use-gl=angle"] if headed and engine.name == "chromium" else []
+        if engine.name == "chromium" and not headed:
+            launch_args = chromium_args(launch_args)
         executable = os.environ.get("SOONAMI_WEBKIT_EXECUTABLE") if engine.name == "webkit" else None
-        browser = engine.launch(headless=not headed, args=launch_args, executable_path=executable)
+        browser = open_chromium(engine, headless=not headed, args=launch_args, executable_path=executable)
         print(f"{engine.name} {browser.version}", flush=True)
         for lang in ("en", "th"):
             for w, h in SIZES:

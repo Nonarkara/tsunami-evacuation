@@ -93,3 +93,13 @@ After publishing, the release script checks the root, English, Thai and classroo
 The WebKit classroom test opens a local page before timing public navigation. Only the local page gets a longer startup allowance. The browser version, live revision and asset hashes travel with the classroom receipt.
 
 For a slow external volume, set `SOONAMI_CLASSROOM_PYTHON` to a Python executable with Playwright and `SOONAMI_WEBKIT_EXECUTABLE` to an existing WebKit launcher. Studio used Playwright 1.66.1 and the existing WebKit revision 2370. With an explicit WebKit path the check prefers Node from PATH unless `PLAYWRIGHT_NODEJS_PATH` already selects a runtime. Other release checks retain their own browser settings. Leave the overrides unset for the standard bundled browser.
+
+### Studio on the Data drive
+
+Run `../studio npm run release` from the application checkout on Studio. The launcher validates both the checkout and the existing external tool directory before writing. It routes temporary files and caches to Data, caps Go parallelism at two and prevents overlapping launcher builds, tests and releases. The Node test command uses two workers. The lock affects this project only. Git, other projects and backup tools can still compete for the USB disk.
+
+On this Studio the launcher can reuse an existing Chromium headless shell revision 1223 through a link on Data. Installs continue to target Data. The classroom and pagination checks use the existing WebKit launcher and an isolated Firefox home. Set `SOONAMI_METAL=0` to opt out of Metal in the geometry, page, print, pagination and street checks.
+
+If macOS hangs waiting for Chromium to exit, run the affected checks with a dedicated headless Chromium process. Use a fresh profile directory on Data, never your personal browser profile. Set `SOONAMI_TEST_PROFILE` to that directory and launch the test shell with `--user-data-dir="$SOONAMI_TEST_PROFILE" --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 --enable-gpu --use-gl=angle --use-angle=metal --in-process-gpu --disable-gpu-shader-disk-cache`. Check that the shell created DevToolsActivePort. The checks open isolated contexts on the loopback connection. Close that browser after the run and unset the variable. WebKit and Firefox always start their own processes.
+
+The recovery group opens a fresh renderer every two scenes. This removes three duplicate restarts per 16-case run. A page failure still stops verification.

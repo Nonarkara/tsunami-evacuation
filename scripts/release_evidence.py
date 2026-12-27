@@ -19,6 +19,27 @@ DATA_PATHS = (
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/157.0 Safari/537.36"
 
 
+def open_chromium(engine, **options):
+    """Connect only to an isolated loopback test browser when explicitly requested."""
+    profile = os.environ.get("SOONAMI_TEST_PROFILE")
+    if profile and engine.name == "chromium" and options.get("headless", True):
+        port, path = (Path(profile) / "DevToolsActivePort").read_text().splitlines()
+        if not re.fullmatch(r"/devtools/browser/[a-f0-9-]+", path):
+            raise ValueError("Unexpected test browser endpoint")
+        return engine.connect_over_cdp(f"ws://127.0.0.1:{int(port)}{path}")
+    return engine.launch(**options)
+
+
+def chromium_args(defaults, *, single_page=False):
+    """Opt in on Studio only. Multi-context tests need separate renderers."""
+    if os.environ.get("SOONAMI_METAL") != "1":
+        return defaults
+    args = ["--enable-gpu", "--use-gl=angle", "--use-angle=metal", "--disable-gpu-shader-disk-cache"]
+    if single_page:
+        args.append("--single-process")
+    return args
+
+
 def source_commit(*, live=True):
     revision = os.environ.get("SOONAMI_SOURCE_COMMIT")
     if live and not revision:

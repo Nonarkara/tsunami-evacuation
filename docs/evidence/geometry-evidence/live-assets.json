@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "e79d8cf757bc70855264d752b0e89c9ac6638ab0",
-  "capturedAt": "2026-12-27T14:36:50+00:00",
+  "commit": "c803d7efb19f56b596ffbadd64a47fcdd9205c1e",
+  "capturedAt": "2026-12-27T16:44:07+00:00",
   "sections": [
     "orchestration",
     "orchestration-expanded",
@@ -15,32 +15,32 @@
     {
       "path": "/",
       "bytes": 1488,
-      "sha256": "307dc39889d1739beebbd9c692dd500c971df1ddc6a5902740634881844aa4a3"
+      "sha256": "b530eed011202563aa49f21f49d93265e4f0af8d099f555a3e67287ceace416e"
     },
     {
-      "path": "/assets/Drill-DS6uy5v1.js",
+      "path": "/assets/Drill-BQYCWKhc.js",
       "bytes": 14249,
-      "sha256": "cfd21fafe778f593fe6baa1b4a04dc09176d1c5d7e473f3b1101f1fec4582371"
+      "sha256": "279b265fbc4922c231146aed889929572186f8938961980401f8dbb4c8fb26cf"
     },
     {
-      "path": "/assets/EvacuationGuide-l0bjiMs5.js",
+      "path": "/assets/EvacuationGuide-D_fOevWM.js",
       "bytes": 5948,
-      "sha256": "238570760d722a5e3b955b6ba32ea3862da83838231c3d3ce99d56ebf51b2fbd"
+      "sha256": "da20f67c01010fece7ed7a2839c872c5eb75863d40cb06323390d5b8f7ca9ce8"
     },
     {
-      "path": "/assets/Prepare-BIBbvhn4.js",
+      "path": "/assets/Prepare-Bo1ZP2VN.js",
       "bytes": 11345,
-      "sha256": "6a64a2dc106dbc4275474bfa17ca8fe02f821bc31915df2e838b6df0b9ebd410"
+      "sha256": "78830473f298bcf755f1b23d40cc9017863928d284f02c39d2ce86076a64e722"
     },
     {
-      "path": "/assets/ResearchSection-rJBRLuzt.js",
+      "path": "/assets/ResearchSection-sgTQS5kq.js",
       "bytes": 40371,
-      "sha256": "ac898b069d5343902b534fd7d145852248adda571a0382dda12926dd926fd88c"
+      "sha256": "c44854e4056801d7215f6f8a3a6123d878a2048250cf72b42cbfac7103a058fe"
     },
     {
-      "path": "/assets/TerrainRehearsal-D9FnBNAy.js",
-      "bytes": 333359,
-      "sha256": "e9012bb910701fdff75ed57e7b5e7c82aad2244173fb75ba1f08f4dc3bb7c8e6"
+      "path": "/assets/TerrainRehearsal-LTz9LMNG.js",
+      "bytes": 333372,
+      "sha256": "22c7f0045688769f31f4c2362f9f24e34482cf1257c89bedd940e01c6ac86938"
     },
     {
       "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
@@ -48,9 +48,19 @@
       "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/buildings-CG7VID3t.js",
+      "path": "/assets/Wave2004-BoyWH8Zh.js",
+      "bytes": 45652,
+      "sha256": "92d1bf682b5c8dd39537b82025d6dbb20cddd94546266392539e423690d11b84"
+    },
+    {
+      "path": "/assets/Wave2004-aryYq2V0.css",
+      "bytes": 13274,
+      "sha256": "7d8ffbb1c1679af5eced84d6f34c1423e95a103d469d0b459a9d6ff1459c019d"
+    },
+    {
+      "path": "/assets/buildings-DujwWkDV.js",
       "bytes": 1147017,
-      "sha256": "edaa0cc68379556113ec9bbf893e3d87a9a0146b3ee56f49549652e7051bcd92"
+      "sha256": "c77420e50c659078e337e563fe8e2a53eef7a21e2f6a8a19e297204cbe730433"
     },
     {
       "path": "/assets/buildings-qvkd0SPb.css",
@@ -58,9 +68,9 @@
       "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
     },
     {
-      "path": "/assets/index-B-Ts9yHJ.js",
-      "bytes": 377857,
-      "sha256": "46a9a82bc98862323ea72e609a1ebcbcde818e838a64261dd2e27eb4f8272288"
+      "path": "/assets/index-D6Ct19YV.js",
+      "bytes": 377880,
+      "sha256": "2e6d9211407ce021cd2fe51cbf0c9764ad10feb8d3a138537064b686a438ffd7"
     },
     {
       "path": "/assets/index-wL_WWlG5.css",
@@ -76,6 +86,11 @@
       "path": "/assets/model-B4I74TeB.js",
       "bytes": 27336,
       "sha256": "815aafc596cadae73a6a4b929fd908c7b8b504fc8bfe12f06ba4fede5562bc8b"
+    },
+    {
+      "path": "/assets/street-scene-B2NXG0Mb.js",
+      "bytes": 15508,
+      "sha256": "37cbdc7648780e43ff03a912d63e1e0b93c3aeabca9d7fbc7206b2385db318b1"
     },
     {
       "path": "/assets/three.module-BPx_WjiL.js",
@@ -117,12 +132,12 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/geometry.json",
       "rows": 12,
-      "sha256": "32e3fc8ad26eeab59bd25d78e3efdecf2754b6700a6ff56b38381654f7ed5ce1"
+      "sha256": "308852e96f4ae9354eba3e0e4ac78b1bac2b2babe9660d1113324adc8a4cb5ad"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/large-text.json",
       "rows": 6,
-      "sha256": "a0b71c4116b4ae6ff2cde77423a553dfaf71d8e776ffd6d0d44ba5b2d97a5f5a"
+      "sha256": "a5cec9c54213af65286873aaf6da2e3557e393671e3313d0c1641d071af7e3c3"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/locate-edges.json",
@@ -132,32 +147,33 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/other-workspaces.json",
       "rows": 18,
-      "sha256": "c917a0418ccee85450f4eec1f2ee3444ad2b4041f4b6f2fbab3221033dbf8fa0"
+      "sha256": "c6ead0df0e3f03e336597bee8ef0fbc35669a944ee39baa46c60aec7dab292fd"
     },
     {
       "path": "docs/evidence/recovery-2026-11-05/geometry.json",
       "rows": 16,
-      "sha256": "d846819cc7c037708b644e5689ab352406d395f2864e2b0ace36032a0fce6df8"
+      "sha256": "7937de0b21ffb148e0daffb930c7f02e6d2c0b6ea082ebf0445e443ed7f832c3"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/edges.json",
       "rows": 11,
-      "sha256": "cb67c4563e2d773b5bbde6403ab576c93a918b9c557d3a21a53814089d76e767"
+      "sha256": "646dcbf92c34c98af811185e97dd38073cae03daf00fb7f514d58908d0bc5490"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/expanded.json",
       "rows": 4,
-      "sha256": "d18410735df57c9faad4cce70ff8841d5581969107e3ad16a9a17058913f7402"
+      "sha256": "819cf4da75197093d5d27d8298e9754464352520555e0f3c651245325a248b49"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/geometry.json",
       "rows": 36,
-      "sha256": "2e07fa0a8129ad45cb2135caf287032818c101ea624c2f1850b047d491045115"
+      "sha256": "962c223edc6b81b6aac74b36cc7a98a7c6a99d673563ed7b5a558bc4a1bd4379"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/task-visibility.json",
       "rows": 6,
-      "sha256": "b0aa035e66886c07c2d4ceb9cd75c3a70d851d50ab19837b28691deae3a02f5f"
+      "sha256": "7d39938f64a7f59c9bcaa308c4b9ba51b292ed77d8879205235036d276cd30dc"
     }
-  ]
+  ],
+  "verification": "Resumed by section. Compared every build bundle and the pre-capture viewport receipt."
 }

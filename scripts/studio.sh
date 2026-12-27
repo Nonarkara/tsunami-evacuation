@@ -11,6 +11,7 @@ done
 export npm_config_cache="$base/npm" TMPDIR="$base/tmp" XDG_CACHE_HOME="$base/cache"
 export PLAYWRIGHT_BROWSERS_PATH="$base/browsers" PYTHONPYCACHEPREFIX="$base/pycache"
 export PYTHONDONTWRITEBYTECODE=1 GOMAXPROCS=2
+export SOONAMI_METAL="${SOONAMI_METAL:-1}"
 mkdir -p "$npm_config_cache" "$TMPDIR" "$XDG_CACHE_HOME"
 export PATH="$base/smoke/bin:$PATH"
 export PLAYWRIGHT_NODEJS_PATH="${PLAYWRIGHT_NODEJS_PATH:-$(command -v node)}"

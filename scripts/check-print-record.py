@@ -19,6 +19,7 @@ Usage:
     python3 scripts/check-print-record.py https://tsunami.nonarkara.org --falsify
 """
 import argparse
+from release_evidence import open_chromium, chromium_args
 import sys
 
 from playwright.sync_api import expect, sync_playwright
@@ -30,7 +31,7 @@ parser.add_argument("--falsify", action="store_true",
 args = parser.parse_args()
 BASE = args.origin.rstrip("/")
 
-CHROMIUM_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+CHROMIUM_ARGS = chromium_args(["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
 
 # The drill form's fields, in the order the sheet must carry them. The roles
 # are read from the field's own shape, not from its label, so the check works
@@ -116,7 +117,7 @@ def check_headcount(page):
 
 failures = []
 with sync_playwright() as p:
-    browser = p.chromium.launch(args=CHROMIUM_ARGS)
+    browser = open_chromium(p.chromium, args=CHROMIUM_ARGS)
     for lang in ("en", "th"):
         page = browser.new_page(viewport={"width": 1024, "height": 768})
         page.goto(f"{BASE}/?lang={lang}#drill", wait_until="load", timeout=60000)

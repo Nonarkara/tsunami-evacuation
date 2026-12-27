@@ -44,7 +44,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from release_evidence import asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
+from release_evidence import open_chromium, chromium_args, asset_receipt, finish_assets, measurement_receipts, observe_assets, source_commit
 
 ROOT = Path(__file__).resolve().parents[1]
 ORCH = ROOT / "docs" / "evidence" / "orchestration-2026-11-04"
@@ -55,11 +55,11 @@ BYTES = ROOT / "docs" / "evidence" / "geometry-evidence"
 # Set from the command line: None means every section.
 ONLY = None
 
-CHROMIUM_ARGS = [
+CHROMIUM_ARGS = chromium_args([
     "--use-gl=angle",
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader",
-]
+], single_page=True)
 
 # The three widths the owner instruction names, and the two that bracket them.
 WIDE = [(390, 844), (1024, 768), (1440, 900)]
@@ -584,7 +584,7 @@ def main() -> int:
 
     with sync_playwright() as p:
         headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
-        browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+        browser = open_chromium(p.chromium, headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
         page = browser.new_page()
         observe_assets(page, origin, observed)
         cases_done = 0
@@ -605,13 +605,13 @@ def main() -> int:
             except Exception:
                 pass
             browser.close()
-            browser = p.chromium.launch(headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
+            browser = open_chromium(p.chromium, headless=not headed, args=["--use-gl=angle"] if headed else CHROMIUM_ARGS)
             page = browser.new_page()
             observe_assets(page, origin, observed)
 
-        def fresh_case() -> None:
+        def fresh_case(interval: int = 4) -> None:
             nonlocal cases_done
-            if cases_done and cases_done % 4 == 0:
+            if cases_done and cases_done % interval == 0:
                 restart_browser()
             cases_done += 1
 
@@ -837,12 +837,9 @@ def main() -> int:
         # writing the receipt. The browser is therefore restarted every few
         # cases, the same bound the script already puts between groups.
         recovery: list[dict] = []
-        for index, (case, url, (w, h)) in enumerate(pick(RECOVERY_CASES, 'recovery')):
-            fresh_case()
-            # These cases each load a WebGL scene and are the heaviest in the
-            # run, so the renderer is replaced every second one.
-            if index and index % 2 == 0:
-                restart_browser()
+        for case, url, (w, h) in pick(RECOVERY_CASES, 'recovery'):
+            # One restart every two WebGL scenes, including every fourth.
+            fresh_case(interval=2)
             taken: list[dict] = []
 
             def body(case=case, url=url, w=w, h=h, taken=taken) -> None:

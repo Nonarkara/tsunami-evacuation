@@ -1,7 +1,7 @@
-import { chromium } from 'playwright-core';
+import { streetBrowser } from './street-browser.mjs';
 import assert from 'node:assert/strict';
 (async()=>{
-const b=await chromium.launch({executablePath:process.env.CHROME,args:['--enable-unsafe-swiftshader']})
+const b=await streetBrowser();
 try{
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:4198').origin;
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname) || origin==='https://tsunami.nonarkara.org');

@@ -1,10 +1,10 @@
 /** Local preview or the canonical public deployment. Uses playwright-core and the same CHROME setting as Non-Slop. */
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { streetBrowser } from './street-browser.mjs';
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:4198');
 const local=['localhost','127.0.0.1'].includes(origin.hostname);
 assert.ok(local || origin.origin==='https://tsunami.nonarkara.org');
-const browser = await chromium.launch({executablePath:process.env.CHROME, args:['--enable-unsafe-swiftshader']});
+const browser = await streetBrowser();
 try {
   const page = await browser.newPage({reducedMotion:'reduce'});
   const failures=[];

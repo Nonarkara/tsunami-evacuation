@@ -38,15 +38,15 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from release_evidence import asset_receipt, finish_assets, observe_assets, source_commit
+from release_evidence import open_chromium, chromium_args, asset_receipt, finish_assets, observe_assets, source_commit
 
-CHROMIUM_ARGS = [
+CHROMIUM_ARGS = chromium_args([
     "--single-process",
     "--no-sandbox",
     "--use-gl=angle",
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader",
-]
+], single_page=True)
 
 VIEWPORTS = [(390, 844), (1024, 768), (1440, 900)]
 SECTIONS = ["explore", "prepare", "drill", "research", "ddpm"]
@@ -229,7 +229,7 @@ def main() -> int:
     }
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(args=CHROMIUM_ARGS)
+            browser = open_chromium(p.chromium, args=CHROMIUM_ARGS)
             page = browser.new_page()
             observe_assets(page, base, observed)
             for width, height in VIEWPORTS:
