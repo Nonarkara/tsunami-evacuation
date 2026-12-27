@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "dd2c82f74d7aade6bc5ada8e93e99bf419d87404",
-  "capturedAt": "2026-12-24T12:24:28+00:00",
+  "commit": "0176c05f1ef087106e6254569b8bd1c909d558fa",
+  "capturedAt": "2026-12-27T06:50:03+00:00",
   "sections": [
     "orchestration",
     "orchestration-expanded",
@@ -15,27 +15,32 @@
     {
       "path": "/",
       "bytes": 1341,
-      "sha256": "7ba9188db1346ee05954f33d68858bd0bf82c08f64c7c5be9ba0a8da382f73ad"
+      "sha256": "51700a0bd1c926147b1070a7b070009d3159a9c59a0908b7b40a556f5bd64030"
     },
     {
-      "path": "/assets/Drill-C8T4ZVTo.js",
+      "path": "/assets/Drill-BQJ1R7Hx.js",
       "bytes": 14146,
-      "sha256": "7f2592a5ca4e7fd38d0242a436fb17716a9e9006312442cd477b5342eddf7bf5"
+      "sha256": "68a5f18d41082df12e59559aedfb757257917f46da8e05e4fdf904a6201a7079"
     },
     {
-      "path": "/assets/EvacuationGuide-CrOet2_q.js",
+      "path": "/assets/EvacuationGuide-CGLo8F-p.js",
       "bytes": 5919,
-      "sha256": "c27315a8765ad8cdd1d06eb09840fd08ca635a040226bd48d3d70b0c61b0db56"
+      "sha256": "a329f55bd8701a20693f7ad162d666bb81318232110f66af23640530e3d07f65"
     },
     {
-      "path": "/assets/Prepare-DW_mpYAk.js",
+      "path": "/assets/Prepare-ss8VjDd5.js",
       "bytes": 11309,
-      "sha256": "e6a0fba21bb035fb5d75677497906f1fdafd92893fcfa610a06c0f0a4ecce1de"
+      "sha256": "39d02494c742d698f217b0b363e6de0442e24241974bf9d67ed6e175321b1d0b"
     },
     {
-      "path": "/assets/ResearchSection-C02kLIl6.js",
+      "path": "/assets/ResearchSection-BwCDkT2G.js",
       "bytes": 40371,
-      "sha256": "bf9927ec5bc97a5f8bb49c95ffd5c583f5db0f953c885fafbe3ee08647146c20"
+      "sha256": "bed57fcdc8af8105367c40149f293c54b88a1c3097affb76a31cb52a33fa8509"
+    },
+    {
+      "path": "/assets/TerrainRehearsal-D0wmzhnG.js",
+      "bytes": 336237,
+      "sha256": "c99cefb91999e4664e87af87d7e1f8466da1268fb082ff5fb6d4b2b1a054f321"
     },
     {
       "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
@@ -43,19 +48,14 @@
       "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/TerrainRehearsal-yka1xVMj.js",
-      "bytes": 336200,
-      "sha256": "c78f21e0e647bd864e0b80ce7fad5dc2c7c1e8898992ed5fcd5207f3dc4a790a"
-    },
-    {
       "path": "/assets/index-C3hJRTix.css",
       "bytes": 138921,
       "sha256": "51a1c54dc55346b254cde28e3571d17e808bf4932cfb4e21a0ab933456c05a65"
     },
     {
-      "path": "/assets/index-d53DIL6u.js",
-      "bytes": 376688,
-      "sha256": "e95d9221632da467fe9dd09646afd8129cdea336d67d168c017bc1bb40332cee"
+      "path": "/assets/index-Dc7MVw-E.js",
+      "bytes": 377077,
+      "sha256": "ac0083fe2f3fe14bc04a4b174fd59b8164c702695989195e20af2944c3eb9a9e"
     },
     {
       "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
@@ -63,19 +63,24 @@
       "sha256": "0c070f338ed3dbc0fc6ab9e56f7cd88f2d0a0269b3c5f654fc9f89b1ff48dd61"
     },
     {
-      "path": "/assets/model-DoCYUwVw.js",
-      "bytes": 557374,
-      "sha256": "b87242565c5b908fff45adf6957e40efd5734166d4c11b772d198e7ef719f7da"
+      "path": "/assets/model-D4GZnoiG.js",
+      "bytes": 27336,
+      "sha256": "d9980b72561d891b7e1aea2fc1da128d560b384a2d1cd6e485f447d377e8f506"
     },
     {
-      "path": "/assets/rehearsal-DmCoYPKn.js",
+      "path": "/assets/rehearsal-eHF5pefx.js",
       "bytes": 1143558,
-      "sha256": "fb997b6f83329234580e88bf578c063c1da648aedbff28c55362a661cc2926f7"
+      "sha256": "de4bbe861abe2cbcf0664b77852a8ddfebe3860a5acfabbde7464e9b680b148c"
     },
     {
       "path": "/assets/rehearsal-qvkd0SPb.css",
       "bytes": 71339,
       "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
+    },
+    {
+      "path": "/assets/three.module-DdCqKs4l.js",
+      "bytes": 540136,
+      "sha256": "2c6d0a226e51b97b24e56aa7401b25168dc1c27b8ec016bb97e283cf674ee9b4"
     },
     {
       "path": "/data/ddpm-phang-nga-risk-villages-2026-10-28.geojson",
@@ -102,22 +107,22 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/edges.json",
       "rows": 3,
-      "sha256": "629d261be840ec28abe09aa2517759afcfe3cc3275be5acf750738691f4594c9"
+      "sha256": "97b5a201d0bb474506a3caa98310775a8b6a4c22b2bcdfde18a13337ce74518b"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/expanded.json",
       "rows": 6,
-      "sha256": "9cca2e8528f72b99f182ff259ef444865d9dbeae7bd6647e6abcafa5f2b1bacf"
+      "sha256": "9b1deb65f8342af4ff6a467636e36258bc2e142da1af2c83de2d13060f997701"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/geometry.json",
       "rows": 12,
-      "sha256": "5281413476b1ff9e4239008132cd73ce7a5392b1ac30a1ad4a06c4addc5b2f1e"
+      "sha256": "542d5894ecb8375e12ad8aad03b52bba9e65186b61f919e07bb70ad399a907e2"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/large-text.json",
       "rows": 6,
-      "sha256": "3dddb59837ead07243496ddd55244b168b79ba3c78a62d89261a169c9f2ca1c7"
+      "sha256": "601e832116734728bda72d4d8f093ecfabf742c42155e06f6696cfc20183d76b"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/locate-edges.json",
@@ -127,27 +132,27 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/other-workspaces.json",
       "rows": 18,
-      "sha256": "c383ac9e879c39557cfbe11be73438e9ce2a6b1f05dc639ef3677bfca6708ac6"
+      "sha256": "3524145485c570b2c79b99b4bd454329354cfe73b80ab450a25ce14b3c36ae37"
     },
     {
       "path": "docs/evidence/recovery-2026-11-05/geometry.json",
       "rows": 16,
-      "sha256": "c0d3dbcd2f1c0557775f145ce5b389a4c6c8023f0bff6abda27c5e30e9643b0c"
+      "sha256": "9ee80ae4dadc6b1a793bedcc3d2430becf3299f8b9e1b4d1dd9e6366e1bfada1"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/edges.json",
       "rows": 11,
-      "sha256": "cb67c4563e2d773b5bbde6403ab576c93a918b9c557d3a21a53814089d76e767"
+      "sha256": "646dcbf92c34c98af811185e97dd38073cae03daf00fb7f514d58908d0bc5490"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/expanded.json",
       "rows": 4,
-      "sha256": "a04fe70fa4a18d15525a0e7fb289297ab3a1d05e2b9e32bde6f596f4a3b36a0d"
+      "sha256": "953d9b762505f7d824369ac994a6b760280643ebd7a2a94820939fadc8de77b9"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/geometry.json",
       "rows": 36,
-      "sha256": "81f2cf740c7f63ac802a7c82840215fa742f2bc50d8d9f1fd25ebf67bf2d48a2"
+      "sha256": "23d163cb94265df0c4046e60c3ea4941591e9f2825c77d10cc6b46b52299f4c0"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/task-visibility.json",

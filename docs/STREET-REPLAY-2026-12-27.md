@@ -43,3 +43,14 @@ The street renderer uses the same clock, ground grid and route positions as the 
 People, Sites and Key share the camera row. A tall phone can use the space beneath the 36 px banner for larger controls. The camera and warning remain separate. The Sources test now hit-tests the centre and four corners in the actual viewport. Its negative test deliberately covers the control on a Thai landscape phone and checks the dialog after removing the obstruction. Independent review led to revisions to the face, sleeves and straps.
 
 The opening-screen measurements above describe the earlier build. The release audit uses the revised layout and checks bilingual playback, pause, camera turns, timing, dialog focus and viewport fit.
+
+## Production verification on 27 December 2026
+
+Cloudflare version `14b4606a-d1ea-4e50-9610-cb4da272d676` received all traffic for the production domain. The deployed source was `0176c05f1ef087106e6254569b8bd1c909d558fa`. After an initial homepage mismatch, a fresh comparison matched all 21 files byte for byte, including the entry page, JavaScript and CSS bundles, ground, wave, crowd and plan. Both language URLs also matched. The first Explore launch timed out. The full live interaction test passed on rerun.
+
+- Source scan and live render each scored zero. The map occupied 71% on desktop and 60% on the phone. No contrast, keyboard focus or 320 px overflow failures were reported. On the 390 px opening screen, the brand and 1784 controls remain 26 and 36 px wide respectively, both 44 px tall. Narrower phones keep compact controls. Physical phones were outside the test.
+- The live street test passed at 14 sizes in each language. Independent visual review cleared 15 local screenshots. Automated checks included 125 TypeScript tests, 11 Python tests and the production build.
+- Live verification passed for 40 viewport cases, 60 banner cases, 37 reading pages, 16 Results cases, six data dialogs, 49 orchestration measurements, 36 primary resume cases and 16 manga cases. The classroom journey and print record also passed.
+- Results pagination passed 14 English and Thai cases in each of Chromium 148, WebKit 26.4 and Firefox 162.0.1. Each case selects all five packages and checks that the chart and controls stay on one page and the controls stay in place.
+
+On Studio, Firefox on the original Playwright 1.60 installation timed out before the tests. A separate Playwright 1.66.1 environment on Data ran the same script with `--engine firefox`. Use a dedicated browser home on Data containing `Library/Application Support/Firefox/Profiles` and set both `HOME` and `CFFIXED_USER_HOME` for the test process only. Keep that test home separate from personal profiles. macOS can protect the Documents and Downloads directories it creates there from deletion during temporary directory cleanup.
