@@ -116,3 +116,24 @@ test('the four eye-level cameras face connected streets and illustrative heights
     assert.equal(JSON.stringify(pack), original);
   }
 });
+
+test('the travelling camera samples the same terrain as the wave without scaling the relief',async()=>{
+  const {cameras,walkTrack,surroundings}=await import('./street-frame');
+  for(const view of cameras){
+    const grid=streetGrid(wave,streets,view);
+    const track=walkTrack(grid,streets,view.eye);
+    assert.ok(track.length>0 && track.length<=96);
+    assert.equal(track.pose(-1,true).d,0);
+    assert.equal(track.pose(1000,true).d,track.length);
+    assert.equal(track.pose(2,true).d,2.7);
+    for(let t=0;t<=80;t+=.5){
+      const p=track.pose(t,true);
+      assert.ok(Number.isFinite(p.yaw));
+      assert.equal(p.y,grid.height(p.x,p.z)+view.height);
+      assert.ok(Math.abs(grid.surfaceAt(p.x,p.z,Float32Array.from(grid.terrain))-p.ground)<1e-4);
+    }
+    const far=surroundings(wave,grid);
+    assert.equal(far.indices.length+grid.indices.length,(wave.cols-1)*(wave.rows-1)*6);
+    for(let i=0;i<wave.ground.length;i++)assert.equal(far.terrain[3*i+1],wave.ground[i]);
+  }
+});

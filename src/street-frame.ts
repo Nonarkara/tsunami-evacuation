@@ -52,3 +52,57 @@ export function streetGrid(w: Wave, roads: Streets, view=street) {
   }
   return {local, height, terrain, indices, water, surfaceAt};
 }
+
+// A short travelling shot on the existing network, independent of the
+// evacuation solver. Arc length, never frame count, determines the camera.
+export function walkTrack(grid:ReturnType<typeof streetGrid>, roads:Streets, eye:number) {
+  const points=[{x:0,z:0,d:0}];
+  let node=eye;
+  while(points.at(-1)!.d<100){
+    const next=roads.nodes[node][2];
+    if(next<0 || next>=node)break;
+    const [x,z]=grid.local(roads.nodes[next][0],roads.nodes[next][1]);
+    const last=points.at(-1)!;
+    const d=last.d+Math.hypot(x-last.x,z-last.z);
+    if(d>last.d)points.push({x,z,d});
+    node=next;
+  }
+  const length=Math.min(96,points.at(-1)!.d);
+  function point(distance:number){
+    const d=Math.max(0,Math.min(distance,length));
+    const i=points.findIndex(p=>p.d>=d);
+    if(i<=0)return points[0];
+    const a=points[i-1],b=points[i],t=(d-a.d)/(b.d-a.d);
+    return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,d};
+  }
+  function pose(seconds:number,steady:boolean){
+    const p=point(seconds*1.35),a=point(p.d-2),b=point(p.d+2);
+    const yaw=Math.atan2(a.x-b.x,a.z-b.z);
+    const step=p.d*Math.PI/.74;
+    const ease=steady?0:Math.min(1,p.d,length-p.d);
+    const offset=.85+.023*ease*Math.sin(step);
+    const x=p.x+Math.cos(yaw)*offset,z=p.z-Math.sin(yaw)*offset;
+    const ground=grid.height(x,z);
+    return {x,z,yaw,ground,d:p.d,y:ground+street.height+.016*ease*Math.sin(2*step)};
+  }
+  return {length,pose};
+}
+
+// The near surface and distant ridges meet on exactly the same DEM samples.
+// Omit the central patch so it never competes with the animated surface.
+export function surroundings(w:Wave,grid:ReturnType<typeof streetGrid>){
+  const terrain:number[]=[], indices:number[]=[];
+  const [x0,z0]=grid.local(w.west+w.step/2,w.south+w.step/2);
+  const [x1,z1]=grid.local(w.west+1.5*w.step,w.south+1.5*w.step);
+  const left=Math.round((grid.terrain[0]-x0)/(x1-x0));
+  const bottom=Math.round((grid.terrain[2]-z0)/(z1-z0));
+  const right=Math.round((grid.terrain.at(-3)!-x0)/(x1-x0));
+  const top=Math.round((grid.terrain.at(-1)!-z0)/(z1-z0));
+  for(let j=0;j<w.rows;j++)for(let i=0;i<w.cols;i++){
+    const k=j*w.cols+i;
+    terrain.push(x0+i*(x1-x0),w.ground[k],z0+j*(z1-z0));
+    if(i===w.cols-1||j===w.rows-1||(i>=left&&i<right&&j>=bottom&&j<top))continue;
+    indices.push(k,k+1,k+w.cols,k+1,k+w.cols+1,k+w.cols);
+  }
+  return {terrain,indices};
+}

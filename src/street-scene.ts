@@ -3,13 +3,13 @@ import type { BuildingPack } from './buildings';
 import * as THREE from 'three';
 import { footPose, kneePose } from './street-gait';
 import { WALKING, type Streets } from './escape-crowd';
-import { street, streetGrid } from './street-frame';
+import { street, streetGrid, surroundings, walkTrack } from './street-frame';
 import type { Wave } from './wave-data';
 
 export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Streets, view=street, pack?:BuildingPack) {
   const render = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
   render.setPixelRatio(Math.min(2, devicePixelRatio));
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(61, 1, .055, 390);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(61, 1, .085, 14500);
   const grid = streetGrid(wave, roads,view), {local, height} = grid;
   const [x,z] = local(roads.nodes[view.towards][0],roads.nodes[view.towards][1]);
   const heading = Math.atan2(-x,-z);
@@ -19,12 +19,12 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   camera.rotation.order = 'YXZ';
   camera.rotation.set(-.105,heading+(view.eye===556 ? .32 : view.eye===1380 ? .15 : .025),0);
   scene.background = new THREE.Color(0xd6e6ed);
-  const air = new THREE.FogExp2(0xdce8e9,.010);
+  const air = new THREE.FogExp2(0xdce8e9,.00034);
   const below = new THREE.FogExp2(0x215157,.34);
   scene.fog = air;
   // Sky and surface grain provide lighting and scale cues only. They do not
   // displace terrain or change the elevation of the reconstruction.
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(350,48,24),new THREE.ShaderMaterial({
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(13000,48,24),new THREE.ShaderMaterial({
     side:THREE.BackSide,depthWrite:false,
     vertexShader:`varying vec3 ray;
       void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -82,6 +82,13 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     material.customProgramCacheKey=()=>String(grain);
     return material;
   }
+  const far=surroundings(wave,grid);
+  const relief=surface(far.terrain,far.indices,matte(0x63815d));
+  relief.receiveShadow=false;
+  const track=walkTrack(grid,roads,view.eye);
+  const steady=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const initialYaw=camera.rotation.y;
+  let pan=0, previousWalk=false;
   const land=groundMaterial(0x9aa778,14);
   const ground=surface(grid.terrain,grid.indices,land);
   // Reuse the overview's World Imagery at its own Web Mercator coordinates.
@@ -145,7 +152,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   sea.geometry.setAttribute('bed',new THREE.Float32BufferAttribute(grid.terrain.filter((_,i)=>i%3===1),1));
   sea.frustumCulled=false;
   // Subdivide the mapped streets to keep each section close to the terrain.
-  const lanes:number[]=[], edges:number[]=[], triangles:number[]=[];
+  const lanes:number[]=[], triangles:number[]=[];
   roads.nodes.forEach(([lng,lat,next],i)=>{
     if(next<0)return;
     const [a,b]=local(lng,lat);
@@ -161,13 +168,11 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
         const u=a+(c-a)*j/steps+nx*r,v=b+(d-b)*j/steps+nz*r;
         const h=height(u,v)+.025;
         lanes.push(u,h,v);
-        if(j && (col===0 || col===across)) edges.push(...lanes.slice(previous*3,previous*3+3),u,h,v);
         if(j && col) triangles.push(previous-1,previous,k-1,k-1,previous,k);
       }
     }
   });
   surface(lanes,triangles,groundMaterial(0x56616a,65));
-  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(edges,3)),new THREE.LineBasicMaterial({color:0xf3dfac})));
   const furniture=streetscape(scene,grid,roads,pack);
   canvas.dataset.buildings=String(furniture.count);
   const limit=128;
@@ -175,7 +180,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   parts.frustumCulled=false;
   parts.castShadow=true;
   // Taper the garment from the hem through the ribcage to a narrow collar.
-  const profile=[[0,-.045],[.16,-.045],[.158,.06],[.151,.14],[.163,.25],
+  const profile=[[0,-.045],[.17,-.045],[.165,.06],[.151,.14],[.163,.25],
     [.184,.36],[.197,.418],[.178,.456],[.08,.496],[.065,.485],[0,.48]];
   const shirts=new THREE.InstancedMesh(
     new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),20),
@@ -214,9 +219,9 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     });
     const lean=running ? .17 : .056, chest=lean*.4, head=lean*.58+.028;
     const twist=feet[0].arm*(running ? .052 : .027);
-    part(0,hip,0,.158,.119,.114,0,shorts);
+    part(0,hip-.012,0,.15,.108,.102,0,shorts);
     matrix.position.set(0,hip+.03,0);
-    matrix.rotation.set(lean,twist,0);
+    matrix.rotation.set(lean,twist,twist*.26);
     matrix.scale.set(1,1,.68);
     matrix.updateMatrix();
     shirts.setMatrixAt(shirts.count,matrix.matrix.premultiply(root.matrix));
@@ -257,10 +262,23 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
       part(side*.09,hip+.643,head,.017,.029,.019,0,skin);
     }
   }
-  function draw(seconds:number, positions:Float64Array, pace:number, stride:Float32Array){
+  function draw(seconds:number, positions:Float64Array, pace:number, stride:Float32Array,walkingFor?:number){
+    const walking=walkingFor!==undefined;
+    if(walking!==previousWalk)pan=0;
+    previousWalk=walking;
+    const pose=walking ? track.pose(walkingFor,steady) : null;
+    const px=pose?.x??cx, pz=pose?.z??cz;
+    camera.position.set(px,pose?.y??(height(cx,cz)+street.height),pz);
+    camera.rotation.y=(pose?.yaw??initialYaw)+pan;
+    sky.position.copy(camera.position);
+    sun.position.set(px-40,50,pz+20);
+    sun.target.position.set(px,0,pz);
+    sun.target.updateMatrixWorld();
+    canvas.dataset.distance=String((pose?.d??0).toFixed(2));
+    canvas.dataset.ground=String(height(px,pz).toFixed(2));
     const attr=sea.geometry.getAttribute('position');
     grid.water(seconds,attr.array as Float32Array);attr.needsUpdate=true;
-    const submerged=grid.surfaceAt(cx,cz,attr.array as Float32Array)>=camera.position.y;
+    const submerged=grid.surfaceAt(px,pz,attr.array as Float32Array)>=camera.position.y;
     scene.fog=submerged ? below : air;
     scene.background=scene.fog.color;
     sky.visible=sea.visible=!submerged;
@@ -272,7 +290,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     for(let i=0;i<positions.length && visible.length<limit;i+=3){
       if(positions[i+2]!==WALKING)continue;
       const [u,v]=local(positions[i],positions[i+1]);
-      if(Math.hypot(u,v)>100)continue;
+      if(Math.hypot(u-px,v-pz)>105)continue;
       if(visible.some(([x,z])=>(x-u)**2+(z-v)**2 < .55**2))continue;
       visible.push([u,v]);
       const id=i/3;
@@ -293,7 +311,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   });
   resize.observe(canvas);
   return {draw, turn(radians:number){
-    camera.rotation.y+=radians;render.render(scene,camera);
+    pan+=radians;camera.rotation.y+=radians;render.render(scene,camera);
   }, dispose(){
     resize.disconnect();
     for(const image of images)image.onload=null;

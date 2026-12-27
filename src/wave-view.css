@@ -215,3 +215,6 @@
   html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .brand-explore { display:inline-flex; }
   html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav [data-key=explore] { display:none; }
 }
+
+.wave-camera .street-walk[data-walking=true] { font-weight:700; color:var(--accent-dark); text-decoration-thickness:2px; }
+.wave-tools .wave-camera:has(.street-walk) > span { max-width:9em; }
