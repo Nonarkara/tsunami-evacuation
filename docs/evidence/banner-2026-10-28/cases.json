@@ -21,189 +21,189 @@
       "x": 0,
       "y": 36,
       "width": 320,
-      "height": 640,
+      "height": 632,
       "top": 36,
       "right": 320,
-      "bottom": 676,
+      "bottom": 668,
       "left": 0
     },
     "controls": [
       {
         "name": "Khao Lak (Phang Nga)",
         "rect": {
-          "x": 4,
-          "y": 3,
-          "width": 82,
-          "height": 28,
-          "top": 3,
-          "right": 86,
-          "bottom": 31,
-          "left": 4
+          "x": 0,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 44,
+          "bottom": 44,
+          "left": 0
         },
         "clear": true
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 89,
-          "y": 2,
-          "width": 23,
-          "height": 30,
-          "top": 2,
-          "right": 112,
-          "bottom": 32,
-          "left": 89
+          "x": 44,
+          "y": 0,
+          "width": 33.328125,
+          "height": 44,
+          "top": 0,
+          "right": 77.328125,
+          "bottom": 44,
+          "left": 44
         },
         "clear": true
       },
       {
         "name": "2004 / คลื่นปี 2547",
         "rect": {
-          "x": 113,
-          "y": 2,
-          "width": 23,
-          "height": 30,
-          "top": 2,
-          "right": 136,
-          "bottom": 32,
-          "left": 113
+          "x": 77.328125,
+          "y": 0,
+          "width": 33.34375,
+          "height": 44,
+          "top": 0,
+          "right": 110.671875,
+          "bottom": 44,
+          "left": 77.328125
         },
         "clear": true
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 137,
-          "y": 2,
-          "width": 23,
-          "height": 30,
-          "top": 2,
-          "right": 160,
-          "bottom": 32,
-          "left": 137
+          "x": 110.671875,
+          "y": 0,
+          "width": 33.328125,
+          "height": 44,
+          "top": 0,
+          "right": 144,
+          "bottom": 44,
+          "left": 110.671875
         },
         "clear": true
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 161,
-          "y": 2,
-          "width": 23,
-          "height": 30,
-          "top": 2,
-          "right": 184,
-          "bottom": 32,
-          "left": 161
+          "x": 144,
+          "y": 0,
+          "width": 33.34375,
+          "height": 44,
+          "top": 0,
+          "right": 177.34375,
+          "bottom": 44,
+          "left": 144
         },
         "clear": true
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 185,
-          "y": 2,
-          "width": 23,
-          "height": 30,
-          "top": 2,
-          "right": 208,
-          "bottom": 32,
-          "left": 185
+          "x": 177.34375,
+          "y": 0,
+          "width": 33.328125,
+          "height": 44,
+          "top": 0,
+          "right": 210.671875,
+          "bottom": 44,
+          "left": 177.34375
         },
         "clear": true
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 209,
-          "y": 2,
-          "width": 23,
-          "height": 30,
-          "top": 2,
-          "right": 232,
-          "bottom": 32,
-          "left": 209
+          "x": 210.671875,
+          "y": 0,
+          "width": 33.328125,
+          "height": 44,
+          "top": 0,
+          "right": 244,
+          "bottom": 44,
+          "left": 210.671875
         },
         "clear": true
       },
       {
         "name": "Map controls",
         "rect": {
-          "x": 235,
-          "y": 3,
-          "width": 30,
-          "height": 28,
-          "top": 3,
-          "right": 265,
-          "bottom": 31,
-          "left": 235
+          "x": 244,
+          "y": 0,
+          "width": 32,
+          "height": 44,
+          "top": 0,
+          "right": 276,
+          "bottom": 44,
+          "left": 244
         },
         "clear": true
       },
       {
         "name": "Tsunami warning",
         "rect": {
-          "x": 276.0625,
-          "y": 3,
-          "width": 39.9375,
-          "height": 28,
-          "top": 3,
-          "right": 316,
-          "bottom": 31,
-          "left": 276.0625
+          "x": 276,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 320,
+          "bottom": 44,
+          "left": 276
         },
         "clear": true
       }
     ],
     "failures": [],
     "stage": {
-      "x": 8,
-      "y": 42,
-      "width": 304,
-      "height": 354.640625,
-      "top": 42,
-      "right": 312,
-      "bottom": 396.640625,
-      "left": 8
+      "x": 0,
+      "y": 44,
+      "width": 320,
+      "height": 430.234375,
+      "top": 44,
+      "right": 320,
+      "bottom": 474.234375,
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 8,
-          "y": 42,
-          "width": 304,
-          "height": 354.640625,
-          "top": 42,
-          "right": 312,
-          "bottom": 396.640625,
-          "left": 8
+          "x": 0,
+          "y": 44,
+          "width": 320,
+          "height": 430.234375,
+          "top": 44,
+          "right": 320,
+          "bottom": 474.234375,
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 8,
-          "y": 399.640625,
-          "width": 304,
-          "height": 46,
-          "top": 399.640625,
-          "right": 312,
-          "bottom": 445.640625,
-          "left": 8
+          "x": 0,
+          "y": 474.234375,
+          "width": 320,
+          "height": 50.375,
+          "top": 474.234375,
+          "right": 320,
+          "bottom": 524.609375,
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 8,
-          "y": 448.640625,
-          "width": 304,
-          "height": 221.359375,
-          "top": 448.640625,
-          "right": 312,
-          "bottom": 670,
-          "left": 8
+          "x": 0,
+          "y": 524.609375,
+          "width": 320,
+          "height": 143.390625,
+          "top": 524.609375,
+          "right": 320,
+          "bottom": 668,
+          "left": 0
         }
       }
     ],
@@ -214,7 +214,7 @@
       320,
       700
     ],
-    "flatMapTop": 42,
+    "flatMapTop": 44,
     "flatBands": []
   },
   {
@@ -959,189 +959,189 @@
       "x": 0,
       "y": 36,
       "width": 390,
-      "height": 540,
+      "height": 536,
       "top": 36,
       "right": 390,
-      "bottom": 576,
+      "bottom": 572,
       "left": 0
     },
     "controls": [
       {
         "name": "Khao Lak (Phang Nga)",
         "rect": {
-          "x": 36,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 132.140625,
-          "bottom": 31,
-          "left": 36
+          "x": 0,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 44,
+          "bottom": 44,
+          "left": 0
         },
         "clear": true
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 135.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 162.140625,
-          "bottom": 32,
-          "left": 135.140625
+          "x": 44,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 88,
+          "bottom": 44,
+          "left": 44
         },
         "clear": true
       },
       {
         "name": "2004 / คลื่นปี 2547",
         "rect": {
-          "x": 163.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 190.140625,
-          "bottom": 32,
-          "left": 163.140625
+          "x": 88,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 132,
+          "bottom": 44,
+          "left": 88
         },
         "clear": true
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 191.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 218.140625,
-          "bottom": 32,
-          "left": 191.140625
+          "x": 132,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 176,
+          "bottom": 44,
+          "left": 132
         },
         "clear": true
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 219.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 246.140625,
-          "bottom": 32,
-          "left": 219.140625
+          "x": 176,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 220,
+          "bottom": 44,
+          "left": 176
         },
         "clear": true
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 247.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 274.140625,
-          "bottom": 32,
-          "left": 247.140625
+          "x": 220,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 264,
+          "bottom": 44,
+          "left": 220
         },
         "clear": true
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 275.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 302.140625,
-          "bottom": 32,
-          "left": 275.140625
+          "x": 264,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 308,
+          "bottom": 44,
+          "left": 264
         },
         "clear": true
       },
       {
         "name": "Map controls",
         "rect": {
-          "x": 305.140625,
-          "y": 3,
-          "width": 30,
-          "height": 28,
-          "top": 3,
-          "right": 335.140625,
-          "bottom": 31,
-          "left": 305.140625
+          "x": 308,
+          "y": 0,
+          "width": 38,
+          "height": 44,
+          "top": 0,
+          "right": 346,
+          "bottom": 44,
+          "left": 308
         },
         "clear": true
       },
       {
         "name": "Tsunami warning",
         "rect": {
-          "x": 346.0625,
-          "y": 3,
-          "width": 39.9375,
-          "height": 28,
-          "top": 3,
-          "right": 386,
-          "bottom": 31,
-          "left": 346.0625
+          "x": 346,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 390,
+          "bottom": 44,
+          "left": 346
         },
         "clear": true
       }
     ],
     "failures": [],
     "stage": {
-      "x": 8,
-      "y": 42,
-      "width": 374,
-      "height": 270.234375,
-      "top": 42,
-      "right": 382,
-      "bottom": 312.234375,
-      "left": 8
+      "x": 0,
+      "y": 44,
+      "width": 390,
+      "height": 365.25,
+      "top": 44,
+      "right": 390,
+      "bottom": 409.25,
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 8,
-          "y": 42,
-          "width": 374,
-          "height": 270.234375,
-          "top": 42,
-          "right": 382,
-          "bottom": 312.234375,
-          "left": 8
+          "x": 0,
+          "y": 44,
+          "width": 390,
+          "height": 365.25,
+          "top": 44,
+          "right": 390,
+          "bottom": 409.25,
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 8,
-          "y": 315.234375,
-          "width": 374,
-          "height": 46,
-          "top": 315.234375,
-          "right": 382,
-          "bottom": 361.234375,
-          "left": 8
+          "x": 0,
+          "y": 409.25,
+          "width": 390,
+          "height": 41.375,
+          "top": 409.25,
+          "right": 390,
+          "bottom": 450.625,
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 8,
-          "y": 364.234375,
-          "width": 374,
-          "height": 205.765625,
-          "top": 364.234375,
-          "right": 382,
-          "bottom": 570,
-          "left": 8
+          "x": 0,
+          "y": 450.625,
+          "width": 390,
+          "height": 121.375,
+          "top": 450.625,
+          "right": 390,
+          "bottom": 572,
+          "left": 0
         }
       }
     ],
@@ -1152,7 +1152,7 @@
       390,
       600
     ],
-    "flatMapTop": 42,
+    "flatMapTop": 44,
     "flatBands": []
   },
   {
@@ -1897,189 +1897,189 @@
       "x": 0,
       "y": 36,
       "width": 390,
-      "height": 784,
+      "height": 764,
       "top": 36,
       "right": 390,
-      "bottom": 820,
+      "bottom": 800,
       "left": 0
     },
     "controls": [
       {
         "name": "Khao Lak (Phang Nga)",
         "rect": {
-          "x": 36,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 132.140625,
-          "bottom": 31,
-          "left": 36
+          "x": 0,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 44,
+          "bottom": 44,
+          "left": 0
         },
         "clear": true
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 135.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 162.140625,
-          "bottom": 32,
-          "left": 135.140625
+          "x": 44,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 88,
+          "bottom": 44,
+          "left": 44
         },
         "clear": true
       },
       {
         "name": "2004 / คลื่นปี 2547",
         "rect": {
-          "x": 163.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 190.140625,
-          "bottom": 32,
-          "left": 163.140625
+          "x": 88,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 132,
+          "bottom": 44,
+          "left": 88
         },
         "clear": true
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 191.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 218.140625,
-          "bottom": 32,
-          "left": 191.140625
+          "x": 132,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 176,
+          "bottom": 44,
+          "left": 132
         },
         "clear": true
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 219.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 246.140625,
-          "bottom": 32,
-          "left": 219.140625
+          "x": 176,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 220,
+          "bottom": 44,
+          "left": 176
         },
         "clear": true
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 247.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 274.140625,
-          "bottom": 32,
-          "left": 247.140625
+          "x": 220,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 264,
+          "bottom": 44,
+          "left": 220
         },
         "clear": true
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 275.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 302.140625,
-          "bottom": 32,
-          "left": 275.140625
+          "x": 264,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 308,
+          "bottom": 44,
+          "left": 264
         },
         "clear": true
       },
       {
         "name": "Map controls",
         "rect": {
-          "x": 305.140625,
-          "y": 3,
-          "width": 30,
-          "height": 28,
-          "top": 3,
-          "right": 335.140625,
-          "bottom": 31,
-          "left": 305.140625
+          "x": 308,
+          "y": 0,
+          "width": 38,
+          "height": 44,
+          "top": 0,
+          "right": 346,
+          "bottom": 44,
+          "left": 308
         },
         "clear": true
       },
       {
         "name": "Tsunami warning",
         "rect": {
-          "x": 346.0625,
-          "y": 3,
-          "width": 39.9375,
-          "height": 28,
-          "top": 3,
-          "right": 386,
-          "bottom": 31,
-          "left": 346.0625
+          "x": 346,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 390,
+          "bottom": 44,
+          "left": 346
         },
         "clear": true
       }
     ],
     "failures": [],
     "stage": {
-      "x": 8,
-      "y": 42,
-      "width": 374,
-      "height": 504.234375,
-      "top": 42,
-      "right": 382,
-      "bottom": 546.234375,
-      "left": 8
+      "x": 0,
+      "y": 44,
+      "width": 390,
+      "height": 520.03125,
+      "top": 44,
+      "right": 390,
+      "bottom": 564.03125,
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 8,
-          "y": 42,
-          "width": 374,
-          "height": 504.234375,
-          "top": 42,
-          "right": 382,
-          "bottom": 546.234375,
-          "left": 8
+          "x": 0,
+          "y": 44,
+          "width": 390,
+          "height": 520.03125,
+          "top": 44,
+          "right": 390,
+          "bottom": 564.03125,
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 8,
-          "y": 549.234375,
-          "width": 374,
-          "height": 46,
-          "top": 549.234375,
-          "right": 382,
-          "bottom": 595.234375,
-          "left": 8
+          "x": 0,
+          "y": 564.03125,
+          "width": 390,
+          "height": 44,
+          "top": 564.03125,
+          "right": 390,
+          "bottom": 608.03125,
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 8,
-          "y": 598.234375,
-          "width": 374,
-          "height": 215.765625,
-          "top": 598.234375,
-          "right": 382,
-          "bottom": 814,
-          "left": 8
+          "x": 0,
+          "y": 608.03125,
+          "width": 390,
+          "height": 191.96875,
+          "top": 608.03125,
+          "right": 390,
+          "bottom": 800,
+          "left": 0
         }
       }
     ],
@@ -2090,7 +2090,7 @@
       390,
       844
     ],
-    "flatMapTop": 42,
+    "flatMapTop": 44,
     "flatBands": []
   },
   {
@@ -3773,217 +3773,217 @@
       "x": 0,
       "y": 36,
       "width": 760,
-      "height": 708,
+      "height": 696,
       "top": 36,
       "right": 760,
-      "bottom": 744,
+      "bottom": 732,
       "left": 0
     },
     "controls": [
       {
         "name": "Khao Lak (Phang Nga)",
         "rect": {
-          "x": 36,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 132.140625,
-          "bottom": 31,
-          "left": 36
+          "x": 44,
+          "y": 0,
+          "width": 100,
+          "height": 44,
+          "top": 0,
+          "right": 144,
+          "bottom": 44,
+          "left": 44
         },
         "clear": true
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 135.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 162.140625,
-          "bottom": 32,
-          "left": 135.140625
+          "x": 144,
+          "y": 0,
+          "width": 47.65625,
+          "height": 44,
+          "top": 0,
+          "right": 191.65625,
+          "bottom": 44,
+          "left": 144
         },
         "clear": true
       },
       {
         "name": "2004 / คลื่นปี 2547",
         "rect": {
-          "x": 163.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 190.140625,
-          "bottom": 32,
-          "left": 163.140625
+          "x": 191.65625,
+          "y": 0,
+          "width": 47.671875,
+          "height": 44,
+          "top": 0,
+          "right": 239.328125,
+          "bottom": 44,
+          "left": 191.65625
         },
         "clear": true
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 191.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 218.140625,
-          "bottom": 32,
-          "left": 191.140625
+          "x": 239.328125,
+          "y": 0,
+          "width": 47.65625,
+          "height": 44,
+          "top": 0,
+          "right": 286.984375,
+          "bottom": 44,
+          "left": 239.328125
         },
         "clear": true
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 219.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 246.140625,
-          "bottom": 32,
-          "left": 219.140625
+          "x": 286.984375,
+          "y": 0,
+          "width": 47.671875,
+          "height": 44,
+          "top": 0,
+          "right": 334.65625,
+          "bottom": 44,
+          "left": 286.984375
         },
         "clear": true
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 247.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 274.140625,
-          "bottom": 32,
-          "left": 247.140625
+          "x": 334.65625,
+          "y": 0,
+          "width": 47.671875,
+          "height": 44,
+          "top": 0,
+          "right": 382.328125,
+          "bottom": 44,
+          "left": 334.65625
         },
         "clear": true
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 275.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 302.140625,
-          "bottom": 32,
-          "left": 275.140625
+          "x": 382.328125,
+          "y": 0,
+          "width": 47.671875,
+          "height": 44,
+          "top": 0,
+          "right": 430,
+          "bottom": 44,
+          "left": 382.328125
         },
         "clear": true
       },
       {
         "name": "Model view / มุมมอง",
         "rect": {
-          "x": 305.140625,
-          "y": 2.984375,
+          "x": 430,
+          "y": 8,
           "width": 80.828125,
           "height": 28,
-          "top": 2.984375,
-          "right": 385.96875,
-          "bottom": 30.984375,
-          "left": 305.140625
+          "top": 8,
+          "right": 510.828125,
+          "bottom": 36,
+          "left": 430
         },
         "clear": true
       },
       {
         "name": "Select coastal area",
         "rect": {
-          "x": 391.96875,
-          "y": 2.984375,
+          "x": 516.828125,
+          "y": 8,
           "width": 131.5,
           "height": 28,
-          "top": 2.984375,
-          "right": 523.46875,
-          "bottom": 30.984375,
-          "left": 391.96875
+          "top": 8,
+          "right": 648.328125,
+          "bottom": 36,
+          "left": 516.828125
         },
         "clear": true
       },
       {
         "name": "Map controls",
         "rect": {
-          "x": 529.46875,
-          "y": 1.09375,
-          "width": 30,
-          "height": 28,
-          "top": 1.09375,
-          "right": 559.46875,
-          "bottom": 29.09375,
-          "left": 529.46875
+          "x": 654.328125,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 698.328125,
+          "bottom": 44,
+          "left": 654.328125
         },
         "clear": true
       },
       {
         "name": "Tsunami warning",
         "rect": {
-          "x": 716.0625,
-          "y": 3,
-          "width": 39.9375,
-          "height": 28,
-          "top": 3,
-          "right": 756,
-          "bottom": 31,
-          "left": 716.0625
+          "x": 716,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 760,
+          "bottom": 44,
+          "left": 716
         },
         "clear": true
       }
     ],
     "failures": [],
     "stage": {
-      "x": 8,
-      "y": 42,
-      "width": 744,
-      "height": 454.03125,
-      "top": 42,
-      "right": 752,
-      "bottom": 496.03125,
-      "left": 8
+      "x": 0,
+      "y": 44,
+      "width": 760,
+      "height": 496.03125,
+      "top": 44,
+      "right": 760,
+      "bottom": 540.03125,
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 8,
-          "y": 42,
-          "width": 744,
-          "height": 454.03125,
-          "top": 42,
-          "right": 752,
-          "bottom": 496.03125,
-          "left": 8
+          "x": 0,
+          "y": 44,
+          "width": 760,
+          "height": 496.03125,
+          "top": 44,
+          "right": 760,
+          "bottom": 540.03125,
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 8,
-          "y": 499.03125,
-          "width": 744,
-          "height": 46,
-          "top": 499.03125,
-          "right": 752,
-          "bottom": 545.03125,
-          "left": 8
+          "x": 0,
+          "y": 540.03125,
+          "width": 760,
+          "height": 44,
+          "top": 540.03125,
+          "right": 760,
+          "bottom": 584.03125,
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 8,
-          "y": 548.03125,
-          "width": 744,
-          "height": 189.96875,
-          "top": 548.03125,
-          "right": 752,
-          "bottom": 738,
-          "left": 8
+          "x": 0,
+          "y": 584.03125,
+          "width": 760,
+          "height": 147.96875,
+          "top": 584.03125,
+          "right": 760,
+          "bottom": 732,
+          "left": 0
         }
       }
     ],
@@ -3994,7 +3994,7 @@
       760,
       768
     ],
-    "flatMapTop": 42,
+    "flatMapTop": 44,
     "flatBands": []
   },
   {
@@ -5979,79 +5979,79 @@
     ],
     "failures": [],
     "stage": {
-      "x": 12,
+      "x": 0,
       "y": 44,
-      "width": 687.046875,
+      "width": 740,
       "height": 654,
       "top": 44,
-      "right": 699.046875,
+      "right": 740,
       "bottom": 698,
-      "left": 12
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 687.046875,
+          "width": 740,
           "height": 654,
           "top": 44,
-          "right": 699.046875,
+          "right": 740,
           "bottom": 698,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 702,
-          "width": 687.046875,
+          "width": 740,
           "height": 30,
           "top": 702,
-          "right": 699.046875,
+          "right": 740,
           "bottom": 732,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 715.046875,
+          "x": 748,
           "y": 44,
-          "width": 296.953125,
+          "width": 268,
           "height": 688,
           "top": 44,
-          "right": 1012,
+          "right": 1016,
           "bottom": 732,
-          "left": 715.046875
+          "left": 748
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 715.046875,
-          "y": 296.671875,
-          "width": 296.953125,
-          "height": 395.328125,
-          "top": 296.671875,
-          "right": 1012,
+          "x": 748,
+          "y": 352.765625,
+          "width": 268,
+          "height": 339.234375,
+          "top": 352.765625,
+          "right": 1016,
           "bottom": 692,
-          "left": 715.046875
+          "left": 748
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 715.046875,
+          "x": 748,
           "y": 700,
-          "width": 296.953125,
+          "width": 268,
           "height": 32,
           "top": 700,
-          "right": 1012,
+          "right": 1016,
           "bottom": 732,
-          "left": 715.046875
+          "left": 748
         }
       }
     ],
@@ -7002,79 +7002,79 @@
     ],
     "failures": [],
     "stage": {
-      "x": 12,
+      "x": 0,
       "y": 44,
-      "width": 759,
+      "width": 813.40625,
       "height": 654,
       "top": 44,
-      "right": 771,
+      "right": 813.40625,
       "bottom": 698,
-      "left": 12
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 759,
+          "width": 813.40625,
           "height": 654,
           "top": 44,
-          "right": 771,
+          "right": 813.40625,
           "bottom": 698,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 702,
-          "width": 759,
+          "width": 813.40625,
           "height": 30,
           "top": 702,
-          "right": 771,
+          "right": 813.40625,
           "bottom": 732,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 787,
+          "x": 821.40625,
           "y": 44,
-          "width": 300,
+          "width": 269.59375,
           "height": 688,
           "top": 44,
-          "right": 1087,
+          "right": 1091,
           "bottom": 732,
-          "left": 787
+          "left": 821.40625
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 787,
-          "y": 296.671875,
-          "width": 300,
-          "height": 395.328125,
-          "top": 296.671875,
-          "right": 1087,
+          "x": 821.40625,
+          "y": 352.765625,
+          "width": 269.59375,
+          "height": 339.234375,
+          "top": 352.765625,
+          "right": 1091,
           "bottom": 692,
-          "left": 787
+          "left": 821.40625
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 787,
+          "x": 821.40625,
           "y": 700,
-          "width": 300,
+          "width": 269.59375,
           "height": 32,
           "top": 700,
-          "right": 1087,
+          "right": 1091,
           "bottom": 732,
-          "left": 787
+          "left": 821.40625
         }
       }
     ],
@@ -8193,79 +8193,79 @@
     ],
     "failures": [],
     "stage": {
-      "x": 12,
+      "x": 0,
       "y": 44,
-      "width": 660,
+      "width": 814,
       "height": 654,
       "top": 44,
-      "right": 672,
+      "right": 814,
       "bottom": 698,
-      "left": 12
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 660,
+          "width": 814,
           "height": 654,
           "top": 44,
-          "right": 672,
+          "right": 814,
           "bottom": 698,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 702,
-          "width": 660,
+          "width": 814,
           "height": 30,
           "top": 702,
-          "right": 672,
+          "right": 814,
           "bottom": 732,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 688,
+          "x": 822,
           "y": 44,
-          "width": 400,
+          "width": 270,
           "height": 688,
           "top": 44,
-          "right": 1088,
+          "right": 1092,
           "bottom": 732,
-          "left": 688
+          "left": 822
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 688,
-          "y": 218.578125,
-          "width": 400,
-          "height": 473.421875,
-          "top": 218.578125,
-          "right": 1088,
+          "x": 822,
+          "y": 312.765625,
+          "width": 270,
+          "height": 379.234375,
+          "top": 312.765625,
+          "right": 1092,
           "bottom": 692,
-          "left": 688
+          "left": 822
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 688,
+          "x": 822,
           "y": 700,
-          "width": 400,
+          "width": 270,
           "height": 32,
           "top": 700,
-          "right": 1088,
+          "right": 1092,
           "bottom": 732,
-          "left": 688
+          "left": 822
         }
       }
     ],
@@ -9384,79 +9384,79 @@
     ],
     "failures": [],
     "stage": {
-      "x": 12,
+      "x": 0,
       "y": 44,
-      "width": 729,
+      "width": 855.40625,
       "height": 560,
       "top": 44,
-      "right": 741,
+      "right": 855.40625,
       "bottom": 604,
-      "left": 12
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 729,
+          "width": 855.40625,
           "height": 560,
           "top": 44,
-          "right": 741,
+          "right": 855.40625,
           "bottom": 604,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 608,
-          "width": 729,
+          "width": 855.40625,
           "height": 30,
           "top": 608,
-          "right": 741,
+          "right": 855.40625,
           "bottom": 638,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 757,
+          "x": 863.40625,
           "y": 44,
-          "width": 400,
+          "width": 297.59375,
           "height": 594,
           "top": 44,
-          "right": 1157,
+          "right": 1161,
           "bottom": 638,
-          "left": 757
+          "left": 863.40625
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 757,
-          "y": 218.578125,
-          "width": 400,
-          "height": 379.421875,
-          "top": 218.578125,
-          "right": 1157,
+          "x": 863.40625,
+          "y": 256.671875,
+          "width": 297.59375,
+          "height": 341.328125,
+          "top": 256.671875,
+          "right": 1161,
           "bottom": 598,
-          "left": 757
+          "left": 863.40625
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 757,
+          "x": 863.40625,
           "y": 606,
-          "width": 400,
+          "width": 297.59375,
           "height": 32,
           "top": 606,
-          "right": 1157,
+          "right": 1161,
           "bottom": 638,
-          "left": 757
+          "left": 863.40625
         }
       }
     ],
@@ -10614,79 +10614,79 @@
     ],
     "failures": [],
     "stage": {
-      "x": 12,
+      "x": 0,
       "y": 44,
-      "width": 840,
+      "width": 922,
       "height": 606,
       "top": 44,
-      "right": 852,
+      "right": 922,
       "bottom": 650,
-      "left": 12
+      "left": 0
     },
     "regions": [
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 840,
+          "width": 922,
           "height": 606,
           "top": 44,
-          "right": 852,
+          "right": 922,
           "bottom": 650,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 654,
-          "width": 840,
+          "width": 922,
           "height": 30,
           "top": 654,
-          "right": 852,
+          "right": 922,
           "bottom": 684,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 868,
+          "x": 930,
           "y": 44,
-          "width": 400,
+          "width": 342,
           "height": 640,
           "top": 44,
-          "right": 1268,
+          "right": 1272,
           "bottom": 684,
-          "left": 868
+          "left": 930
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 868,
+          "x": 930,
           "y": 218.578125,
-          "width": 400,
+          "width": 342,
           "height": 425.421875,
           "top": 218.578125,
-          "right": 1268,
+          "right": 1272,
           "bottom": 644,
-          "left": 868
+          "left": 930
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 868,
+          "x": 930,
           "y": 652,
-          "width": 400,
+          "width": 342,
           "height": 32,
           "top": 652,
-          "right": 1268,
+          "right": 1272,
           "bottom": 684,
-          "left": 868
+          "left": 930
         }
       }
     ],

@@ -29,66 +29,66 @@
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 840,
+          "width": 922,
           "height": 606,
           "top": 44,
-          "right": 852,
+          "right": 922,
           "bottom": 650,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 654,
-          "width": 840,
+          "width": 922,
           "height": 30,
           "top": 654,
-          "right": 852,
+          "right": 922,
           "bottom": 684,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 868,
+          "x": 930,
           "y": 44,
-          "width": 400,
+          "width": 342,
           "height": 640,
           "top": 44,
-          "right": 1268,
+          "right": 1272,
           "bottom": 684,
-          "left": 868
+          "left": 930
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 868,
+          "x": 930,
           "y": 218.578125,
-          "width": 400,
+          "width": 342,
           "height": 425.421875,
           "top": 218.578125,
-          "right": 1268,
+          "right": 1272,
           "bottom": 644,
-          "left": 868
+          "left": 930
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 868,
+          "x": 930,
           "y": 652,
-          "width": 400,
+          "width": 342,
           "height": 32,
           "top": 652,
-          "right": 1268,
+          "right": 1272,
           "bottom": 684,
-          "left": 868
+          "left": 930
         }
       }
     ],
@@ -472,10 +472,7 @@
     "terrainState": "ready",
     "heading": null,
     "visibleRegions": [
-      "geography-pane",
       "terrain-rehearsal",
-      "classroom-console",
-      "classroom-lesson",
       "flow-window"
     ]
   },

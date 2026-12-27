@@ -57,7 +57,11 @@ with sync_playwright() as p:
         if engine.name == "chromium" and not headed:
             launch_args = chromium_args(launch_args)
         executable = os.environ.get("SOONAMI_WEBKIT_EXECUTABLE") if engine.name == "webkit" else None
-        browser = open_chromium(engine, headless=not headed, args=launch_args, executable_path=executable)
+        # A cold Firefox launch on the Studio external drive can exceed three
+        # minutes. Keep the usual action and assertion deadlines once it starts.
+        launch = {"timeout": 600_000} if engine.name == "firefox" and os.environ.get("SOONAMI_FIREFOX_BROWSERS") else {}
+        browser = open_chromium(engine, headless=not headed, args=launch_args,
+                                executable_path=executable, **launch)
         print(f"{engine.name} {browser.version}", flush=True)
         for lang in ("en", "th"):
             for w, h in SIZES:

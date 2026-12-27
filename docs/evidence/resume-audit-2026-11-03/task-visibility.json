@@ -10,7 +10,7 @@
         "selector": ".escape-playback .primary",
         "firstScreen": true,
         "x": 8,
-        "y": 603.390625,
+        "y": 605.390625,
         "w": 57.4375,
         "h": 30
       },
@@ -18,7 +18,7 @@
         "selector": ".escape-route-cue",
         "firstScreen": true,
         "x": 8,
-        "y": 638.390625,
+        "y": 640.390625,
         "w": 374,
         "h": 42.484375
       }
@@ -35,7 +35,7 @@
         "selector": ".escape-playback .primary",
         "firstScreen": true,
         "x": 8,
-        "y": 603.390625,
+        "y": 605.390625,
         "w": 52.03125,
         "h": 30
       },
@@ -43,7 +43,7 @@
         "selector": ".escape-route-cue",
         "firstScreen": true,
         "x": 8,
-        "y": 638.390625,
+        "y": 640.390625,
         "w": 374,
         "h": 42.484375
       }
@@ -136,7 +136,7 @@
         "firstScreen": true,
         "x": 1028,
         "y": 44,
-        "w": 92.234375,
+        "w": 52.03125,
         "h": 30
       },
       {

@@ -9,10 +9,10 @@
       "x": 0,
       "y": 36,
       "width": 390,
-      "height": 540,
+      "height": 536,
       "top": 36,
       "right": 390,
-      "bottom": 576,
+      "bottom": 572,
       "left": 0
     },
     "header": {
@@ -29,40 +29,40 @@
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 8,
-          "y": 42,
-          "width": 374,
-          "height": 270.234375,
-          "top": 42,
-          "right": 382,
-          "bottom": 312.234375,
-          "left": 8
+          "x": 0,
+          "y": 44,
+          "width": 390,
+          "height": 365.25,
+          "top": 44,
+          "right": 390,
+          "bottom": 409.25,
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 8,
-          "y": 315.234375,
-          "width": 374,
-          "height": 46,
-          "top": 315.234375,
-          "right": 382,
-          "bottom": 361.234375,
-          "left": 8
+          "x": 0,
+          "y": 409.25,
+          "width": 390,
+          "height": 41.375,
+          "top": 409.25,
+          "right": 390,
+          "bottom": 450.625,
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 8,
-          "y": 364.234375,
-          "width": 374,
-          "height": 205.765625,
-          "top": 364.234375,
-          "right": 382,
-          "bottom": 570,
-          "left": 8
+          "x": 0,
+          "y": 450.625,
+          "width": 390,
+          "height": 121.375,
+          "top": 450.625,
+          "right": 390,
+          "bottom": 572,
+          "left": 0
         }
       }
     ],
@@ -71,118 +71,118 @@
       {
         "name": null,
         "rect": {
-          "x": 36,
-          "y": 3,
-          "width": 96.140625,
-          "height": 28,
-          "top": 3,
-          "right": 132.140625,
-          "bottom": 31,
-          "left": 36
+          "x": 0,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 44,
+          "bottom": 44,
+          "left": 0
         }
       },
       {
         "name": "Model / แบบจำลอง",
         "rect": {
-          "x": 135.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 162.140625,
-          "bottom": 32,
-          "left": 135.140625
+          "x": 44,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 88,
+          "bottom": 44,
+          "left": 44
         }
       },
       {
         "name": "2004 / คลื่นปี 2547",
         "rect": {
-          "x": 163.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 190.140625,
-          "bottom": 32,
-          "left": 163.140625
+          "x": 88,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 132,
+          "bottom": 44,
+          "left": 88
         }
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 191.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 218.140625,
-          "bottom": 32,
-          "left": 191.140625
+          "x": 132,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 176,
+          "bottom": 44,
+          "left": 132
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 219.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 246.140625,
-          "bottom": 32,
-          "left": 219.140625
+          "x": 176,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 220,
+          "bottom": 44,
+          "left": 176
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 247.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 274.140625,
-          "bottom": 32,
-          "left": 247.140625
+          "x": 220,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 264,
+          "bottom": 44,
+          "left": 220
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 275.140625,
-          "y": 2,
-          "width": 27,
-          "height": 30,
-          "top": 2,
-          "right": 302.140625,
-          "bottom": 32,
-          "left": 275.140625
+          "x": 264,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 308,
+          "bottom": 44,
+          "left": 264
         }
       },
       {
         "name": "Map controls",
         "rect": {
-          "x": 305.140625,
-          "y": 3,
-          "width": 30,
-          "height": 28,
-          "top": 3,
-          "right": 335.140625,
-          "bottom": 31,
-          "left": 305.140625
+          "x": 308,
+          "y": 0,
+          "width": 38,
+          "height": 44,
+          "top": 0,
+          "right": 346,
+          "bottom": 44,
+          "left": 308
         }
       },
       {
         "name": "Tsunami warning",
         "rect": {
-          "x": 346.0625,
-          "y": 3,
-          "width": 39.9375,
-          "height": 28,
-          "top": 3,
-          "right": 386,
-          "bottom": 31,
-          "left": 346.0625
+          "x": 346,
+          "y": 0,
+          "width": 44,
+          "height": 44,
+          "top": 0,
+          "right": 390,
+          "bottom": 44,
+          "left": 346
         }
       }
     ],
@@ -198,10 +198,7 @@
     "terrainState": "ready",
     "heading": null,
     "visibleRegions": [
-      "geography-pane",
-      "terrain-rehearsal",
-      "classroom-console",
-      "classroom-lesson"
+      "terrain-rehearsal"
     ]
   },
   {

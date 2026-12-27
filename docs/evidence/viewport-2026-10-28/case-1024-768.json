@@ -29,66 +29,66 @@
       {
         "name": "terrain-stage",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 44,
-          "width": 687.046875,
+          "width": 740,
           "height": 654,
           "top": 44,
-          "right": 699.046875,
+          "right": 740,
           "bottom": 698,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-caption",
         "rect": {
-          "x": 12,
+          "x": 0,
           "y": 702,
-          "width": 687.046875,
+          "width": 740,
           "height": 30,
           "top": 702,
-          "right": 699.046875,
+          "right": 740,
           "bottom": 732,
-          "left": 12
+          "left": 0
         }
       },
       {
         "name": "terrain-operations",
         "rect": {
-          "x": 715.046875,
+          "x": 748,
           "y": 44,
-          "width": 296.953125,
+          "width": 268,
           "height": 688,
           "top": 44,
-          "right": 1012,
+          "right": 1016,
           "bottom": 732,
-          "left": 715.046875
+          "left": 748
         }
       },
       {
         "name": "flow-window",
         "rect": {
-          "x": 715.046875,
-          "y": 296.671875,
-          "width": 296.953125,
-          "height": 395.328125,
-          "top": 296.671875,
-          "right": 1012,
+          "x": 748,
+          "y": 352.765625,
+          "width": 268,
+          "height": 339.234375,
+          "top": 352.765625,
+          "right": 1016,
           "bottom": 692,
-          "left": 715.046875
+          "left": 748
         }
       },
       {
         "name": "page-turner",
         "rect": {
-          "x": 715.046875,
+          "x": 748,
           "y": 700,
-          "width": 296.953125,
+          "width": 268,
           "height": 32,
           "top": 700,
-          "right": 1012,
+          "right": 1016,
           "bottom": 732,
-          "left": 715.046875
+          "left": 748
         }
       }
     ],
@@ -252,7 +252,7 @@
       }
     ],
     "pages": [
-      "← Previous1 / 3Next →"
+      "← Previous1 / 4Next →"
     ],
     "failures": [],
     "route": "model",
@@ -265,10 +265,7 @@
     "terrainState": "ready",
     "heading": null,
     "visibleRegions": [
-      "geography-pane",
       "terrain-rehearsal",
-      "classroom-console",
-      "classroom-lesson",
       "flow-window"
     ]
   },
