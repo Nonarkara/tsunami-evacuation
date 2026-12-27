@@ -60,7 +60,7 @@ export function MangaModel({language}:{language:ManualLanguage}) {
       ctrl.abort();
     };
   }, [language]);
-  return <div className="manga-wrap" data-manga-state={phase}>
+  return <div className="manga-wrap" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })} data-manga-state={phase}>
     <div ref={host} className="manga-stage" aria-label={t('Architectural street linework model canvas', 'ผืนผ้าใบแบบจำลองลายเส้นผังถนน')} />
     <div ref={controlsHost} className="manga-controls" />
     <p ref={hintHost} className="manga-hintline" />

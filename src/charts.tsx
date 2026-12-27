@@ -36,7 +36,7 @@ export function StepDown({ steps, selected, onSelect, aLabel, bLabel, show = 'a'
       {selected !== undefined && <rect className="viz-select" x={left + col * selected} y={0} width={col} height={height} />}
       <polyline className="series-b" points={line('b')} />
       <polyline className="series-a" points={line('a')} />
-      {steps.map((s, i) => <g key={i}>
+      {steps.map((s, i) => <g key={s.name}>
         <circle className="dot-b" cx={x(i)} cy={y(s.b)} r={2.5} />
         <circle className="dot-a" cx={x(i)} cy={y(s.a)} r={3.5} />
         <text className={`val-${show}`} x={x(i)} y={Math.min(y(s.a), y(s.b)) - 5} textAnchor="middle">{s[show].toFixed(1)}</text>
@@ -44,8 +44,8 @@ export function StepDown({ steps, selected, onSelect, aLabel, bLabel, show = 'a'
     </svg>
     <div className="stepdown-axis" style={{ marginLeft: left, gridTemplateColumns: `repeat(${steps.length},1fr)` }}>
       {steps.map((s, i) => onSelect
-        ? <button key={i} aria-pressed={selected === i} title={s.title} onClick={() => onSelect(i)}><b>{s.name}</b>{s.note && <small>{s.note}</small>}</button>
-        : <span key={i} title={s.title}><b>{s.name}</b>{s.note && <small>{s.note}</small>}</span>)}
+        ? <button key={s.name} aria-pressed={selected === i} title={s.title} onClick={() => onSelect(i)}><b>{s.name}</b>{s.note && <small>{s.note}</small>}</button>
+        : <span key={s.name} title={s.title}><b>{s.name}</b>{s.note && <small>{s.note}</small>}</span>)}
     </div>
   </div>;
 }
@@ -57,7 +57,7 @@ export function DotGrid({ parts, caption }: { parts: Part[]; caption: ReactNode 
   const dots = counts.flatMap((n, k) => Array.from({ length: n }, () => parts[k].kind));
   return <figure className="viz dotgrid">
     <svg viewBox="0 0 100 100" width={104} height={104} role="img" aria-label={parts.map(p => `${p.label} ${p.value.toFixed(1)}%`).join('; ')}>
-      {dots.map((kind, i) => <circle key={i} className={`dot-${kind}`} style={{ '--i': i } as CSSProperties} cx={5 + (i % 10) * 10} cy={5 + Math.floor(i / 10) * 10} r={3.6} />)}
+      {dots.map((kind, i) => <circle key={`${i%10},${Math.floor(i/10)}`} className={`dot-${kind}`} style={{ '--i': i } as CSSProperties} cx={5 + (i % 10) * 10} cy={5 + Math.floor(i / 10) * 10} r={3.6} />)}
     </svg>
     <figcaption>
       <dl>{parts.map(p => <div key={p.kind}><dt><i className={`dot-${p.kind}`} aria-hidden="true" />{p.label}</dt><dd>{p.value.toFixed(1)}%</dd></div>)}</dl>
@@ -74,7 +74,7 @@ export function StackBar({ parts, total, label, children }: { parts: Part[]; tot
   const mid = Math.round(total / 2), showMid = total >= 10 && mid > 0 && mid < total;
   return <div className="viz stackbar">
     <div className="stack-head"><span>{label}</span><b>{Math.round(total).toLocaleString()}</b></div>
-    {shares === null ? <p role="status">{label}: counts do not reconcile / จำนวนไม่ตรงกัน</p> : <><div className="stack-track" role="img" aria-label={`${label}: ${parts.map(p => `${p.label} ${Math.round(p.value).toLocaleString()}`).join(', ')} / ${total.toLocaleString()}`}>
+    {shares === null ? <p role="status">{label}: counts do not reconcile / <span lang="th">จำนวนไม่ตรงกัน</span></p> : <><div className="stack-track" role="img" aria-label={`${label}: ${parts.map(p => `${p.label} ${Math.round(p.value).toLocaleString()}`).join(', ')} / ${total.toLocaleString()}`}>
       {parts.map((p, i) => shares[i] > 0 && <span key={p.kind} className={`seg-${p.kind}`} style={{ width: `${shares[i]}%` }} />)}
     </div><div className="stack-scale" aria-hidden="true">{[0, 25, 50, 75, 100].map(t => <i key={t} style={{ left: `calc(${t}% - ${t === 100 ? 1 : 0}px)` }} />)}<span className="stack-scale-start">0</span>{showMid && <span className="stack-scale-mid">{mid.toLocaleString()}</span>}<span className="stack-scale-end">{Math.round(total).toLocaleString()}</span></div></>}
     {children}
@@ -143,20 +143,20 @@ export function ProfileQueue({ chainage, profile, waits, position, ariaLabel, qu
       <line className="viz-grid" x1={left} x2={w - right} y1={pTop} y2={pTop} />
       <text className="viz-tick" x={left - 4} y={pTop + 4} textAnchor="end">{hMax} m</text>
       <text className="viz-tick" x={left - 4} y={pTop + pH} textAnchor="end">{hMin}</text>
-      {runs.map((run, i) => <polyline key={i} className="profile-line" points={run.map(p => `${X(p.distance).toFixed(1)},${Y(p.height).toFixed(1)}`).join(' ')} />)}
+      {runs.map(run => <polyline key={run[0].distance} className="profile-line" points={run.map(p => `${X(p.distance).toFixed(1)},${Y(p.height).toFixed(1)}`).join(' ')} />)}
       <line className="viz-axis" x1={left} x2={w - right} y1={pTop + pH} y2={pTop + pH} />
       {people && <>
         <text className="viz-tick" x={left} y={cTop - 3}>{peopleLabel}</text>
         <text className="viz-tick" x={left - 4} y={cTop + 8} textAnchor="end">{peopleMax.toLocaleString()}</text>
         {people.map((n, i) => { const h = cH * n / (peopleMax || 1), bin = pw / people.length;
-          return n > 0 && <rect key={i} className="people-rect" x={left + bin * i} y={cTop + cH - h} width={Math.max(1, bin - 1)} height={h} />; })}
+          return n > 0 && <rect key={i * len / people.length} className="people-rect" x={left + bin * i} y={cTop + cH - h} width={Math.max(1, bin - 1)} height={h} />; })}
         <line className="viz-axis" x1={left} x2={w - right} y1={cTop + cH} y2={cTop + cH} />
       </>}
       <text className="viz-tick" x={left} y={qTop - 3}>{queueMaxLabel} {waitClock(wMax)}</text>
       {sortedWaits.map((q, i) => { const x0 = X(q.chainageM), x1 = X(sortedWaits[i + 1]?.chainageM ?? len), h = qH * (q.waitSeconds / (wMax || 1));
-        return h > 0 && <rect key={i} className="queue-rect" x={x0} y={axis - h} width={Math.max(3, x1 - x0 - 1)} height={h}><title>{`${(q.chainageM / 1000).toFixed(2)} km · ${Math.round(q.waitSeconds)} s`}</title></rect>; })}
+        return h > 0 && <rect key={q.chainageM} className="queue-rect" x={x0} y={axis - h} width={Math.max(3, x1 - x0 - 1)} height={h}><title>{`${(q.chainageM / 1000).toFixed(2)} km · ${Math.round(q.waitSeconds)} s`}</title></rect>; })}
       <line className="viz-axis" x1={left} x2={w - right} y1={axis} y2={axis} />
-      {[0, len / 2, len].map((m, i) => <text key={i} className="viz-tick" x={X(m)} y={axis + 13} textAnchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>{(m / 1000).toFixed(i === 1 ? 1 : 2)}{i === 2 ? ' km' : ''}</text>)}
+      {[0, len / 2, len].map((m, i) => <text key={m} className="viz-tick" x={X(m)} y={axis + 13} textAnchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>{(m / 1000).toFixed(i === 1 ? 1 : 2)}{i === 2 ? ' km' : ''}</text>)}
       {position !== undefined && <line className="viz-playhead" x1={X(position)} x2={X(position)} y1={pTop} y2={axis} />}
     </svg>
     <div className="viz-legend"><span className="key-profile">{profileLabel}</span><span className="key-queue">{queueLabel}</span></div>

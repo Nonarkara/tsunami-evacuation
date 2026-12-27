@@ -26,6 +26,12 @@ try {
     await bad.evaluate(el=>el.remove());
     }
     await page.setViewportSize({width:390,height:844});
+    const misses = await page.locator('.soonami-masthead :is(a,button,select):visible').evaluateAll(controls =>
+      controls.filter(el=>{
+        const r=el.getBoundingClientRect();
+        return r.width<44 || r.height<44 || ![.1,.5,.9].every(x=>el.contains(document.elementFromPoint(r.x+r.width*x,r.y+r.height/2)));
+      }).map(el=>[el.outerHTML.slice(0,95),el.getBoundingClientRect().width]));
+    assert.deepEqual(misses, [], lang + ' 390px masthead targets ' + JSON.stringify(misses));
     await page.locator('.wave-faces .wave-sources').click();
     await page.locator('dialog[open] [data-line=arrow]').waitFor();
     await page.keyboard.press('Escape');
@@ -33,6 +39,8 @@ try {
     const lens=page.locator('.street-eye[data-moving]');
     await lens.waitFor({timeout:60000});
     assert.ok(Number(await lens.getAttribute('data-moving'))>0);
+    assert.ok(Number(await lens.getAttribute('data-buildings'))>0);
+    assert.match(await page.locator('.wave-clock small').innerText(),/Illustrative heights|ความสูงอาคารสมมติ/);
     if(process.env.STREET_SHOTS){
       await page.waitForTimeout(750);
       await page.screenshot({path:process.env.STREET_SHOTS+'/'+lang+'-street.jpg',quality:92});
@@ -62,7 +70,13 @@ try {
     }
     await buttons.nth(1).click();
     await lens.waitFor();
+    await page.locator('.wave-camera > span').filter({hasText:/Camera underwater|กล้องอยู่ใต้น้ำ/}).waitFor();
+    if(process.env.STREET_SHOTS)
+      await page.screenshot({path:process.env.STREET_SHOTS+'/'+lang+'-submerged.jpg',quality:90});
     await lens.press('ArrowLeft');
+    await buttons.nth(1).click();
+    await lens.waitFor();
+    await page.locator('.wave-camera > span').filter({hasText:/Drag|ลาก/}).waitFor();
     await buttons.first().click();
     assert.equal(await slider.inputValue(),paused);
     assert.ok(await visible());

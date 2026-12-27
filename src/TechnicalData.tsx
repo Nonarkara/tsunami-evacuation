@@ -28,7 +28,7 @@ export function ResearchDownloads({ language }: { language: ResearchLanguage }) 
 
 export function TechnicalFiles({ language, prefix = '' }: { language: ResearchLanguage; prefix?: string }) {
   const thai = language === 'th';
-  return <div className="technical-files">
+  return <div className="technical-files" {...(thai ? { lang: 'th' } : { lang: 'en' })}>
     <section id={prefix + "tech-reported-results"}>
       <h3>{thai ? 'ผลจากบทความเขาหลัก' : 'Reported Khao Lak results'}</h3>
       <p>{thai ? 'เงื่อนไขเวลาทั้งสองแบบ' : 'Both warning and preparation schedules'} · <a href="https://ssrn.com/abstract=7270357" target="_blank" rel="noreferrer">SSRN 7270357 ↗</a></p>

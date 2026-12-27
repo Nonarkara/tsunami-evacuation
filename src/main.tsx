@@ -1,3 +1,4 @@
+import { NavSymbol } from './NavSymbol';
 import { classroomLink } from './classroom';
 import { lazy, Suspense, useState, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
@@ -230,14 +231,15 @@ function App() {
         <div className="masthead-brand-group">
           <a
             className="soonami-brand"
-            aria-label="Soonami"
+            aria-label={t('Soonami · Explore model', 'Soonami · เปิดแบบจำลอง')}
             href="#explore"
             onClick={(e) => {
               e.preventDefault();
               navigate("explore");
             }}
           >
-            <span className="brand-logo" aria-hidden="true">สู้</span>
+            <span className="brand-logo" lang="th" aria-hidden="true">สู้</span>
+            <span className="brand-explore"><NavSymbol name="explore" /></span>
             <div className="brand-titles">
               <span className="brand-name">Soonami</span>
               <span className="brand-sub">inspired by Trumikaborworn et al. (2026)</span>
@@ -423,7 +425,7 @@ function App() {
                   {/* The five published packages as what each asks people to do; cumulative, so every row up to the selected one is in effect. */}
                   <p className="ladder-note">{t('The five published packages, cumulative: each row adds to the rows above.','ห้าชุดมาตรการที่ตีพิมพ์ สะสมกัน: แต่ละแถวเพิ่มจากแถวก่อนหน้า')}</p>
                   <ol className="measure-ladder" aria-label={t('The five published packages and what each asks people to do','ห้าชุดมาตรการที่ตีพิมพ์ และสิ่งที่แต่ละชุดขอให้ผู้คนทำ')}>
-                    {MEASURE_ACTIONS.map((m, i) => <li key={i} data-state={i < step ? 'applied' : i === step ? 'current' : 'later'}>
+                    {MEASURE_ACTIONS.map((m, i) => <li key={m.en} data-state={i < step ? 'applied' : i === step ? 'current' : 'later'}>
                       <button type="button" aria-pressed={i === step} onClick={() => { setTouring(false); setStep(i); }}>
                         <span className="ladder-do"><b className="ladder-code">{language === 'th' ? scenarios[i].shortTh : scenarios[i].short}</b> {language === 'th' ? m.th : m.en}</span>
                         <span className="ladder-val">{resultFor(i, condition).toFixed(1)}%</span>

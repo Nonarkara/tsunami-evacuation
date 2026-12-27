@@ -201,10 +201,17 @@
   html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .region-select { max-width:64px; padding-right:16px; font-size:var(--fs-micro); }
   html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav button { flex:1 1 44px; max-width:48px; width:44px; }
   html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav button[aria-current] .nav-symbol { border-bottom:2px solid var(--accent); }
-  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .soonami-brand { padding:0 1px 8px; width:26px; }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .soonami-brand { padding:0 1px 8px; width:48px; min-width:48px; gap:1px; }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .emergency-pill-btn { width:44px; min-width:44px; }
   html:not([data-text-size=large]) #main[data-page=wave]+.source-footer,
   html:not([data-text-size=large]) #main[data-page=wave]+.source-footer .source-footer-row { height:44px; padding-block:0; border:0; }
   html:not([data-text-size=large]) #main[data-page=wave]+.source-footer :is(button,a) { display:flex; align-items:center; min-height:44px; }
   .wave-view { row-gap:0; }
   .wave-view .wave-panel { gap:1px; }
+}
+
+/* On phones the wordmark and map glyph share one Explore link. */
+@media screen and (min-width:390px) and (max-width:425px) and (min-height:761px) {
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .brand-explore { display:inline-flex; }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav [data-key=explore] { display:none; }
 }

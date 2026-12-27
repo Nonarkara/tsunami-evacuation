@@ -4,7 +4,7 @@ import type { ManualLanguage } from './manual-content';
 export function ExerciseMethod({language,speed,preparation,width,accessed,terrainAccessed,slope,slower}:{language:ManualLanguage;speed:number;preparation:number;width:number;accessed:string;terrainAccessed?:string;slope:boolean;slower:number}) {
   const t=(en:string,th:string)=>language==='th'?th:en;
   return <>
-    <h4>{t('Mapped paths','เส้นทางในแผนที่')}</h4>
+    <h4 {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })}>{t('Mapped paths','เส้นทางในแผนที่')}</h4>
     <p><a href="https://www.openstreetmap.org/copyright">OpenStreetMap / ODbL</a> · {accessed}. {t('Three shortest mapped walking paths converge on a selected inland network endpoint. Access, crossings, obstructions and destination suitability have not been surveyed. No route is recommended for emergency use.','เส้นทางเดินที่สั้นที่สุดในแผนที่สามเส้นรวมที่ปลายโครงข่ายด้านในแผ่นดิน ยังไม่ได้สำรวจการเข้าถึง ทางข้าม สิ่งกีดขวาง หรือความเหมาะสมของปลายทาง ไม่แนะนำให้ใช้เส้นทางนี้ในเหตุฉุกเฉิน')}</p>
     <h4>{t('Point queues · current assumptions','คิวที่จุดโครงข่าย · สมมติฐานปัจจุบัน')}</h4>
     <dl className="method-parameters">

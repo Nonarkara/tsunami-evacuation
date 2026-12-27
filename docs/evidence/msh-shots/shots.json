@@ -55,7 +55,7 @@
       ],
       "page": 1,
       "pages": 2,
-      "file": "1024x768-page-1.png"
+      "file": "1024x768-page-1.webp"
     },
     {
       "viewport": [
@@ -64,7 +64,7 @@
       ],
       "page": 2,
       "pages": 2,
-      "file": "1024x768-page-2.png"
+      "file": "1024x768-page-2.webp"
     },
     {
       "viewport": [
@@ -73,7 +73,7 @@
       ],
       "page": 1,
       "pages": 2,
-      "file": "1440x900-page-1.png"
+      "file": "1440x900-page-1.webp"
     },
     {
       "viewport": [
@@ -82,7 +82,7 @@
       ],
       "page": 2,
       "pages": 2,
-      "file": "1440x900-page-2.png"
+      "file": "1440x900-page-2.webp"
     }
   ]
 }

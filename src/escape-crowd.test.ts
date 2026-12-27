@@ -90,3 +90,29 @@ test('the street cue shows runners on a connected road and advancing modelled wa
   }
   for(const c of run.counts) assert.equal(c.arrived+c.inside+c.met+c.walking,5000);
 });
+
+test('the four eye-level cameras face connected streets and illustrative heights never enter map data', async () => {
+  const { cameras } = await import('./street-frame');
+  const { parseBuildings, buildingRenderHeight } = await import('./buildings');
+  const { streetBlocks } = await import('./street-detail');
+  const ids = new Set<number>();
+  for (const view of cameras) {
+    assert.equal(streets.nodes[view.towards][2], view.eye);
+    assert.equal(streets.nodes[view.eye][3]+1, view.site);
+    assert.ok(!ids.has(view.eye));
+    ids.add(view.eye);
+    const area = 'khao-lak-' + view.area;
+    const pack = parseBuildings(JSON.parse(readFileSync('public/data/buildings-'+area+'.json','utf8')), area);
+    const original = JSON.stringify(pack);
+    const grid = streetGrid(wave, streets, view);
+    const blocks = streetBlocks(pack, grid);
+    if (view === cameras[0] || view === cameras[1]) assert.ok(blocks.length > 0);
+    for (const block of blocks) {
+      const source = pack.features.find(f=>f.properties.osm===block.id)!;
+      assert.equal(buildingRenderHeight(source.properties), 0);
+      assert.ok(block.rise > 0 && Number.isFinite(block.plinth));
+      assert.deepEqual(block.ring,source.geometry.coordinates[0].slice(0,-1).map(([x,y])=>grid.local(x,y)));
+    }
+    assert.equal(JSON.stringify(pack), original);
+  }
+});

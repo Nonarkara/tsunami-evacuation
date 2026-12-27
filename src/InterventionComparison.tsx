@@ -9,7 +9,7 @@ export function InterventionComparison({ step, condition, onSelect, height }: { 
   const t = (en: string, th: string) => language === 'th' ? th : en;
   // One name per published package, taken from the data: the paper's own code.
   const names = scenarios.map(s=>t(s.short, s.shortTh));
-  return <div className="comparison-selector" role="region" aria-label={t('Modeled victim share by cumulative package','ผู้ประสบภัยจำลองตามมาตรการสะสม')} lang={language}>
+  return <div className="comparison-selector" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })} role="region" aria-label={t('Modeled victim share by cumulative package','ผู้ประสบภัยจำลองตามมาตรการสะสม')} lang={language}>
     <StepDown
       height={height}
       show={condition==='baseline'?'a':'b'}

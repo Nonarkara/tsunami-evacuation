@@ -14,7 +14,7 @@ The two openings are selected frames of the existing reconstruction. The walk op
 
 ## Data boundaries
 
-Both views use the same 5,000-person simulation and the same water frames. Source nodes 1380 and 556 are on the existing OpenStreetMap network. The observer stands 1.05 m to one side of the centreline. Road width is assumed. The camera is fixed in place and does not access device location, photographs or a panorama. The scene omits buildings. Sky, surface grain, stride, clothing and ripples are illustrative. The water vertices follow the reconstruction at its original elevations and grid spacing. Never read individual safety, timing or measured street depth from the illustration.
+Both views use the same 5,000-person simulation and the same water frames. The camera button cycles through network nodes 16, 249, 1380 and 556. The observer stands 1.05 m to one side of the centreline. Road width is assumed. The camera is fixed in place and does not access device location, photographs or a panorama. The scene includes contemporary mapped footprints with explicitly illustrative building heights. Sky, surface grain, stride, clothing and ripples are illustrative. The water vertices follow the reconstruction at its original elevations and grid spacing. Never read individual safety, timing or measured street depth from the illustration.
 
 The street shows moving symbols within 100 m. Each symbol stays on its street. Symbols closer than 55 cm can share a depiction and the renderer caps the local display at 128 figures. All people remain in the totals. The panel separates the final outcome from current counts. The existing exercise and its water rules are unchanged.
 
@@ -54,3 +54,13 @@ Cloudflare version `14b4606a-d1ea-4e50-9610-cb4da272d676` received all traffic f
 - Results pagination passed 14 English and Thai cases in each of Chromium 148, WebKit 26.4 and Firefox 162.0.1. Each case selects all five packages and checks that the chart and controls stay on one page and the controls stay in place.
 
 On Studio, Firefox on the original Playwright 1.60 installation timed out before the tests. A separate Playwright 1.66.1 environment on Data ran the same script with `--engine firefox`. Use a dedicated browser home on Data containing `Library/Application Support/Firefox/Profiles` and set both `HOME` and `CFFIXED_USER_HOME` for the test process only. Keep that test home separate from personal profiles. macOS can protect the Documents and Downloads directories it creates there from deletion during temporary directory cleanup.
+
+## Street buildings and audit follow-up
+
+The two new openings face along existing road edges towards people moving to sites 5 and 2. The original two camera positions remain in the rotation. The camera changes without resetting time. Selecting Run demo resets the scenario. The rendered figures represent people who are moving. A later frame may show an empty street or a camera below the modeled water level.
+
+The owner allowed illustrative heights in the street replay only. The two building snapshots used here contain no explicit heights. A deterministic one to three storeys at 3.25 m per storey, facades, awnings, trees, curbs, lamps and paint are scenery. The app omits silhouettes that would conflict with roads. Neither the scenery nor the omission changes the wave, route, population or terrain. The separate map retains its existing height policy. The OSM footprints describe contemporary coverage, not buildings known to have existed on 26 December 2004.
+
+Independent review found an underwater camera looking at the underside of the water sheet. The corrected camera samples the interpolated surface triangle at its offset, applies underwater fog and identifies the state in English and Thai. Review passed on fresh captures. The browser regression checks the transition back to air.
+
+The 49 prior audit items comprised 26 language findings (including a Japanese credit), seven list-key findings, three styling findings and 13 oversized archived screenshots. The archive now uses full-resolution lossy WebP at quality 94. Original PNG files are retrievable at Git revision a6daf69. The audit baseline and scanner are unchanged. The merged brand and Explore link measures 48 by 44 px and the 1784 button 44 by 44 px on a standard 390 by 844 phone. Shorter screens retain compact controls. Physical devices remain unverified.

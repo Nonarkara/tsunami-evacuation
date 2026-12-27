@@ -21,7 +21,7 @@ export function EscapeGuide(p:EscapeGuideProps) {
   const turn=p.nextTurn?.direction;
   const direction=turn?t(`In ${p.nextTurn!.distanceM} m, turn ${turn}`,`อีก ${p.nextTurn!.distanceM} ม. เลี้ยว${turn==='right'?'ขวา':'ซ้าย'}`):t('Continue on the practice line','ตามเส้นแบบฝึกต่อไป');
   const action=!p.started?direction:p.state==='preparing'?t('Exercise delay','เวลารอของแบบฝึก'):p.state==='queued'?t('Waiting at a model node','รอที่จุดคิวจำลอง'):arrived?t('Practice endpoint reached','ถึงปลายทางแบบฝึก'):direction;
-  return <section className="escape-guide" lang={p.language} aria-label={t('Escape practice','ฝึกอพยพ')}>
+  return <section className="escape-guide" {...(p.language === 'th' ? { lang: 'th' } : { lang: 'en' })} aria-label={t('Escape practice','ฝึกอพยพ')}>
     {/* The live direction cue comes first: on a phone the reading column is one
         page tall and the warning lesson fills it whole, which pushed the cue
         to the next page — the reader pressed Start and could not see which way
@@ -38,7 +38,7 @@ export function EscapeGuide(p:EscapeGuideProps) {
       <progress max={Math.max(1,p.totalM)} value={Math.max(0,p.totalM-p.remainingM)} aria-label={t('Distance covered','ระยะทางที่ผ่านแล้ว')}/>
       <div className="escape-distance-ticks"><span>0</span><span>{(p.totalM/2000).toFixed(1)}</span><span>{(p.totalM/1000).toFixed(2)} km</span></div>
     </div>
-    <TimeScrubber label={t('Practice time since exercise warning','เวลาแบบฝึกหลังสัญญาณ')} duration={p.duration} value={p.seconds} onChange={p.onSeek}/>
+    <TimeScrubber language={p.language} label={t('Practice time since exercise warning','เวลาแบบฝึกหลังสัญญาณ')} duration={p.duration} value={p.seconds} onChange={p.onSeek}/>
     <p className="escape-clock-note">{t('Exercise clock, not time before a wave.','นาฬิกาแบบฝึก ไม่ใช่เวลาก่อนคลื่นมา')}</p>
     <p className="escape-time-to-endpoint" hidden={!p.started}><strong>{t('Time to endpoint','เวลาถึงปลายทาง')}</strong> +{waitClock(Math.max(0, p.finishSeconds - p.seconds))}</p>
     <div className="escape-water-status">
@@ -68,7 +68,7 @@ export function EscapePlayback(p:EscapeGuideProps) {
   const t=(en:string,th:string)=>p.language==='th'?th:en;
   const replay=p.started&&p.state==='arrived'&&!p.playing;
   const loading=!p.ready&&!p.playing&&!p.started;
-  return <div className="escape-playback" lang={p.language}>
+  return <div className="escape-playback" {...(p.language === 'th' ? { lang: 'th' } : { lang: 'en' })}>
       <button className="primary" disabled={!p.ready&&!p.playing} onClick={replay?()=>{p.onReset();p.onPlay();}:p.onPlay} aria-label={loading?t('Loading terrain, practice not ready yet','กำลังโหลดภูมิประเทศ ยังเริ่มแบบฝึกไม่ได้'):p.playing?t('Pause escape practice','หยุดแบบฝึกอพยพชั่วคราว'):replay?t('Replay escape practice','เล่นแบบฝึกอพยพใหม่'):t('Play escape practice','เล่นแบบฝึกอพยพ')}><span aria-hidden="true">{loading?'…':p.playing?'Ⅱ':replay?'↺':'▶'}</span> {loading?t('Loading','กำลังโหลด'):p.playing?t('Pause','หยุด'):replay?t('Replay','เล่นใหม่'):p.started?t('Resume','เล่นต่อ'):t('Start','เริ่ม')}</button>
       <button onClick={p.onReset} aria-label={t('Reset escape practice','เริ่มแบบฝึกอพยพใหม่')} title={t('Reset','เริ่มใหม่')}>↺</button>
       <button onClick={p.onStyle} aria-pressed={!p.schematic} aria-label={p.schematic?t('Show imagery context','แสดงบริบทภาพถ่าย'):t('Show simplified terrain','แสดงภูมิประเทศแบบเรียบ')} title={p.schematic?t('Imagery context','บริบทภาพถ่าย'):t('Simplified terrain','ภูมิประเทศแบบเรียบ')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3Zm1 14 5-6 4 4 3-3 5 6"/><circle cx="15" cy="8" r="2"/></svg></button>

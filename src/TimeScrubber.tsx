@@ -5,7 +5,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 /** How many ruler labels fit on the track without printing over each other. */
 type Fit = 'all' | 'ends' | 'end';
 
-export function TimeScrubber({ label, duration, value, onChange }: { label: string; duration: number; value: number; onChange: (seconds: number) => void }) {
+export function TimeScrubber({ language, label, duration, value, onChange }: { language:'th'|'en'; label: string; duration: number; value: number; onChange: (seconds: number) => void }) {
   const host = useRef<HTMLSpanElement>(null);
   const [fit, setFit] = useState<Fit>('all');
   useLayoutEffect(() => {
@@ -40,10 +40,13 @@ export function TimeScrubber({ label, duration, value, onChange }: { label: stri
     document.fonts?.ready.then(measure);
     return () => observer.disconnect();
   }, [duration]);
-  return <span className="time-scrubber" ref={host}>
-    <input aria-label={label} title="Elapsed time · min:sec / นาที:วินาที" aria-valuetext={`${clock(value)} / ${clock(duration)}`} type="range" min={0} max={duration} step={1} value={value} onChange={e => onChange(Number(e.target.value))} />
+  const elapsed = language === 'th'
+    ? { lang: 'th', title: 'เวลาที่ผ่านไป · นาที:วินาที' }
+    : { lang: 'en', title: 'Elapsed time · min:sec' };
+  return <span className="time-scrubber"  ref={host}>
+    <input aria-label={label} {...elapsed} aria-valuetext={`${clock(value)} / ${clock(duration)}`} type="range" min={0} max={duration} step={1} value={value} onChange={e => onChange(Number(e.target.value))} />
     <span className={`time-ruler${duration >= 6000 ? ' long-clock' : ''}`} data-fit={fit} aria-hidden="true">
-      {Array.from({ length: 9 }, (_, i) => <i key={i} className={i % 4 === 0 ? 'major' : ''} style={{ left: `${i * 12.5}%` }} />)}
+      {Array.from({ length: 9 }, (_, i) => <i key={i * 12.5 + "%"} className={i % 4 === 0 ? 'major' : ''} style={{ left: `${i * 12.5}%` }} />)}
       <span className="ruler-start">{duration >= 6000 ? '0' : '0:00'}</span><span className="ruler-middle">{clock(duration / 2)}</span><span className="ruler-end">{clock(duration)}</span>
     </span>
   </span>;

@@ -1,10 +1,12 @@
+import { streetscape } from './street-detail';
+import type { BuildingPack } from './buildings';
 import * as THREE from 'three';
 import { footPose, kneePose } from './street-gait';
 import { WALKING, type Streets } from './escape-crowd';
 import { street, streetGrid } from './street-frame';
 import type { Wave } from './wave-data';
 
-export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Streets, view=street) {
+export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Streets, view=street, pack?:BuildingPack) {
   const render = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
   render.setPixelRatio(Math.min(2, devicePixelRatio));
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(61, 1, .055, 390);
@@ -15,9 +17,11 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   const cx = Math.cos(heading)*1.05, cz = -Math.sin(heading)*1.05;
   camera.position.set(cx,height(cx,cz)+street.height,cz);
   camera.rotation.order = 'YXZ';
-  camera.rotation.set(-.105,heading+(view === street ? .15 : .32),0);
+  camera.rotation.set(-.105,heading+(view.eye===556 ? .32 : view.eye===1380 ? .15 : .025),0);
   scene.background = new THREE.Color(0xd6e6ed);
-  scene.fog = new THREE.FogExp2(0xdce8e9,.010);
+  const air = new THREE.FogExp2(0xdce8e9,.010);
+  const below = new THREE.FogExp2(0x215157,.34);
+  scene.fog = air;
   // Sky and surface grain provide lighting and scale cues only. They do not
   // displace terrain or change the elevation of the reconstruction.
   const sky = new THREE.Mesh(new THREE.SphereGeometry(350,48,24),new THREE.ShaderMaterial({
@@ -164,6 +168,8 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   });
   surface(lanes,triangles,groundMaterial(0x56616a,65));
   scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(edges,3)),new THREE.LineBasicMaterial({color:0xf3dfac})));
+  const furniture=streetscape(scene,grid,roads,pack);
+  canvas.dataset.buildings=String(furniture.count);
   const limit=128;
   const parts=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,9),matte(0xffffff),limit*52);
   parts.frustumCulled=false;
@@ -254,6 +260,10 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
   function draw(seconds:number, positions:Float64Array, pace:number, stride:Float32Array){
     const attr=sea.geometry.getAttribute('position');
     grid.water(seconds,attr.array as Float32Array);attr.needsUpdate=true;
+    const submerged=grid.surfaceAt(cx,cz,attr.array as Float32Array)>=camera.position.y;
+    scene.fog=submerged ? below : air;
+    scene.background=scene.fog.color;
+    sky.visible=sea.visible=!submerged;
     time.value=(seconds-view.cue)*1.6;
     parts.count=shirts.count=0;
     // A symbol can cover several walkers at this scale. Never move them sideways
@@ -274,6 +284,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     if(parts.instanceColor)parts.instanceColor.needsUpdate=true;
     canvas.dataset.moving=String(visible.length);
     render.render(scene,camera);
+    return submerged;
   }
   const resize=new ResizeObserver(()=>{
     const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -290,6 +301,6 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     for(const item of scene.children) if(item instanceof THREE.Mesh || item instanceof THREE.LineSegments){
       item.geometry.dispose();item.material.dispose();
     }
-    parts.dispose();shirts.dispose();render.dispose();
+    furniture.details.dispose();parts.dispose();shirts.dispose();render.dispose();
   }};
 }

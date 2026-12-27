@@ -25,7 +25,7 @@ export function SunIndicator({ language, latitude, longitude }: {
     : thai ? 'ดวงอาทิตย์ใต้ขอบฟ้า' : 'Sun below horizon';
   const note = thai ? 'เหนืออยู่ด้านบน · เวลาอุปกรณ์ · ไม่ใช่เข็มทิศหรือทิศทางอพยพ' : 'North up · device time · not a compass or evacuation bearing';
   return (
-    <span className="sun-indicator" role="img" aria-label={`${label}. ${note}`} title={`${label} · ${note}`}>
+    <span className="sun-indicator" {...(thai ? { lang: 'th' } : { lang: 'en' })} role="img" aria-label={`${label}. ${note}`} title={`${label} · ${note}`}>
       <svg className="sun-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <text x="12" y="5" textAnchor="middle" fontSize="5" fill="currentColor">N</text>
         <circle cx="12" cy="13" r="6" fill="none" stroke="currentColor" strokeWidth="1" />

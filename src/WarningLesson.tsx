@@ -3,7 +3,7 @@ import type { ManualLanguage } from './manual-content';
 /** General coastal warning response, never a location-specific forecast or route. */
 export function WarningLesson({language}:{language:ManualLanguage}) {
   const t=(en:string,th:string)=>language==='th'?th:en;
-  return <section className="warning-lesson" lang={language} aria-label={t('Real coastal warnings','สัญญาณเตือนจริงที่ชายฝั่ง')}>
+  return <section className="warning-lesson" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })} aria-label={t('Real coastal warnings','สัญญาณเตือนจริงที่ชายฝั่ง')}>
     <p className="warning-condition">{t('At the coast: if you notice ANY ONE…','ที่ชายฝั่ง: หากพบอย่างใดอย่างหนึ่ง…')}</p>
     <div className="warning-chain">
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 3-3 2 5-3 3 2 5-3 3M12 3l-2 7 5 3-2 8M19 4l2 4-3 4 3 5-2 4"/></svg>{t('Strong / long shake','สั่นแรง / นาน')}</span>

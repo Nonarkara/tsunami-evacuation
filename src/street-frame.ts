@@ -3,9 +3,12 @@ import type { Streets } from './escape-crowd';
 
 // A camera on the road towards site 5, looking back down the same edge.
 // The cue is a frame in this particular reconstruction, never a warning time.
-export const street = { eye: 1380, towards: 1409, cue: 9640, delayMinutes: 30, height: 1.65 };
+export const street = { eye: 16, towards: 29, area: 1, site: 5, cue: 9640, delayMinutes: 30, height: 1.65 };
 
-export const runStreet = { ...street, eye: 556, towards: 581, cue: 9861 };
+export const runStreet = { ...street, eye: 249, towards: 261, area: 2, site: 2, cue: 9861 };
+
+export const cameras = [street, runStreet,
+  {...street,eye:1380,towards:1409}, {...runStreet,eye:556,towards:581}];
 
 export function streetGrid(w: Wave, roads: Streets, view=street) {
   const [lon, lat] = roads.nodes[view.eye];
@@ -39,5 +42,13 @@ export function streetGrid(w: Wave, roads: Streets, view=street) {
     };
     cells.forEach((c,k) => { positions[k*3+1] = level(a,c)*(1-t) + level(b,c)*t; });
   }
-  return {local, height, terrain, indices, water};
+  // Sample the same two triangles sent to the GPU, at the actual eye offset.
+  function surfaceAt(x:number,z:number,positions:Float32Array){
+    const i=(x-x0)/dx-west, j=(z0-z)/dz-south;
+    const a=Math.floor(i), b=Math.floor(j), u=i-a, v=j-b;
+    const k=(b*stride+a)*3+1, row=stride*3;
+    return u+v<=1 ? positions[k]*(1-u-v)+positions[k+3]*u+positions[k+row]*v
+      : positions[k+row+3]*(u+v-1)+positions[k+3]*(1-v)+positions[k+row]*(1-u);
+  }
+  return {local, height, terrain, indices, water, surfaceAt};
 }

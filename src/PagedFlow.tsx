@@ -111,7 +111,7 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
   // Re-evaluate a deep link after columns are measured, not after each page turn.
   },[total,stride]);
   const th=manualLanguage(location.search,navigator.language)==='th';
-  return <div className={`paged-flow ${className}`} data-pages={total} aria-label={label}>
+  return <div className={`paged-flow ${className}`} {...(th ? { lang: 'th' } : { lang: 'en' })} data-pages={total} aria-label={label}>
     <div className="flow-window" ref={host} onFocusCapture={e=>reveal(e.target)} onClickCapture={e=>{
       const anchor=(e.target as Element).closest('a[href^="#"]');
       const id=anchor?.getAttribute('href')?.slice(1),target=id?document.getElementById(id):null;
@@ -124,7 +124,7 @@ export function PagedFlow({children,label='Reading pages',className=''}:{childre
       {outline.length>1&&<select className="page-jump" aria-label={`${label}: jump to section`} value="" onChange={e=>{
         const target=content.current?flowHeadings(content.current)[Number(e.target.value)]:undefined;
         if(target){reveal(target);target.setAttribute('tabindex','-1');(target as HTMLElement).focus({preventScroll:true});}
-      }}><option value="">{th?'หัวข้อ':'Sections'}</option>{outline.map((title,i)=><option key={i} value={i}>{title}</option>)}</select>}
+      }}><option value="">{th?'หัวข้อ':'Sections'}</option>{outline.map((title,i)=><option key={JSON.stringify([title, outline.slice(0,i).filter(name=>name===title).length])} value={i}>{title}</option>)}</select>}
       <span aria-live="polite">{page+1} / {total}</span>
       <button disabled={page>=total-1} onClick={()=>setPage(p=>p+1)} aria-label="Next page / หน้าถัดไป"><span>{th?'ถัดไป':'Next'}</span> →</button>
     </nav>

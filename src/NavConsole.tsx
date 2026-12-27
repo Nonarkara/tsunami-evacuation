@@ -100,9 +100,9 @@ export function NavConsole({
   manual: ReactNode;
 }) {
   return (
-    <nav
+    <nav {...(thai ? { lang: 'th' } : { lang: 'en' })}
       className="masthead-nav"
-      aria-label="Main navigation"
+      aria-label={thai ? 'เมนูหลัก' : 'Main navigation'}
     >
       {CONSOLE.map((entry) => (
         <button

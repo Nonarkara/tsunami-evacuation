@@ -11,7 +11,7 @@ export function DdpmRiskPanel({ language, onResearch }: { language: ManualLangua
     t('257 blanks in each population/household field; 248 missing village codes. Rows are not unique villages.', 'ช่องประชากรและครัวเรือนขาดข้อมูลช่องละ 257 แถว รหัสหมู่บ้านขาด 248 แถว จำนวนแถวไม่ใช่จำนวนหมู่บ้านที่ไม่ซ้ำ'),
     t('Observation dates and update frequency unknown. Catalog dates do not establish current conditions.', 'ไม่ทราบวันที่สังเกตข้อมูลและรอบปรับปรุง วันที่ในบัญชีทั้งสามแบบไม่ยืนยันสภาพปัจจุบัน'),
   ];
-  return <section className="ddpm-panel" lang={language} aria-label={t('DDPM source inspection','ตรวจข้อมูลต้นทาง ปภ.')}>
+  return <section className="ddpm-panel" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })} aria-label={t('DDPM source inspection','ตรวจข้อมูลต้นทาง ปภ.')}>
     <header className="ddpm-head">
       <button className="ddpm-back" onClick={onResearch}>← {t('Research','งานวิจัย')}</button>
       <h2>{t('Villages listed at tsunami risk','หมู่บ้านในบัญชีเสี่ยงสึนามิ')}</h2>
@@ -54,7 +54,7 @@ export function DdpmRiskPanel({ language, onResearch }: { language: ManualLangua
       <p>{t('Grouped by numeric pcode, ranked by rows. PV abbreviations are reused across provinces and are not unique identifiers.', 'จัดกลุ่มตาม pcode ตัวเลข อักษรย่อ PV ซ้ำข้ามจังหวัด จึงใช้เป็นรหัสเฉพาะไม่ได้')}</p>
       <table><caption>{t('Province names translated from the Thai source','คงชื่อจังหวัดตามต้นฉบับภาษาไทย')}</caption>
         <thead><tr><th scope="col">{t('Province','จังหวัด')}</th><th scope="col">{t('Rows','แถว')}</th><th scope="col">pcode</th></tr></thead>
-        <tbody>{[...data.provinces].sort((a,b)=>b.rows-a.rows).map(p=><tr key={p.pcode}><th scope="row" lang={language} title={p.nameTh}>{language==='th'?p.nameTh:provinceNamesEn[p.pcode]??p.nameTh}</th><td className="ddpm-bar-cell"><span className="ddpm-bar-track" aria-hidden="true"><span className="ddpm-bar" style={{width:`${p.rows/Math.max(...data.provinces.map(q=>q.rows))*100}%`}} /></span><span>{p.rows}</span></td><td>{p.pcode}</td></tr>)}</tbody>
+        <tbody>{[...data.provinces].sort((a,b)=>b.rows-a.rows).map(p=><tr key={p.pcode}><th scope="row" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })} title={p.nameTh}>{language==='th'?p.nameTh:provinceNamesEn[p.pcode]??p.nameTh}</th><td className="ddpm-bar-cell"><span className="ddpm-bar-track" aria-hidden="true"><span className="ddpm-bar" style={{width:`${p.rows/Math.max(...data.provinces.map(q=>q.rows))*100}%`}} /></span><span>{p.rows}</span></td><td>{p.pcode}</td></tr>)}</tbody>
       </table>
     </section>
 

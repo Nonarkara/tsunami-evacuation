@@ -195,8 +195,7 @@ body {
 .s-head__name {
   font-size: var(--t-label);
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: normal;
 }
 
 .s-head__meta {

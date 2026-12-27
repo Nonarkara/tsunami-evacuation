@@ -60,7 +60,7 @@ export function Manual({ open, page, onClose, onNavigate }: { open: boolean; pag
         const topic = manualTopics[id];
         return <details key={id}>
           <summary><span>{topic.name[language]}</span></summary>
-          <ol>{topic.steps.map((step,i)=><li key={i}>{step[language]}</li>)}</ol>
+          <ol>{topic.steps.map(step=><li key={step.en}>{step[language]}</li>)}</ol>
           <p className="manual-note">{topic.note[language]}</p>
           <button className="manual-go" onClick={()=>onNavigate(id)}>{t('Open this section', 'เปิดส่วนนี้')} →</button>
         </details>;

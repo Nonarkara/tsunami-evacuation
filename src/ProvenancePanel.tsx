@@ -9,7 +9,7 @@ import type { ManualLanguage } from './manual-content';
 export function ProvenancePanel({ evidence, language='en', showLimitations=true, compact=false }: { evidence: import('./provenance').SpatialEvidence; language?:ManualLanguage; showLimitations?:boolean; compact?:boolean }) {
   const t=(en:string,th:string)=>language==='th'?th:en;
   return (
-    <section className="provenance-panel" aria-label={t('Source provenance and uncertainty','ที่มาและความไม่แน่นอน')}>
+    <section className="provenance-panel" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })} aria-label={t('Source provenance and uncertainty','ที่มาและความไม่แน่นอน')}>
       <div className="provenance-head">
         <span className="provenance-eyebrow">{document.documentElement.lang==='th'?'แหล่งที่มา':'Provenance'}</span>
         <span className={`provenance-status provenance-${evidence.verificationStatus}`}>
@@ -57,8 +57,8 @@ export function ProvenancePanel({ evidence, language='en', showLimitations=true,
       {showLimitations && <div className="provenance-limitations">
         <strong>{t('Limitations','ข้อจำกัด')}</strong>
         <ul>
-          {evidence.limitations.map((lim, i) => (
-            <li key={i}>{lim}</li>
+          {evidence.limitations.map((lim) => (
+            <li key={lim}>{lim}</li>
           ))}
         </ul>
       </div>}
@@ -101,8 +101,8 @@ export function ShelterReadinessPanel({ readiness, language='en' }: { readiness:
         <div className="readiness-limitations">
           <strong>{t('Limitations','ข้อจำกัด')}</strong>
           <ul>
-            {readiness.limitations.map((lim, i) => (
-              <li key={i}>{lim}</li>
+            {readiness.limitations.map((lim) => (
+              <li key={lim}>{lim}</li>
             ))}
           </ul>
         </div>

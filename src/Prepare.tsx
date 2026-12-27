@@ -67,7 +67,7 @@ export function Prepare({language}:{language:ManualLanguage}) {
   }
 
   return (
-    <div className="planning-grid">
+    <div className="planning-grid" {...(language === 'th' ? { lang: 'th' } : { lang: 'en' })}>
       <section className="plan-form" id="plan-form">
         <div className="section-head-compact">
           <h1>{t('My evacuation plan','แผนอพยพส่วนตัว')}</h1>
