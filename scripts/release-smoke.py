@@ -291,10 +291,15 @@ WAVE_COUNT = """() => {
 }"""
 WAVE_SITES = """() => {
   const map = document.querySelector('.wave-map').getBoundingClientRect(), safety = document.querySelector('.wave-safety').getBoundingClientRect().top;
-  const row = document.querySelector('.wave-sites tbody tr').getBoundingClientRect(), source = document.querySelector('.wave-faces .wave-sources')?.getBoundingClientRect();
+  const row = document.querySelector('.wave-sites tbody tr').getBoundingClientRect();
+  const control = document.querySelector('.wave-faces .wave-sources'), source = control?.getBoundingClientRect();
+  // In landscape the key is below the map, beside the warning. Test actual
+  // occlusion at the centre and inside every corner, including the warning.
+  const clear = source?.height && source.width && [[.5,.5],[.1,.1],[.9,.1],[.1,.9],[.9,.9]]
+    .every(([x,y]) => control.contains(document.elementFromPoint(source.left+source.width*x, source.top+source.height*y)));
   const out = [...document.querySelectorAll('.wave-site')].filter(e => { const r = e.getBoundingClientRect(); return r.left < map.left || r.right > map.right || r.top < map.top || r.bottom > map.bottom; });
   if (out.length) return `sites ${out.map(e => e.textContent)} are off the map`;
-  return row.bottom > safety + 1 ? `first site row ends ${row.bottom}, safety line starts ${safety}` : !source?.height || source.bottom > safety ? 'the sources button is covered' : '';
+  return row.bottom > safety + 1 ? `first site row ends ${row.bottom}, safety line starts ${safety}` : !clear ? 'the sources button is covered' : '';
 }"""
 WAVE_COVERED = """() => {
   const end = Math.max(...[...document.querySelectorAll('.wave-walk h2, .wave-choices')].map(e => e.getBoundingClientRect().bottom));
@@ -322,7 +327,7 @@ WAVE_CROWD = r"""() => {
 }"""
 
 
-def check_wave_safety(browser, origin, cases=WAVE_CASES):
+def check_wave_safety(browser, origin, cases=WAVE_CASES, falsify=False):
     """The 2004 panel scrolls on phones; the line saying it is no forecast must not scroll away with it.
 
     It must not cover the walking result or its two choices either. Large text on a phone held sideways
@@ -364,6 +369,21 @@ def check_wave_safety(browser, origin, cases=WAVE_CASES):
                     page.wait_for_timeout(250)
                 else:
                     raise RuntimeError(f"2004 sites tab {lang}{text} {width}×{height}: {cut}")
+                if falsify and width == 667 and lang == 'th' and not text:
+                    page.evaluate("""() => {
+                      const r = document.querySelector('.wave-faces .wave-sources').getBoundingClientRect();
+                      const cover = document.createElement('div');
+                      cover.id = 'test-occlusion';
+                      Object.assign(cover.style, {position:'fixed', zIndex:99999, left:r.x+'px', top:r.y+'px',
+                        width:r.width+'px', height:r.height+'px'});
+                      document.body.append(cover);
+                    }""")
+                    if page.evaluate(WAVE_SITES) != 'the sources button is covered':
+                        raise RuntimeError("A covered map key escaped the sites check")
+                    page.locator('#test-occlusion').evaluate('el => el.remove()')
+                    page.locator('.wave-faces .wave-sources').click()
+                    page.locator('dialog[open] [data-line=arrow]').wait_for()
+                    page.keyboard.press("Escape")
     page.close()
 
 
@@ -434,7 +454,7 @@ def main():
             reading_browser = playwright.chromium.launch(headless=not headed)
             try:
                 check_banner(reading_browser, origin)
-                check_wave_safety(reading_browser, origin)
+                check_wave_safety(reading_browser, origin, falsify=args.falsify)
                 check_timeline(reading_browser, origin)
                 cases.extend(check_entry(reading_browser, origin, tab, assets) for tab in ("prepare", "drill", "research"))
                 cases.extend(check_technical_link(reading_browser, origin, assets, *size)

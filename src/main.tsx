@@ -49,13 +49,17 @@ const Prepare = lazy(() => import("./Prepare").then(module => ({ default: module
 type Tab = "explore" | "wave" | "prepare" | "drill" | "research" | "ddpm";
 
 /** Device wall clock formatted for Bangkok (UTC+7); not an atomic time feed. */
-function Clock() {
+function Clock({ thai }: { thai: boolean }) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
-  return <time className="masthead-clock" dateTime={now.toISOString()} aria-label="Bangkok device time / เวลาอุปกรณ์ในกรุงเทพฯ" title="Bangkok · UTC+7 · device clock / เวลาอุปกรณ์">{formatBangkokTime(now)}</time>;
+  const label = thai
+    ? { lang: 'th', title: 'เวลาอุปกรณ์ในกรุงเทพฯ · UTC+7' }
+    : { lang: 'en', title: 'Bangkok device time · UTC+7' };
+  return <time className="masthead-clock" dateTime={now.toISOString()} {...label}
+    aria-label={label.title}>{formatBangkokTime(now)}</time>;
 }
 
 /** One plain line per published package, paraphrasing the measure and the paper's local-coordinator guidance (research.ts). */
@@ -218,7 +222,7 @@ function App() {
   return (
     <>
       <a className="skip" href="#main">
-        Skip to content
+        <span>{t("Skip to content", "ข้ามไปยังเนื้อหา")}</span>
       </a>
 
       {/* One application banner: identity, geography, navigation and scene tools. */}
@@ -281,7 +285,7 @@ function App() {
                 </label>        </>}/>}
 
         <div className="masthead-status">{language==='th'?'งานวิจัยและฝึกซ้อม · ไม่มีคำเตือนสด':'Research & practice · no live warning'}</div>
-        <div className="masthead-clock-wrap"><Clock /></div>
+        <div className="masthead-clock-wrap"><Clock thai={language === "th"} /></div>
         <div className="masthead-action-group">
           <ReadingDialog compact title={t('Tsunami warning','เมื่อมีคำเตือนสึนามิ')} triggerLabel="1784" className="emergency-pill-btn">{emergencyGuidance}</ReadingDialog>
         </div>

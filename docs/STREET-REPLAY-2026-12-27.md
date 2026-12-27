@@ -35,3 +35,11 @@ These checks cover the local build. No physical handset, fresh production captur
 The build, 123 TypeScript tests, 11 Python tests, contrast check and source scan passed. The street browser check passed 28 combinations, including the negative overlap fixture, key dialog and return from DDPM. The independent reviewer cleared ten bilingual stills including the corrected 667×375 landscape case. The later phone key consolidation was checked in Chrome.
 
 The full opening-screen render remains REVIEW. Phone map coverage rose from 48% to 55% (desktop 71%). Kept the live outcome, controls and pinned warning together instead of pursuing the generic 60% at their expense. The renderer flags 25 of 26 phone targets against 44 px. The project specifies compact controls under a single 36 px header. Physical touch usability remains unverified. The 84.7 em reading traced to the root container via the skip link, not a body paragraph. The duplicate sections were nested hidden DDPM content. Its tab now mounts on first use and preserves state thereafter. The phone legend is inside Key & sources.
+
+## Studio release revision
+
+The street renderer uses the same clock, ground grid and route positions as the map. The feet follow a stance and swing cycle scaled to speed and slope. Bent knees, counter-swinging arms, turning shoulders, varied clothing, contact shadows and surface foam make motion and water depth easier to read. The ground can reuse the map imagery. The scene remains an illustration, with no change to flood calculations, route choices or headcounts.
+
+People, Sites and Key share the camera row. A tall phone can use the space beneath the 36 px banner for larger controls. The camera and warning remain separate. The Sources test now hit-tests the centre and four corners in the actual viewport. Its negative test deliberately covers the control on a Thai landscape phone and checks the dialog after removing the obstruction. Independent review led to revisions to the face, sleeves and straps.
+
+The opening-screen measurements above describe the earlier build. The release audit uses the revised layout and checks bilingual playback, pause, camera turns, timing, dialog focus and viewport fit.

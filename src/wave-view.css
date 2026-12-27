@@ -105,7 +105,8 @@
 .street-eye { touch-action:none; cursor:grab; }
 .street-eye:active { cursor:grabbing; }
 .street-eye:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
-.wave-camera { grid-row:2; display:flex; align-items:center; flex-wrap:wrap; gap:0 8px; font-size:var(--fs-micro); }
+.wave-tools { grid-row:2; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+.wave-camera { flex:1 1 auto; display:flex; align-items:center; flex-wrap:wrap; gap:0 8px; font-size:var(--fs-micro); }
 .wave-camera button { padding:0 4px; min-height:32px; font:inherit; font-weight:600; color:var(--ink); background:none; border:0; text-decoration:underline; text-underline-offset:3px; }
 .wave-camera span { margin-left:auto; color:var(--ink-2); }
 .wave-stage .wave-nomap { grid-row:1; }
@@ -118,7 +119,7 @@
 @media(max-height:400px) {
   .wave-panel { gap:2px; }
   .wave-choices { column-gap:4px; }
-  .wave-panel .wave-faces button { min-height:28px; }
+  .wave-faces button { min-height:28px; }
 }
 /* Phones expose the full key in the Sources dialog beside both tabs. */
 @media(max-width:760px) {
@@ -131,4 +132,79 @@
   .wave-walk { gap:4px; }
   .wave-tide { --h:32px; }
   .wave-safety { padding-block:2px; }
+}
+
+.wave-tools { gap:0 6px; font-size:var(--fs-micro); }
+.wave-tools button { min-width:44px; }
+.wave-camera > span { text-align:right; line-height:1.32; }
+.wave-tools .wave-faces { flex:0 1 auto; }
+.wave-tools .wave-faces button { padding-inline:3px; }
+.wave-tools .wave-faces .wave-sources { max-width:8em; line-height:1.4; }
+.wave-tools .wave-faces button[aria-pressed=true] { border-bottom-color:var(--accent-dark); }
+.wave-camera { gap:2px; }
+.wave-camera button { padding-inline:3px; }
+.wave-tools .wave-camera > span { max-width:8em; }
+.wave-tools .wave-camera { min-width:0; }
+@media(max-width:760px) and (min-height:561px) {
+  .wave-stage { margin-inline:-8px; }
+  .wave-tools { padding-inline:6px; gap:0 4px; }
+  .wave-view { row-gap:2px; }
+  .wave-tools .wave-camera > span { max-width:5.6em; }
+  .wave-panel { gap:2px; }
+  .wave-tide input { min-height:44px; }
+  .wave-marks { pointer-events:none; }
+  .wave-camera > span { line-height:1.35; }
+  .wave-map .maplibregl-ctrl-group button { width:44px; height:44px; }
+  .wave-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { background-size:26px; }
+}
+@media(min-width:380px) and (max-width:760px) and (min-height:761px) {
+  .wave-tools button { min-height:44px; }
+  .wave-walk { gap:1px; }
+  .wave-view .wave-choices select { min-height:44px; height:44px; }
+  .wave-tide { --h:26px; }
+  .wave-view .wave-choices { column-gap:8px; }
+}
+@media(max-width:379px),(max-height:760px) {
+  .wave-tools .wave-faces { flex-grow:1; }
+  .wave-tools .wave-camera > span { max-width:6em; }
+}
+
+/* The banner keeps its single row. Expand the actual controls into its
+   unused padding, without overlapping the neighbouring button or the map. */
+@media(max-width:760px) {
+  #root > .soonami-masthead[data-page=wave] .masthead-nav button,
+  #root > .soonami-masthead[data-page=wave] .region-select,
+  #root > .soonami-masthead[data-page=wave] .masthead-action-group button,
+  #root > .soonami-masthead[data-page=wave] .soonami-brand { min-height:34px; }
+  #root > .soonami-masthead[data-page=wave] .masthead-nav button { width:clamp(24px,8.1vw,40px); }
+  #root > .soonami-masthead[data-page=wave] .masthead-nav { flex-shrink:1; min-width:0; }
+  #root > .soonami-masthead[data-page=wave] .masthead-nav button { flex-shrink:1; min-width:24px; }
+}
+/* Touch room below the 36px ink band, ending at the top of the map. */
+@media screen and (min-width:390px) and (max-width:760px) and (min-height:761px) {
+  html:not([data-text-size=large]) #root:has(#main[data-page=wave]) {
+    grid-template-rows:36px minmax(0,1fr) 44px;
+  }
+  #root:has(#main[data-page=wave]) > .skip { min-height:44px; }
+  html:not([data-text-size=large]) #main[data-page=wave] { padding-block:8px 0; }
+  html:not([data-text-size=large]) #root > .soonami-masthead[data-page=wave] {
+    gap:0; padding-inline:0; overflow:visible;
+  }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] :is(.masthead-brand-group,.masthead-nav,.masthead-action-group,.region-picker-wrap) {
+    height:36px; gap:0; padding:0; overflow:visible; align-items:flex-start;
+  }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav { flex:1; }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] :is(.masthead-nav button,.soonami-brand,.region-select,.masthead-action-group button) {
+    height:44px; min-height:44px; padding:0 1px 8px; border:0; box-shadow:none; margin-top:1px;
+    background-clip:content-box;
+  }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .region-select { max-width:64px; padding-right:16px; font-size:var(--fs-micro); }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav button { flex:1 1 44px; max-width:48px; width:44px; }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .masthead-nav button[aria-current] .nav-symbol { border-bottom:2px solid var(--accent); }
+  html:not([data-text-size=large]) #root .soonami-masthead[data-page=wave] .soonami-brand { padding:0 1px 8px; width:26px; }
+  html:not([data-text-size=large]) #main[data-page=wave]+.source-footer,
+  html:not([data-text-size=large]) #main[data-page=wave]+.source-footer .source-footer-row { height:44px; padding-block:0; border:0; }
+  html:not([data-text-size=large]) #main[data-page=wave]+.source-footer :is(button,a) { display:flex; align-items:center; min-height:44px; }
+  .wave-view { row-gap:0; }
+  .wave-view .wave-panel { gap:1px; }
 }

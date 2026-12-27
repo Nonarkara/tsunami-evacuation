@@ -1,8 +1,9 @@
-/** Local preview only. Uses playwright-core and the same CHROME setting as Non-Slop. */
+/** Local preview or the canonical public deployment. Uses playwright-core and the same CHROME setting as Non-Slop. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:4198');
-assert.ok(['localhost','127.0.0.1'].includes(origin.hostname));
+const local=['localhost','127.0.0.1'].includes(origin.hostname);
+assert.ok(local || origin.origin==='https://tsunami.nonarkara.org');
 const browser = await chromium.launch({executablePath:process.env.CHROME, args:['--enable-unsafe-swiftshader']});
 try {
   const page = await browser.newPage({reducedMotion:'reduce'});
@@ -19,9 +20,11 @@ try {
     await buttons.first().waitFor();
     assert.ok(await visible());
     // Restore the original overlap in isolation. The same check must reject it.
+    if(local){
     const bad=await page.addStyleTag({content:'.wave-stage .wave-map{position:absolute;grid-area:auto;inset:0;z-index:5}'});
     assert.equal(await visible(),false);
     await bad.evaluate(el=>el.remove());
+    }
     await page.setViewportSize({width:390,height:844});
     await page.locator('.wave-faces .wave-sources').click();
     await page.locator('dialog[open] [data-line=arrow]').waitFor();
@@ -30,6 +33,10 @@ try {
     const lens=page.locator('.street-eye[data-moving]');
     await lens.waitFor({timeout:60000});
     assert.ok(Number(await lens.getAttribute('data-moving'))>0);
+    if(process.env.STREET_SHOTS){
+      await page.waitForTimeout(750);
+      await page.screenshot({path:process.env.STREET_SHOTS+'/'+lang+'-street.jpg',quality:92});
+    }
     const slider=page.locator('.wave-tide input');
     const time=await slider.inputValue();
     await page.locator('.wave-play button').click();
@@ -46,9 +53,9 @@ try {
           box('.wave-count').bottom<=box('.wave-safety').top+1 &&
           document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight;
       });
-      if (width===667 && process.env.STREET_SHOTS) {
+      if ([320,390,667,1024,1440].includes(width) && process.env.STREET_SHOTS) {
         await page.waitForTimeout(300);
-        await page.screenshot({path:process.env.STREET_SHOTS+'/final-'+lang+width+'.jpg',quality:90,timeout:60000});
+        await page.screenshot({path:process.env.STREET_SHOTS+'/final-'+lang+width+'x'+height+'.jpg',quality:90,timeout:60000});
       }
       console.log(lang,width,height,fit);
       assert.ok(fit,lang+' '+width+'×'+height+' geometry');
@@ -65,5 +72,5 @@ try {
   await page.evaluate(()=>{location.hash='wave';});
   await buttons.first().waitFor();
   assert.deepEqual(failures,[]);
-  console.log('STREET_PASS: two languages, 14 sizes, playback, switch, overlap mutation');
+  console.log('STREET_PASS',origin.origin,'two languages, 14 sizes, playback, switch', local?'and overlap mutation':'');
 }finally{await browser.close();}

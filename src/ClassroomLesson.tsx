@@ -92,7 +92,10 @@ export function ClassroomLesson({ language, data, model, person, settings, secon
     }, null, 2), 'application/json');
   }
 
-  return <section className="classroom-lesson" lang={language} aria-label={t('Evacuation lesson', 'บทเรียนอพยพ')}>
+  const lesson = language === 'th'
+    ? { lang: 'th', 'aria-label': 'บทเรียนอพยพ' }
+    : { lang: 'en', 'aria-label': 'Evacuation lesson' };
+  return <section className="classroom-lesson" {...lesson}>
     <div className="classroom-events" aria-label={t('Key moments — jump to an event', 'จุดสำคัญ — ไปยังเหตุการณ์')}>
       {moments.map(moment => <button key={moment.id} onClick={() => onJump(moment.seconds, moment.focus)}
         aria-label={`${moment.label} ${waitClock(moment.seconds)}`}
