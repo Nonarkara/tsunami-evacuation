@@ -373,7 +373,7 @@ export function StudyMap({
 
       {failed && (
         <div className="map-fallback-banner" role="alert">
-          Satellite tiles unavailable. Try the topographic layer or retry later. No offline basemap is installed.
+          Satellite tiles unavailable. Try the topographic layer or retry later. This app has no offline basemap.
         </div>
       )}
 

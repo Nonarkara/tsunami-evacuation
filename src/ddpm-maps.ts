@@ -92,7 +92,7 @@ export function parseRiskVillages(value: unknown): RiskVillageSnapshot {
     const props = feature.properties;
     if (!finite(lon) || !finite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) throw new Error('Risk-village coordinate is invalid');
     if (props.pname !== 'พังงา' || !finite(props.X_Long) || !finite(props.Y_Lat) || Math.abs(lon - props.X_Long) > 1e-6 || Math.abs(lat - props.Y_Lat) > 1e-6) throw new Error('Risk-village point does not match the source longitude and latitude');
-    if (!finite(props.X) || Math.abs(props.X) <= 180) throw new Error('Projected X was stored where a longitude belongs');
+    if (!finite(props.X) || Math.abs(props.X) <= 180) throw new Error('Expected a projected X coordinate outside the longitude range');
     if (!finite(props.Height)) throw new Error('Height must remain the raw source number');
     if ('inundationDepth' in props || 'depth' in props || 'runup' in props) throw new Error('Snapshot must not add a depth interpretation');
     const hit = villageHit(props);

@@ -48,7 +48,7 @@ test('official Khao Lak sheets are external DDPM files with the published credit
   assert.match(ddpmKhaoLakSheets[2].en, /2030/);
 });
 
-test('a depth field or a moved coordinate is rejected', () => {
+test('the village parser rejects a depth field or a moved coordinate', () => {
   const moved = structuredClone(snapshot);
   moved.features[0].geometry.coordinates = [98, 8];
   assert.throws(() => parseRiskVillages(moved), /longitude/);

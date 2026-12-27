@@ -53,7 +53,8 @@ with sync_playwright() as p:
     headed = os.environ.get("SOONAMI_SMOKE_HEADED") == "1"
     for engine in engines:
         launch_args = ["--use-gl=angle"] if headed and engine.name == "chromium" else []
-        browser = engine.launch(headless=not headed, args=launch_args)
+        executable = os.environ.get("SOONAMI_WEBKIT_EXECUTABLE") if engine.name == "webkit" else None
+        browser = engine.launch(headless=not headed, args=launch_args, executable_path=executable)
         print(f"{engine.name} {browser.version}", flush=True)
         for lang in ("en", "th"):
             for w, h in SIZES:

@@ -31,7 +31,7 @@ test('nice axis ceilings', () => {
   assert.equal(niceCeil(0), 1);
 });
 
-test('a false full-population stack is rejected rather than renormalized', () => {
+test('the chart rejects an incorrect population total without rescaling the shares', () => {
   assert.deepEqual(reconciledShares([20, 80], 100), [20, 80]);
   assert.equal(reconciledShares([20, 70], 100), null);
   assert.equal(reconciledShares([20, 90], 100), null);

@@ -11,7 +11,7 @@ export function localPlaceCopy(place:Place,language:ManualLanguage) {
   const study=place.name==='Bang Niang';
   const description=language==='th'
     ? study?'มีแบบฝึกโครงข่ายเดินที่อ้างอิง OpenStreetMap แต่เส้นทางและปลายทางยังไม่ได้รับอนุมัติให้อพยพจริง':'มุมมองนี้ใช้สำรวจบริบททางภูมิศาสตร์ ยังไม่เชื่อมต่อเส้นทางอพยพที่ได้รับอนุมัติ บัญชีจุดอพยพ หรือแบบจำลองน้ำท่วมเฉพาะสถานที่นี้'
-    : study?'A sourced OpenStreetMap walking-network exercise is available. Its paths and endpoint have not been approved for evacuation.':'This view provides geographic context. No approved evacuation route, refuge inventory or local inundation model is connected for this place.';
+    : study?'This walking exercise uses OpenStreetMap. Its paths and endpoint lack evacuation approval.':'This view provides geographic context. No approved evacuation route, refuge inventory or local inundation model is connected for this place.';
   if(language==='en')return {...place,description};
   return {...place,description,
     actionableDirective:commonTh[place.actionableDirective]??place.actionableDirective,

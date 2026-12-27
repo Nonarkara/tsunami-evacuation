@@ -12,6 +12,6 @@ for(const r of rows){
  if(r.page==='explore'&&(!r.stage||r.stage.top>44.5))failures.push(`${r.width}x${r.height}: extra band above map`);
  if(r.page==='explore'&&(r.flatMapTop===undefined||r.flatMapTop===null||r.flatMapTop>44.5))failures.push(`${r.width}x${r.height}: extra band above the flat 2D map`);
 }
-if(!(oldTop>44.5))failures.push('Previous stacked-band failure was not established.');
+if(!(oldTop>44.5))failures.push('The earlier stacked bands must push the map below 44.5 px.');
 console.log(JSON.stringify({cases:rows.length,previousMapTop:oldTop,currentMapTopLimit:44,status:failures.length?'FAIL':'BANNER_PASS',failures},null,2));
 if(failures.length)process.exitCode=1;

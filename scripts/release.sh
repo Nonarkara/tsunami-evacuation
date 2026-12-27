@@ -53,7 +53,16 @@ npm run verify:pages:live
 step='public classroom journey'
 "${SOONAMI_CLASSROOM_PYTHON:-python3}" scripts/check-classroom.py --origin "$origin" --out output/release-classroom-live.json
 step='public Results pagination'
-npm run verify:pagination
+if [ -n "${SOONAMI_FIREFOX_HOME:-}" ]; then
+    python3 scripts/check-results-pagination.py "$origin" --engine chromium
+    "$SOONAMI_CLASSROOM_PYTHON" scripts/check-results-pagination.py "$origin" --engine webkit
+    mkdir -p "$SOONAMI_FIREFOX_HOME/Library" "$SOONAMI_FIREFOX_HOME/Documents" "$SOONAMI_FIREFOX_HOME/Downloads"
+    HOME="$SOONAMI_FIREFOX_HOME" CFFIXED_USER_HOME="$SOONAMI_FIREFOX_HOME" \
+        PLAYWRIGHT_BROWSERS_PATH="$SOONAMI_FIREFOX_BROWSERS" \
+        "$SOONAMI_CLASSROOM_PYTHON" scripts/check-results-pagination.py "$origin" --engine firefox
+else
+    npm run verify:pagination
+fi
 step='public printed drill record'
 python3 scripts/check-print-record.py "$origin"
 step='release receipts'

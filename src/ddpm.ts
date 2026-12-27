@@ -116,7 +116,7 @@ export const ddpmDatasetEvidence: SpatialEvidence = {
   limitations: [
     'Full CSV inspected; no records are mapped or used for routing.',
     'Source point method, coordinate reference system and positional accuracy are not independently verified.',
-    'Height units and meaning are not verified; Risk codes are not interpreted as severity or probability.',
+    'We could not verify what Height measures or its units. We do not treat Risk codes as severity or probability.',
     'Dataset update date, resource modification and catalog modification are separate dates; observation dates remain unknown.',
   ],
 };

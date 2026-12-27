@@ -9,7 +9,7 @@ export function validateContract(contract) {
     !Array.isArray(contract.cases) ||
     !contract.cases.length
   )
-    throw new Error("A version:1 contract with named cases is required.");
+    throw new Error("Provide a version:1 contract with named cases.");
   const ids = new Set();
   for (const c of contract.cases) {
     if (
@@ -43,7 +43,7 @@ export function validateContract(contract) {
         throw new Error(`${c.id}/${r.id}: firstScreen must be boolean.`);
       const limits = ["maxHeight", "maxWidth", "minHeight", "minWidth"];
       if (!limits.some((k) => r[k] !== undefined))
-        throw new Error(`${c.id}/${r.id}: a measurable budget is required.`);
+        throw new Error(`${c.id}/${r.id}: specify a measurable budget.`);
       for (const k of limits)
         if (r[k] !== undefined && !number(r[k]))
           throw new Error(
