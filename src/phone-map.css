@@ -45,7 +45,7 @@
   #root > header[data-page=explore] :is(.masthead-nav button,.soonami-brand,.region-select,.reading-trigger) { box-sizing: border-box; min-height: 44px; height: 44px; padding: 0 1px 8px; border: 0; background-clip: content-box; margin: 0; min-width: 0; box-shadow: none; justify-content: center; }
   #root > header[data-page=explore] .masthead-nav button { flex: 1 1 0; width: 0; min-width: 0; }
   #root > header[data-page=explore] .masthead-action-group button { width: 44px; }
-  #root > header[data-page=explore] .banner-overflow { width: clamp(32px,calc(100vw - 352px),44px); }
+  #root > header[data-page=explore] .banner-overflow { width: 44px; flex: none; }
   #root > header[data-page=explore] .region-picker-wrap select { width: clamp(44px,calc(100vw - 352px),100px); padding-right: 12px; font-size: var(--fs-micro); }
   #root > header[data-page=explore] .soonami-brand { width: 44px; }
   #root > header[data-page=explore] .masthead-nav button[aria-current] .nav-symbol { color: var(--accent); }
@@ -148,3 +148,17 @@
 
 .panel-recovery { max-width: 36em; padding: 8px 12px; }
 .panel-recovery a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+
+@media screen and (width < 396px) and (orientation:portrait) {
+  #root > header[data-page=explore] .masthead-brand-group:not(:has(.region-picker-wrap)) { display: none; }
+  #root > header[data-page=explore] .banner-overflow {
+    width: clamp(64px, calc(100vw - 308px), 86px);
+    font-size: 12px;
+    line-height: 14px;
+    white-space: normal;
+    background-color: #234967;
+    color: var(--paper);
+  }
+  .reading-dialog .banner-context .dialog-region-field { display: grid; gap: 2px; }
+  .reading-dialog .banner-context .dialog-region { min-height: 44px; }
+}

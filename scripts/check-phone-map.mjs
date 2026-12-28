@@ -13,7 +13,7 @@ try {
     await page.locator('.terrain-rehearsal[data-state=ready]').waitFor({timeout:45000});
     await page.locator('.classroom-console .rehearsal-play').waitFor();
     await page.evaluate(() => document.fonts.ready);
-    for (const [width,height] of [[390,844],[430,932],[412,820],[375,812],[360,740],[320,700],[390,600]]) {
+    for (const [width,height] of [[390,844],[393,852],[395,844],[396,844],[414,896],[430,932],[412,820],[375,812],[360,740],[320,700],[390,600]]) {
       await page.setViewportSize({width,height});
       await page.waitForTimeout(400);
       const measure = () => page.evaluate(() => {
@@ -43,7 +43,14 @@ try {
               (element.closest('header') && (!hit(x,r.bottom-2) || r.bottom > map.top+0.5))) misses.push(label);
           if ((r.width < 44 || r.height < 44) && !element.closest('.terrain-credits')) small.push(label);
         }
-        return {share: map.width*map.height/(innerWidth*innerHeight), top:map.top, header:header.height, misses, small};
+        const more = document.querySelector('.banner-overflow');
+        const button = more.getBoundingClientRect();
+        for (const x of [button.left+2,button.right-2]) {
+          for (const y of [button.top+2,button.bottom-2]) {
+            if (!more.contains(document.elementFromPoint(x,y))) misses.push('More corner');
+          }
+        }
+        return {more:[button.width,button.height],share: map.width*map.height/(innerWidth*innerHeight), top:map.top, header:header.height, misses, small};
       });
       const report = await measure();
       console.log(lang,width,height,JSON.stringify(report));
@@ -64,8 +71,35 @@ try {
       assert.equal(report.header,36);
       assert.ok(report.top <= 44 && report.share >= 0.60);
       assert.deepEqual(report.misses,[]);
-      if (width >= 390 && height >= 844) assert.ok(report.small.length <= 1);
+      assert.ok(report.more.every(size => size >= 44), 'More must be at least 44px on both axes');
+      if (width >= 390 && height >= 844) assert.deepEqual(report.small,[]);
+      if (width === 390 && height === 844 || [320,395,396,414].includes(width)) {
+        const button = page.locator('.banner-overflow');
+        await button.tap({position:{x:report.more[0]-3,y:41}});
+        const dialog = page.locator('dialog[open]').first();
+        await dialog.waitFor({timeout:5000});
+        if (width < 396) {
+          const region = dialog.locator('.dialog-region');
+          await region.waitFor({timeout:5000});
+          assert.equal(await region.inputValue(),'0');
+          assert.ok((await region.boundingBox()).height >= 44);
+        }
+        await dialog.locator('.reading-close').first().tap();
+        await dialog.waitFor({state:'hidden'});
+        if (process.env.MORE_SHOTS && [320,390,395,396].includes(width))
+          await page.screenshot({path:process.env.MORE_SHOTS+'/'+lang+width+'.png'});
+      }
     }
+    await page.setViewportSize({width:390,height:844});
+    const more = page.locator('.banner-overflow');
+    await more.press('Enter');
+    await page.locator('.dialog-region').focus();
+    await page.setViewportSize({width:396,height:844});
+    await page.locator('dialog[open] .reading-close:focus').waitFor({timeout:5000});
+    await page.keyboard.press('Escape');
+    await page.locator('.region-picker-wrap select').focus();
+    await page.setViewportSize({width:390,height:600});
+    await page.locator('.banner-overflow:focus').waitFor({timeout:5000});
     const moments = page.locator('.moment-toggle');
     await moments.press('Enter');
     await page.locator('#exercise-moments button:focus').waitFor({timeout:5000});

@@ -154,6 +154,42 @@ function App() {
     setSelectedPlace(coastalRegions[idx].id === "khao-lak" ? 2 : 0);
   }
 
+  // Nine separate 44px targets need 396px. On narrower phones the
+  // current region opens the same dialog as the other map controls.
+  const [narrow, setNarrow] = useState(() => matchMedia('(width < 396px) and (orientation:portrait)').matches);
+  useEffect(() => {
+    const query = matchMedia('(width < 396px) and (orientation:portrait)');
+    const update = () => {
+      // Move focus before React removes the old select. Keep it inside an
+      // open dialog, or on the button that now contains the region.
+      const active = document.activeElement;
+      if (active?.id === 'region-select') {
+        const target = active.closest('dialog[open]')?.querySelector<HTMLButtonElement>('.reading-close')
+          ?? document.querySelector<HTMLButtonElement>('.soonami-masthead .banner-overflow');
+        target?.focus({preventScroll:true});
+      }
+      setNarrow(query.matches);
+    };
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  const combined = tab === 'explore' && narrow;
+  const regionLabel = t(["Khao Lak","Phuket","Krabi","Satun/ Trang","Ranong","Gulf"][regionIdx],["เขาหลัก","ภูเก็ต","กระบี่","สตูล/ ตรัง","ระนอง","อ่าวไทย"][regionIdx]);
+  const regionTitle = t('Select coastal region', 'เลือกภูมิภาคชายฝั่ง');
+  const regionSelect = <select
+    id="region-select"
+    className={combined ? 'dialog-region' : 'region-select'}
+    title={t(region.shortName,region.thaiName)}
+    value={regionIdx}
+    onChange={(e) => handleRegionChange(Number(e.target.value))}
+  >
+    {coastalRegions.map((r, i) => (
+      <option key={r.id} value={i}>
+        {t(["Khao Lak", "Phuket", "Krabi", "Satun/Trang", "Ranong", "Gulf coast"][i],["เขาหลัก","ภูเก็ต","กระบี่","สตูล/ตรัง","ระนอง","อ่าวไทย"][i])}
+      </option>
+    ))}
+  </select>;
+
   const placeConsole = (
         <div className="console-section" id="console-place">
           <div className="directive-header">
@@ -251,26 +287,11 @@ function App() {
             </div>
           </a>
 
-          {/* Whole Country Coastal Region Selector */}
-          <div className="region-picker-wrap">
-            <span aria-hidden="true" className="region-compact">{t(["Khao Lak","Phuket","Krabi","Satun/ Trang","Ranong","Gulf"][regionIdx],["เขาหลัก","ภูเก็ต","กระบี่","สตูล/ ตรัง","ระนอง","อ่าวไทย"][regionIdx])}</span>
-            <label htmlFor="region-select" className="sr-only">
-              {t('Select Coastal Region','เลือกภูมิภาคชายฝั่ง')}
-            </label>
-            <select
-              id="region-select"
-              className="region-select"
-              title={t(region.shortName,region.thaiName)}
-              value={regionIdx}
-              onChange={(e) => handleRegionChange(Number(e.target.value))}
-            >
-              {coastalRegions.map((r, i) => (
-                <option key={r.id} value={i}>
-                  {t(["Khao Lak", "Phuket", "Krabi", "Satun/Trang", "Ranong", "Gulf coast"][i],["เขาหลัก","ภูเก็ต","กระบี่","สตูล/ตรัง","ระนอง","อ่าวไทย"][i])}
-                </option>
-              ))}
-            </select>
-          </div>
+          {!combined && <div className="region-picker-wrap">
+            <span aria-hidden="true" className="region-compact">{regionLabel}</span>
+            <label htmlFor="region-select" className="sr-only">{regionTitle}</label>
+            {regionSelect}
+          </div>}
         </div>
 
         {/* Section console: each glyph opens the real contents of its section */}
@@ -285,7 +306,8 @@ function App() {
           }
         />
 
-        {tab==='explore'&&<BannerDock scene={modelView==='terrain'} onDock={setBannerDock} context={<>
+        {tab==='explore'&&<BannerDock language={language} regionLabel={combined ? regionLabel : undefined} scene={modelView==='terrain'} onDock={setBannerDock} context={<>
+          {combined && <label className="dialog-region-field">{regionTitle}{regionSelect}</label>}
           <select aria-label="Model view / มุมมอง" title="Terrain, published outcomes or street linework" value={modelView} onChange={e=>{const view=e.target.value;if(view==='manga'){setRegionIdx(0);setSelectedPlace(2);}setModelView(view);}}><option value="terrain">{t('Terrain','ภูมิประเทศ')}</option><option value="evidence">{t('Results','ผลลัพธ์')}</option><option value="manga">{t('Street linework (ink)','เค้าโครงถนน (มังงะ)')}</option></select>
                 <label className="area-selector"><span className="sr-only">Area / พื้นที่</span>
                   <select aria-label={t('Select coastal area','เลือกพื้นที่ชายฝั่ง')} value={selectedPlace} onChange={e=>{setSelectedPlace(Number(e.target.value));if(modelView==='manga')setModelView('terrain');}}>{region.places.map((p,i)=><option key={p.name} value={i}>{i+1} · {t(p.name,p.thaiName)}</option>)}</select>

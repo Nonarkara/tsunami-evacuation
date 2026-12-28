@@ -7,7 +7,7 @@ export function DockControls({target,children}:{target:HTMLElement|null;children
   return target?createPortal(children,target):null;
 }
 
-export function BannerDock({context,onDock,scene}:{context:ReactNode;onDock:(node:HTMLDivElement|null)=>void;scene:boolean}) {
+export function BannerDock({context,onDock,scene,language,regionLabel}:{language:'th'|'en';regionLabel?:string;context:ReactNode;onDock:(node:HTMLDivElement|null)=>void;scene:boolean}) {
   const [wide,setWide]=useState(()=>matchMedia('(min-width:1100px)').matches);
   const [medium,setMedium]=useState(()=>matchMedia('(min-width:760px)').matches);
   useEffect(()=>{
@@ -25,11 +25,11 @@ export function BannerDock({context,onDock,scene}:{context:ReactNode;onDock:(nod
     media.addEventListener('change',change);middle.addEventListener('change',change);
     return()=>{media.removeEventListener('change',change);middle.removeEventListener('change',change);};
   },[]);
-  const mapLabel = document.documentElement.lang === 'th'
+  const mapLabel = language === 'th'
     ? { lang: 'th', title: 'เครื่องมือแผนที่' }
     : { lang: 'en', title: 'Map controls' };
   const controls=<><div className="banner-context">{context}</div><div className="banner-scene" ref={onDock} hidden={!scene}/></>;
   if(wide)return <div className="banner-dock">{controls}</div>;
   if(medium)return <div className="banner-dock"><div className="banner-context">{context}</div><span hidden={!scene}><ReadingDialog compact language={mapLabel.lang === 'th' ? 'th' : 'en'} title={mapLabel.title} triggerLabel="⋯" className="banner-overflow"><div className="banner-scene" ref={onDock} hidden={!scene}/></ReadingDialog></span></div>;
-  return <ReadingDialog compact language={mapLabel.lang === 'th' ? 'th' : 'en'} title={mapLabel.title} triggerLabel="⋯" className="banner-overflow">{controls}</ReadingDialog>;
+  return <ReadingDialog compact language={mapLabel.lang === 'th' ? 'th' : 'en'} title={regionLabel ? mapLabel.title+' · '+regionLabel : mapLabel.title} triggerLabel={regionLabel ? regionLabel+' ⋯' : '⋯'} className="banner-overflow">{controls}</ReadingDialog>;
 }
