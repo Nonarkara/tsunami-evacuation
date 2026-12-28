@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { streetBrowser } from './street-browser.mjs';
 
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:4199').origin;
-assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+assert.ok(origin === 'https://tsunami.nonarkara.org' || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin));
 const browser = await streetBrowser();
 try {
   for (const [tab,file,retry,ready] of [

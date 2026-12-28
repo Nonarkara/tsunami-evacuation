@@ -1,0 +1,204 @@
+{
+  "source": "ba37cce0c9b5da09e973a7990fef8709dff811c2",
+  "origin": "https://tsunami.nonarkara.org",
+  "versions": [
+    {
+      "version_id": "54b02c7d-59ad-4075-8f8c-6a5ba40b6cad",
+      "percentage": 100
+    }
+  ],
+  "rendering": {
+    "before": [
+      {
+        "dpr": 1,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 12.6,
+        "p95Ms": 26.1,
+        "demRequests": 66,
+        "uniqueDEM": 38
+      },
+      {
+        "dpr": 2,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 11.7,
+        "p95Ms": 26.1,
+        "demRequests": 57,
+        "uniqueDEM": 36
+      },
+      {
+        "dpr": 3,
+        "width": 1170,
+        "height": 1560,
+        "pixels": 1825200,
+        "cssWidth": 390,
+        "medianMs": 11.9,
+        "p95Ms": 26.1,
+        "demRequests": 60,
+        "uniqueDEM": 37
+      }
+    ],
+    "split": [
+      {
+        "dpr": 1,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 11.4,
+        "p95Ms": 26.1,
+        "demRequests": 65,
+        "uniqueDEM": 35
+      },
+      {
+        "dpr": 2,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 11.5,
+        "p95Ms": 26.1,
+        "demRequests": 62,
+        "uniqueDEM": 35
+      },
+      {
+        "dpr": 3,
+        "width": 1170,
+        "height": 1560,
+        "pixels": 1825200,
+        "cssWidth": 390,
+        "medianMs": 11,
+        "p95Ms": 25.6,
+        "demRequests": 73,
+        "uniqueDEM": 37
+      }
+    ],
+    "local-scale": [
+      {
+        "dpr": 1,
+        "width": 390,
+        "height": 520,
+        "pixels": 202800,
+        "cssWidth": 390,
+        "medianMs": 11.5,
+        "p95Ms": 26.8,
+        "demRequests": 46,
+        "uniqueDEM": 33
+      },
+      {
+        "dpr": 2,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 13.7,
+        "p95Ms": 27.1,
+        "demRequests": 53,
+        "uniqueDEM": 36
+      },
+      {
+        "dpr": 3,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 10.8,
+        "p95Ms": 26.8,
+        "demRequests": 55,
+        "uniqueDEM": 37
+      }
+    ],
+    "live-scale": [
+      {
+        "dpr": 1,
+        "width": 390,
+        "height": 520,
+        "pixels": 202800,
+        "cssWidth": 390,
+        "medianMs": 16.7,
+        "p95Ms": 17.9,
+        "demRequests": 52,
+        "uniqueDEM": 36
+      },
+      {
+        "dpr": 2,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 16.7,
+        "p95Ms": 18,
+        "demRequests": 52,
+        "uniqueDEM": 36
+      },
+      {
+        "dpr": 3,
+        "width": 780,
+        "height": 1040,
+        "pixels": 811200,
+        "cssWidth": 390,
+        "medianMs": 16.7,
+        "p95Ms": 18.4,
+        "demRequests": 34,
+        "uniqueDEM": 24
+      }
+    ]
+  },
+  "output": [
+    "Studio output { reused: 117, bytesReused: 11836003, written: 10, removed: 9 }",
+    "Studio output { reused: 127, bytesReused: 13831337, written: 0, removed: 0 }"
+  ],
+  "checks": [
+    "PASS Data: /Volumes/Data/Projects/Tsunami Evacuation/app",
+    "PASS Data: /Volumes/Data/Projects/Tsunami Evacuation/.studio",
+    "RELEASE_READY 20",
+    "edge PASS",
+    "scale PASS",
+    "panel PASS",
+    "phone PASS",
+    "classroom PASS",
+    "webkit PASS",
+    "firefox PASS",
+    "chromium PASS",
+    "smoke PASS",
+    "viewport PASS",
+    "playback PASS",
+    "geometry PASS",
+    "pages PASS",
+    "print PASS",
+    "walk PASS",
+    "street PASS",
+    "render PASS",
+    "SERVED_BYTES_PASS — 2 entry bundles, 18 served paths and captured measurements",
+    "  \"status\": \"BOUNDS_PASS\",",
+    "  \"status\": \"BANNER_PASS\",",
+    "PASS 16 Results cases, 6 data dialogs and Thai landscape pagination.",
+    "PASS 49 browser geometry receipts; original caption, dialog and unenlarged text rejected.",
+    "PASS: 36 primary cases, 6 task pairs, 4 expanded dialogs, 11 edges; old 900px dialog rejected.",
+    "PASS 16 fresh manga geometry cases; original220/260px caps, an overlaid control row and a duplicate row rejected."
+  ],
+  "browsers": {
+    "webkit": "RESULTS_PAGINATION_PASS: 14 cases (webkit, en + th), every package choice, ladder and chart each on one page, ladder fixed in place",
+    "firefox": "RESULTS_PAGINATION_PASS: 14 cases (firefox, en + th), every package choice, ladder and chart each on one page, ladder fixed in place",
+    "chromium": "RESULTS_PAGINATION_PASS: 14 cases (chromium, en + th), every package choice, ladder and chart each on one page, ladder fixed in place"
+  },
+  "recovery": [
+    "PANEL_RECOVERY_PASS en",
+    "PANEL_RECOVERY_PASS th",
+    "RETRY_PASS explore",
+    "RETRY_PASS wave"
+  ],
+  "visual": [
+    "non-slop render https://tsunami.nonarkara.org  ·  OK",
+    "  map/data share of first screen: desktop 63% · phone 62%   bars: top 36px bottom 28px",
+    "  boxes 10 · shadows 2 · radii 0 · pills 0 · font sizes 6 · longest prose line 30.8em",
+    "  contrast fails 0 of 86 · small phone targets 1 of 30 · focus invisible 0 of 14 tabbed · 320px overflow no",
+    "  examples: target 38×44 \"⋯\"",
+    "Verdict: OK  (points 0; ≥6 SLOP, 3–5 REVIEW)"
+  ]
+}

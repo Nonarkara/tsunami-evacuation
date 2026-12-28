@@ -29,3 +29,23 @@ The phone test passed 14 standard portrait cases. Contrast checks passed. The re
 Astra independently reviewed the recovery states at 390, 1024, 1440 and short landscape widths. No blocking visual issue remained. The reviewer requested a real keyboard activation instead of a trial click. The final browser test opened the link with Enter, verified the Research view and isolated opener in the new tab, then checked the original Plan input after returning. Both languages passed. The checks used Chromium. Repeat WebKit, Firefox, physical-device and production verification at release.
 
 The private Studio checker in the parent folder now treats missing notes and redirected files as review items. The six recorded local file digests matched, the tar contents matched the five notes and every revision in the comparison list was present in the restored bundle. This checks the handoff snapshot only.
+
+## Production follow-up · 28 December 2026
+
+[Deployed source ba37cce](https://github.com/Nonarkara/tsunami-evacuation/commit/ba37cce0c9b5da09e973a7990fef8709dff811c2) was pushed to main and served on [the custom domain](https://tsunami.nonarkara.org/). Cloudflare assigned version `54b02c7d-59ad-4075-8f8c-6a5ba40b6cad` 100% of traffic. The earlier local assessment above records the state before deployment.
+
+[Measurements](evidence/astra-2026-12-28/measurements.json) · [WebKit journey](evidence/astra-2026-12-28/classroom.json) · [Public phone capture](evidence/astra-2026-12-28/phone.png)
+
+Explore and the wave map use display scale clamped to 1–2. On the 390×844 Explore viewport the live WebGL buffer measured 390×520 at 1× and 780×1040 at 2× and 3×. Compared with the old local buffer this cuts the pixel count by 75%, 0% and 55.6% respectively. Astra reviewed route lines, contour labels, arrows and endpoints at all three densities. The 1× image is slightly softer. Camera positions and loading times can differ. The 45 animation-frame intervals per sample show scheduling variability. They cannot establish sustained frame rate, battery life or hardware load.
+
+The measurements include a browser-only trial duplicating the elevation source for hillshade. It recorded 200 local elevation tile requests across three runs versus 183 with the shared source. Timing and tile coverage differed between runs. There was no compelling improvement to justify duplication. MapLibre can still warn about sharing the source. No elevation values or simulation inputs changed.
+
+The guarded Studio build now compares actual output bytes and replaces changed files individually, installing HTML last. A repeat build kept all 127 files (13,831,337 bytes) in place. Vite still generates temporary bundles and the comparison reads files on Data. A failed local build requires a successful rerun before deployment. Keep the previous Cloudflare version available. The build rejects ambiguous path spellings including case-only renames before synchronizing, and checks the output inventory. Tests cover corruption of equal-length files, stale outputs, links, case conflicts and missing bundles.
+
+Local checks passed 127 TypeScript, 15 Python and 19 release, geometry and build tests. After the APFS guard change the sync test and repeat build also passed. The live checks verified the following.
+
+- All 20 release readiness files matched. Both entry bundles, 18 served paths and recorded measurement hashes passed verification.
+- WebKit classroom, 42 cross-browser Results cases, bilingual keyboard and draft recovery, both simulated stalled downloads, and 14 standard portrait phone cases passed.
+- 40 bounds cases, 60 banner cases, 16 playback layouts, six dialogs, Thai landscape, 49 geometry receipts, 36 primary resume cases and 16 manga cases passed.
+- 38 reading pages had no blank, hole or fragment pages. Thirty split a block. Printed record, walkthrough and street replay passed.
+- Source and rendered audits scored zero. The live audit measured 62% phone and 63% desktop map coverage, a 36px masthead, zero contrast failures and visible focus on 14 tested controls. More remains 38×44px at 390px. Measurements used browser emulation. Physical-device checks and M5L retirement remain open.

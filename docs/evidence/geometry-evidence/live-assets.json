@@ -1,7 +1,7 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "0a0e7c915f58e1d6c858de7862b786c3192c4f71",
-  "capturedAt": "2026-12-27T19:25:02+00:00",
+  "commit": "ba37cce0c9b5da09e973a7990fef8709dff811c2",
+  "capturedAt": "2026-12-28T10:52:56+00:00",
   "sections": [
     "orchestration",
     "orchestration-expanded",
@@ -15,32 +15,32 @@
     {
       "path": "/",
       "bytes": 1488,
-      "sha256": "47cf0aa0100152f42c9a1c6baffa6d7fe7f558dadd404681e93a2a6410670b4f"
+      "sha256": "8d60d6578689d78dc5e1cd0ec616b1625de37ac830dbac614ea001e864ac5ddf"
     },
     {
-      "path": "/assets/Drill-CnUcxIWY.js",
+      "path": "/assets/Drill-o8VYAU58.js",
       "bytes": 14249,
-      "sha256": "04c6df8a177666565ce42dc1a068b648e6608f6edc8f604ec0f29976cdbf1df9"
+      "sha256": "5974369a90975f64ba564b43aa6359b2c436e7e1a4f051f9718cc7894b41e38f"
     },
     {
-      "path": "/assets/EvacuationGuide-CvwlJAk4.js",
+      "path": "/assets/EvacuationGuide-B4fTLNaq.js",
       "bytes": 5948,
-      "sha256": "394c69a2f86b105223542fab52b2da2614bd0a2beda5d6c42f23705eab3bebf9"
+      "sha256": "5ca6c5b2b5b91496d23d377dddd4a22fa2adf0c3f5d5cbd60cf0f297a7494b29"
     },
     {
-      "path": "/assets/Prepare-Di1bX_2l.js",
+      "path": "/assets/Prepare-CDoMe2pw.js",
       "bytes": 11345,
-      "sha256": "3374857cec37b1cf70072396ff545995b608da10f54d1118824d1fae71c39a6e"
+      "sha256": "fcd551f96d308d7fef7c7c1d62d86ee47edb943223296cb4e1a08802bd099c17"
     },
     {
-      "path": "/assets/ResearchSection-BzRmCbOb.js",
+      "path": "/assets/ResearchSection-sFtDClr0.js",
       "bytes": 40371,
-      "sha256": "e8cc56d5a76ccbf951bf33796528e46c4f136ddafaaa9a4861eac10b5814ed53"
+      "sha256": "51d64dc49173ba6c369612be32e3118108683c38a9c3f941a50b0000fcf2faa3"
     },
     {
-      "path": "/assets/TerrainRehearsal-Ctv_k98g.js",
-      "bytes": 333953,
-      "sha256": "2fa816d8f7a50d8b4ce7f0f990de4a8aa42870adfd55d42adecf12bb4e704ac3"
+      "path": "/assets/TerrainRehearsal-DNQXoWYJ.js",
+      "bytes": 334020,
+      "sha256": "0ad0f770083e6ee88a08ef110cff1830435cb2612ba66320f6ccf3f4ca5849fa"
     },
     {
       "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
@@ -48,9 +48,9 @@
       "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/buildings-DgZmbyrG.js",
+      "path": "/assets/buildings-7G_18VSZ.js",
       "bytes": 1147017,
-      "sha256": "119c01dbc121d2d2c687fe853504df8d55c898a14f820f92873edee33664583d"
+      "sha256": "1d5a41a0114b83712c303f8b565172703718e2085edd4b2a68e5754f11bfe78b"
     },
     {
       "path": "/assets/buildings-qvkd0SPb.css",
@@ -58,14 +58,14 @@
       "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
     },
     {
-      "path": "/assets/index-CCrc2nsB.js",
-      "bytes": 378513,
-      "sha256": "1a7c97f6ad410dbf09b32cf9fbd19d0c10f6d66b7e9a43df39f2906cbea47824"
+      "path": "/assets/index-Cx03Q6wg.js",
+      "bytes": 379584,
+      "sha256": "ccd19d340dceeccb860cef691b121cbc4053eadb54d9b1eba6379e2633870c33"
     },
     {
-      "path": "/assets/index-q_Se7-G2.css",
-      "bytes": 151087,
-      "sha256": "bf659beed9522ed935e2ae38e36a48e7eb123324e289e7de6c99c0fb0fbfe051"
+      "path": "/assets/index-Dp7MpGC_.css",
+      "bytes": 151234,
+      "sha256": "3145acafb86731c3c622934d38b77c955f5fbe367413c1f25017143a5de8994d"
     },
     {
       "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",
@@ -107,22 +107,22 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/edges.json",
       "rows": 3,
-      "sha256": "db7cc5dfbede0a9fc5304e48d5b96ba06bce93a672bf1de7ff6566944ad58813"
+      "sha256": "a266f71038cc04f0eef930f1642133b7be58a053e984ab9fba717af6a446515d"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/expanded.json",
       "rows": 6,
-      "sha256": "868f8349be4e33d810a0b6f9277995e59c1a38501a5ea09884e2ee7b56e2847e"
+      "sha256": "0571eae6d99186b44a53fcdc215d39971ae43bb21a096b706c7345ae0942ef7b"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/geometry.json",
       "rows": 12,
-      "sha256": "957998bcf5d9e207ecc4e15af844b6b39b792ea146fccb68ec4d17753304561e"
+      "sha256": "a1eb3e07d763513b52ade61f81a285623e25569e3fef049713298dc3a12e4e0d"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/large-text.json",
       "rows": 6,
-      "sha256": "29bd9b5bbf9e8305979c914132b55009496c2b60e3fabb2b0a3b1cdb85bea309"
+      "sha256": "b591effc11b9493143d7ccb1b3cba1b63758ec79a6a0a0424f295d3fd7db60aa"
     },
     {
       "path": "docs/evidence/orchestration-2026-11-04/locate-edges.json",
@@ -132,12 +132,12 @@
     {
       "path": "docs/evidence/orchestration-2026-11-04/other-workspaces.json",
       "rows": 18,
-      "sha256": "2b09f8583e7ae9d9178630c88d1ed5c9b3b7f2df88520a18fb37a19777013033"
+      "sha256": "12991bc3f0af02ac0993df804b6dfaabb10a9761de7cb51731ad5b8d5dc75117"
     },
     {
       "path": "docs/evidence/recovery-2026-11-05/geometry.json",
       "rows": 16,
-      "sha256": "6046a03c037ec51307d86550a330fa0fc4e053a4182f751757c9e7e6d0dc7bf2"
+      "sha256": "3048b255b5956dc0dd114941591d67706561cd1dd07a85b57ed158a75fee9066"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/edges.json",
@@ -152,7 +152,7 @@
     {
       "path": "docs/evidence/resume-audit-2026-11-03/geometry.json",
       "rows": 36,
-      "sha256": "547b4d49f4a61dbf879a65ac7a4a3882f8c3f00b837e9c0510eafe04f9e032e3"
+      "sha256": "fa2b20d1c00ce47b742c61a01fbbb94a8cde42f7370c82e28c345a31728de0c8"
     },
     {
       "path": "docs/evidence/resume-audit-2026-11-03/task-visibility.json",
