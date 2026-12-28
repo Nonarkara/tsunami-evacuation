@@ -40,6 +40,10 @@ wrangler deploy --message "Git $(git rev-parse HEAD)"
 published=true
 step="public HTML and bundle propagation"
 node scripts/release-ready.mjs "$origin"
+step='edge response headers and missing files'
+node scripts/check-edge.mjs
+step='workspace isolation and keyboard navigation'
+node scripts/check-panel-recovery.mjs "$origin"
 step='public phone map, keyboard and touch targets'
 node scripts/check-phone-map.mjs "$origin"
 step='public Escape interaction and asset verification'

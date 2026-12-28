@@ -297,25 +297,29 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
   }), [buildings, region.id, selected, camera, language, sunMinute]);
   useEffect(() => {
     if (!areaPack) return;
-    const abort = new AbortController();
+    let disposed = false;
+    // A deadline should offer retry for unfinished parts. Unmount stays silent.
+    const deadline = new AbortController();
+    const timer = setTimeout(() => deadline.abort(), 45000);
+    const signal = deadline.signal;
     setDataFailures({});
     async function read<T>(url: string | undefined, part: keyof typeof dataFailures, parse: (value: unknown) => T, apply: (value: T) => void) {
       if (!url) return;
       try {
-        const response = await fetch(url, { signal: abort.signal });
+        const response = await fetch(url, { signal });
         if (!response.ok) throw new Error('Area dataset unavailable');
         const value = parse(await response.json());
-        if (!abort.signal.aborted) apply(value);
+        if (!signal.aborted) apply(value);
       } catch {
-        if (!abort.signal.aborted) setDataFailures(previous => ({ ...previous, [part]: true }));
+        if (!disposed) setDataFailures(previous => ({ ...previous, [part]: true }));
       }
     }
     if (!data) void read(areaPack.routesUrl, 'routes', parseExerciseRoutes, setData);
     if (!grid) void read(areaPack.terrainUrl, 'grid', parseTerrainGrid, setGrid);
     // Finer ground for the water. Without it the coarse grid above still draws the level.
-    if (!ground && region.id === 'khao-lak') loadGround('/data/khao-lak-ground.bin', abort.signal).then(setGround, () => undefined);
+    if (!ground && region.id === 'khao-lak') loadGround('/data/khao-lak-ground.bin', signal).then(value => { if (!signal.aborted) setGround(value); }, () => undefined);
     if (!hazard) void read(areaPack.hazardUrl, 'replay', value => parseHazardReplay(value, region.id), setHazard);
-    return () => abort.abort();
+    return () => { disposed = true; clearTimeout(timer); deadline.abort(); };
   }, [areaPack, dataAttempt]);
   const compareModel = useMemo(() => data && isStudy && walkCompare === 'compare' ? simulate(data, count, speed, width, 0, { count: runCount, speed: RUN_PACE }, undefined, plan) : undefined, [data, count, speed, width, runCount, walkCompare, isStudy, plan]);
   const current = useMemo(() => model ? frame(model, started ? seconds : -1) : undefined, [model, seconds, started]);
@@ -328,7 +332,7 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     let m: maplibregl.Map; registerHeights(); setContourGround(false);
     const heights = region.id === 'khao-lak' ? 'khaolak' as const : 'world' as const;
     try {
-      m = new maplibregl.Map({ container: host.current, center: isStudy ? [98.265, 8.669] : [region.center[1], region.center[0]], zoom: isStudy ? 13.6 : region.zoom, pitch: dimension === '2d' ? 0 : 58, bearing: -65, maxPitch: 130, minZoom: 5, maxZoom: 23, renderWorldCopies: false, pixelRatio: Math.max(window.devicePixelRatio || 1, 2), canvasContextAttributes: {antialias:true},
+      m = new maplibregl.Map({ container: host.current, center: isStudy ? [98.265, 8.669] : [region.center[1], region.center[0]], zoom: isStudy ? 13.6 : region.zoom, pitch: dimension === '2d' ? 0 : 58, bearing: -65, maxPitch: 130, minZoom: 5, maxZoom: 23, renderWorldCopies: false, pixelRatio: Math.min(2, Math.max(1, window.devicePixelRatio || 1)), canvasContextAttributes: {antialias:true},
         style: { version: 8, sources: {
           aerial: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri and contributors' },
           dem: { type: 'raster-dem', tiles: [`heights://${heights}/{z}/{x}/{y}`], encoding: 'terrarium', tileSize: 256, maxzoom: DEEPEST[heights], attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain © Mapzen / source credits</a>' }

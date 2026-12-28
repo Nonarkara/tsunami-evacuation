@@ -145,3 +145,6 @@
   #main .evidence-pane .hud-stat { display: grid; grid-template-columns: 4em minmax(0,1fr); align-items: center; }
   #main .evidence-pane .hud-labels span { display: block; line-height: 1.35; }
 }
+
+.panel-recovery { max-width: 36em; padding: 8px 12px; }
+.panel-recovery a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }

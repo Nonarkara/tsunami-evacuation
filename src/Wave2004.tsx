@@ -40,11 +40,20 @@ export default function Wave2004({ active }: { active: boolean }) {
   const begun = useRef(false);
 
   useEffect(() => {
-    const abort = new AbortController(); setFailed(undefined);
+    const abort = new AbortController();
+    let disposed = false;
+    const timer = setTimeout(() => abort.abort(), 45000);
+    setFailed(undefined);
     const read = <T,>(url: string) => fetch(url, { signal: abort.signal }).then(r => { if (!r.ok) throw new Error('File unavailable'); return r.json() as Promise<T>; });
     Promise.all([loadWave('/data/khao-lak-2004-wave.bin', abort.signal), read<Plan>('/data/khao-lak-plan.json'), read<Streets>('/data/khao-lak-crowd.json')])
-      .then(([w, p, s]) => { setWave(w); setPlan(p); setStreets(s); }).catch(() => { if (!abort.signal.aborted) setFailed('data'); });
-    return () => abort.abort();
+      .then(([w, p, s]) => {
+        if (disposed) return;
+        setWave(w); setPlan(p); setStreets(s);
+      }).catch(() => {
+        abort.abort();
+        if (!disposed) setFailed('data');
+      }).finally(() => clearTimeout(timer));
+    return () => { disposed = true; clearTimeout(timer); abort.abort(); };
   }, [attempt]);
 
   const story = useMemo(() => {
@@ -124,7 +133,7 @@ export default function Wave2004({ active }: { active: boolean }) {
     const width = host.current.clientWidth, phone = width < 600; let m: LibreMap;
     const view = { center: (phone ? [98.2505, 8.664] : [98.2545, 8.6725]) as [number, number], zoom: phone ? 13.1 + Math.min(0, Math.log2(width / 366)) : 13.35, pitch: 50, bearing: 88 };
     try {
-      m = new maplibregl.Map({ container: host.current, ...view, minZoom: 10, maxZoom: 17, maxPitch: 75, renderWorldCopies: false, attributionControl: false,
+      m = new maplibregl.Map({ container: host.current, pixelRatio: Math.min(2, Math.max(1, window.devicePixelRatio || 1)), ...view, minZoom: 10, maxZoom: 17, maxPitch: 75, renderWorldCopies: false, attributionControl: false,
         style: { version: 8, sources: {
           aerial: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18 },
           dem: { type: 'raster-dem', tiles: ['heights://khaolak/{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 256, minzoom: 5, maxzoom: 13 } },

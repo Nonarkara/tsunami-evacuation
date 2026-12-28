@@ -32,3 +32,17 @@ test('permanently stale bytes fail within six attempts', async () => {
   }, () => {}), /incomplete for \/$/);
   assert.equal(calls, 7);
 });
+
+import { checkHeaders } from './check-edge.mjs';
+test('mutable GIS files must revalidate and be served as JSON', () => {
+  const h = new Headers({'content-type':'application/json', 'x-content-type-options':'nosniff',
+    'cache-control':'public, max-age=0, must-revalidate'});
+  checkHeaders(h, /^application\/json\b/);
+  h.set('cache-control','no-cache');
+  checkHeaders(h, /^application\/json\b/);
+  h.set('cache-control','no-cache, immutable');
+  assert.throws(() => checkHeaders(h,/json/));
+  h.set('cache-control','no-cache');
+  h.set('content-type','text/html');
+  assert.throws(() => checkHeaders(h,/json/));
+});

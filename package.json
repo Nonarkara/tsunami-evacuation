@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node scripts/build.mjs",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "tsx --test --test-concurrency=2 src/*.test.ts && npm run test:buildings",
+    "test": "tsx --test --test-concurrency=1 src/*.test.ts && npm run test:buildings",
     "deploy": "npm run release",
     "test:buildings": "python3 -m unittest discover -s scripts -p 'test_*.py'",
     "verify:release": "node scripts/check-served-bytes.mjs && node scripts/check-viewport-evidence.mjs && node scripts/check-banner-evidence.mjs && node scripts/check-playback-data-evidence.mjs && node scripts/check-orchestration-geometry.mjs && node scripts/check-resume-evidence.mjs && node scripts/check-manga-evidence.mjs",

@@ -121,7 +121,7 @@ with sync_playwright() as playwright:
     print(f"Live lesson DOM ready in {time.monotonic()-navigation:.1f}s", flush=True)
     page.get_by_role("button", name="Walk-through", exact=True).click(timeout=45000)
     expect(page.locator(".terrain-rehearsal")).to_have_attribute("data-camera", "walk")
-    expect(page.get_by_role("button", name="Reload page")).to_have_count(0)
+    expect(page.locator(".panel-recovery")).to_have_count(0)
     fly = page.get_by_role("button", name="Fly-by", exact=True)
     fly.click()
     play = page.locator(".classroom-start .rehearsal-play")

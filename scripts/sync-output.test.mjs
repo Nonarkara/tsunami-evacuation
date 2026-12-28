@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,existsSync,symlinkSync,statSync} from 'node:fs';
+import {syncOutput} from './sync-output.mjs';
+
+test('reuse requires identical bytes, drops stale files, refuses symlinks and incomplete builds',t=>{
+  const root=mkdtempSync(join(tmpdir(),'studio-sync-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const pub=join(root,'public'), stage=join(root,'stage'), out=join(root,'dist');
+  const sync=()=>syncOutput(pub,stage,out);
+  mkdirSync(pub);
+  mkdirSync(join(stage,'assets'),{recursive:true});
+  writeFileSync(join(pub,'terrain'),'abc');
+  writeFileSync(join(stage,'index.html'),'html');
+  assert.throws(sync,/Incomplete/);
+  writeFileSync(join(stage,'assets/index-test.js'),'js');
+  assert.equal(sync().written,3);
+  const tile=join(out,'terrain');
+  const previous=statSync(tile).ino;
+  assert.equal(sync().written,0);
+  assert.equal(statSync(tile).ino,previous);
+  writeFileSync(join(out,'old'),'stale');
+  writeFileSync(tile,'bad');
+  assert.deepEqual(sync(),{written:1,reused:2,bytesReused:6,removed:1});
+  assert.equal(readFileSync(tile,'utf8'),'abc');
+  assert.ok(!existsSync(join(out,'old')));
+  rmSync(join(pub,'terrain'));
+  writeFileSync(join(pub,'Terrain'),'case collision');
+  assert.throws(sync,/Ambiguous/);
+  assert.equal(readFileSync(tile,'utf8'),'abc');
+  rmSync(join(pub,'Terrain'));
+  symlinkSync(pub,join(out,'unsafe'));
+  assert.throws(sync,/Unsafe/);
+});

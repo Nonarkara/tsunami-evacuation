@@ -29,7 +29,7 @@ import "@fontsource/prompt/thai-400.css";
 import "@fontsource/prompt/thai-500.css";
 import "@fontsource/prompt/thai-600.css";
 import "@fontsource/prompt/thai-700.css";
-import { TerrainLoadBoundary } from "./TerrainLoadBoundary";
+import { PanelBoundary } from "./PanelBoundary";
 import { MangaModel } from "./MangaModel";
 import { Sparkline } from "./charts";
 import { scenarioThai } from "./research-ledger";
@@ -223,7 +223,11 @@ function App() {
 
   return (
     <>
-      <a className="skip" href="#main">
+      <a className="skip" href="#main" onClick={event => {
+        // The hash belongs to the workspace router, including deep links.
+        event.preventDefault();
+        document.getElementById("main")?.focus({ preventScroll: true });
+      }}>
         <span>{t("Skip to content", "ข้ามไปยังเนื้อหา")}</span>
       </a>
 
@@ -313,7 +317,7 @@ function App() {
 
               </div>
 
-              <TerrainLoadBoundary language={language}>
+              <PanelBoundary language={language} active={tab === "explore"} title={t("the terrain map", "แผนที่ภูมิประเทศ")}>
                 <Suspense fallback={<p role="status">{t('Loading terrain…','กำลังโหลดภูมิประเทศ…')}</p>}>
               <TerrainRehearsal
                 key={region.id}
@@ -337,7 +341,7 @@ function App() {
                 onPlan={()=>navigate("prepare")}
               />
                 </Suspense>
-              </TerrainLoadBoundary>
+              </PanelBoundary>
             </div>
 
             {/* Section 01b: Manga street model — the owner's miaoshen engine over the Bang Niang bake */}
@@ -483,41 +487,49 @@ function App() {
         ) : null}
 
         {visitedTabs.has("wave") && <div hidden={tab !== "wave"}>
-          <TerrainLoadBoundary language={language}>
+          <PanelBoundary language={language} active={tab === "wave"} title={t("the 2004 wave", "คลื่นปี 2547")}>
             <Suspense fallback={<p role="status">{t("Loading the 2004 wave…", "กำลังโหลดคลื่นปี 2547…")}</p>}>
               <Wave2004 active={tab === "wave"} />
             </Suspense>
-          </TerrainLoadBoundary>
+          </PanelBoundary>
         </div>}
         {visitedTabs.has("research") && <div hidden={tab !== "research"}>
-          <PagedFlow label={t("Research", "งานวิจัย")}>
-            <Suspense fallback={<p role="status">{t("Loading research…", "กำลังโหลดงานวิจัย…")}</p>}>
-              <ResearchSection onDdpm={()=>navigate("ddpm")} onExplore={() => navigate("explore")} onLanguageChange={setLanguage} />
-            </Suspense>
-          </PagedFlow>
+          <PanelBoundary language={language} active={tab === "research"} title={t("Research", "งานวิจัย")}>
+            <PagedFlow label={t("Research", "งานวิจัย")}>
+              <Suspense fallback={<p role="status">{t("Loading research…", "กำลังโหลดงานวิจัย…")}</p>}>
+                <ResearchSection onDdpm={()=>navigate("ddpm")} onExplore={() => navigate("explore")} onLanguageChange={setLanguage} />
+              </Suspense>
+            </PagedFlow>
+          </PanelBoundary>
         </div>}
 
         {/* Tab: DDPM tsunami-risk evidence (provenance-first demonstrator) */}
         {visitedTabs.has("ddpm") && <div hidden={tab !== "ddpm"}>
-          <PagedFlow label="DDPM tsunami-risk evidence" className="ddpm-pages"><DdpmRiskPanel language={language} onResearch={()=>navigate("research")} /></PagedFlow>
+          <PanelBoundary language={language} active={tab === "ddpm"} title={t("DDPM", "ปภ.")}>
+            <PagedFlow label="DDPM tsunami-risk evidence" className="ddpm-pages"><DdpmRiskPanel language={language} onResearch={()=>navigate("research")} /></PagedFlow>
+          </PanelBoundary>
         </div>}
 
         {/* Tab: My Plan */}
         {visitedTabs.has("prepare") && <div hidden={tab !== "prepare"}>
-          <PagedFlow label={t("Personal plan", "แผนส่วนบุคคล")}>
-            <Suspense fallback={<p role="status">{t("Loading plan…", "กำลังโหลดแผน…")}</p>}>
-              <Prepare language={language} />
-            </Suspense>
-          </PagedFlow>
+          <PanelBoundary language={language} active={tab === "prepare"} title={t("Personal plan", "แผนส่วนบุคคล")}>
+            <PagedFlow label={t("Personal plan", "แผนส่วนบุคคล")}>
+              <Suspense fallback={<p role="status">{t("Loading plan…", "กำลังโหลดแผน…")}</p>}>
+                <Prepare language={language} />
+              </Suspense>
+            </PagedFlow>
+          </PanelBoundary>
         </div>}
 
         {/* Tab: Run a Drill */}
         {visitedTabs.has("drill") && <div hidden={tab !== "drill"}>
-          <PagedFlow label={t("Drill record and walkthrough", "บันทึกและขั้นตอนการซ้อม")}>
-            <Suspense fallback={<p role="status">{t("Loading drill…", "กำลังโหลดแบบฝึกซ้อม…")}</p>}>
-              <Drill language={language} />
-            </Suspense>
-          </PagedFlow>
+          <PanelBoundary language={language} active={tab === "drill"} title={t("Drill record", "บันทึกการซ้อม")}>
+            <PagedFlow label={t("Drill record and walkthrough", "บันทึกและขั้นตอนการซ้อม")}>
+              <Suspense fallback={<p role="status">{t("Loading drill…", "กำลังโหลดแบบฝึกซ้อม…")}</p>}>
+                <Drill language={language} />
+              </Suspense>
+            </PagedFlow>
+          </PanelBoundary>
         </div>}
       </main>
 

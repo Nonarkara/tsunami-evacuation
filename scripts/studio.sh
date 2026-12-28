@@ -2,6 +2,11 @@
 # Studio only. Keep working files on the verified external drive.
 set -eu
 cd "$(dirname "$0")/.."
+# Use the installed command-line tools for this process only. A pending
+# Xcode update must not disable the storage gate or Git.
+if [ -z "${DEVELOPER_DIR:-}" ] && [ -x /Library/Developer/CommandLineTools/usr/bin/git ]; then
+    export DEVELOPER_DIR=/Library/Developer/CommandLineTools
+fi
 root=$(pwd -P)
 base=$(cd ../.studio && pwd -P)
 gate=/Volumes/Data/Projects/Studio-Operations/studio-storage-gate.py
@@ -10,7 +15,7 @@ for location in "$root" "$base"; do
 done
 export npm_config_cache="$base/npm" TMPDIR="$base/tmp" XDG_CACHE_HOME="$base/cache"
 export PLAYWRIGHT_BROWSERS_PATH="$base/browsers" PYTHONPYCACHEPREFIX="$base/pycache"
-export PYTHONDONTWRITEBYTECODE=1 GOMAXPROCS=2
+export PYTHONDONTWRITEBYTECODE=1 GOMAXPROCS=1 SOONAMI_STUDIO_OUTPUT=1 RAYON_NUM_THREADS=1
 export SOONAMI_METAL="${SOONAMI_METAL:-1}"
 mkdir -p "$npm_config_cache" "$TMPDIR" "$XDG_CACHE_HOME"
 export PATH="$base/smoke/bin:$PATH"
