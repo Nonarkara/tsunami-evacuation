@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavSymbol } from "./NavSymbol";
 
 export type ConsoleKey = "explore" | "wave" | "satellite" | "prepare" | "drill" | "research" | "ddpm";
@@ -99,12 +99,24 @@ export function NavConsole({
   onNavigate: (key: ConsoleKey) => void;
   manual: ReactNode;
 }) {
+  const [mergeMap, setMergeMap] = useState(() => matchMedia('(width < 372px) and (orientation:portrait)').matches);
+  useEffect(() => {
+    const query = matchMedia('(width < 372px) and (orientation:portrait)');
+    const resize = () => {
+      if (query.matches && document.activeElement?.matches('[data-key=explore][aria-current]')) {
+        document.querySelector<HTMLButtonElement>('.banner-overflow')?.focus({preventScroll:true});
+      }
+      setMergeMap(query.matches);
+    };
+    query.addEventListener('change', resize);
+    return () => query.removeEventListener('change', resize);
+  }, []);
   return (
     <nav {...(thai ? { lang: 'th' } : { lang: 'en' })}
       className="masthead-nav"
       aria-label={thai ? 'เมนูหลัก' : 'Main navigation'}
     >
-      {CONSOLE.map((entry) => (
+      {CONSOLE.map((entry) => mergeMap && active === "explore" && entry.key === "explore" ? null : (
         <button
           key={entry.key}
           type="button"

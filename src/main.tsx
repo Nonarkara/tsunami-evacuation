@@ -312,7 +312,14 @@ function App() {
                 <label className="area-selector"><span className="sr-only">Area / พื้นที่</span>
                   <select aria-label={t('Select coastal area','เลือกพื้นที่ชายฝั่ง')} value={selectedPlace} onChange={e=>{setSelectedPlace(Number(e.target.value));if(modelView==='manga')setModelView('terrain');}}>{region.places.map((p,i)=><option key={p.name} value={i}>{i+1} · {t(p.name,p.thaiName)}</option>)}</select>
                   <span>{selectedPlace+1}/{region.places.length}</span>
-                </label>        </>}/>}
+                </label>
+          <div className="compact-sources">
+            <SourceFooter language={language} research={false} onResearch={()=>{
+              document.querySelector<HTMLDialogElement>('dialog[open]:has(.compact-sources)')?.close();
+              navigate('research');
+            }} />
+          </div>
+        </>}/>}
 
         <div className="masthead-status">{language==='th'?'งานวิจัยและฝึกซ้อม · ไม่มีคำเตือนสด':'Research & practice · no live warning'}</div>
         <div className="masthead-clock-wrap"><Clock thai={language === "th"} /></div>

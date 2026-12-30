@@ -13,7 +13,7 @@ try {
     await page.locator('.terrain-rehearsal[data-state=ready]').waitFor({timeout:45000});
     await page.locator('.classroom-console .rehearsal-play').waitFor();
     await page.evaluate(() => document.fonts.ready);
-    for (const [width,height] of [[390,844],[393,852],[395,844],[396,844],[414,896],[430,932],[412,820],[375,812],[360,740],[320,700],[390,600]]) {
+    for (const [width,height] of [[390,844],[393,852],[395,844],[396,844],[414,896],[430,932],[412,820],[375,812],[360,740],[320,700],[320,568],[320,820],[360,640],[375,667],[390,600],[390,749],[390,750],[390,860],[372,812]]) {
       await page.setViewportSize({width,height});
       await page.waitForTimeout(400);
       const measure = () => page.evaluate(() => {
@@ -41,7 +41,7 @@ try {
           const x = r.left + r.width/2, y = r.top + r.height/2;
           if (r.left < -0.5 || r.right > innerWidth+0.5 || r.bottom > innerHeight+0.5 || !hit(x,y) ||
               (element.closest('header') && (!hit(x,r.bottom-2) || r.bottom > map.top+0.5))) misses.push(label);
-          if ((r.width < 44 || r.height < 44) && !element.closest('.terrain-credits')) small.push(label);
+          if (r.width < 44 || r.height < 44) small.push(label);
         }
         const more = document.querySelector('.banner-overflow');
         const button = more.getBoundingClientRect();
@@ -72,7 +72,9 @@ try {
       assert.ok(report.top <= 44 && report.share >= 0.60);
       assert.deepEqual(report.misses,[]);
       assert.ok(report.more.every(size => size >= 44), 'More must be at least 44px on both axes');
-      if (width >= 390 && height >= 844) assert.deepEqual(report.small,[]);
+      assert.deepEqual(report.small,[]);
+      assert.equal(await page.locator('.terrain-credits a:visible').count(),3);
+      assert.equal(await page.locator('.soonami-masthead .nav-symbol:visible').count(),6);
       if (width === 390 && height === 844 || [320,395,396,414].includes(width)) {
         const button = page.locator('.banner-overflow');
         await button.tap({position:{x:report.more[0]-3,y:41}});
@@ -83,6 +85,17 @@ try {
           await region.waitFor({timeout:5000});
           assert.equal(await region.inputValue(),'0');
           assert.ok((await region.boundingBox()).height >= 44);
+        }
+        if (height < 750) {
+          const links = dialog.locator('.compact-sources .source-footer-row > *');
+          assert.equal(await links.count(),3);
+          for (const link of await links.all()) {
+            const box = await link.boundingBox();
+            assert.ok(box && box.width >= 44 && box.height >= 44);
+          }
+          await links.first().tap();
+          await page.locator('dialog[open] .source-credit-text').waitFor({timeout:5000});
+          await page.keyboard.press('Escape');
         }
         await dialog.locator('.reading-close').first().tap();
         await dialog.waitFor({state:'hidden'});
@@ -100,6 +113,10 @@ try {
     await page.locator('.region-picker-wrap select').focus();
     await page.setViewportSize({width:390,height:600});
     await page.locator('.banner-overflow:focus').waitFor({timeout:5000});
+    await page.locator('button[data-key=explore]').focus();
+    await page.setViewportSize({width:371,height:700});
+    await page.locator('.banner-overflow:focus').waitFor({timeout:5000});
+    await page.setViewportSize({width:390,height:600});
     const moments = page.locator('.moment-toggle');
     await moments.press('Enter');
     await page.locator('#exercise-moments button:focus').waitFor({timeout:5000});
@@ -113,6 +130,34 @@ try {
     await page.locator('.manual-trigger').tap();
     await page.locator('.manual-close').tap();
     await page.setViewportSize({width:390,height:844});
+  }
+  // A missing aerial layer must leave a reachable way back to the 2D map.
+  await page.route('https://server.arcgisonline.com/**', route => route.abort());
+  await page.setViewportSize({width:320,height:568});
+  for (const lang of ['th','en']) {
+    await page.goto(origin + '/?lang=' + lang + '&text=large#explore', {waitUntil:'domcontentloaded'});
+    const recovery = page.locator('div.terrain-notice');
+    await recovery.waitFor({timeout:45000});
+    await page.locator('.classroom-start .rehearsal-play').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const controls = recovery.locator('button');
+    assert.equal(await controls.count(),2);
+    for (const button of await controls.all()) {
+      const box = await button.boundingBox();
+      assert.ok(box && box.width >= 44 && box.height >= 44);
+      await button.tap({trial:true,timeout:5000});
+    }
+    assert.ok(await recovery.evaluate(el => {
+      const a=el.getBoundingClientRect();
+      return [...document.querySelectorAll('.terrain-stage .maplibregl-ctrl')].every(ctrl=>{
+        const b=ctrl.getBoundingClientRect();
+        return a.right<=b.left || a.left>=b.right || a.bottom<=b.top || a.top>=b.bottom;
+      });
+    }));
+    if (process.env.MORE_SHOTS) await page.screenshot({path:process.env.MORE_SHOTS+'/'+lang+'-recovery.png'});
+    await controls.last().tap();
+    await recovery.waitFor({state:'hidden'});
+    console.log('RECOVERY_PASS',lang);
   }
   assert.deepEqual(errors,[]);
   console.log('PHONE_MAP_PASS');

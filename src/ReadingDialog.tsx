@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { PagedFlow } from './PagedFlow';
 
-export function ReadingDialog({title,children,className='',language,triggerLabel,compact=false,hashPrefix}:{title:string;children:ReactNode;className?:string;language?:'en'|'th';triggerLabel?:string;compact?:boolean;hashPrefix?:string}) {
+export function ReadingDialog({title,children,className='',language,triggerLabel,compact=false,hashPrefix}:{title:string;children:ReactNode;className?:string;language?:'en'|'th';triggerLabel?:ReactNode;compact?:boolean;hashPrefix?:string}) {
   const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),id=useId();
   useEffect(()=>{
     function trap(event:KeyboardEvent){

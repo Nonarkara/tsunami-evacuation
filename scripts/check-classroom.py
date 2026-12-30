@@ -106,6 +106,16 @@ if os.environ.get("SOONAMI_WEBKIT_EXECUTABLE"):
     if node:
         os.environ.setdefault("PLAYWRIGHT_NODEJS_PATH", node)
 started = time.monotonic()
+def open_moments(page):
+    # On compact screens the event list opens from Moments.
+    toggle = page.locator(".classroom-actions .moment-toggle")
+    if toggle.is_visible():
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+    expect(page.locator("#exercise-moments")).to_be_visible()
+
+
 with sync_playwright() as playwright:
     executable = os.environ.get("SOONAMI_WEBKIT_EXECUTABLE")
     browser = playwright.webkit.launch(executable_path=executable)
@@ -177,6 +187,7 @@ with sync_playwright() as playwright:
         page.mouse.move(x + 20, y + 20, steps=3)
         page.mouse.up()
         expect(play).to_have_text("เล่นต่อ" if lang == "th" else "Resume")
+        open_moments(page)
         # The key moment buttons now carry their own clock value, so the
         # accessible name is "Last arrival 62:19". Match the name it starts
         # with: the jump button must still be the one that is found and used.
@@ -226,6 +237,7 @@ with sync_playwright() as playwright:
         expect(key).to_contain_text("○")
         expect(key).to_contain_text("■")
         button = page.locator(".classroom-start .rehearsal-play")
+        open_moments(page)
         page.get_by_role("button", name=re.compile("^จุดเริ่ม") if lang == "th" else re.compile("^Start points")).click()
         expect(button).to_have_text("เริ่ม" if lang == "th" else "Start")
         button.click()

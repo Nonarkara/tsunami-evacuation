@@ -1,3 +1,4 @@
+import { NavSymbol } from './NavSymbol';
 import {useEffect,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {ReadingDialog} from './ReadingDialog';
@@ -31,5 +32,9 @@ export function BannerDock({context,onDock,scene,language,regionLabel}:{language
   const controls=<><div className="banner-context">{context}</div><div className="banner-scene" ref={onDock} hidden={!scene}/></>;
   if(wide)return <div className="banner-dock">{controls}</div>;
   if(medium)return <div className="banner-dock"><div className="banner-context">{context}</div><span hidden={!scene}><ReadingDialog compact language={mapLabel.lang === 'th' ? 'th' : 'en'} title={mapLabel.title} triggerLabel="⋯" className="banner-overflow"><div className="banner-scene" ref={onDock} hidden={!scene}/></ReadingDialog></span></div>;
-  return <ReadingDialog compact language={mapLabel.lang === 'th' ? 'th' : 'en'} title={regionLabel ? mapLabel.title+' · '+regionLabel : mapLabel.title} triggerLabel={regionLabel ? regionLabel+' ⋯' : '⋯'} className="banner-overflow">{controls}</ReadingDialog>;
+  return <ReadingDialog compact language={mapLabel.lang === 'th' ? 'th' : 'en'} title={regionLabel ? mapLabel.title+' · '+regionLabel : mapLabel.title} triggerLabel={regionLabel ? <>
+    <span className="current-map" aria-hidden="true"><span lang="th">สู้</span><NavSymbol name="explore"/>⋯</span>
+    <span className="region-name">{regionLabel} ⋯</span>
+    <span className="region-abbr">{regionLabel.replace('Satun/ Trang','Satun/Tg').replace('สตูล/ ตรัง','สตูล/ตรัง')}</span>
+  </> : '⋯'} className="banner-overflow">{controls}</ReadingDialog>;
 }
