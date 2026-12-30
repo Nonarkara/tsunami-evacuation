@@ -1,22 +1,22 @@
 {
   "origin": "https://tsunami.nonarkara.org",
-  "commit": "ba37cce0c9b5da09e973a7990fef8709dff811c2",
-  "capturedAt": "2026-12-28T10:44:24+00:00",
+  "commit": "d896bdb76dff77011621d3779df7f5c54ea66047",
+  "capturedAt": "2026-12-28T18:03:01+00:00",
   "receipts": [
     {
       "path": "/",
       "bytes": 1488,
-      "sha256": "8d60d6578689d78dc5e1cd0ec616b1625de37ac830dbac614ea001e864ac5ddf"
+      "sha256": "9e6ab474055ca7b4dad05f8b02e4569ef12b26af160f7b22a621e3928f21522e"
     },
     {
-      "path": "/assets/EvacuationGuide-B4fTLNaq.js",
+      "path": "/assets/EvacuationGuide-CN8OMIAX.js",
       "bytes": 5948,
-      "sha256": "5ca6c5b2b5b91496d23d377dddd4a22fa2adf0c3f5d5cbd60cf0f297a7494b29"
+      "sha256": "bdd84d7a46d37d6e0f9098f1e797f019b3c012df18b26a44ea7e0423cd820cab"
     },
     {
-      "path": "/assets/TerrainRehearsal-DNQXoWYJ.js",
+      "path": "/assets/TerrainRehearsal-BbI5jhW6.js",
       "bytes": 334020,
-      "sha256": "0ad0f770083e6ee88a08ef110cff1830435cb2612ba66320f6ccf3f4ca5849fa"
+      "sha256": "52e290d2dc3d6222c6d49a53a1c80bef1b38744fe7fe712e8c1b0cf1ce875580"
     },
     {
       "path": "/assets/TerrainRehearsal-vh-t_kPv.css",
@@ -24,9 +24,9 @@
       "sha256": "86d3d093fad979e1d185c8a93258f5f124d863fd13ca894c0b9f50bb68b66997"
     },
     {
-      "path": "/assets/buildings-7G_18VSZ.js",
+      "path": "/assets/buildings-YSIrLCSP.js",
       "bytes": 1147017,
-      "sha256": "1d5a41a0114b83712c303f8b565172703718e2085edd4b2a68e5754f11bfe78b"
+      "sha256": "206bcc7eb5d885b8b3cb2be40a2e082834ad3ad0ad6a60456b5b599535d187d5"
     },
     {
       "path": "/assets/buildings-qvkd0SPb.css",
@@ -34,14 +34,14 @@
       "sha256": "280f62458bee97adaab9c817e977cc89e02cc34d07a3107ba4a545c17c41976d"
     },
     {
-      "path": "/assets/index-Cx03Q6wg.js",
-      "bytes": 379584,
-      "sha256": "ccd19d340dceeccb860cef691b121cbc4053eadb54d9b1eba6379e2633870c33"
+      "path": "/assets/index-B6wkFGCv.css",
+      "bytes": 151694,
+      "sha256": "3a4c1c5bf71ebd4828812de4ee092ed0ea5f22b34a050d81556b10ec88b6fcb2"
     },
     {
-      "path": "/assets/index-Dp7MpGC_.css",
-      "bytes": 151234,
-      "sha256": "3145acafb86731c3c622934d38b77c955f5fbe367413c1f25017143a5de8994d"
+      "path": "/assets/index-DiV0REge.js",
+      "bytes": 380270,
+      "sha256": "7b1500903510251b3b259e5b193d24e33f38d4d00da55bd8ef9a3a0bc81a1f10"
     },
     {
       "path": "/assets/maplibre-gl-worker-B7DgJ1_R.js",

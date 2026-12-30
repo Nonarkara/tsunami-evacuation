@@ -12,18 +12,18 @@
       {
         "lang": "en",
         "pages": "2",
-        "title": "Map controls",
+        "title": "Map controls · Khao Lak",
         "rect": {
           "x": 12,
           "y": 48,
           "w": 366,
-          "h": 321
+          "h": 403.1875
         },
         "scroll": [
           364,
-          319,
+          401,
           364,
-          319
+          401
         ]
       },
       {

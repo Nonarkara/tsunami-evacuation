@@ -29,114 +29,100 @@
     },
     "controls": [
       {
-        "name": "Khao Lak (Phang Nga)",
+        "name": "Model / แบบจำลอง",
         "rect": {
           "x": 0,
           "y": 0,
-          "width": 44,
+          "width": 35.328125,
           "height": 44,
           "top": 0,
-          "right": 44,
+          "right": 35.328125,
           "bottom": 44,
           "left": 0
         },
         "clear": true
       },
       {
-        "name": "Model / แบบจำลอง",
-        "rect": {
-          "x": 44,
-          "y": 0,
-          "width": 33.328125,
-          "height": 44,
-          "top": 0,
-          "right": 77.328125,
-          "bottom": 44,
-          "left": 44
-        },
-        "clear": true
-      },
-      {
         "name": "2004 / คลื่นปี 2547",
         "rect": {
-          "x": 77.328125,
+          "x": 35.328125,
           "y": 0,
-          "width": 33.34375,
+          "width": 35.34375,
           "height": 44,
           "top": 0,
-          "right": 110.671875,
+          "right": 70.671875,
           "bottom": 44,
-          "left": 77.328125
+          "left": 35.328125
         },
         "clear": true
       },
       {
         "name": "Plan / แผน",
         "rect": {
-          "x": 110.671875,
+          "x": 70.671875,
           "y": 0,
-          "width": 33.328125,
+          "width": 35.328125,
           "height": 44,
           "top": 0,
-          "right": 144,
+          "right": 106,
           "bottom": 44,
-          "left": 110.671875
+          "left": 70.671875
         },
         "clear": true
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 144,
+          "x": 106,
           "y": 0,
-          "width": 33.34375,
+          "width": 35.34375,
           "height": 44,
           "top": 0,
-          "right": 177.34375,
+          "right": 141.34375,
           "bottom": 44,
-          "left": 144
+          "left": 106
         },
         "clear": true
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 177.34375,
+          "x": 141.34375,
           "y": 0,
-          "width": 33.328125,
+          "width": 35.328125,
           "height": 44,
           "top": 0,
-          "right": 210.671875,
+          "right": 176.671875,
           "bottom": 44,
-          "left": 177.34375
+          "left": 141.34375
         },
         "clear": true
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 210.671875,
+          "x": 176.671875,
           "y": 0,
-          "width": 33.328125,
+          "width": 35.328125,
           "height": 44,
           "top": 0,
-          "right": 244,
+          "right": 212,
           "bottom": 44,
-          "left": 210.671875
+          "left": 176.671875
         },
         "clear": true
       },
       {
-        "name": "Map controls",
+        "name": "Map controls · Khao Lak",
         "rect": {
-          "x": 244,
+          "x": 212,
           "y": 0,
-          "width": 32,
+          "width": 64,
           "height": 44,
           "top": 0,
           "right": 276,
           "bottom": 44,
-          "left": 244
+          "left": 212
         },
         "clear": true
       },
@@ -967,7 +953,7 @@
     },
     "controls": [
       {
-        "name": "Khao Lak (Phang Nga)",
+        "name": "Model / แบบจำลอง",
         "rect": {
           "x": 0,
           "y": 0,
@@ -981,7 +967,7 @@
         "clear": true
       },
       {
-        "name": "Model / แบบจำลอง",
+        "name": "2004 / คลื่นปี 2547",
         "rect": {
           "x": 44,
           "y": 0,
@@ -995,7 +981,7 @@
         "clear": true
       },
       {
-        "name": "2004 / คลื่นปี 2547",
+        "name": "Plan / แผน",
         "rect": {
           "x": 88,
           "y": 0,
@@ -1009,7 +995,7 @@
         "clear": true
       },
       {
-        "name": "Plan / แผน",
+        "name": "Drill / ซ้อมอพยพ",
         "rect": {
           "x": 132,
           "y": 0,
@@ -1023,7 +1009,7 @@
         "clear": true
       },
       {
-        "name": "Drill / ซ้อมอพยพ",
+        "name": "Research / งานวิจัย",
         "rect": {
           "x": 176,
           "y": 0,
@@ -1037,7 +1023,7 @@
         "clear": true
       },
       {
-        "name": "Research / งานวิจัย",
+        "name": "Manual / คู่มือ",
         "rect": {
           "x": 220,
           "y": 0,
@@ -1051,30 +1037,16 @@
         "clear": true
       },
       {
-        "name": "Manual / คู่มือ",
+        "name": "Map controls · Khao Lak",
         "rect": {
           "x": 264,
           "y": 0,
-          "width": 44,
-          "height": 44,
-          "top": 0,
-          "right": 308,
-          "bottom": 44,
-          "left": 264
-        },
-        "clear": true
-      },
-      {
-        "name": "Map controls",
-        "rect": {
-          "x": 308,
-          "y": 0,
-          "width": 38,
+          "width": 82,
           "height": 44,
           "top": 0,
           "right": 346,
           "bottom": 44,
-          "left": 308
+          "left": 264
         },
         "clear": true
       },
@@ -1905,7 +1877,7 @@
     },
     "controls": [
       {
-        "name": "Khao Lak (Phang Nga)",
+        "name": "Model / แบบจำลอง",
         "rect": {
           "x": 0,
           "y": 0,
@@ -1919,7 +1891,7 @@
         "clear": true
       },
       {
-        "name": "Model / แบบจำลอง",
+        "name": "2004 / คลื่นปี 2547",
         "rect": {
           "x": 44,
           "y": 0,
@@ -1933,7 +1905,7 @@
         "clear": true
       },
       {
-        "name": "2004 / คลื่นปี 2547",
+        "name": "Plan / แผน",
         "rect": {
           "x": 88,
           "y": 0,
@@ -1947,7 +1919,7 @@
         "clear": true
       },
       {
-        "name": "Plan / แผน",
+        "name": "Drill / ซ้อมอพยพ",
         "rect": {
           "x": 132,
           "y": 0,
@@ -1961,7 +1933,7 @@
         "clear": true
       },
       {
-        "name": "Drill / ซ้อมอพยพ",
+        "name": "Research / งานวิจัย",
         "rect": {
           "x": 176,
           "y": 0,
@@ -1975,7 +1947,7 @@
         "clear": true
       },
       {
-        "name": "Research / งานวิจัย",
+        "name": "Manual / คู่มือ",
         "rect": {
           "x": 220,
           "y": 0,
@@ -1989,30 +1961,16 @@
         "clear": true
       },
       {
-        "name": "Manual / คู่มือ",
+        "name": "Map controls · Khao Lak",
         "rect": {
           "x": 264,
           "y": 0,
-          "width": 44,
-          "height": 44,
-          "top": 0,
-          "right": 308,
-          "bottom": 44,
-          "left": 264
-        },
-        "clear": true
-      },
-      {
-        "name": "Map controls",
-        "rect": {
-          "x": 308,
-          "y": 0,
-          "width": 38,
+          "width": 82,
           "height": 44,
           "top": 0,
           "right": 346,
           "bottom": 44,
-          "left": 308
+          "left": 264
         },
         "clear": true
       },

@@ -1,0 +1,480 @@
+{
+  "source": "d896bdb76dff77011621d3779df7f5c54ea66047",
+  "origin": "https://tsunami.nonarkara.org",
+  "physicalSafari18_6": [
+    {
+      "language": "en",
+      "temporaryViewport": false,
+      "openClose": "pass",
+      "height": 714,
+      "map": 0.6204481792717087,
+      "masthead": 36,
+      "more": [
+        44,
+        44
+      ],
+      "width": 414,
+      "corners": true,
+      "top": 44,
+      "asset": "/assets/index-DiV0REge.js",
+      "visibleHeight": 714
+    },
+    {
+      "language": "th",
+      "temporaryViewport": false,
+      "openClose": "pass",
+      "height": 714,
+      "map": 0.6204481792717087,
+      "masthead": 36,
+      "more": [
+        44,
+        44
+      ],
+      "width": 414,
+      "corners": true,
+      "top": 44,
+      "asset": "/assets/index-DiV0REge.js",
+      "visibleHeight": 714
+    },
+    {
+      "language": "th",
+      "temporaryViewport": true,
+      "openClose": "pass",
+      "height": 673,
+      "map": 0.6537890044576523,
+      "masthead": 36,
+      "more": [
+        82,
+        44
+      ],
+      "width": 390,
+      "corners": true,
+      "top": 44,
+      "asset": "/assets/index-DiV0REge.js",
+      "visibleHeight": 673
+    },
+    {
+      "language": "en",
+      "temporaryViewport": true,
+      "openClose": "pass",
+      "height": 673,
+      "map": 0.6537890044576523,
+      "masthead": 36,
+      "more": [
+        82,
+        44
+      ],
+      "width": 390,
+      "corners": true,
+      "top": 44,
+      "asset": "/assets/index-DiV0REge.js",
+      "visibleHeight": 673
+    }
+  ],
+  "chromium": [
+    {
+      "language": "th",
+      "width": 390,
+      "height": 844,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6161507701421801,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 393,
+      "height": 852,
+      "more": [
+        85,
+        44
+      ],
+      "share": 0.6197549882629108,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 395,
+      "height": 844,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6161507701421801,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 396,
+      "height": 844,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6161507701421801,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 414,
+      "height": 896,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.638427734375,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 430,
+      "height": 932,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6523940450643777,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 412,
+      "height": 820,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6049161585365853,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "th",
+      "width": 375,
+      "height": 812,
+      "more": [
+        67,
+        44
+      ],
+      "share": 0.6650631157635468,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "ที่มาและผู้จัดทำ",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "th",
+      "width": 360,
+      "height": 740,
+      "more": [
+        64,
+        44
+      ],
+      "share": 0.6346706081081082,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "Model / แบบจำลอง",
+        "2004 / คลื่นปี 2547",
+        "Plan / แผน",
+        "Drill / ซ้อมอพยพ",
+        "Research / งานวิจัย",
+        "Manual / คู่มือ",
+        "แผนที่อพยพ ปภ.",
+        "ฉาก Rokehan — เปิดภาพประกอบสามมิติสไตล์มังงะของพื้นที่นี้ในแท็บใหม่",
+        "moment-toggle",
+        "วิธีคำนวณเวลาอพยพ",
+        "การตั้งค่าและผลแบบฝึก",
+        "ที่มาและผู้จัดทำ",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "th",
+      "width": 320,
+      "height": 700,
+      "more": [
+        64,
+        44
+      ],
+      "share": 0.6146205357142858,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "Model / แบบจำลอง",
+        "2004 / คลื่นปี 2547",
+        "Plan / แผน",
+        "Drill / ซ้อมอพยพ",
+        "Research / งานวิจัย",
+        "Manual / คู่มือ",
+        "แผนที่อพยพ ปภ.",
+        "ฉาก Rokehan — เปิดภาพประกอบสามมิติสไตล์มังงะของพื้นที่นี้ในแท็บใหม่",
+        "moment-toggle",
+        "วิธีคำนวณเวลาอพยพ",
+        "การตั้งค่าและผลแบบฝึก",
+        "ที่มาและผู้จัดทำ",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "th",
+      "width": 390,
+      "height": 600,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.60875,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "คำอธิบายแผนที่",
+        "แผนที่อพยพ ปภ.",
+        "ฉาก Rokehan — เปิดภาพประกอบสามมิติสไตล์มังงะของพื้นที่นี้ในแท็บใหม่",
+        "เริ่มแบบฝึก",
+        "moment-toggle",
+        "วิธีคำนวณเวลาอพยพ",
+        "การตั้งค่าและผลแบบฝึก",
+        "รีเซ็ต",
+        "เวลาแบบฝึก",
+        "Playback speed / ความเร็ว",
+        "ที่มาและผู้จัดทำ",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6161507701421801,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 393,
+      "height": 852,
+      "more": [
+        85,
+        44
+      ],
+      "share": 0.6197549882629108,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 395,
+      "height": 844,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6161507701421801,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 396,
+      "height": 844,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6161507701421801,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 414,
+      "height": 896,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.638427734375,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 430,
+      "height": 932,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6523940450643777,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 412,
+      "height": 820,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6049161585365853,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "language": "en",
+      "width": 375,
+      "height": 812,
+      "more": [
+        67,
+        44
+      ],
+      "share": 0.6650631157635468,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "Study & credits",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "height": 740,
+      "more": [
+        64,
+        44
+      ],
+      "share": 0.6346706081081082,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "Model / แบบจำลอง",
+        "2004 / คลื่นปี 2547",
+        "Plan / แผน",
+        "Drill / ซ้อมอพยพ",
+        "Research / งานวิจัย",
+        "Manual / คู่มือ",
+        "DDPM evacuation maps",
+        "Rokehan scene — opens an external manga-style 3D illustration of this place in a new tab",
+        "moment-toggle",
+        "How evacuation time is calculated",
+        "Exercise settings and results",
+        "Study & credits",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "height": 700,
+      "more": [
+        64,
+        44
+      ],
+      "share": 0.6146205357142858,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "Model / แบบจำลอง",
+        "2004 / คลื่นปี 2547",
+        "Plan / แผน",
+        "Drill / ซ้อมอพยพ",
+        "Research / งานวิจัย",
+        "Manual / คู่มือ",
+        "DDPM evacuation maps",
+        "Rokehan scene — opens an external manga-style 3D illustration of this place in a new tab",
+        "moment-toggle",
+        "How evacuation time is calculated",
+        "Exercise settings and results",
+        "Study & credits",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 600,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.60875,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": [
+        "Map key",
+        "DDPM evacuation maps",
+        "Rokehan scene — opens an external manga-style 3D illustration of this place in a new tab",
+        "Start rehearsal",
+        "moment-toggle",
+        "How evacuation time is calculated",
+        "Exercise settings and results",
+        "Reset",
+        "Exercise time",
+        "Playback speed / ความเร็ว",
+        "Study & credits",
+        "source-short-link",
+        "footer-research-link"
+      ]
+    }
+  ]
+}
