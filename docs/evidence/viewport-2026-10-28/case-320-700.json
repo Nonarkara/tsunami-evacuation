@@ -9,10 +9,10 @@
       "x": 0,
       "y": 36,
       "width": 320,
-      "height": 632,
+      "height": 664,
       "top": 36,
       "right": 320,
-      "bottom": 668,
+      "bottom": 700,
       "left": 0
     },
     "header": {
@@ -32,10 +32,10 @@
           "x": 0,
           "y": 44,
           "width": 320,
-          "height": 430.234375,
+          "height": 458.203125,
           "top": 44,
           "right": 320,
-          "bottom": 474.234375,
+          "bottom": 502.203125,
           "left": 0
         }
       },
@@ -43,12 +43,12 @@
         "name": "terrain-caption",
         "rect": {
           "x": 0,
-          "y": 474.234375,
+          "y": 502.203125,
           "width": 320,
-          "height": 50.375,
-          "top": 474.234375,
+          "height": 59,
+          "top": 502.203125,
           "right": 320,
-          "bottom": 524.609375,
+          "bottom": 561.203125,
           "left": 0
         }
       },
@@ -56,12 +56,12 @@
         "name": "terrain-operations",
         "rect": {
           "x": 0,
-          "y": 524.609375,
+          "y": 561.203125,
           "width": 320,
-          "height": 143.390625,
-          "top": 524.609375,
+          "height": 138.796875,
+          "top": 561.203125,
           "right": 320,
-          "bottom": 668,
+          "bottom": 700,
           "left": 0
         }
       }
@@ -69,94 +69,81 @@
     "toolbar": [],
     "headerControls": [
       {
-        "name": "Model / แบบจำลอง",
+        "name": "2004 / คลื่นปี 2547",
         "rect": {
           "x": 0,
           "y": 0,
-          "width": 35.328125,
+          "width": 44,
           "height": 44,
           "top": 0,
-          "right": 35.328125,
+          "right": 44,
           "bottom": 44,
           "left": 0
         }
       },
       {
-        "name": "2004 / คลื่นปี 2547",
-        "rect": {
-          "x": 35.328125,
-          "y": 0,
-          "width": 35.34375,
-          "height": 44,
-          "top": 0,
-          "right": 70.671875,
-          "bottom": 44,
-          "left": 35.328125
-        }
-      },
-      {
         "name": "Plan / แผน",
         "rect": {
-          "x": 70.671875,
+          "x": 44,
           "y": 0,
-          "width": 35.328125,
+          "width": 44,
           "height": 44,
           "top": 0,
-          "right": 106,
+          "right": 88,
           "bottom": 44,
-          "left": 70.671875
+          "left": 44
         }
       },
       {
         "name": "Drill / ซ้อมอพยพ",
         "rect": {
-          "x": 106,
+          "x": 88,
           "y": 0,
-          "width": 35.34375,
+          "width": 44,
           "height": 44,
           "top": 0,
-          "right": 141.34375,
+          "right": 132,
           "bottom": 44,
-          "left": 106
+          "left": 88
         }
       },
       {
         "name": "Research / งานวิจัย",
         "rect": {
-          "x": 141.34375,
+          "x": 132,
           "y": 0,
-          "width": 35.328125,
+          "width": 44,
           "height": 44,
           "top": 0,
-          "right": 176.671875,
+          "right": 176,
           "bottom": 44,
-          "left": 141.34375
+          "left": 132
         }
       },
       {
         "name": "Manual / คู่มือ",
         "rect": {
-          "x": 176.671875,
+          "x": 176,
           "y": 0,
-          "width": 35.328125,
+          "width": 44,
           "height": 44,
           "top": 0,
-          "right": 212,
+          "right": 220,
           "bottom": 44,
-          "left": 176.671875
+          "left": 176
         }
       },
       {
         "name": "Map controls · Khao Lak",
         "rect": {
-          "x": 212,
+          "x": 220,
           "y": 0,
-          "width": 64,
+          "width": 56,
           "height": 44,
           "top": 0,
           "right": 276,
           "bottom": 44,
-          "left": 212
+          "left": 220
         }
       },
       {
@@ -181,7 +168,7 @@
       700
     ],
     "surface": "explore",
-    "navCurrent": "page",
+    "navCurrent": null,
     "terrainState": "ready",
     "heading": null,
     "visibleRegions": [

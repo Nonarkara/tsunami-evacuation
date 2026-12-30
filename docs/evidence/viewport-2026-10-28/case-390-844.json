@@ -32,10 +32,10 @@
           "x": 0,
           "y": 44,
           "width": 390,
-          "height": 520.03125,
+          "height": 549.609375,
           "top": 44,
           "right": 390,
-          "bottom": 564.03125,
+          "bottom": 593.609375,
           "left": 0
         }
       },
@@ -43,12 +43,12 @@
         "name": "terrain-caption",
         "rect": {
           "x": 0,
-          "y": 564.03125,
+          "y": 593.609375,
           "width": 390,
-          "height": 44,
-          "top": 564.03125,
+          "height": 59,
+          "top": 593.609375,
           "right": 390,
-          "bottom": 608.03125,
+          "bottom": 652.609375,
           "left": 0
         }
       },
@@ -56,10 +56,10 @@
         "name": "terrain-operations",
         "rect": {
           "x": 0,
-          "y": 608.03125,
+          "y": 652.609375,
           "width": 390,
-          "height": 191.96875,
-          "top": 608.03125,
+          "height": 147.390625,
+          "top": 652.609375,
           "right": 390,
           "bottom": 800,
           "left": 0
