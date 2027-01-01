@@ -1,0 +1,664 @@
+{
+  "origin": "https://tsunami.nonarkara.org",
+  "source": "e1a57b509ae73108e4389161f1519dfc031d417a",
+  "physicalDevice": "unverified",
+  "exploreChromium": [
+    {
+      "lang": "th",
+      "width": 390,
+      "height": 844,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6511959419431279,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 393,
+      "height": 852,
+      "more": [
+        85,
+        44
+      ],
+      "share": 0.6544710974178404,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 395,
+      "height": 844,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6511959419431279,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 396,
+      "height": 844,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6511959419431279,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 414,
+      "height": 896,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6223318917410714,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 430,
+      "height": 932,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6369199302575107,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 412,
+      "height": 820,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6409870426829268,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 375,
+      "height": 812,
+      "more": [
+        67,
+        44
+      ],
+      "share": 0.6374499692118226,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 360,
+      "height": 740,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6732474662162162,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 320,
+      "height": 700,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.6545758928571429,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 320,
+      "height": 552,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.6014492753623188,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 320,
+      "height": 568,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.600709727112676,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 320,
+      "height": 820,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.6409870426829268,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 360,
+      "height": 640,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6221923828125,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 375,
+      "height": 667,
+      "more": [
+        67,
+        44
+      ],
+      "share": 0.6374859445277361,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "height": 600,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6220052083333333,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "height": 749,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6771737316421896,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "height": 750,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6074791666666667,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 390,
+      "height": 860,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6065225290697674,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "th",
+      "width": 372,
+      "height": 812,
+      "more": [
+        64,
+        44
+      ],
+      "share": 0.6374499692118226,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6511959419431279,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 393,
+      "height": 852,
+      "more": [
+        85,
+        44
+      ],
+      "share": 0.6544710974178404,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 395,
+      "height": 844,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6511959419431279,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 396,
+      "height": 844,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6511959419431279,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 414,
+      "height": 896,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6223318917410714,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "height": 932,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6369199302575107,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 412,
+      "height": 820,
+      "more": [
+        44,
+        44
+      ],
+      "share": 0.6409870426829268,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 375,
+      "height": 812,
+      "more": [
+        67,
+        44
+      ],
+      "share": 0.6374499692118226,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "height": 740,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6732474662162162,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 700,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.6545758928571429,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 552,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.6014492753623188,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.600709727112676,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 820,
+      "more": [
+        56,
+        44
+      ],
+      "share": 0.6409870426829268,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "height": 640,
+      "more": [
+        86,
+        44
+      ],
+      "share": 0.6221923828125,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 375,
+      "height": 667,
+      "more": [
+        67,
+        44
+      ],
+      "share": 0.6374859445277361,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 600,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6220052083333333,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 749,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6771737316421896,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 750,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6074791666666667,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 860,
+      "more": [
+        82,
+        44
+      ],
+      "share": 0.6065225290697674,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    },
+    {
+      "lang": "en",
+      "width": 372,
+      "height": 812,
+      "more": [
+        64,
+        44
+      ],
+      "share": 0.6374499692118226,
+      "top": 44,
+      "header": 36,
+      "misses": [],
+      "small": []
+    }
+  ],
+  "renderScale": [
+    {
+      "dpr": 1,
+      "width": 390,
+      "height": 550,
+      "pixels": 214500,
+      "cssWidth": 390,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "demRequests": 52,
+      "uniqueDEM": 36
+    },
+    {
+      "dpr": 2,
+      "width": 780,
+      "height": 1100,
+      "pixels": 858000,
+      "cssWidth": 390,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "demRequests": 53,
+      "uniqueDEM": 36
+    },
+    {
+      "dpr": 3,
+      "width": 780,
+      "height": 1100,
+      "pixels": 858000,
+      "cssWidth": 390,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "demRequests": 52,
+      "uniqueDEM": 36
+    }
+  ],
+  "guide": [
+    "GUIDE_PASS th [ 597, 2428, 2758, 2900 ]",
+    "GUIDE_PASS en [ 597, 2428, 2758, 2900 ]"
+  ],
+  "walk": [
+    "en 1.30 7.19",
+    "th 1.14 7.19",
+    "WALK_PASS"
+  ],
+  "street": [
+    "en 320 700 true",
+    "en 390 600 true",
+    "en 390 844 true",
+    "en 667 375 true",
+    "en 759 740 true",
+    "en 761 740 true",
+    "en 768 900 true",
+    "en 1024 768 true",
+    "en 1099 720 true",
+    "en 1101 720 true",
+    "en 1169 674 true",
+    "en 1280 720 true",
+    "en 1440 900 true",
+    "en 1920 1080 true",
+    "th 320 700 true",
+    "th 390 600 true",
+    "th 390 844 true",
+    "th 667 375 true",
+    "th 759 740 true",
+    "th 761 740 true",
+    "th 768 900 true",
+    "th 1024 768 true",
+    "th 1099 720 true",
+    "th 1101 720 true",
+    "th 1169 674 true",
+    "th 1280 720 true",
+    "th 1440 900 true",
+    "th 1920 1080 true",
+    "STREET_PASS https://tsunami.nonarkara.org two languages, 14 sizes, playback, switch"
+  ],
+  "render": [
+    "non-slop render https://tsunami.nonarkara.org  ·  OK",
+    "  map/data share of first screen: desktop 63% · phone 65%   bars: top 36px bottom 28px",
+    "  boxes 10 · shadows 2 · radii 0 · pills 0 · font sizes 6 · longest prose line 30.8em",
+    "  contrast fails 0 of 87 · small phone targets 0 of 29 · focus invisible 0 of 14 tabbed · 320px overflow no"
+  ],
+  "print": [
+    "Headcount scale verified on screen and in print for 1, 9 and 10",
+    "en: 8 print values, 0 controls on the sheet, debrief open, records open",
+    "  Headcount scale verified on screen and in print for 1, 9 and 10",
+    "th: 8 print values, 0 controls on the sheet, debrief open, records open",
+    "PRINT_RECORD_PASS"
+  ],
+  "firefox": [
+    "RESULTS_PAGINATION_PASS: 14 cases (firefox, en + th), every package choice, ladder and chart each on one page, ladder fixed in place"
+  ],
+  "chromium": [
+    "RESULTS_PAGINATION_PASS: 14 cases (chromium, en + th), every package choice, ladder and chart each on one page, ladder fixed in place"
+  ],
+  "webkit": [
+    "RESULTS_PAGINATION_PASS: 14 cases (webkit, en + th), every package choice, ladder and chart each on one page, ladder fixed in place"
+  ]
+}
