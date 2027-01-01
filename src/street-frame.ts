@@ -75,15 +75,16 @@ export function walkTrack(grid:ReturnType<typeof streetGrid>, roads:Streets, eye
     const a=points[i-1],b=points[i],t=(d-a.d)/(b.d-a.d);
     return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,d};
   }
-  function pose(seconds:number,steady:boolean){
-    const p=point(seconds*1.35),a=point(p.d-2),b=point(p.d+2);
+  function pose(seconds:number,steady:boolean,pace=1.35){
+    const p=point(seconds*pace),a=point(p.d-2),b=point(p.d+2);
     const yaw=Math.atan2(a.x-b.x,a.z-b.z);
-    const step=p.d*Math.PI/.74;
+    const running=pace>2;
+    const step=p.d*Math.PI/(running?1.02:.74);
     const ease=steady?0:Math.min(1,p.d,length-p.d);
     const offset=.85+.023*ease*Math.sin(step);
     const x=p.x+Math.cos(yaw)*offset,z=p.z-Math.sin(yaw)*offset;
     const ground=grid.height(x,z);
-    return {x,z,yaw,ground,d:p.d,y:ground+street.height+.016*ease*Math.sin(2*step)};
+    return {x,z,yaw,ground,d:p.d,y:ground+street.height+(running?.033:.016)*ease*Math.sin(2*step)};
   }
   return {length,pose};
 }

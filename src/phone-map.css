@@ -214,3 +214,49 @@
   html[data-text-size=large] .full-route-key { display:none; }
   html[data-text-size=large] .short-route-key { display:inline; }
 }
+
+/* iOS Safari's native menu styling overrides minimum heights. Keep native
+   select behavior and draw the arrow inside the hit area. */
+@media screen and (max-width:759px) and (orientation:portrait) {
+  #main .classroom-console .rehearsal-timeline select,
+  .reading-dialog.compact-reading :is(.banner-context,.banner-scene) select {
+    appearance:none;
+    box-sizing:border-box;
+    min-width:44px;
+    height:44px;
+    min-height:44px;
+    padding-inline:6px 22px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23234967' stroke-width='2'/%3E%3C/svg%3E");
+    background-position:right 6px center;
+    background-repeat:no-repeat;
+  }
+  .reading-dialog.compact-reading .compact-sources :is(.source-footer,.source-footer-row) {
+    height:auto;
+    max-height:none;
+    flex-wrap:wrap;
+  }
+  .reading-dialog.compact-reading .source-footer-row { gap:0 4px; }
+  .reading-dialog.compact-reading .source-footer-row a { display:inline-flex; align-items:center; }
+  .reading-dialog.compact-reading .banner-scene button,
+  .reading-dialog.compact-reading > header .reading-close {
+    min-width:44px;
+    min-height:44px;
+  }
+  .reading-dialog.compact-reading[open]:has(.banner-context) {
+    grid-template-rows:auto minmax(0,1fr);
+  }
+  .reading-dialog.compact-reading:has(.banner-context) > .paged-flow {
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .reading-dialog.compact-reading .banner-context {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .reading-dialog.compact-reading .banner-context > * { min-width:0; }
+}
+@media screen and (orientation:portrait) and (max-height:567px) {
+  #main .classroom-start .last-arrival { display:flex; align-items:center; gap:4px; flex-wrap:wrap; line-height:15px; }
+  #main .classroom-start .last-arrival strong { line-height:15px; }
+  #main .classroom-start > div { display:grid; line-height:14px; }
+  #main .classroom-console .classroom-cue { line-height:14px; }
+}

@@ -27,6 +27,11 @@ def open_chromium(engine, **options):
         if not re.fullmatch(r"/devtools/browser/[a-f0-9-]+", path):
             raise ValueError("Unexpected test browser endpoint")
         return engine.connect_over_cdp(f"ws://127.0.0.1:{int(port)}{path}")
+    # Share the installed headless shell with the JS checks without changing
+    # Studio's managed cache or installing a second browser.
+    if (engine.name == "chromium" and options.get("headless", True)
+            and not options.get("executable_path") and os.environ.get("CHROME")):
+        options["executable_path"] = os.environ["CHROME"]
     return engine.launch(**options)
 
 

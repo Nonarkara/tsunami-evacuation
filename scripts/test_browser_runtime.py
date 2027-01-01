@@ -12,7 +12,7 @@ class BrowserRuntime(unittest.TestCase):
         self.engine = Mock()
         self.engine.name = "chromium"
 
-    @patch.dict(os.environ, {"SOONAMI_TEST_PROFILE": "", "SOONAMI_METAL": "0"})
+    @patch.dict(os.environ, {"SOONAMI_TEST_PROFILE": "", "SOONAMI_METAL": "0", "CHROME": ""})
     def test_portable_defaults(self):
         args = chromium_args(["--use-angle=swiftshader"])
         open_chromium(self.engine, args=args)
@@ -23,6 +23,18 @@ class BrowserRuntime(unittest.TestCase):
         self.assertIn("--use-angle=metal", chromium_args([]))
         self.assertNotIn("--single-process", chromium_args([]))
         self.assertIn("--single-process", chromium_args([], single_page=True))
+
+    @patch.dict(os.environ, {"SOONAMI_TEST_PROFILE": "", "CHROME": "/installed/shell"})
+    def test_existing_shell_is_headless_chromium_only(self):
+        open_chromium(self.engine)
+        self.engine.launch.assert_called_once_with(executable_path="/installed/shell")
+        open_chromium(self.engine, executable_path="/custom")
+        self.engine.launch.assert_called_with(executable_path="/custom")
+        open_chromium(self.engine, headless=False)
+        self.engine.launch.assert_called_with(headless=False)
+        self.engine.name = "webkit"
+        open_chromium(self.engine)
+        self.engine.launch.assert_called_with()
 
     def test_loopback_only(self):
         with TemporaryDirectory() as folder, patch.dict(os.environ, {"SOONAMI_TEST_PROFILE": folder}):

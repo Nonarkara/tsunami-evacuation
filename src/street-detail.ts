@@ -154,6 +154,12 @@ export function streetscape(scene:THREE.Scene,grid:Grid,roads:Streets,pack?:Buil
         if(inRoad(u,v,.04,i)) continue;
         const bed=grid.height(u,v);
         box(u,bed+.02,v,length/steps-.018,.25,.28,yaw,j%2?0xbcb7a9:0xb2aea2);
+        // Jointed shoulder slabs follow the curb without spanning side roads.
+        const sx=u-side*dz*.62,sz=v+side*dx*.62;
+        if (!inRoad(sx,sz,.58,i) && Math.hypot(sx,sz)<80) {
+          const h=grid.height(sx,sz);
+          box(sx,h+.015,sz,length/steps-.016,.22,.96,yaw,(i+j)%3===0?0xb3a895:0xc1b8a7);
+        }
         // Reflector stripe inset into the carriageway, interrupted at crossings.
         if(edge>=3) box(u+side*dz*.52,bed+.045,v-side*dx*.52,length/steps-.01,.009,.085,yaw,0xe9debb);
         if(j===2 && length>9){

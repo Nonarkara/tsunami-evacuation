@@ -137,3 +137,23 @@ test('the travelling camera samples the same terrain as the wave without scaling
     for(let i=0;i<wave.ground.length;i++)assert.equal(far.terrain[3*i+1],wave.ground[i]);
   }
 });
+
+test('street poses use selected pace and stop at the end of the mapped segment',async()=>{
+  const {walkTrack}=await import('./street-frame');
+  const track=walkTrack(streetGrid(wave,streets,street),streets,street.eye);
+  assert.equal(track.pose(2,true,3).d,Math.min(track.length,6));
+  assert.equal(track.pose(2,true,.8).d,Math.min(track.length,1.6));
+  assert.equal(track.pose(200,true,3).d,track.length);
+});
+
+test('stopped walkers plant their feet without changing the rendered coordinates',()=>{
+  const sample={people:1,times:[0,10,20,30],node:new Int16Array(4),state:new Uint8Array(4).fill(WALKING),
+    cost:new Float32Array([30,0]),left:new Float32Array([30,20,20,0]),counts:[]};
+  const road:Streets={nodes:[[98,8,1,0],[98,8.0003,-1,0]],width:[4,4],starts:[]};
+  for(const [at,expected] of [[5,1],[15,0],[25,2]]){
+    const stride=new Float32Array(3);
+    const positions=crowdAt(sample,road,at,new Float64Array(3),stride);
+    assert.deepEqual(positions,crowdAt(sample,road,at,new Float64Array(3)));
+    assert.equal(stride[2],expected);
+  }
+});

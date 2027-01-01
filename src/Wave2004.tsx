@@ -15,6 +15,7 @@ import { RAMP, WaveSurfaceLayer } from './WaveSurfaceLayer';
 import { BANG_NIANG, between, cellAt, floodedKm2, levelsAt, loadWave, localTime, type Plan, type Wave } from './wave-data';
 import { parseBuildings } from './buildings';
 import { street, runStreet, cameras } from './street-frame';
+import { RehearsalGuide } from './RehearsalGuide';
 import './wave-view.css';
 
 maplibregl.setWorkerUrl(mapWorker);
@@ -67,8 +68,13 @@ export default function Wave2004({ active }: { active: boolean }) {
   const setOff = (story?.falls ?? 0) + leave * 60;
   // Water can reach people on the way or at a site: arriving is not the same as being safe.
   const group = useMemo(() => wave && streets && story ? escape(streets, wave, setOff, pace, crowdRule.people, plan?.sites.map(s => s.at)) : undefined, [wave, streets, plan, story, setOff, pace]);
+  const contact = useMemo(() => {
+    if (!group) return;
+    const index=group.counts.findIndex(row=>row.met>0);
+    return index<0 ? undefined : group.times[index];
+  },[group]);
   const places = useMemo(() => new Float64Array(crowdRule.people * 3), []);
-  const stride = useMemo(() => new Float32Array(crowdRule.people * 2), []);
+  const stride = useMemo(() => new Float32Array(crowdRule.people * 3), []);
   const draw = (at: number) => {
     if (!group || !streets) return;
     const people = crowdAt(group, streets, at, places, streetView ? stride : undefined);
@@ -82,8 +88,8 @@ export default function Wave2004({ active }: { active: boolean }) {
   };
   const clock = usePlaybackClock({ rate: streetView ? 1 : RATE, duration, updateWater: false, drawCamera: s => draw(start + s) });
   const now = start + clock.seconds;
-  // Open on the widest flood: the still picture already answers the question.
-  useEffect(() => { if (story && !begun.current) clock.seek(story.widest - story.start); }, [story]);
+  // Begin at the modeled drawdown rather than showing the final outcome.
+  useEffect(() => { if (story && !begun.current) clock.seek(story.falls - story.start); }, [story]);
   const redraw = useRef(() => draw(now));
   redraw.current = () => draw(now);
   useEffect(() => { if (!clock.isPlaying) draw(now); }, [now, ready, group, streetView, clock.isPlaying,walkStart]);
@@ -142,6 +148,9 @@ export default function Wave2004({ active }: { active: boolean }) {
           terrain: { source: 'dem', exaggeration: 1 } } });
     } catch { setFailed('map'); return; }
     map.current = m;
+    const reportBearing=()=>{m.getContainer().dataset.bearing=String(m.getBearing())};
+    reportBearing();
+    m.on('rotateend',reportBearing);
     m.scrollZoom.disable();
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
     m.addControl(new ContourControl(t('Contour map or photograph', 'แผนที่เส้นชั้นความสูงหรือภาพถ่าย'), plain => showContourGround(m, plain)), 'top-right');
@@ -183,10 +192,17 @@ export default function Wave2004({ active }: { active: boolean }) {
   const sea = story ? read(story.sea) : 0, land = story ? read(story.land) : 0;
   const state = !story ? t('Loading the wave…', 'กำลังโหลดคลื่น…')
     : now < story.falls ? t('The sea is at its usual level.', 'ทะเลอยู่ที่ระดับปกติ')
-    : now < story.lands && now > story.turns ? t('The wave is coming in.', 'คลื่นกำลังเข้าฝั่ง')
-    : now < story.lands ? t(`The sea is drawing back, ${Math.abs(sea).toFixed(1)} m below its usual level.`, `ทะเลกำลังลดลง ต่ำกว่าปกติ ${Math.abs(sea).toFixed(1)} ม.`)
-    : t(`${land.toFixed(1)} km² of land flooded.`, `น้ำท่วมแผ่นดิน ${land.toFixed(1)} ตร.กม.`);
-  const play = () => { if (clock.isPlaying) return clock.pause(); if (!begun.current) { begun.current = true; clock.seek(0); } clock.start(); };
+    : now < story.lands && now >= story.turns ? t(`Sea rising · ${sea.toFixed(1)} m vs mean`, `น้ำขึ้น · ${sea.toFixed(1)} ม. เทียบระดับเฉลี่ย`)
+    : now < story.lands ? t(`Sea retreat · ${Math.abs(sea).toFixed(1)} m below mean`, `ทะเลกำลังลดลง ต่ำกว่าปกติ ${Math.abs(sea).toFixed(1)} ม.`)
+    : t(`${land.toFixed(land < .1 ? 2 : 1)} km² of land flooded.`, `น้ำท่วมแผ่นดิน ${land.toFixed(land < .1 ? 2 : 1)} ตร.กม.`);
+  const play = () => { if (clock.isPlaying) return clock.pause(); if (!begun.current) { begun.current = true; clock.seek((story?.falls ?? start)-start); } clock.start(); };
+  function replay(at:number) {
+    clock.pause();
+    begun.current=true;
+    setFace('wave'); setStreetView(false); setWalkStart(undefined);
+    clock.seek(at-start);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) clock.start();
+  }
   const W = 300, H = 60, y = (v: number) => H * (7.5 - v) / 14.5, x = (s: number) => W * (s - start) / Math.max(1, duration);
   const range = ([a, b]: [number, number]) => a === b ? a.toFixed(b ? 1 : 0) : `${a.toFixed(a ? 1 : 0)}–${b.toFixed(1)}`;
 
@@ -222,14 +238,17 @@ export default function Wave2004({ active }: { active: boolean }) {
       <div className="wave-tools">
       <div className="wave-camera">
         <button type="button" disabled={!group} onClick={() => switchView()}>{streetView ? t('Map','แผนที่') : t('Street view','ระดับถนน')}</button>
+        {!streetView && <button type="button" className="rotate-terrain" disabled={!ready}
+          onClick={()=>{const m=map.current;if(m)m.rotateTo(m.getBearing()+45,{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:450})}}
+          aria-label={t('Rotate terrain 45 degrees','หมุนภูมิประเทศ 45 องศา')}>{t('Rotate','หมุน')}</button>}
         {streetView && <button type="button" aria-label={t('Switch street towards site ', 'เปลี่ยนถนนไปจุดที่ ') + (view.site === 5 ? 2 : 5)} onClick={() => {
           clock.pause(); setWalkStart(undefined); setView(cameras[(cameras.indexOf(view)+1)%cameras.length]);
         }}>{t('Site','จุด')} {view.site} ⇄</button>}
         {streetView && <button type="button" className="street-walk" data-walking={walkStart!==undefined} onClick={walk}
-          title={walkStart===undefined ? t('Move with the crowd along this street. Drag to look around.', 'เดินตามถนนไปกับฝูงชน ลากเพื่อมองรอบตัว') : t('Return to the fixed camera and pause','กลับไปที่กล้องเดิมและหยุด')}>
-          {walkStart===undefined?t('Walk','เดิน'):t('Exit walk','เลิกเดิน')}</button>}
+          title={walkStart===undefined ? t('Follow the practice street at the selected pace. Drag to look around.', 'เคลื่อนตามถนนด้วยความเร็วที่เลือก ลากเพื่อมองรอบตัว') : t('Return to the fixed camera and pause','กลับไปที่กล้องเดิมและหยุด')}>
+          {walkStart===undefined?(pace===classroom.run?t('Run','วิ่ง'):t('Walk','เดิน')):t('Exit','ออก')}</button>}
         <button type="button" disabled={!group} onClick={() => switchView(true)}
-          title={t('Leave 30 minutes after the sea falls at 3 m/s', 'ออกหลังน้ำลด 30 นาที ที่ 3 ม./วิ')}>{t('Run demo','ลองวิ่ง')}</button>
+          title={t('Leave 30 minutes after the sea falls at 3 m/s', 'ออกหลังน้ำลด 30 นาที ที่ 3 ม./วิ')}>{t('Load demo','โหลดตัวอย่าง')}</button>
         <span>{streetView && <>{submerged ? t('Camera underwater','กล้องอยู่ใต้น้ำ') : walkStart!==undefined && elevation!==undefined ? t(`Ground ≈${elevation} m`,`พื้น ≈${elevation} ม.`) : t('1× · Drag','1× · ลาก')}<br /></>}© Esri, OSM{!streetView && ', DDPM'}</span>
       </div>
       <div className="wave-faces" role="group" aria-label={t('Panel', 'ข้อมูล')}>
@@ -243,7 +262,9 @@ export default function Wave2004({ active }: { active: boolean }) {
     </div>
     <div className="wave-panel" data-face={face}>
       <header className="wave-clock">
-        <b data-rank="1">{story ? localTime(now) : '–:–'}</b>
+        {story ? <RehearsalGuide th={th} now={now} falls={story.falls} turns={story.turns} lands={story.lands}
+          departure={setOff} contact={contact} slowed={live?.slowed??0} moving={live?.walking??0}
+          pause={clock.pause} replay={replay} run={()=>switchView(true)} /> : <b>–:–</b>}
         <p><small>{streetView ? t('2004 model · Illustrative heights','แบบจำลองปี 2547 · ความสูงอาคารสมมติ') : t('26 Dec 2004, computer model', '26 ธ.ค. 2547 แบบจำลอง')}</small><span data-rank="2">{state}</span></p>
       </header>
       <div className="wave-play">
@@ -262,9 +283,9 @@ export default function Wave2004({ active }: { active: boolean }) {
         <h2>{end && t(`By the end, water reaches ${n(end.met)} of ${n(crowdRule.people)}${end.atSite ? `, ${n(end.atSite)} at a site` : ''}.`, `เมื่อจบ น้ำถึง ${n(end.met)} จาก ${n(crowdRule.people)} คน${end.atSite ? ` อยู่ที่จุดอพยพ ${n(end.atSite)}` : ''}`)}</h2>
         <div className="wave-choices">
           <label>{t('Leave', 'ออกเดิน')} <select value={leave} onChange={e => { clock.pause(); setLeave(Number(e.target.value)); }}>{LEAVE.map(v => <option key={v} value={v}>{v ? t(`${v} min after`, `ช้าไป ${v} นาที`) : t('as the sea falls', 'ทันทีที่น้ำลด')}</option>)}</select></label>
-          <label>{t('Pace', 'ความเร็ว')} <select value={pace} onChange={e => { clock.pause(); setPace(Number(e.target.value)); }}>{PACES.map(v => <option key={v} value={v}>{v} {t('m/s', 'ม./วิ')}{v === classroom.run ? t(' run',' วิ่ง') : v === classroom.slow ? t(' slower', ' ช้า') : ''}</option>)}</select></label>
+          <label>{t('Pace', 'ความเร็ว')} <select value={pace} onChange={e => { clock.pause(); setWalkStart(undefined); setPace(Number(e.target.value)); }}>{PACES.map(v => <option key={v} value={v}>{v} {t('m/s', 'ม./วิ')}{v === classroom.run ? t(' run',' วิ่ง') : v === classroom.slow ? t(' slower', ' ช้า') : ''}</option>)}</select></label>
         </div>
-        <p className="wave-count wave-lines"><strong>{t('Now','ขณะนี้')}</strong>{live && ([['inside', live.inside, t('not left', 'ยังไม่ออก')], ['walker', live.walking, pace === classroom.run ? t('moving','วิ่งอยู่') : t('walking', 'เดินอยู่')], ['arrived', live.arrived, t('at a site', 'ถึงจุด')], ['met', live.met, t('in water', 'น้ำถึงตัว')]] as const).map(([state, count, label]) => <span key={state} data-line={state}>{n(count)} {label}</span>)}</p>
+        <p className="wave-count wave-lines"><strong>{t('Now','ขณะนี้')}</strong>{live && ([['inside', live.inside, t('not left', 'ยังไม่ออก')], ['walker', live.walking, t('on route','บนเส้นทาง')], ['arrived', live.arrived, t('at a site', 'ถึงจุด')], ['met', live.met, t('in water', 'น้ำถึงตัว')]] as const).map(([state, count, label]) => <span key={state} data-line={state}>{n(count)} {label}</span>)}</p>
       </div>
       <div className="wave-sites">
         <h2>{t('Water at the official sites', 'น้ำที่จุดอพยพของ ปภ.')}</h2>
@@ -290,7 +311,7 @@ function Method({ th }: { th: boolean }) {
     <h3>ตรวจกับของจริง</h3><p>เทียบกับระดับน้ำที่วัดได้หลังเหตุการณ์ 32 จุดจาก{link('https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/runup-search', 'ฐานข้อมูล NOAA')} แบบจำลองต่ำกว่าค่าที่วัดได้โดยเฉลี่ยราวหนึ่งในสี่ อีก 12 จุดไม่มีน้ำในแบบจำลองอยู่ใกล้ จึงไม่ได้นับรวม เวลาคลื่นถึงฝั่งยังไม่ได้ตรวจยืนยัน ที่ภูเก็ตเครื่องวัดเริ่มขยับนาทีที่ 116 โดยน้ำลดก่อน แต่แบบจำลองมีน้ำขึ้น 10 ซม. นาทีที่ 66 จุดที่สูงมากเฉพาะที่ เช่น 15.8 ม. ที่บ้านน้ำเค็ม แบบจำลองไม่ถึง</p>
     <h3>ภูมิประเทศ</h3><p>พื้นดินต่ำกว่า 10 ม. จาก {link('https://doi.org/10.4121/21997565', 'DeltaDTM')} ซึ่งหักความสูงต้นไม้และอาคารแล้ว ที่สูงกว่านั้นจาก Copernicus GLO-30 พื้นทะเลจาก NOAA ใกล้ฝั่งค่อนข้างหยาบ ความสูงบนแผนที่ไม่ได้ขยาย เส้นชั้นความสูงตัดจากข้อมูลชุดเดียวกันนี้ ช่องละ 30 ม. จึงไม่ใช่ผลสำรวจ เหนือ 10 ม. อาจรวมความสูงของยอดไม้</p>
     <h3>แผนอพยพ</h3><p>จุดอพยพ ลูกศร และพื้นที่เสี่ยง อ่านจากแผนที่ ปภ. PG_6 และ PG_7 (สร้าง 9 พฤษภาคม 2568) เส้นทางสีขาวเป็นทางเดินสั้นที่สุดบน OpenStreetMap จากลูกศรส่วนใหญ่ไปยังจุดที่ใกล้ที่สุด ปภ. พิมพ์เฉพาะลูกศร ไม่ได้พิมพ์เส้นเหล่านี้ และยังไม่มีการสำรวจภาคสนาม ลูกศรสามอันไม่มีเส้น</p>
-    <h3>ระดับถนน</h3><p>กดเดินเพื่อเคลื่อนกล้องตามแนวถนนที่ 1.35 ม./วินาที สูงสุด 96 ม. ลากเพื่อมองรอบตัว กดหยุดเพื่อหยุดทั้งกล้องและเวลา ระดับพื้นประมาณจากข้อมูลระดับสูงกริด 30 ม. เดียวกับแบบจำลองน้ำ ไม่ใช่คำแนะนำเส้นทาง แนวอาคารมาจาก OpenStreetMap ปัจจุบัน ความสูง รูปด้าน ต้นไม้และอุปกรณ์ริมถนนเป็นภาพสมมติ ไม่มีผลต่อการคำนวณน้ำหรือคน กดปุ่มจุดเพื่อสลับกล้องทั้งสี่มุม ใช้ภาพพื้นผิวจาก Esri เมื่อโหลดได้ จากระดับสายตา 1.65 ม. (© OpenStreetMap) มองย้อนตามถนนไปหาคนที่กำลังเคลื่อนที่ ตัวอย่างวิ่งสมมติความเร็ว 3 ม./วิ ออกหลังน้ำลด 30 นาที บนถนนไปจุดที่ 2 ผิวน้ำคำนวณระหว่างกริด 30 ม. ภาพแสดงเฉพาะคนที่เคลื่อนที่ ใช้อ่านความลึกเฉพาะจุดหรือผลของแต่ละคนไม่ได้</p>
+    <h3>ระดับถนน</h3><p>กดเดินหรือวิ่งเพื่อเคลื่อนกล้องตามแนวถนนด้วยความเร็วที่เลือก สูงสุด 96 ม. กล้องไม่ได้คาดการณ์ความเร็วของคุณขณะติดคิว ลากเพื่อมองรอบตัว กดหยุดเพื่อหยุดทั้งกล้องและเวลา ระดับพื้นประมาณจากข้อมูลระดับสูงกริด 30 ม. เดียวกับแบบจำลองน้ำ ไม่ใช่คำแนะนำเส้นทาง แนวอาคารมาจาก OpenStreetMap ปัจจุบัน ความสูง รูปด้าน ต้นไม้และอุปกรณ์ริมถนนเป็นภาพสมมติ ไม่มีผลต่อการคำนวณน้ำหรือคน กดปุ่มจุดเพื่อสลับกล้องทั้งสี่มุม ใช้ภาพพื้นผิวจาก Esri เมื่อโหลดได้ จากระดับสายตา 1.65 ม. (© OpenStreetMap) มองย้อนตามถนนไปหาคนที่กำลังเคลื่อนที่ ตัวอย่างวิ่งสมมติความเร็ว 3 ม./วิ ออกหลังน้ำลด 30 นาที บนถนนไปจุดที่ 2 ผิวน้ำคำนวณระหว่างกริด 30 ม. ภาพแสดงเฉพาะคนที่เคลื่อนที่ ใช้อ่านความลึกเฉพาะจุดหรือผลของแต่ละคนไม่ได้</p>
     <h3>คนหนีน้ำ</h3><p>5,000 คนเป็นจำนวนสมมติ ไม่ใช่จำนวนประชากร แบ่งตามพื้นที่อาคาร 1,676 หลังบน OpenStreetMap ในเขตเสี่ยงของ ปภ. จุดบนแผนที่คือถนนใกล้อาคาร ไม่ใช่ตัวอาคาร คนทยอยออกในช่วง 10 นาที บวกเวลาเดินถึงถนน แล้วเดินทางสั้นที่สุดไปยังถนนที่ใกล้จุดอพยพที่ใกล้ที่สุดโดยไม่เปลี่ยนใจ คนที่ไปถึงแล้วนับว่าน้ำถึงตัวด้วยถ้าพื้นที่จุดนั้นท่วม ถนนกว้าง 1.5–8 ม. ตามประเภทถนน ซึ่งเป็นค่าสมมติ รับคนได้ 4 คนต่อตารางเมตร ยิ่งแน่นยิ่งเดินช้าตามสูตรของ Weidmann (1993) และคนข้างหลังต้องรอ ทางเดินที่คำนวณไปทางเดียวกับลูกศร ปภ. 16 จาก 22 อัน “ทันทีที่น้ำลด” คือเมื่อน้ำในแบบจำลองนอกบางเนียงต่ำกว่าปกติ 10 ซม. ซึ่งคนจริงอาจไม่สังเกตเห็น นับว่าน้ำถึงตัวเมื่อน้ำลึก 10 ซม. ไม่ได้หมายความว่าเสียชีวิต</p>
     <h3>สิ่งที่ไม่ได้รวม</h3><p>น้ำขึ้นน้ำลงของวันนั้น สิ่งปลูกสร้างและต้นไม้ในปี 2547 เศษซาก และการจราจร ภาพนี้คือเหตุการณ์เดียวในอดีต ครั้งต่อไปอาจสูงกว่าหรือมาเร็วกว่า</p>
   </div> : <div>
@@ -298,7 +319,7 @@ function Method({ th }: { th: boolean }) {
     <h3>Checked against 2004</h3><p>Compared with 32 water heights measured after the event, from the {link('https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/runup-search', 'NOAA database')}. The model is about a quarter lower on average. Another 12 places had no modelled water nearby and are not counted. Arrival time is not confirmed: the Phuket tide gauge first moved at 116 minutes, downward; the model first shows a 10 cm rise there at 66. It misses very high local readings, such as 15.8 m at Ban Nam Khem.</p>
     <h3>The ground</h3><p>Below 10 m, {link('https://doi.org/10.4121/21997565', 'DeltaDTM')}, which removes trees and buildings. Higher ground is Copernicus GLO-30. The seabed is NOAA’s and is coarse close to shore. Heights on the map are not exaggerated. The contour lines are cut from this same 30 m data, so they are not a survey, and above 10 m they can follow the treetops.</p>
     <h3>The plan</h3><p>Sites, arrows and the risk area are read from DDPM sheets PG_6 and PG_7, created 9 May 2025. White lines are the shortest mapped walks on OpenStreetMap from most of the arrows to the nearest site. DDPM prints the arrows, not these lines, and nobody has surveyed them. Three arrows have no line.</p>
-    <h3>Street view</h3><p>Walk moves the camera along the mapped network at 1.35 m/s for up to 96 m. Drag to look around. Pause stops both playback and camera motion. Ground is interpolated from the same 30 m elevation grid as the water model. The camera path is illustrative and gives no directions. Building footprints come from modern OpenStreetMap data. Building heights, facades, trees and street furniture are illustrative. They have no effect on the water or crowd model. The site button cycles through four cameras. Esri World Imagery supplies surface detail when available. The camera is 1.65 m above the mapped road (© OpenStreetMap contributors) and looks back along a mapped road towards people approaching it. Run demo uses an assumed 3 m/s pace and a 30-minute delay after drawdown, on the road to site 2. The surface is interpolated between 30 m grid cells. Figures show moving people only. Local depth and individual outcomes cannot be read from this illustration.</p>
+    <h3>Street view</h3><p>Walk or Run moves the camera up to 96 m along the mapped network at the selected pace. The camera does not predict your progress in a queue. Drag to look around. Pause stops both playback and camera motion. Ground is interpolated from the same 30 m elevation grid as the water model. The camera path is illustrative and gives no directions. Building footprints come from modern OpenStreetMap data. Building heights, facades, trees and street furniture are illustrative. They have no effect on the water or crowd model. The site button cycles through four cameras. Esri World Imagery supplies surface detail when available. The camera is 1.65 m above the mapped road (© OpenStreetMap contributors) and looks back along a mapped road towards people approaching it. Load demo sets an assumed 3 m/s pace and a 30-minute delay after drawdown, on the road to site 2. The surface is interpolated between 30 m grid cells. Figures show moving people only. Local depth and individual outcomes cannot be read from this illustration.</p>
     <h3>The people</h3><p>5,000 is an assumed number, not a population. They are shared between 1,676 OpenStreetMap buildings in the DDPM risk area by footprint. Dots stand on the street by the building, not inside it. People set off over 10 minutes, plus the walk to the street, and take the shortest mapped walk to the street beside the nearest site, without changing their mind. People already there count as reached if the ground at that site floods. Street widths of 1.5 to 8 m are assumed from the road type. A street holds 4 people per square metre; people slow as it fills (Weidmann, 1993) and those behind wait. These walks go the same way as 16 of the 22 DDPM arrows. “As the sea falls” is when the modelled sea off Bang Niang is 10 cm below normal, which people may not notice. Reached means 10 cm of modelled water. It does not mean a death.</p>
     <h3>Left out</h3><p>That day’s tide, the buildings and trees of 2004, debris and traffic. This is one past event. The next could be higher or faster.</p>
   </div>;

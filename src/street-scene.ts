@@ -199,17 +199,22 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     part(x,(y+Y)/2,(z+Z)/2,r,Math.hypot(Y-y,Z-z)*.52+r*.38,r,Math.atan2(Z-z,Y-y),tint);
   }
   const jerseys=[0xef9f28,0x206a8c,0xb84732,0xd8c59e,0x177366,0xeee7d4,0x273858,0x994053];
-  function person(id:number,x:number,z:number,angle:number,distance:number,running:boolean){
+  function person(id:number,x:number,z:number,angle:number,distance:number,running:boolean,speed:number){
     const scale=.92+.16*((id*137%103)/103), wide=.9+.22*(id*37%89)/89;
     root.position.set(x,height(x,z)+.03,z);
     root.rotation.y=angle;root.scale.set(scale*wide,scale,scale);root.updateMatrix();
     const shirt=jerseys[id%jerseys.length],skin=[0xb87953,0xd69b70,0x965737,0xbc815c,0x854832][id%5];
     const shorts=[0x182434,0x33404a,0x253745][id%3],hair=id%3===0?0x38231c:0x19191d;
-    const cycle=scale*(running?2.04:1.29);
+    const style=(id*53%97)/96;
+    const cycle=scale*(running?2.04:1.29)*(.94+.12*style);
     const step=distance+cycle*(id*.618%1);
     const feet=[footPose(step,cycle,running,false),footPose(step,cycle,running,true)];
+    const motion=Math.min(1,speed/(running?2:1));
+    for(const foot of feet){
+      foot.lift*=motion; foot.travel*=motion; foot.pitch*=motion; foot.arm*=motion;
+    }
     const bounce=.5-.5*Math.cos(4*Math.PI*(step/cycle-.15));
-    let hip=(running ? .826 : .87)+(running ? .085 : .032)*bounce;
+    let hip=.85+motion*((running ? -.024 : .02)+(running ? .085 : .032)*bounce);
     const dx=Math.sin(angle)*scale, dz=Math.cos(angle)*scale;
     const ankles=feet.map(f=>{
       const slope=(height(x+dx*f.travel,z+dz*f.travel)-height(x,z))/scale;
@@ -217,7 +222,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
       hip=Math.min(hip,y+Math.sqrt(Math.max(0,.856**2-f.travel**2)));
       return y;
     });
-    const lean=running ? .17 : .056, chest=lean*.4, head=lean*.58+.028;
+    const lean=motion*(running ? .13+.08*style : .04+.032*style), chest=lean*.4, head=lean*.58+.028;
     const twist=feet[0].arm*(running ? .052 : .027);
     part(0,hip-.012,0,.15,.108,.102,0,shorts);
     matrix.position.set(0,hip+.03,0);
@@ -248,7 +253,8 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
       part(legX,ankle-.016,shoe,.055,.052,.134,f.pitch,shorts);
       part(legX,ankle-.057,shoe,.059,.022,.138,f.pitch,0xeee6cf);
       const shoulder=hip+.441, origin=chest+side*twist;
-      const arm=f.arm*(running ? .67 : .38)-.29, hand=arm+(running?1.42:.49);
+      const arm=f.arm*(running ? .55+.24*style : .38)-.1-.19*motion;
+      const hand=arm+.32+motion*(running?.96+.28*style:.17);
       const elbow=shoulder-.29*Math.cos(arm), ez=origin+.29*Math.sin(arm);
       const wrist=elbow-.253*Math.cos(hand), wz=ez+.253*Math.sin(hand);
       const ax=side*.19;
@@ -266,7 +272,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
     const walking=walkingFor!==undefined;
     if(walking!==previousWalk)pan=0;
     previousWalk=walking;
-    const pose=walking ? track.pose(walkingFor,steady) : null;
+    const pose=walking ? track.pose(walkingFor,steady,pace) : null;
     const px=pose?.x??cx, pz=pose?.z??cz;
     camera.position.set(px,pose?.y??(height(cx,cz)+street.height),pz);
     camera.rotation.y=(pose?.yaw??initialYaw)+pan;
@@ -294,7 +300,7 @@ export function createStreet(canvas: HTMLCanvasElement, wave: Wave, roads: Stree
       if(visible.some(([x,z])=>(x-u)**2+(z-v)**2 < .55**2))continue;
       visible.push([u,v]);
       const id=i/3;
-      person(id,u,v,stride[id*2],stride[id*2+1],pace>2);
+      person(id,u,v,stride[id*2],stride[id*2+1],pace>2,stride[positions.length/3*2+id]??pace);
     }
     shirts.instanceMatrix.needsUpdate=true;
     if(shirts.instanceColor)shirts.instanceColor.needsUpdate=true;

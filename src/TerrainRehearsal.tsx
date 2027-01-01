@@ -747,6 +747,19 @@ export function TerrainRehearsal({ region, selected, onSelect, consoleSlot, find
     m.fitBounds(bounds, { padding: { top: 32, bottom: 68, left: 48, right: 48 }, pitch: dimension === '2d' ? 0 : 48, bearing: dimension === '2d' ? 0 : -35, duration: reducedMotion.matches ? 0 : duration });
   }
   useEffect(() => { if (ready && data && isStudy && camera === 'overview' && !queueFocus) fitRoutes(); }, [ready, data, isStudy]);
+  // Refit the untouched overview when the map narrows. Preserve manual framing.
+  useEffect(() => {
+    const m=map.current;
+    if (!m || !ready || !data || !isStudy || camera!=='overview' || queueFocus || started) return;
+    let width=m.getContainer().clientWidth;
+    const refit=()=>{
+      const next=m.getContainer().clientWidth;
+      if (next && next<width && next<430 && !manualCamera.current && !userPickedCamera.current) fitRoutes(0);
+      if(next) width=next;
+    };
+    m.on('resize',refit);
+    return ()=>{m.off('resize',refit)};
+  },[ready,data,isStudy,camera,queueFocus,dimension,started]);
   function view(which: typeof camera) {
     userPickedCamera.current = true;
     manualCamera.current=false;

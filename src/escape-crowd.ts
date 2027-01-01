@@ -97,6 +97,8 @@ export function escape(streets: Streets, wave: Wave, setOff: number, pace: numbe
 /** Writes [lng, lat, state] for each person at one moment. Between snapshots people move along the street, never across it. */
 export function crowdAt(e: Escape, streets: Streets, seconds: number, out: Float64Array, stride?: Float32Array) {
   const f = Math.max(0, Math.min(e.times.length - 1, (seconds - e.times[0]) / crowdRule.snap)), a = Math.floor(f), b = Math.min(a + 1, e.times.length - 1), t = f - a;
+  const speed=(i:number,j:number)=>Math.max(0,(e.left[i]-e.left[j])/crowdRule.snap);
+  const blend=Math.min(1,Math.min(t,1-t)*crowdRule.snap*2);
   for (let p = 0; p < e.people; p++) {
     const from = a * e.people + p, to = b * e.people + p, left = e.left[from] + (e.left[to] - e.left[from]) * t;
     let i = e.node[from];
@@ -106,6 +108,14 @@ export function crowdAt(e: Escape, streets: Streets, seconds: number, out: Float
     if (stride && e.state[from] === WALKING) {
       stride[p*2] = Math.atan2((on[0]-here[0])*109990, (here[1]-on[1])*111195);
       stride[p*2+1] = e.left[p] - left;
+      // The last third supplies actual progress, so blocked runners settle
+      // onto both feet. Positions and snapshot counts stay unchanged.
+      if (stride.length >= 3*e.people) {
+        const v=speed(from,to);
+        const before=a>0 ? speed(from-e.people,from) : v;
+        const after=b+1<e.times.length ? speed(to,to+e.people) : v;
+        stride[2*e.people+p]=v+(1-blend)*.5*((t<.5?before:after)-v);
+      }
     }
     out[p * 3] = here[0] + (on[0] - here[0]) * k; out[p * 3 + 1] = here[1] + (on[1] - here[1]) * k; out[p * 3 + 2] = e.state[from];
   }

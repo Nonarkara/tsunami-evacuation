@@ -13,7 +13,7 @@ try {
     await page.locator('.terrain-rehearsal[data-state=ready]').waitFor({timeout:45000});
     await page.locator('.classroom-console .rehearsal-play').waitFor();
     await page.evaluate(() => document.fonts.ready);
-    for (const [width,height] of [[390,844],[393,852],[395,844],[396,844],[414,896],[430,932],[412,820],[375,812],[360,740],[320,700],[320,568],[320,820],[360,640],[375,667],[390,600],[390,749],[390,750],[390,860],[372,812]]) {
+    for (const [width,height] of [[390,844],[393,852],[395,844],[396,844],[414,896],[430,932],[412,820],[375,812],[360,740],[320,700],[320,552],[320,568],[320,820],[360,640],[375,667],[390,600],[390,749],[390,750],[390,860],[372,812]]) {
       await page.setViewportSize({width,height});
       await page.waitForTimeout(400);
       const measure = () => page.evaluate(() => {
@@ -80,6 +80,26 @@ try {
         await button.tap({position:{x:report.more[0]-3,y:41}});
         const dialog = page.locator('dialog[open]').first();
         await dialog.waitFor({timeout:5000});
+        // Native Safari menus can ignore a minimum height. Check rendered
+        // controls and the space their rows reserve, including wrapped links.
+        const issues = await dialog.evaluate(el => {
+          const problems = [], boxes = [];
+          const flow = el.querySelector('.paged-flow');
+          if (flow.scrollWidth > flow.clientWidth + 1) problems.push('horizontal overflow');
+          for (const control of el.querySelectorAll('button,select,a')) {
+            const r = control.getBoundingClientRect();
+            if (!r.width || !r.height || getComputedStyle(control).visibility === 'hidden') continue;
+            const name = control.className || control.tagName;
+            if (r.width < 44 || r.height < 44) problems.push([name,r.width,r.height]);
+            for (const [label,b] of boxes) {
+              if (Math.min(r.right,b.right)-Math.max(r.left,b.left)>1 &&
+                  Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top)>1) problems.push([name,label,'overlap']);
+            }
+            boxes.push([name,r]);
+          }
+          return problems;
+        });
+        assert.deepEqual(issues,[]);
         if (width < 396) {
           const region = dialog.locator('.dialog-region');
           await region.waitFor({timeout:5000});
